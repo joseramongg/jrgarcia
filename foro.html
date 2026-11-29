@@ -90,10 +90,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-description','listing-path','listing-orden',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-description','listing-path','listing-orden','listing-especial',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-include-after-body","listing-title","listing-date","listing-orden","listing-author","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-engine"],
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-include-after-body","listing-title","listing-date","listing-orden","listing-author","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-especial","listing-engine"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -572,10 +572,26 @@ window.Quarto = {
   <span class="foro-tema-fecha">30/11/2026</span>
 </a>
 
+<a class="foro-tema" href="./foro/r/med-elegir-test.html" data-fecha="30/11/2026" data-orden="27">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit"><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span> Elegir el test: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">¿Hago primero un test de normalidad? Y un reto: comparar la albúmina entre grupos.</span>
+  </span>
+  <span class="foro-tema-fecha">30/11/2026</span>
+</a>
+
 <a class="foro-tema" href="./foro/spice/amplificador.html" data-fecha="30/11/2026" data-orden="16">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Amplificador con transistor: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué el colector se coloca a media alimentación y un reto: medir la ganancia sin el condensador de emisor.</span>
+  </span>
+  <span class="foro-tema-fecha">30/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/med-potencia-tamano.html" data-fecha="30/11/2026" data-orden="26">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit"><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span> Potencia y tamaño muestral: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué una simulación sin corrección da justo el 5 % y un reto: el tamaño muestral con potencia del 90 %.</span>
   </span>
   <span class="foro-tema-fecha">30/11/2026</span>
 </a>
@@ -588,6 +604,14 @@ window.Quarto = {
   <span class="foro-tema-fecha">30/11/2026</span>
 </a>
 
+<a class="foro-tema" href="./foro/r/med-intervalo-confianza.html" data-fecha="30/11/2026" data-orden="25">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit"><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span> Intervalo de confianza y p-valor: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Cómo escribir un p-valor muy pequeño y un reto: la mortalidad en el ensayo de la estreptomicina.</span>
+  </span>
+  <span class="foro-tema-fecha">30/11/2026</span>
+</a>
+
 <a class="foro-tema" href="./foro/spice/fourier.html" data-fecha="30/11/2026" data-orden="14">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Fourier y armónicos: dudas y un pequeño reto</span>
@@ -596,10 +620,26 @@ window.Quarto = {
   <span class="foro-tema-fecha">30/11/2026</span>
 </a>
 
+<a class="foro-tema" href="./foro/r/med-tabla-1.html" data-fecha="30/11/2026" data-orden="24">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit"><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span> La Tabla 1 con gtsummary: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">¿P-valores en la Tabla 1 de un estudio observacional? Y un reto: media (DE) con dos decimales.</span>
+  </span>
+  <span class="foro-tema-fecha">30/11/2026</span>
+</a>
+
 <a class="foro-tema" href="./foro/spice/resonancia.html" data-fecha="30/11/2026" data-orden="13">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Resonancia RLC: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Si la resonancia crea energía y un reto: predecir el pico con otra resistencia.</span>
+  </span>
+  <span class="foro-tema-fecha">30/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/med-ensayo-clinico.html" data-fecha="30/11/2026" data-orden="23">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit"><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span> Del ensayo clínico al resultado: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué el trasplante se trata como censura y un reto: la supervivencia a 10 años.</span>
   </span>
   <span class="foro-tema-fecha">30/11/2026</span>
 </a>

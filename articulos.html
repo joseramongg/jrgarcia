@@ -90,10 +90,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-description','listing-categories','listing-path','listing-serie','listing-orden','listing-nivel',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-description','listing-categories','listing-path','listing-serie','listing-orden','listing-nivel','listing-especial',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-nivel","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-engine"],
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-nivel","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-especial","listing-engine"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -528,6 +528,41 @@ window.Quarto = {
 </div>
 <div id="listing-listado" class="quarto-listing quarto-listing-container-custom">
 <div class="art-datos" hidden="">
+
+<a class="art-tarjeta" href="./articulos/med-elegir-test/index.html" data-serie="r" data-orden="27" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Elegir el test: t de Student, Wilcoxon, chi² y Fisher</span>
+  <span class="art-desc">Qué prueba usar según el tipo de variable y su distribución, con datos reales de colangitis biliar primaria: t de Student, Wilcoxon, chi cuadrado y Fisher en R, y cómo los elige gtsummary por ti.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">contraste de hipótesis</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-potencia-tamano/index.html" data-serie="r" data-orden="26" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Errores tipo I y II, potencia y tamaño muestral</span>
+  <span class="art-desc">Simulando miles de ensayos en R se ven los falsos positivos, los falsos negativos y la potencia. Y con una línea se calcula cuántos pacientes hacen falta, como pide un comité de ética.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">potencia</span><span class="art-etiqueta">tamaño muestral</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-intervalo-confianza/index.html" data-serie="r" data-orden="25" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Intervalo de confianza y p-valor: significación frente a relevancia clínica</span>
+  <span class="art-desc">Con el primer ensayo clínico aleatorizado de la historia (estreptomicina, 1948): qué dice un p-valor, qué añade el intervalo de confianza y por qué un resultado puede ser significativo sin ser relevante, o relevante sin ser significativo.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">inferencia</span><span class="art-etiqueta">p-valor</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-tabla-1/index.html" data-serie="r" data-orden="24" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">La Tabla 1 en diez minutos con gtsummary</span>
+  <span class="art-desc">La tabla de características basales que piden todas las revistas, con los datos de un ensayo del NEJM: de la tabla automática a la versión final en castellano, exportada a Word, y por qué no lleva p-valores.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">gtsummary</span><span class="art-etiqueta">ensayo clínico</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-ensayo-clinico/index.html" data-serie="r" data-orden="23" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Del ensayo clínico al resultado en 30 líneas de R</span>
+  <span class="art-desc">Un ensayo real de colangitis biliar primaria, de los datos brutos a la Tabla 1, la curva de Kaplan-Meier y el modelo de Cox, en treinta líneas de R reproducibles. Lo que vas a aprender en esta serie, de un vistazo.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">supervivencia</span><span class="art-etiqueta">gtsummary</span></span>
+</a>
 
 <a class="art-tarjeta" href="./articulos/spice-buck/index.html" data-serie="spice" data-orden="21" data-nivel="avanzado" data-fecha="30/11/2026">
   <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>

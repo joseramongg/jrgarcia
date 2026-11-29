@@ -96,3 +96,10 @@ body.quarto-dark .art-empieza { color: #111; }
 .art-fila-fecha { margin-left: auto; font-size: .85rem; color: var(--bs-secondary-color, #4b5563); }
 .art-fila-cat { font-size: .75rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: var(--suave); color: var(--tinta); }
 .art-fila-tit { flex: 1 1 17rem; font-weight: 600; }
+
+/* Etiqueta especial de la serie de medicina (dentro de R, nivel avanzado) */
+.art-especial { display: inline-flex; align-items: center; gap: .3rem; font-size: .72rem; font-weight: 700;
+  padding: .18rem .55rem; border-radius: 999px; background: #0f766e; color: #fff; letter-spacing: .02em;
+  vertical-align: middle; }
+.art-especial .jr-ico { font-size: .85rem; }
+body.quarto-dark .art-especial { background: #2dd4bf; color: #111; }
