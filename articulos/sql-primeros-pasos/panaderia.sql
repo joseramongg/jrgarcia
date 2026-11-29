@@ -67,7 +67,7 @@ INSERT INTO empleados VALUES
     (4,  'Brais Lema',      'Panadero',    1, '2021-09-13', NULL,         1520.00, 2),
     (5,  'Noa Regueiro',    'Dependienta', 1, '2015-04-07', NULL,         1380.00, 1),
     (6,  'Antón Pazos',     'Dependiente', 1, '2023-01-16', NULL,         1290.00, 5),
-    (7,  'Sabela Míguez',   'Encargada',   2, '2008-10-01', NULL,         1750.00, 1),
+    (7,  'Sabela Outeda',   'Encargada',   2, '2008-10-01', NULL,         1750.00, 1),
     (8,  'Uxía Freire',     'Dependienta', 2, '2018-07-02', NULL,         1340.00, 7),
     (9,  'Martiño Vilar',   'Dependiente', 2, '2022-03-21', '2026-06-30', 1290.00, 7),
     (10, 'Lúa Barreiro',    'Encargada',   3, '2012-05-20', NULL,         1780.00, 1),
