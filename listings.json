@@ -1,5 +1,22 @@
 [
   {
+    "listing": "/foro/r.html",
+    "items": [
+      "/foro/r/tablas-gt.html",
+      "/foro/r/graficos-ggplot2.html",
+      "/foro/r/sql-duckdb.html",
+      "/foro/r/fechas-lubridate.html",
+      "/foro/r/leer-excel-readxl.html",
+      "/foro/r/primeros-pasos-tidyverse.html"
+    ]
+  },
+  {
+    "listing": "/foro/forth.html",
+    "items": [
+      "/foro/forth/la-pila-y-un-reto.html"
+    ]
+  },
+  {
     "listing": "/articulos.html",
     "items": [
       "/articulos/gt-primeros-pasos/index.html",
@@ -11,18 +28,6 @@
       "/articulos/forth-primeros-pasos/index.html",
       "/articulos/ley-antifraude/index.html",
       "/articulos/neoerp/index.html"
-    ]
-  },
-  {
-    "listing": "/foro/forth.html",
-    "items": [
-      "/foro/forth/la-pila-y-un-reto.html"
-    ]
-  },
-  {
-    "listing": "/foro/r.html",
-    "items": [
-      "/foro/r/primeros-pasos-tidyverse.html"
     ]
   }
 ]
