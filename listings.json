@@ -54,6 +54,10 @@
   {
     "listing": "/foro.html",
     "items": [
+      "/foro/forth/diccionario.html",
+      "/foro/forth/textos.html",
+      "/foro/forth/dobles-formato.html",
+      "/foro/forth/coma-fija.html",
       "/foro/r/proyecto-final.html",
       "/foro/sql/rendimiento.html",
       "/foro/sql/postgresql.html",
@@ -115,6 +119,10 @@
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/forth-diccionario/index.html",
+      "/articulos/forth-textos/index.html",
+      "/articulos/forth-dobles-formato/index.html",
+      "/articulos/forth-coma-fija/index.html",
       "/articulos/r-proyecto-final/index.html",
       "/articulos/sql-rendimiento/index.html",
       "/articulos/sql-postgresql/index.html",
@@ -178,6 +186,10 @@
   {
     "listing": "/foro/forth.html",
     "items": [
+      "/foro/forth/diccionario.html",
+      "/foro/forth/textos.html",
+      "/foro/forth/dobles-formato.html",
+      "/foro/forth/coma-fija.html",
       "/foro/forth/bits-registros.html",
       "/foro/forth/variables-memoria.html",
       "/foro/forth/bucles.html",

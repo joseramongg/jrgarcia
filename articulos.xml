@@ -10,7 +10,1314 @@
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Prospector laboral, docente de FP para el Empleo y gestión empresarial. Análisis de datos con R y SQL.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 30 Nov 2026 12:03:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 13:03:00 GMT</lastBuildDate>
+<item>
+  <title>El diccionario, ’ y execute</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-diccionario/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-diccionario/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Cada palabra que defines entra en el <strong>diccionario</strong>, una lista en memoria con su nombre y su código. Hasta ahora las palabras se <strong>ejecutaban</strong> al escribirlas. Pero también se pueden tratar <strong>como datos</strong>: guardarlas en una variable, pasarlas a otra palabra o elegir cuál ejecutar según la situación. Es una de las ideas más potentes de Forth.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>' nombre</code></td>
+<td><code>( -- xt )</code></td>
+<td>La dirección de ejecución (<em>xt</em>) de una palabra</td>
+</tr>
+<tr class="even">
+<td><code>execute</code></td>
+<td><code>( xt -- )</code></td>
+<td>Ejecutar la palabra de un <em>xt</em></td>
+</tr>
+<tr class="odd">
+<td><code>defer nombre</code></td>
+<td></td>
+<td>Crear una palabra cuyo contenido se decide después</td>
+</tr>
+<tr class="even">
+<td><code>xt is nombre</code></td>
+<td></td>
+<td>Decidir qué hace una palabra diferida</td>
+</tr>
+<tr class="odd">
+<td><code>marker nombre</code></td>
+<td></td>
+<td>Marcar un punto del diccionario para volver a él</td>
+</tr>
+<tr class="even">
+<td><code>see nombre</code></td>
+<td></td>
+<td>Ver cómo está definida una palabra</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-dirección-de-ejecución-y-execute" class="level2">
+<h2 class="anchored" data-anchor-id="la-dirección-de-ejecución-y-execute">1. La dirección de ejecución: <code>'</code> y <code>execute</code></h2>
+<p><code>'</code> (comilla simple) no ejecuta la palabra: deja en la pila su <strong>xt</strong> (<em>execution token</em>), un número que la identifica. <code>execute</code> la ejecuta después:</p>
+<pre class="forth"><code>: serie ( r1 r2 -- r )  + ;  ok
+: paralelo ( r1 r2 -- r )  2dup * rot rot + / ;  ok
+' serie .s &lt;1&gt; 126713237693800  ok
+300 600 ' serie execute . 900  ok
+300 600 ' paralelo execute . 200  ok</code></pre>
+<p>Así una palabra puede recibir <strong>otra palabra</strong> como dato:</p>
+<pre class="forth"><code>: combinar ( r1 r2 xt -- r )  execute ;  ok
+100 100 ' paralelo combinar . 50  ok</code></pre>
+</section>
+<section id="tablas-de-palabras" class="level2">
+<h2 class="anchored" data-anchor-id="tablas-de-palabras">2. Tablas de palabras</h2>
+<p>Como un <em>xt</em> es un número, se puede guardar en memoria. Una tabla de operaciones:</p>
+<pre class="forth"><code>create operaciones ' serie , ' paralelo ,  ok
+300 600 operaciones 1 cells + @ execute . 200  ok</code></pre>
+<p>La celda 0 guarda <code>serie</code> y la 1, <code>paralelo</code>. Elegir la operación es elegir una posición: es la base de los menús, los intérpretes de órdenes y las máquinas de estados.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-diccionario/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: la tabla operaciones guarda en la celda 0 la dirección de serie y en la 1 la de paralelo; @ execute ejecuta la palabra guardada y con la celda 1, 300 600 da 200."></p>
+</figure>
+</div>
+</section>
+<section id="palabras-diferidas-defer-e-is" class="level2">
+<h2 class="anchored" data-anchor-id="palabras-diferidas-defer-e-is">3. Palabras diferidas: <code>defer</code> e <code>is</code></h2>
+<p>Una palabra diferida se usa <strong>antes de decidir qué hace</strong>. Muy útil para cambiar un comportamiento sin tocar el resto del programa (por ejemplo, escribir en pantalla o en una pantalla LCD):</p>
+<pre class="forth"><code>defer saludo  ok
+: hola ." Hola" ;  ok
+: buenos-dias ." Buenos días" ;  ok
+' hola is saludo  ok
+saludo Hola ok
+' buenos-dias is saludo  ok
+saludo Buenos días ok</code></pre>
+<p>Cualquier palabra que use <code>saludo</code> cambia de comportamiento sin redefinirla.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Es la misma idea que el LED de la presentación
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En la <a href="../forth-primeros-pasos/">presentación de Forth</a>, <code>encender</code> escribía texto en el PC y activaba un pin en la placa. Con <code>defer</code>, el mismo programa puede funcionar en los dos sitios: solo cambias con <code>is</code> qué hace <code>encender</code>.</p>
+</div>
+</div>
+</section>
+<section id="volver-atrás-con-marker" class="level2">
+<h2 class="anchored" data-anchor-id="volver-atrás-con-marker">4. Volver atrás con <code>marker</code></h2>
+<p>Mientras pruebas, el diccionario se llena de palabras de prueba. <code>marker</code> crea un punto de retorno: al ejecutarlo, <strong>borra todo lo definido después</strong>.</p>
+<pre class="forth"><code>marker -pruebas  ok
+: temporal ." soy temporal" ;  ok
+temporal soy temporal ok
+-pruebas  ok
+temporal
+:21: Undefined word
+&gt;&gt;&gt;temporal&lt;&lt;&lt;</code></pre>
+<p>Truco habitual: poner <code>marker -fichero</code> al principio de tu fichero <code>.fs</code>. Antes de volver a cargarlo, ejecutas <code>-fichero</code> y empiezas limpio.</p>
+</section>
+<section id="ver-por-dentro-see" class="level2">
+<h2 class="anchored" data-anchor-id="ver-por-dentro-see">5. Ver por dentro: <code>see</code></h2>
+<p><code>see</code> descompila cualquier palabra, tuya o de serie:</p>
+<pre class="forth"><code>see paralelo
+: paralelo
+  2dup * rot rot + / ; ok</code></pre>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>La dirección de una palabra</td>
+<td><code>' nombre</code> (en una definición: <code>['] nombre</code>)</td>
+</tr>
+<tr class="even">
+<td>Ejecutarla</td>
+<td><code>execute</code></td>
+</tr>
+<tr class="odd">
+<td>Pasar una palabra a otra</td>
+<td><code>… ' paralelo combinar</code></td>
+</tr>
+<tr class="even">
+<td>Tabla de palabras</td>
+<td><code>create t ' a , ' b ,</code> · <code>t n cells + @ execute</code></td>
+</tr>
+<tr class="odd">
+<td>Palabra diferida</td>
+<td><code>defer p</code> · <code>' otra is p</code></td>
+</tr>
+<tr class="even">
+<td>Punto de retorno</td>
+<td><code>marker -nombre</code> · <code>-nombre</code></td>
+</tr>
+<tr class="odd">
+<td>Ver la definición</td>
+<td><code>see nombre</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 9, sobre el diccionario y las direcciones de ejecución: <a href="https://www.forth.com/starting-forth/9-forth-execution/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> guardar y leer datos del disco, con <a href="../forth-ficheros/">Ficheros y bloques</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-diccionario/</guid>
+  <pubDate>Mon, 30 Nov 2026 13:03:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-diccionario/grafico.png" medium="image" type="image/png" height="36" width="144"/>
+</item>
+<item>
+  <title>Textos y cadenas en Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-textos/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-textos/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Hasta ahora, los textos solo aparecían con <code>."</code>, que escribe una frase fija. Para trabajar de verdad con texto (guardarlo, compararlo, convertirlo en número) hay que entender cómo lo ve Forth: un texto es <strong>un trozo de memoria</strong> y se maneja con <strong>dos números en la pila</strong>: dónde empieza y cuántos caracteres tiene.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>char A</code></td>
+<td><code>( -- c )</code></td>
+<td>El código de un carácter (en el intérprete)</td>
+</tr>
+<tr class="even">
+<td><code>[char] A</code></td>
+<td><code>( -- c )</code></td>
+<td>Lo mismo, dentro de una definición</td>
+</tr>
+<tr class="odd">
+<td><code>emit</code></td>
+<td><code>( c -- )</code></td>
+<td>Escribir un carácter</td>
+</tr>
+<tr class="even">
+<td><code>s" texto"</code></td>
+<td><code>( -- dir long )</code></td>
+<td>Una cadena: dirección y longitud</td>
+</tr>
+<tr class="odd">
+<td><code>type</code></td>
+<td><code>( dir long -- )</code></td>
+<td>Escribir una cadena</td>
+</tr>
+<tr class="even">
+<td><code>compare</code></td>
+<td><code>( d1 l1 d2 l2 -- n )</code></td>
+<td>Comparar: 0 si son iguales</td>
+</tr>
+<tr class="odd">
+<td><code>s&gt;number?</code></td>
+<td><code>( dir long -- d bandera )</code></td>
+<td>Convertir un texto en número</td>
+</tr>
+<tr class="even">
+<td><code>move</code></td>
+<td><code>( origen destino long -- )</code></td>
+<td>Copiar bytes en memoria</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="caracteres" class="level2">
+<h2 class="anchored" data-anchor-id="caracteres">1. Caracteres</h2>
+<p>Cada carácter es un número (su código). <code>char</code> da el código; <code>emit</code> lo escribe:</p>
+<pre class="forth"><code>char A . 65  ok
+65 emit A ok</code></pre>
+<p>Dentro de una definición se usa <code>[char]</code>:</p>
+<pre class="forth"><code>: estrella ( -- )  [char] * emit ;  ok
+estrella estrella estrella *** ok</code></pre>
+</section>
+<section id="cadenas-dirección-y-longitud" class="level2">
+<h2 class="anchored" data-anchor-id="cadenas-dirección-y-longitud">2. Cadenas: dirección y longitud</h2>
+<p><code>s"</code> deja en la pila <strong>dos</strong> números: la dirección donde está el texto y su longitud.</p>
+<pre class="forth"><code>s" resistencia" .s &lt;2&gt; 100975610349392 11  ok
+type resistencia ok</code></pre>
+<p>El primero es una dirección de memoria (su valor da igual); el segundo, 11 caracteres. <code>type</code> consume los dos y escribe el texto. ¿Solo la longitud? Tira la dirección con <code>nip</code>:</p>
+<pre class="forth"><code>s" resistencia" nip . 11  ok</code></pre>
+<p>Dentro de una palabra:</p>
+<pre class="forth"><code>: saludo ( -- )  s" Calculadora de electrónica" type ;  ok
+saludo Calculadora de electrónica ok</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-textos/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sesión de gforth: s comillas resistencia deja dos números en la pila, la dirección y la longitud 11; type escribe resistencia; char A da 65; 65 emit escribe A; compare de dos textos iguales da 0."></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Una cadena son dos números
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Casi todas las palabras de texto esperan o devuelven el par <code>dirección longitud</code>. Si una palabra de texto se comporta raro, mira la pila con <code>.s</code>: suele faltar o sobrar uno de los dos.</p>
+</div>
+</div>
+</section>
+<section id="comparar-textos" class="level2">
+<h2 class="anchored" data-anchor-id="comparar-textos">3. Comparar textos</h2>
+<p><code>compare</code> toma <strong>dos cadenas</strong> (cuatro números) y devuelve 0 si son iguales, −1 si la primera va antes en orden alfabético y 1 si va después:</p>
+<pre class="forth"><code>s" ohm" s" ohm" compare . 0  ok
+s" abc" s" abd" compare . -1  ok</code></pre>
+<p>Para usarlo en un <code>if</code>, recuerda que 0 significa «iguales»: <code>compare 0= if … then</code>.</p>
+</section>
+<section id="de-texto-a-número" class="level2">
+<h2 class="anchored" data-anchor-id="de-texto-a-número">4. De texto a número</h2>
+<p>Un número escrito por el usuario llega como texto. <code>s&gt;number?</code> lo convierte en un número <strong>doble</strong> y añade una bandera (−1 si ha podido):</p>
+<pre class="forth"><code>s" 220" s&gt;number? .s &lt;3&gt; 220 0 -1  ok</code></pre>
+<p><code>220 0</code> es el número doble y <code>-1</code>, que todo ha ido bien. <code>drop</code> de la parte alta deja un número normal.</p>
+</section>
+<section id="guardar-un-texto-en-memoria" class="level2">
+<h2 class="anchored" data-anchor-id="guardar-un-texto-en-memoria">5. Guardar un texto en memoria</h2>
+<p>Las cadenas de <code>s"</code> en el intérprete son temporales. Para conservar un texto, se reserva espacio con <code>create … allot</code> (como en la <a href="../forth-memoria/">píldora de memoria</a>) y se copia con <code>move</code>:</p>
+<pre class="forth"><code>create nombre 20 allot  ok
+s" LED rojo" nombre swap move  ok
+nombre 8 type LED rojo ok</code></pre>
+<p><code>move</code> espera <code>origen destino longitud</code>; el <code>swap</code> coloca la dirección de <code>nombre</code> en medio.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Código de un carácter</td>
+<td><code>char A</code> · <code>[char] A</code> (en una definición)</td>
+</tr>
+<tr class="even">
+<td>Escribir un carácter</td>
+<td><code>65 emit</code></td>
+</tr>
+<tr class="odd">
+<td>Una cadena</td>
+<td><code>s" texto"</code> (deja dirección y longitud)</td>
+</tr>
+<tr class="even">
+<td>Escribirla</td>
+<td><code>type</code></td>
+</tr>
+<tr class="odd">
+<td>Su longitud</td>
+<td><code>s" texto" nip</code></td>
+</tr>
+<tr class="even">
+<td>Frase fija en una definición</td>
+<td><code>." texto"</code></td>
+</tr>
+<tr class="odd">
+<td>¿Son iguales?</td>
+<td><code>compare 0=</code></td>
+</tr>
+<tr class="even">
+<td>Texto a número</td>
+<td><code>s&gt;number?</code> (doble + bandera)</td>
+</tr>
+<tr class="odd">
+<td>Guardar un texto</td>
+<td><code>create t 20 allot</code> · <code>s" …" t swap move</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 10, sobre entrada y salida de texto: <a href="https://www.forth.com/starting-forth/10-input-output-operators/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> las palabras como datos, con <a href="../forth-diccionario/">El diccionario, ’ y execute</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-textos/</guid>
+  <pubDate>Mon, 30 Nov 2026 13:02:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-textos/grafico.png" medium="image" type="image/png" height="28" width="144"/>
+</item>
+<item>
+  <title>Números dobles y salida con formato</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-dobles-formato/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-dobles-formato/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En la <a href="../forth-coma-fija/">píldora anterior</a> guardamos los precios en céntimos y las tensiones en milivoltios. Falta <strong>presentarlos</strong>: nadie quiere leer «1210», sino «12,10 €». Forth tiene un pequeño lenguaje para construir la salida cifra a cifra, la <strong>salida con imagen</strong> (<em>pictured output</em>), que funciona con <strong>números dobles</strong>.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>123.</code> (con punto)</td>
+<td><code>( -- d )</code></td>
+<td>Escribir un número doble</td>
+</tr>
+<tr class="even">
+<td><code>s&gt;d</code></td>
+<td><code>( n -- d )</code></td>
+<td>Convertir un número simple en doble</td>
+</tr>
+<tr class="odd">
+<td><code>d.</code></td>
+<td><code>( d -- )</code></td>
+<td>Imprimir un doble</td>
+</tr>
+<tr class="even">
+<td><code>&lt;#</code> … <code>#&gt;</code></td>
+<td><code>( d -- dir long )</code></td>
+<td>Empezar y terminar la imagen</td>
+</tr>
+<tr class="odd">
+<td><code>#</code></td>
+<td></td>
+<td>Añadir una cifra</td>
+</tr>
+<tr class="even">
+<td><code>#s</code></td>
+<td></td>
+<td>Añadir todas las cifras que queden</td>
+</tr>
+<tr class="odd">
+<td><code>hold</code></td>
+<td><code>( car -- )</code></td>
+<td>Insertar un carácter (una coma, un signo)</td>
+</tr>
+<tr class="even">
+<td><code>sign</code></td>
+<td><code>( n -- )</code></td>
+<td>Añadir el signo menos si <code>n</code> es negativo</td>
+</tr>
+<tr class="odd">
+<td><code>type</code></td>
+<td><code>( dir long -- )</code></td>
+<td>Escribir el texto resultante</td>
+</tr>
+<tr class="even">
+<td><code>n ancho .r</code></td>
+<td></td>
+<td>Escribir alineado a la derecha</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="números-dobles" class="level2">
+<h2 class="anchored" data-anchor-id="números-dobles">1. Números dobles</h2>
+<p>Un número <strong>doble</strong> ocupa <strong>dos celdas</strong> de la pila. En gforth se escribe con un punto al final (¡el punto no es decimal!) y se imprime con <code>d.</code>:</p>
+<pre class="forth"><code>1234567. d. 1234567  ok
+1234567. .s &lt;2&gt; 1234567 0  ok</code></pre>
+<p>Para convertir un número normal en doble, <code>s&gt;d</code>:</p>
+<pre class="forth"><code>12 s&gt;d .s &lt;2&gt; 12 0  ok</code></pre>
+<p>En un PC de 64 bits casi nunca hacen falta para guardar números, pero la salida con imagen trabaja con ellos.</p>
+</section>
+<section id="la-salida-con-imagen" class="level2">
+<h2 class="anchored" data-anchor-id="la-salida-con-imagen">2. La salida con imagen</h2>
+<p><code>&lt;#</code> empieza; cada <code>#</code> saca <strong>una cifra</strong> (empezando por la derecha, las unidades); <code>#s</code> saca <strong>todas las que quedan</strong>; <code>hold</code> inserta un carácter; <code>#&gt;</code> termina y deja el texto listo para <code>type</code>. Céntimos como euros:</p>
+<pre class="forth"><code>: .euros ( cent -- )  s&gt;d &lt;# # # [char] , hold #s #&gt; type ."  €" ;  ok
+1210 .euros 12,10 € ok
+5 .euros 0,05 € ok
+125099 .euros 1250,99 € ok</code></pre>
+<p>Se lee al revés, de las unidades hacia la izquierda: dos cifras (los céntimos), una coma, y el resto de cifras (los euros). Fíjate en <code>5 .euros</code>: <code>#</code> pone ceros si hace falta, así que sale <code>0,05</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-dobles-formato/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sesión de gforth con la definición de .euros y tres ejemplos: 1210 sale 12,10 euros, 5 sale 0,05 euros y 125099 sale 1250,99 euros."></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>La imagen se construye de derecha a izquierda
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Piensa en cómo escribirías el número empezando por la última cifra. Por eso <code># #</code> va <strong>antes</strong> de la coma: primero las dos cifras de los céntimos, luego la coma, luego los euros.</p>
+</div>
+</div>
+</section>
+<section id="más-formatos-con-la-misma-idea" class="level2">
+<h2 class="anchored" data-anchor-id="más-formatos-con-la-misma-idea">3. Más formatos con la misma idea</h2>
+<p>Milivoltios como voltios, con tres decimales:</p>
+<pre class="forth"><code>: .mv ( mv -- )  s&gt;d &lt;# # # # [char] , hold #s #&gt; type ."  V" ;  ok
+8000 .mv 8,000 V ok
+9600 .mv 9,600 V ok</code></pre>
+<p>Un número con <strong>ceros a la izquierda</strong> (horas, minutos, días):</p>
+<pre class="forth"><code>: .2 ( n -- )  s&gt;d &lt;# # # #&gt; type ;  ok
+7 .2 07 ok</code></pre>
+<p>Y para columnas alineadas, <code>.r</code>, que ya viste en la <a href="../forth-bucles/">píldora de bucles</a>:</p>
+<pre class="forth"><code>42 5 .r 7 5 .r    42    7 ok</code></pre>
+</section>
+<section id="números-negativos" class="level2">
+<h2 class="anchored" data-anchor-id="números-negativos">4. Números negativos</h2>
+<p><code>&lt;#</code> trabaja con números sin signo. Para los negativos, se guarda el signo, se trabaja con el valor absoluto (<code>dabs</code>) y se añade el signo al final con <code>sign</code>:</p>
+<pre class="forth"><code>-35 s&gt;d tuck dabs &lt;# #s rot sign #&gt; type -35 ok</code></pre>
+<p><code>tuck</code> deja una copia de la parte alta (que lleva el signo) debajo, para <code>sign</code>.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Un número doble</td>
+<td><code>1234567.</code> (con punto)</td>
+</tr>
+<tr class="even">
+<td>Simple a doble</td>
+<td><code>s&gt;d</code></td>
+</tr>
+<tr class="odd">
+<td>Imprimir un doble</td>
+<td><code>d.</code></td>
+</tr>
+<tr class="even">
+<td>Céntimos como euros</td>
+<td><code>s&gt;d &lt;# # # [char] , hold #s #&gt; type</code></td>
+</tr>
+<tr class="odd">
+<td>Ceros a la izquierda (2 cifras)</td>
+<td><code>s&gt;d &lt;# # # #&gt; type</code></td>
+</tr>
+<tr class="even">
+<td>Insertar un carácter</td>
+<td><code>[char] , hold</code></td>
+</tr>
+<tr class="odd">
+<td>Con signo</td>
+<td><code>s&gt;d tuck dabs &lt;# #s rot sign #&gt; type</code></td>
+</tr>
+<tr class="even">
+<td>Alineado a la derecha</td>
+<td><code>n ancho .r</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 7, sobre números con signo, dobles y formato: <a href="https://www.forth.com/starting-forth/7-signed-double-length-numbers/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> trabajar con palabras y frases, con <a href="../forth-textos/">Textos y cadenas</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-dobles-formato/</guid>
+  <pubDate>Mon, 30 Nov 2026 13:01:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-dobles-formato/grafico.png" medium="image" type="image/png" height="28" width="144"/>
+</item>
+<item>
+  <title>Coma fija y la pila de retorno</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-coma-fija/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-coma-fija/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En Forth, como viste en la <a href="../forth-malabares-pila/">primera píldora</a>, la división es <strong>entera</strong>: <code>7 2 /</code> da 3. Muchos sistemas Forth, sobre todo en microcontroladores, ni siquiera tienen números con decimales. ¿Cómo se calcula entonces una tensión de 3,3 V o un precio con IVA? Con <strong>coma fija</strong>: se trabaja con <strong>unidades más pequeñas</strong> (milivoltios, céntimos) y enteros. Es rápido, exacto y no necesita hardware especial.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code> · <code>mod</code></td>
+<td><code>( a b -- c )</code></td>
+<td>Cociente entero y resto</td>
+</tr>
+<tr class="even">
+<td><code>*/</code></td>
+<td><code>( a b c -- a*b/c )</code></td>
+<td>Multiplica y divide con un resultado intermedio doble</td>
+</tr>
+<tr class="odd">
+<td><code>&gt;r</code></td>
+<td><code>( a -- )</code></td>
+<td>Aparta un número a la pila de retorno</td>
+</tr>
+<tr class="even">
+<td><code>r&gt;</code></td>
+<td><code>( -- a )</code></td>
+<td>Lo recupera</td>
+</tr>
+<tr class="odd">
+<td><code>r@</code></td>
+<td><code>( -- a )</code></td>
+<td>Copia el de arriba de la pila de retorno sin quitarlo</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="coma-fija-cambiar-de-unidad" class="level2">
+<h2 class="anchored" data-anchor-id="coma-fija-cambiar-de-unidad">1. Coma fija: cambiar de unidad</h2>
+<p>En lugar de 12,5 V se escribe <strong>12500 mV</strong>; en lugar de 12,10 €, <strong>1210 céntimos</strong>. Todo son enteros y no se pierde precisión. La división entera solo pierde lo que está por debajo de la unidad elegida:</p>
+<pre class="forth"><code>7 2 / . 3  ok
+7 2 mod . 1  ok</code></pre>
+<p>Con unidades pequeñas, ese resto es despreciable: 7000 mV / 2 = 3500 mV, exacto.</p>
+</section>
+<section id="multiplicar-y-dividir-sin-desbordar" class="level2">
+<h2 class="anchored" data-anchor-id="multiplicar-y-dividir-sin-desbordar">2. <code>*/</code>: multiplicar y dividir sin desbordar</h2>
+<p>Muchas fórmulas son «multiplica y después divide»: una regla de tres, un porcentaje, un divisor de tensión. Si multiplicas primero, el resultado intermedio puede <strong>no caber</strong> en una celda (64 bits en un PC; 16 o 32 en un microcontrolador) y el resultado sale absurdo:</p>
+<pre class="forth"><code>5000000000000000000 3 * 4 / . -861686018427387904  ok
+5000000000000000000 3 4 */ . 3750000000000000000  ok</code></pre>
+<p><code>*/</code> guarda el producto intermedio en un número <strong>de doble tamaño</strong> y divide después: el resultado es correcto. En un PC de 64 bits hace falta un número enorme para verlo, pero en un microcontrolador de 16 bits (donde el máximo es 32767) pasa enseguida: por eso <code>*/</code> es una de las palabras más usadas en Forth.</p>
+<pre class="forth"><code>: % ( n pct -- n% )  100 */ ;  ok
+250 21 % . 52  ok
+: con-iva ( cent -- cent )  dup 21 % + ;  ok
+1000 con-iva . 1210  ok</code></pre>
+<p>10,00 € con un 21 % de IVA: 1210 céntimos, es decir, 12,10 €.</p>
+</section>
+<section id="la-pila-de-retorno-un-bolsillo-para-un-número" class="level2">
+<h2 class="anchored" data-anchor-id="la-pila-de-retorno-un-bolsillo-para-un-número">3. La pila de retorno: un bolsillo para un número</h2>
+<p>A veces un número estorba en la pila mientras haces otra cosa, y los malabares con <code>swap</code> y <code>rot</code> se complican. Forth tiene una <strong>segunda pila</strong>, la <strong>pila de retorno</strong>, donde puedes apartar un número un momento:</p>
+<pre class="forth"><code>1 2 3 &gt;r .s r&gt; .s &lt;2&gt; 1 2 &lt;3&gt; 1 2 3  ok</code></pre>
+<p><code>&gt;r</code> guarda el 3 aparte (la pila queda <code>1 2</code>) y <code>r&gt;</code> lo devuelve. Con ella, el divisor de tensión de la <a href="../forth-bucles/">píldora de bucles</a> se escribe con tres datos de entrada: Vout = Vin × R2 / (R1 + R2).</p>
+<pre class="forth"><code>: divisor ( vin r1 r2 -- vout )  dup &gt;r + r&gt; swap */ ;  ok
+12000 1000 2000 divisor . 8000  ok</code></pre>
+<p>Paso a paso: <code>dup &gt;r</code> aparta una copia de R2; <code>+</code> suma R1 + R2; <code>r&gt;</code> recupera R2; <code>swap</code> deja <code>vin r2 suma</code>, y <code>*/</code> hace Vin × R2 / suma. 12 V con 1 kΩ y 2 kΩ: 8 V (8000 mV).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-coma-fija/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sesión de gforth: con * y / el resultado desborda y sale negativo; con */ sale correcto; después la palabra % para porcentajes y el divisor de tensión con la pila de retorno, que da 8000."></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>La pila de retorno es prestada
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Forth la usa para saber <strong>adónde volver</strong> al terminar cada palabra. Dentro de una definición, todo lo que guardes con <code>&gt;r</code> tienes que recuperarlo con <code>r&gt;</code> <strong>antes del <code>;</code></strong>. Si no, la palabra vuelve a una dirección equivocada:</p>
+<pre class="forth"><code>: mal ( a -- )  &gt;r ;  ok
+5 mal
+:5: Invalid memory address</code></pre>
+</div>
+</div>
+<p><code>r@</code> copia el número apartado sin sacarlo, útil si lo necesitas varias veces: <code>: ver ( a -- a ) &gt;r r@ . r&gt; ;</code>.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Decimales sin coma flotante</td>
+<td>Unidades pequeñas: mV, céntimos, décimas de grado</td>
+</tr>
+<tr class="even">
+<td>Cociente y resto</td>
+<td><code>a b /</code> · <code>a b mod</code></td>
+</tr>
+<tr class="odd">
+<td>Multiplicar y dividir sin desbordar</td>
+<td><code>a b c */</code> (a × b / c)</td>
+</tr>
+<tr class="even">
+<td>Un porcentaje</td>
+<td><code>n pct 100 */</code></td>
+</tr>
+<tr class="odd">
+<td>Apartar un número</td>
+<td><code>&gt;r</code> … <code>r&gt;</code> (dentro de la misma definición)</td>
+</tr>
+<tr class="even">
+<td>Usarlo sin sacarlo</td>
+<td><code>r@</code></td>
+</tr>
+<tr class="odd">
+<td>Tamaño de una celda</td>
+<td><code>1 cells .</code> (8 bytes en un PC de 64 bits)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 5, sobre aritmética de coma fija: <a href="https://www.forth.com/starting-forth/5-fixed-point-arithmetic/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> escribir los números como quieras (euros, voltios), con <a href="../forth-dobles-formato/">Números dobles y salida con formato</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-coma-fija/</guid>
+  <pubDate>Mon, 30 Nov 2026 13:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-coma-fija/grafico.png" medium="image" type="image/png" height="31" width="144"/>
+</item>
 <item>
   <title>Proyecto final: un análisis de principio a fin</title>
   <dc:creator>José Ramón García</dc:creator>
@@ -8998,2365 +10305,6 @@ font-style: inherit;">#&gt; 3 Otros        105</span></span></code></pre></div><
   <guid>https://jrgarcia.es/articulos/r-texto-factores/</guid>
   <pubDate>Mon, 30 Nov 2026 09:03:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/r-texto-factores/grafico.png" medium="image" type="image/png" height="80" width="144"/>
-</item>
-<item>
-  <title>Diseñar una base de datos: normalización</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/sql-normalizacion/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/sql-normalizacion/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Ya sabes crear tablas. La pregunta difícil es <strong>cuántas</strong> y <strong>con qué columnas</strong>. Meterlo todo en una sola tabla, como en una hoja de cálculo, parece lo más sencillo… hasta que los datos empiezan a contradecirse. <strong>Normalizar</strong> es repartir la información para que <strong>cada dato se guarde una sola vez</strong>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Idea</th>
-<th>En una frase</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Redundancia</td>
-<td>El mismo dato guardado en varias filas</td>
-</tr>
-<tr class="even">
-<td>Anomalía</td>
-<td>Error que aparece al modificar datos repetidos</td>
-</tr>
-<tr class="odd">
-<td>1.ª forma normal</td>
-<td>Un solo valor en cada celda</td>
-</tr>
-<tr class="even">
-<td>2.ª forma normal</td>
-<td>Cada columna depende de <strong>toda</strong> la clave</td>
-</tr>
-<tr class="odd">
-<td>3.ª forma normal</td>
-<td>Ninguna columna depende de otra que no sea la clave</td>
-</tr>
-<tr class="even">
-<td>Tabla intermedia</td>
-<td>Resuelve las relaciones «muchos a muchos»</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="una-tabla-mal-diseñada" class="level2">
-<h2 class="anchored" data-anchor-id="una-tabla-mal-diseñada">1. Una tabla mal diseñada</h2>
-<p>Los encargos de cafeterías a la panadería, apuntados como en una hoja de cálculo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> encargos_mal;</span></code></pre></div></div>
-<pre><code>┌───────┬────────────┬───────────┬─────────────┬───────────────────────────────────┐
-│  id   │   fecha    │  cliente  │  telefono   │             productos             │
-├───────┼────────────┼───────────┼─────────────┼───────────────────────────────────┤
-│     1 │ 2026-11-02 │ Café Ulla │ 981 111 222 │ Barra gallega, Croissant          │
-│     2 │ 2026-11-03 │ Bar Lema  │ 981 333 444 │ Tarta de Santiago                 │
-│     3 │ 2026-11-05 │ Café Ulla │ 981 111 999 │ Croissant, Palmera, Barra gallega │
-└───────┴────────────┴───────────┴─────────────┴───────────────────────────────────┘</code></pre>
-<p>Dos problemas saltan a la vista:</p>
-<ul>
-<li><strong>El teléfono de Café Ulla está repetido… y no coincide.</strong> Alguien lo cambió en un encargo y no en el otro. ¿Cuál es el bueno? Es una <strong>anomalía de actualización</strong>.</li>
-<li><strong>Varios productos en una celda.</strong> Para contar cuántos encargos llevan croissant hay que buscar texto con <code>LIKE '%Croissant%'</code>, y no hay forma de guardar las unidades de cada uno.</li>
-</ul>
-</section>
-<section id="las-formas-normales-sin-jerga" class="level2">
-<h2 class="anchored" data-anchor-id="las-formas-normales-sin-jerga">2. Las formas normales, sin jerga</h2>
-<ul>
-<li><strong>1.ª forma normal: un valor por celda.</strong> Nada de listas separadas por comas: cada producto de un encargo va en <strong>su propia fila</strong>.</li>
-<li><strong>2.ª forma normal: cada dato depende de toda la clave.</strong> En una línea de encargo (encargo + producto), la fecha depende solo del encargo, no del producto: va en la tabla de encargos.</li>
-<li><strong>3.ª forma normal: nada depende de algo que no sea la clave.</strong> El teléfono depende del cliente, no del encargo: va en la tabla de clientes.</li>
-</ul>
-<p>La regla práctica: <strong>si un dato se repite, probablemente pertenece a otra tabla.</strong></p>
-</section>
-<section id="el-diseño-normalizado" class="level2">
-<h2 class="anchored" data-anchor-id="el-diseño-normalizado">3. El diseño normalizado</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> clientes (</span>
-<span id="cb3-2">  id_cliente <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">PRIMARY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">KEY</span>,</span>
-<span id="cb3-3">  nombre     <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">VARCHAR</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NOT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span>,</span>
-<span id="cb3-4">  telefono   <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">VARCHAR</span></span>
-<span id="cb3-5">);</span>
-<span id="cb3-6"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> encargos (</span>
-<span id="cb3-7">  id_encargo <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">PRIMARY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">KEY</span>,</span>
-<span id="cb3-8">  id_cliente <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">REFERENCES</span> clientes(id_cliente),</span>
-<span id="cb3-9">  fecha      <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NOT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span></span>
-<span id="cb3-10">);</span>
-<span id="cb3-11"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> lineas (</span>
-<span id="cb3-12">  id_encargo <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">REFERENCES</span> encargos(id_encargo),</span>
-<span id="cb3-13">  producto   <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">VARCHAR</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NOT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span>,</span>
-<span id="cb3-14">  unidades   <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DEFAULT</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>,</span>
-<span id="cb3-15">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">PRIMARY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">KEY</span> (id_encargo, producto)</span>
-<span id="cb3-16">);</span></code></pre></div></div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/sql-normalizacion/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Arriba, la tabla original con el teléfono de Café Ulla repetido y diferente y varios productos en una celda; abajo, tres tablas: clientes, encargos y líneas, unidas por sus claves."></p>
-</figure>
-</div>
-<p><code>lineas</code> es una <strong>tabla intermedia</strong>: un encargo tiene muchos productos y un producto está en muchos encargos. Su clave primaria es <strong>la pareja</strong> encargo + producto.</p>
-</section>
-<section id="volver-a-juntarlo-todo" class="level2">
-<h2 class="anchored" data-anchor-id="volver-a-juntarlo-todo">4. Volver a juntarlo todo</h2>
-<p>Separar no significa perder la vista de conjunto: un <code>JOIN</code> la reconstruye cuando la necesitas.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> e.id_encargo, e.fecha, c.nombre <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> cliente, l.producto</span>
-<span id="cb4-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> encargos e</span>
-<span id="cb4-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> clientes c <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> (id_cliente)</span>
-<span id="cb4-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> lineas   l <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> (id_encargo)</span>
-<span id="cb4-5"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> e.id_encargo, l.producto;</span></code></pre></div></div>
-<pre><code>┌────────────┬────────────┬───────────┬───────────────────┐
-│ id_encargo │   fecha    │  cliente  │     producto      │
-├────────────┼────────────┼───────────┼───────────────────┤
-│          1 │ 2026-11-02 │ Café Ulla │ Barra gallega     │
-│          1 │ 2026-11-02 │ Café Ulla │ Croissant         │
-│          2 │ 2026-11-03 │ Bar Lema  │ Tarta de Santiago │
-│          3 │ 2026-11-05 │ Café Ulla │ Barra gallega     │
-│          3 │ 2026-11-05 │ Café Ulla │ Croissant         │
-│          3 │ 2026-11-05 │ Café Ulla │ Palmera           │
-└────────────┴────────────┴───────────┴───────────────────┘</code></pre>
-<p>Y ahora las preguntas son fáciles. ¿Qué productos se encargan más?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> producto, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> encargos</span>
-<span id="cb6-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> lineas</span>
-<span id="cb6-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> producto</span>
-<span id="cb6-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> encargos <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DESC</span>, producto;</span></code></pre></div></div>
-<pre><code>┌───────────────────┬──────────┐
-│     producto      │ encargos │
-├───────────────────┼──────────┤
-│ Barra gallega     │        2 │
-│ Croissant         │        2 │
-│ Palmera           │        1 │
-│ Tarta de Santiago │        1 │
-└───────────────────┴──────────┘</code></pre>
-<p>Si Café Ulla cambia de teléfono, se cambia <strong>en una sola fila</strong> de <code>clientes</code>, y todos sus encargos lo ven al momento.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Normalizar no es dogma
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Para <strong>guardar</strong> y <strong>modificar</strong> datos, normaliza. Para <strong>analizar</strong>, a veces conviene una tabla ancha con todo junto (una vista o una tabla de resumen): es lo que se llama desnormalizar a propósito. Lo veremos en la siguiente píldora.</p>
-</div>
-</div>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Si ves…</th>
-<th>Haz…</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Varios valores en una celda</td>
-<td>Una fila por valor (1.ª forma normal)</td>
-</tr>
-<tr class="even">
-<td>Un dato que depende de parte de la clave</td>
-<td>Llévalo a la tabla de esa parte (2.ª)</td>
-</tr>
-<tr class="odd">
-<td>Un dato que depende de otra columna (cliente → teléfono)</td>
-<td>Tabla propia (3.ª)</td>
-</tr>
-<tr class="even">
-<td>Relación muchos a muchos</td>
-<td>Tabla intermedia con clave doble</td>
-</tr>
-<tr class="odd">
-<td>Necesitas verlo todo junto</td>
-<td><code>JOIN</code> (o una vista)</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li>Normalización de bases de datos, en la Wikipedia: <a href="https://es.wikipedia.org/wiki/Normalizaci%C3%B3n_de_bases_de_datos">es.wikipedia.org/wiki/Normalización_de_bases_de_datos</a>.</li>
-<li><strong>Siguiente píldora</strong> (nivel avanzado): consultas guardadas y bases más rápidas, con <a href="../sql-vistas-indices/">Vistas, índices y EXPLAIN</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SQL</category>
-  <category>DuckDB</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/sql-normalizacion/</guid>
-  <pubDate>Mon, 30 Nov 2026 09:02:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/sql-normalizacion/grafico.png" medium="image" type="image/png" height="63" width="144"/>
-</item>
-<item>
-  <title>INSERT, UPDATE, DELETE y transacciones</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/sql-modificar-datos/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/sql-modificar-datos/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Una base de datos no es una foto fija: cada día entran pedidos, cambian precios y se dan de baja productos. SQL tiene tres instrucciones para modificar los datos (<code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code>) y un mecanismo para hacerlo <strong>sin miedo</strong>: las <strong>transacciones</strong>. Seguimos con las tablas <code>proveedores</code> y <code>compras</code> de la <a href="../sql-crear-tablas/">píldora anterior</a>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Escritura</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>INSERT INTO t VALUES (…), (…)</code></td>
-<td>Añadir una o varias filas</td>
-</tr>
-<tr class="even">
-<td><code>INSERT INTO t SELECT …</code></td>
-<td>Añadir el resultado de una consulta</td>
-</tr>
-<tr class="odd">
-<td><code>UPDATE t SET col = valor WHERE …</code></td>
-<td>Cambiar valores</td>
-</tr>
-<tr class="even">
-<td><code>DELETE FROM t WHERE …</code></td>
-<td>Borrar filas</td>
-</tr>
-<tr class="odd">
-<td><code>RETURNING</code></td>
-<td>Ver las filas que se han tocado</td>
-</tr>
-<tr class="even">
-<td><code>ALTER TABLE t ADD COLUMN …</code></td>
-<td>Añadir una columna</td>
-</tr>
-<tr class="odd">
-<td><code>BEGIN</code> · <code>COMMIT</code> · <code>ROLLBACK</code></td>
-<td>Empezar, confirmar o deshacer una transacción</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="añadir-varias-filas-a-la-vez" class="level2">
-<h2 class="anchored" data-anchor-id="añadir-varias-filas-a-la-vez">1. Añadir varias filas a la vez</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span></span>
-<span id="cb1-2">  (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Azúcares Miño'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lugo'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>),</span>
-<span id="cb1-3">  (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Huevos da Terra'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lalín'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>),</span>
-<span id="cb1-4">  (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Cafés Dal'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Vigo'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>);</span>
-<span id="cb1-5"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span></span>
-<span id="cb1-6">  (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-11-05'</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">215.40</span>), (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-11-09'</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">96.00</span>),</span>
-<span id="cb1-7">  (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-11-16'</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">512.75</span>), (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-11-20'</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">180.00</span>);</span></code></pre></div></div>
-</section>
-<section id="cambiar-valores-con-update" class="level2">
-<h2 class="anchored" data-anchor-id="cambiar-valores-con-update">2. Cambiar valores con <code>UPDATE</code></h2>
-<p><code>SET</code> dice qué cambia y <code>WHERE</code>, <strong>en qué filas</strong>. Con <code>RETURNING</code> vemos el resultado sin otra consulta. Harinas Lema sube sus precios un 5 %:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">UPDATE</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SET</span> importe <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> importe <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.05</span></span>
-<span id="cb2-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> id_proveedor <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span></span>
-<span id="cb2-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">RETURNING</span> id_compra, importe;</span></code></pre></div></div>
-<pre><code>┌───────────┬──────────────┐
-│ id_compra │   importe    │
-├───────────┼──────────────┤
-│         1 │       504.00 │
-│         4 │       538.39 │
-└───────────┴──────────────┘</code></pre>
-</section>
-<section id="borrar-con-delete" class="level2">
-<h2 class="anchored" data-anchor-id="borrar-con-delete">3. Borrar con <code>DELETE</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DELETE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> importe <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">RETURNING</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>;</span></code></pre></div></div>
-<pre><code>┌───────────┬──────────────┬────────────┬──────────────┐
-│ id_compra │ id_proveedor │   fecha    │   importe    │
-├───────────┼──────────────┼────────────┼──────────────┤
-│         3 │            4 │ 2026-11-09 │        96.00 │
-└───────────┴──────────────┴────────────┴──────────────┘</code></pre>
-<p>Las claves ajenas también protegen al borrar: no se puede eliminar un proveedor que tiene compras.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DELETE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> id_proveedor <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>;</span>
-<span id="cb6-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- Constraint Error: Violates foreign key constraint because key "id_proveedor: 1"</span></span>
-<span id="cb6-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">--   is still referenced by a foreign key in a different table. …</span></span></code></pre></div></div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Un UPDATE o un DELETE sin WHERE afecta a TODAS las filas
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>UPDATE proveedores SET ciudad = 'Ourense';</code> pone Ourense a <strong>los cinco</strong> proveedores, sin preguntar. Antes de modificar, escribe primero un <code>SELECT</code> con el mismo <code>WHERE</code> para ver qué filas vas a tocar. Y si no estás seguro, hazlo dentro de una transacción.</p>
-</div>
-</div>
-</section>
-<section id="transacciones-todo-o-nada" class="level2">
-<h2 class="anchored" data-anchor-id="transacciones-todo-o-nada">4. Transacciones: todo o nada</h2>
-<p>Una transacción agrupa varias instrucciones. Hasta que la confirmas con <code>COMMIT</code>, puedes <strong>deshacerlo todo</strong> con <code>ROLLBACK</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BEGIN</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TRANSACTION</span>;</span>
-<span id="cb7-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DELETE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras;                       <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- ¡uy, sin WHERE!</span></span>
-<span id="cb7-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras;   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- 0</span></span>
-<span id="cb7-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ROLLBACK</span>;</span>
-<span id="cb7-5"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras;   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- 4: no ha pasado nada</span></span></code></pre></div></div>
-<pre><code>┌─────────┐        ┌─────────┐
-│ compras │        │ compras │
-├─────────┤        ├─────────┤
-│       0 │        │       4 │
-└─────────┘        └─────────┘</code></pre>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/sql-modificar-datos/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de una transacción: BEGIN, DELETE FROM compras, la tabla queda con 0 filas, ROLLBACK y vuelve a tener 4 filas."></p>
-</figure>
-</div>
-<p>Las transacciones también garantizan que una operación de varios pasos se haga <strong>entera o no se haga</strong>: un traspaso entre dos cuentas nunca se queda a medias.</p>
-</section>
-<section id="añadir-una-columna-e-insertar-desde-una-consulta" class="level2">
-<h2 class="anchored" data-anchor-id="añadir-una-columna-e-insertar-desde-una-consulta">5. Añadir una columna e insertar desde una consulta</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ALTER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ADD</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">COLUMN</span> telefono <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">VARCHAR</span>;   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- las filas existentes, con NULL</span></span>
-<span id="cb9-2"></span>
-<span id="cb9-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> compras_grandes <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>;   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- misma estructura, vacía</span></span>
-<span id="cb9-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> compras_grandes <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> importe <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">300</span>;</span>
-<span id="cb9-5"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> compras_grandes;</span></code></pre></div></div>
-<pre><code>┌───────────┬──────────────┬────────────┬──────────────┐
-│ id_compra │ id_proveedor │   fecha    │   importe    │
-├───────────┼──────────────┼────────────┼──────────────┤
-│         1 │            1 │ 2026-11-02 │       504.00 │
-│         4 │            1 │ 2026-11-16 │       538.39 │
-└───────────┴──────────────┴────────────┴──────────────┘</code></pre>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Añadir filas</td>
-<td><code>INSERT INTO t VALUES (…), (…);</code></td>
-</tr>
-<tr class="even">
-<td>Solo algunas columnas</td>
-<td><code>INSERT INTO t (a, b) VALUES (…);</code></td>
-</tr>
-<tr class="odd">
-<td>Añadir desde una consulta</td>
-<td><code>INSERT INTO t SELECT … FROM …;</code></td>
-</tr>
-<tr class="even">
-<td>Cambiar valores</td>
-<td><code>UPDATE t SET col = valor WHERE …;</code></td>
-</tr>
-<tr class="odd">
-<td>Borrar filas</td>
-<td><code>DELETE FROM t WHERE …;</code></td>
-</tr>
-<tr class="even">
-<td>Ver lo modificado</td>
-<td><code>… RETURNING *;</code></td>
-</tr>
-<tr class="odd">
-<td>Añadir una columna</td>
-<td><code>ALTER TABLE t ADD COLUMN col VARCHAR;</code></td>
-</tr>
-<tr class="even">
-<td>Trabajar con red</td>
-<td><code>BEGIN TRANSACTION;</code> … <code>COMMIT;</code> o <code>ROLLBACK;</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li>Transacciones en DuckDB: <a href="https://duckdb.org/docs/stable/sql/statements/transactions">duckdb.org/docs/sql/statements/transactions</a>.</li>
-<li><strong>Siguiente píldora:</strong> cómo repartir los datos en tablas, con <a href="../sql-normalizacion/">Diseñar una base de datos: normalización</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SQL</category>
-  <category>DuckDB</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/sql-modificar-datos/</guid>
-  <pubDate>Mon, 30 Nov 2026 09:01:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/sql-modificar-datos/grafico.png" medium="image" type="image/png" height="25" width="144"/>
-</item>
-<item>
-  <title>Crear tablas y restricciones</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/sql-crear-tablas/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/sql-crear-tablas/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Hasta ahora hemos <strong>consultado</strong> tablas que ya existían. Toca <strong>crearlas</strong>. Una tabla bien definida no solo guarda datos: también <strong>impide que entren datos incorrectos</strong>. Para eso están las <strong>restricciones</strong>, reglas que la base de datos comprueba en cada fila nueva.</p>
-<p>Para practicar sin tocar la panadería, crea una base nueva: <code>duckdb pruebas.duckdb</code>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Escritura</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>CREATE TABLE nombre (…)</code></td>
-<td>Crear una tabla con sus columnas y tipos</td>
-</tr>
-<tr class="even">
-<td><code>INTEGER</code>, <code>VARCHAR</code>, <code>DATE</code>, <code>DECIMAL(8,2)</code></td>
-<td>Tipos de datos habituales</td>
-</tr>
-<tr class="odd">
-<td><code>PRIMARY KEY</code></td>
-<td>Identifica cada fila: única y obligatoria</td>
-</tr>
-<tr class="even">
-<td><code>NOT NULL</code></td>
-<td>La columna no puede quedar vacía</td>
-</tr>
-<tr class="odd">
-<td><code>UNIQUE</code></td>
-<td>No se puede repetir</td>
-</tr>
-<tr class="even">
-<td><code>DEFAULT valor</code></td>
-<td>Valor si no se indica otro</td>
-</tr>
-<tr class="odd">
-<td><code>CHECK (condición)</code></td>
-<td>Regla que debe cumplir cada fila</td>
-</tr>
-<tr class="even">
-<td><code>REFERENCES tabla(col)</code></td>
-<td>Clave ajena: debe existir en otra tabla</td>
-</tr>
-<tr class="odd">
-<td><code>CREATE TABLE … AS SELECT</code></td>
-<td>Crear una tabla con el resultado de una consulta</td>
-</tr>
-<tr class="even">
-<td><code>DROP TABLE</code></td>
-<td>Borrar una tabla</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="una-tabla-con-sus-restricciones" class="level2">
-<h2 class="anchored" data-anchor-id="una-tabla-con-sus-restricciones">1. Una tabla con sus restricciones</h2>
-<p>Los proveedores de la panadería:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> proveedores (</span>
-<span id="cb1-2">  id_proveedor <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">PRIMARY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">KEY</span>,</span>
-<span id="cb1-3">  nombre       <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">VARCHAR</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NOT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">UNIQUE</span>,</span>
-<span id="cb1-4">  ciudad       <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">VARCHAR</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DEFAULT</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Santiago'</span>,</span>
-<span id="cb1-5">  valoracion   <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CHECK</span> (valoracion <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BETWEEN</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AND</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>)</span>
-<span id="cb1-6">);</span></code></pre></div></div>
-<p>Cada columna lleva su <strong>nombre</strong>, su <strong>tipo</strong> y, si hace falta, sus <strong>restricciones</strong>. Añadimos dos filas; en la segunda no damos la ciudad:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Harinas Lema'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Ordes'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>);</span>
-<span id="cb2-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores (id_proveedor, nombre, valoracion) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lácteos Ulla'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>);</span>
-<span id="cb2-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> proveedores;</span></code></pre></div></div>
-<pre><code>┌──────────────┬──────────────┬──────────┬────────────┐
-│ id_proveedor │    nombre    │  ciudad  │ valoracion │
-├──────────────┼──────────────┼──────────┼────────────┤
-│            1 │ Harinas Lema │ Ordes    │          5 │
-│            2 │ Lácteos Ulla │ Santiago │          4 │
-└──────────────┴──────────────┴──────────┴────────────┘</code></pre>
-<p>La ciudad que faltaba ha tomado el valor por defecto: Santiago.</p>
-</section>
-<section id="las-restricciones-en-acción" class="level2">
-<h2 class="anchored" data-anchor-id="las-restricciones-en-acción">2. Las restricciones en acción</h2>
-<p>Cada intento de meter un dato incorrecto <strong>se rechaza</strong> con un mensaje claro:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Azúcares Miño'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lugo'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>);</span>
-<span id="cb4-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- Constraint Error: Duplicate key "id_proveedor: 1" violates primary key constraint.</span></span>
-<span id="cb4-3"></span>
-<span id="cb4-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lugo'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>);</span>
-<span id="cb4-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- Constraint Error: NOT NULL constraint failed: proveedores.nombre</span></span>
-<span id="cb4-6"></span>
-<span id="cb4-7"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Azúcares Miño'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lugo'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">7</span>);</span>
-<span id="cb4-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- Constraint Error: CHECK constraint failed on table "proveedores" with expression</span></span>
-<span id="cb4-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">--   CHECK((valoracion BETWEEN 1 AND 5))</span></span>
-<span id="cb4-10"></span>
-<span id="cb4-11"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Harinas Lema'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Lugo'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>);</span>
-<span id="cb4-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- Constraint Error: Duplicate key "nombre: Harinas Lema" violates unique constraint.</span></span></code></pre></div></div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/sql-crear-tablas/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tabla proveedores con sus restricciones y la lista de errores que provocan: id repetido, nombre vacío, nombre repetido, valoración 7 y proveedor inexistente."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Mejor un error hoy que un dato malo mañana
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Un dato incorrecto que entra en la base contamina todos los informes que lo usan, y nadie se entera. Una restricción lo para en la puerta. Define siempre la clave primaria y marca como <code>NOT NULL</code> lo que sea obligatorio.</p>
-</div>
-</div>
-</section>
-<section id="claves-ajenas-tablas-relacionadas" class="level2">
-<h2 class="anchored" data-anchor-id="claves-ajenas-tablas-relacionadas">3. Claves ajenas: tablas relacionadas</h2>
-<p>Las compras apuntan a un proveedor. Con <code>REFERENCES</code>, la base de datos comprueba que ese proveedor <strong>exista</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> compras (</span>
-<span id="cb5-2">  id_compra    <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">PRIMARY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">KEY</span>,</span>
-<span id="cb5-3">  id_proveedor <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NOT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">REFERENCES</span> proveedores(id_proveedor),</span>
-<span id="cb5-4">  fecha        <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NOT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span>,</span>
-<span id="cb5-5">  importe      <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DECIMAL</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>,<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CHECK</span> (importe <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>)</span>
-<span id="cb5-6">);</span>
-<span id="cb5-7"></span>
-<span id="cb5-8"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-11-02'</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">480.00</span>);     <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- bien</span></span>
-<span id="cb5-9"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> compras <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">9</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-11-03'</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">120.00</span>);</span>
-<span id="cb5-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- Constraint Error: Violates foreign key constraint because key "id_proveedor: 9"</span></span>
-<span id="cb5-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">--   does not exist in the referenced table</span></span></code></pre></div></div>
-<p><code>DECIMAL(8,2)</code> guarda números con 2 decimales exactos (hasta 8 cifras en total): el tipo adecuado para el dinero.</p>
-</section>
-<section id="crear-una-tabla-desde-una-consulta" class="level2">
-<h2 class="anchored" data-anchor-id="crear-una-tabla-desde-una-consulta">4. Crear una tabla desde una consulta</h2>
-<p><code>CREATE TABLE … AS SELECT</code> guarda el resultado de cualquier consulta como tabla nueva. Útil para resúmenes que se consultan a menudo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> resumen <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span></span>
-<span id="cb6-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> ciudad, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> proveedores <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> ciudad;</span>
-<span id="cb6-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> resumen <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> ciudad;</span></code></pre></div></div>
-<pre><code>┌──────────┬─────────────┐
-│  ciudad  │ proveedores │
-├──────────┼─────────────┤
-│ Ordes    │           1 │
-│ Santiago │           1 │
-└──────────┴─────────────┘</code></pre>
-<p>Y para borrar una tabla entera (con todos sus datos, sin vuelta atrás):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DROP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> resumen;</span></code></pre></div></div>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Crear una tabla</td>
-<td><code>CREATE TABLE t (id INTEGER PRIMARY KEY, nombre VARCHAR NOT NULL);</code></td>
-</tr>
-<tr class="even">
-<td>Dinero con 2 decimales</td>
-<td><code>importe DECIMAL(8,2)</code></td>
-</tr>
-<tr class="odd">
-<td>Valor por defecto</td>
-<td><code>ciudad VARCHAR DEFAULT 'Santiago'</code></td>
-</tr>
-<tr class="even">
-<td>Sin repetidos</td>
-<td><code>email VARCHAR UNIQUE</code></td>
-</tr>
-<tr class="odd">
-<td>Una regla</td>
-<td><code>CHECK (valoracion BETWEEN 1 AND 5)</code></td>
-</tr>
-<tr class="even">
-<td>Clave ajena</td>
-<td><code>id_proveedor INTEGER REFERENCES proveedores(id_proveedor)</code></td>
-</tr>
-<tr class="odd">
-<td>Ver sus columnas</td>
-<td><code>DESCRIBE t;</code></td>
-</tr>
-<tr class="even">
-<td>Tabla desde consulta</td>
-<td><code>CREATE TABLE r AS SELECT …;</code></td>
-</tr>
-<tr class="odd">
-<td>Borrar la tabla</td>
-<td><code>DROP TABLE t;</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><code>CREATE TABLE</code> en DuckDB: <a href="https://duckdb.org/docs/stable/sql/statements/create_table">duckdb.org/docs/sql/statements/create_table</a>.</li>
-<li><strong>Siguiente píldora:</strong> añadir, cambiar y borrar filas con seguridad, con <a href="../sql-modificar-datos/">INSERT, UPDATE, DELETE y transacciones</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SQL</category>
-  <category>DuckDB</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/sql-crear-tablas/</guid>
-  <pubDate>Mon, 30 Nov 2026 09:00:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/sql-crear-tablas/grafico.png" medium="image" type="image/png" height="49" width="144"/>
-</item>
-<item>
-  <title>tidyr: cambiar la forma de una tabla</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/r-tidyr/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/r-tidyr/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>La misma información se puede guardar en tablas con formas muy distintas. Una hoja de cálculo suele tener <strong>una columna por mes</strong>; R prefiere <strong>una fila por observación</strong>. El paquete <strong>tidyr</strong> (parte de tidyverse) sirve para pasar de una forma a otra y para arreglar los huecos de una tabla.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Función</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>pivot_wider()</code></td>
-<td>De largo a ancho: valores que pasan a ser columnas</td>
-</tr>
-<tr class="even">
-<td><code>pivot_longer()</code></td>
-<td>De ancho a largo: columnas que pasan a ser filas</td>
-</tr>
-<tr class="odd">
-<td><code>separate_wider_delim()</code></td>
-<td>Partir una columna en varias</td>
-</tr>
-<tr class="even">
-<td><code>replace_na()</code></td>
-<td>Sustituir los <code>NA</code></td>
-</tr>
-<tr class="odd">
-<td><code>drop_na()</code></td>
-<td>Quitar las filas con <code>NA</code></td>
-</tr>
-<tr class="even">
-<td><code>complete()</code></td>
-<td>Añadir las combinaciones que faltan</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="datos-ordenados" class="level2">
-<h2 class="anchored" data-anchor-id="datos-ordenados">1. Datos ordenados</h2>
-<p>Una tabla está <strong>ordenada</strong> (<em>tidy</em>) cuando cada variable es una columna y cada observación, una fila. Así trabajan dplyr y ggplot2. Este resumen de importe por tienda y trimestre está en formato <strong>largo</strong> (ordenado):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(readxl)</span>
-<span id="cb1-3">ventas <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">read_excel</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"ventas.xlsx"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">skip =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"-"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-4">  janitor<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">clean_names</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-5">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">trimestre =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste0</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"T"</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">quarter</span>(fecha_venta)))</span>
-<span id="cb1-6"></span>
-<span id="cb1-7">largo <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> ventas <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">importe =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sum</span>(importe, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>)), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(tienda, trimestre)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">arrange</span>(tienda, trimestre)</span>
-<span id="cb1-10">largo</span>
-<span id="cb1-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 12 × 3</span></span>
-<span id="cb1-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;    tienda   trimestre importe</span></span>
-<span id="cb1-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;    &lt;chr&gt;    &lt;chr&gt;       &lt;dbl&gt;</span></span>
-<span id="cb1-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  1 A Coruña T1           2727</span></span>
-<span id="cb1-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  2 A Coruña T2           2561</span></span>
-<span id="cb1-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  3 A Coruña T3           1571</span></span>
-<span id="cb1-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  4 A Coruña T4           2072</span></span>
-<span id="cb1-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  5 Santiago T1           2566</span></span>
-<span id="cb1-19"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  ...</span></span></code></pre></div></div>
-</section>
-<section id="de-largo-a-ancho-pivot_wider" class="level2">
-<h2 class="anchored" data-anchor-id="de-largo-a-ancho-pivot_wider">2. De largo a ancho: <code>pivot_wider()</code></h2>
-<p>Para un informe, se lee mejor con <strong>una columna por trimestre</strong>. <code>names_from</code> dice de qué columna salen los nombres nuevos y <code>values_from</code>, de cuál los valores:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">ancho <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> largo <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">names_from =</span> trimestre, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">values_from =</span> importe)</span>
-<span id="cb2-2">ancho</span>
-<span id="cb2-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 3 × 5</span></span>
-<span id="cb2-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda      T1    T2    T3    T4</span></span>
-<span id="cb2-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;    &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span id="cb2-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 A Coruña  2727  2561  1571  2072</span></span>
-<span id="cb2-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Santiago  2566  1909  3318  3204</span></span>
-<span id="cb2-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Vigo      1587  1539  1075  2556</span></span></code></pre></div></div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/r-tidyr/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Mapa de calor con el importe de cada tienda en cada trimestre; Santiago destaca en el tercer y cuarto trimestre con más de 3200 euros."></p>
-</figure>
-</div>
-</section>
-<section id="de-ancho-a-largo-pivot_longer" class="level2">
-<h2 class="anchored" data-anchor-id="de-ancho-a-largo-pivot_longer">3. De ancho a largo: <code>pivot_longer()</code></h2>
-<p>Es lo más habitual al <strong>importar</strong> una hoja de cálculo: las columnas <code>T1</code> a <code>T4</code> vuelven a ser filas, con dos columnas nuevas para el nombre y el valor:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">ancho <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb3-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pivot_longer</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">cols =</span> T1<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span>T4, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">names_to =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"trimestre"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">values_to =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"importe"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb3-3">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">head</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>)</span>
-<span id="cb3-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 4 × 3</span></span>
-<span id="cb3-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda   trimestre importe</span></span>
-<span id="cb3-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;    &lt;chr&gt;       &lt;dbl&gt;</span></span>
-<span id="cb3-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 A Coruña T1           2727</span></span>
-<span id="cb3-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 A Coruña T2           2561</span></span>
-<span id="cb3-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 A Coruña T3           1571</span></span>
-<span id="cb3-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 4 A Coruña T4           2072</span></span></code></pre></div></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>¿Cuál necesito?
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Si tu tabla tiene <strong>datos en los nombres de las columnas</strong> (meses, años, trimestres), pásala a largo con <code>pivot_longer()</code> antes de analizarla. Si vas a <strong>presentarla</strong>, quizá te convenga ancha con <code>pivot_wider()</code>.</p>
-</div>
-</div>
-</section>
-<section id="partir-una-columna" class="level2">
-<h2 class="anchored" data-anchor-id="partir-una-columna">4. Partir una columna</h2>
-<p>Un código que junta varios datos con un separador se parte con <code>separate_wider_delim()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">codigos <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">codigo =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"SAN-2025-001"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"COR-2025-002"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"VIG-2026-003"</span>))</span>
-<span id="cb4-2">codigos <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">separate_wider_delim</span>(codigo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">delim =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"-"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">names =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"tienda"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"anio"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"numero"</span>))</span>
-<span id="cb4-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 3 × 3</span></span>
-<span id="cb4-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda anio  numero</span></span>
-<span id="cb4-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;  &lt;chr&gt; &lt;chr&gt;</span></span>
-<span id="cb4-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 SAN    2025  001</span></span>
-<span id="cb4-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 COR    2025  002</span></span>
-<span id="cb4-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 VIG    2026  003</span></span></code></pre></div></div>
-</section>
-<section id="los-huecos-replace_na-drop_na-y-complete" class="level2">
-<h2 class="anchored" data-anchor-id="los-huecos-replace_na-drop_na-y-complete">5. Los huecos: <code>replace_na()</code>, <code>drop_na()</code> y <code>complete()</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">inventario <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tibble</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">tienda   =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Vigo"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Vigo"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Santiago"</span>),</span>
-<span id="cb5-2">                     <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">producto =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Botas"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Sandalias"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Botas"</span>),</span>
-<span id="cb5-3">                     <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">stock    =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">12</span>, <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NA</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">30</span>))</span>
-<span id="cb5-4">inventario <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">replace_na</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">list</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">stock =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>))</span>
-<span id="cb5-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 3 × 3</span></span>
-<span id="cb5-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda   producto  stock</span></span>
-<span id="cb5-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;    &lt;chr&gt;     &lt;dbl&gt;</span></span>
-<span id="cb5-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Vigo     Botas        12</span></span>
-<span id="cb5-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Vigo     Sandalias     0</span></span>
-<span id="cb5-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Santiago Botas        30</span></span></code></pre></div></div>
-<p><code>drop_na()</code> quitaría la fila con el hueco. Y <code>complete()</code> añade las combinaciones que <strong>ni siquiera aparecen</strong>: Santiago no tiene fila de sandalias.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">inventario <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">complete</span>(tienda, producto, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">list</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">stock =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>))</span>
-<span id="cb6-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 4 × 3</span></span>
-<span id="cb6-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda   producto  stock</span></span>
-<span id="cb6-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;    &lt;chr&gt;     &lt;dbl&gt;</span></span>
-<span id="cb6-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Santiago Botas        30</span></span>
-<span id="cb6-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Santiago Sandalias     0</span></span>
-<span id="cb6-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Vigo     Botas        12</span></span>
-<span id="cb6-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 4 Vigo     Sandalias     0</span></span></code></pre></div></div>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Una columna por categoría</td>
-<td><code>pivot_wider(names_from = cat, values_from = valor)</code></td>
-</tr>
-<tr class="even">
-<td>Columnas a filas</td>
-<td><code>pivot_longer(cols = T1:T4, names_to = "trim", values_to = "valor")</code></td>
-</tr>
-<tr class="odd">
-<td>Partir por un separador</td>
-<td><code>separate_wider_delim(col, delim = "-", names = c("a", "b"))</code></td>
-</tr>
-<tr class="even">
-<td>Sustituir los <code>NA</code></td>
-<td><code>replace_na(list(col = 0))</code></td>
-</tr>
-<tr class="odd">
-<td>Quitar filas con <code>NA</code></td>
-<td><code>drop_na()</code></td>
-</tr>
-<tr class="even">
-<td>Añadir combinaciones que faltan</td>
-<td><code>complete(a, b, fill = list(valor = 0))</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>R for Data Science</em> (2.ª ed.), capítulo «Data tidying»: <a href="https://r4ds.hadley.nz/data-tidy">r4ds.hadley.nz/data-tidy</a>.</li>
-<li><strong>Siguiente píldora:</strong> las fechas de este Excel, con <a href="../lubridate-primeros-pasos/">lubridate</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>tidyr</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/r-tidyr/</guid>
-  <pubDate>Mon, 30 Nov 2026 08:04:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/r-tidyr/grafico.png" medium="image" type="image/png" height="87" width="144"/>
 </item>
 </channel>
 </rss>
