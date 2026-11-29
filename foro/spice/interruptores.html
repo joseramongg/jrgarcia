@@ -469,7 +469,7 @@ ul.task-list li input[type="checkbox"] {
 <p>«Con los interruptores abiertos, ngspice dice que por el LED pasan <code>7.8E-05 mA</code>. ¿No debería ser cero?»</p>
 </blockquote>
 <p>El interruptor abierto del modelo no es un corte perfecto: es una resistencia de 100 MΩ (<code>roff=100meg</code>). Deja pasar una corriente de fuga minúscula, como uno real. Unas cienmilésimas de miliamperio no encienden ningún LED: a efectos prácticos, está apagado.</p>
-<pre class="spice"><code>.model llave sw(vt=0.5 ron=0.05 roff=100meg)   \ roff: resistencia abierto</code></pre>
+<pre class="spice"><code>.model llave sw(vt=0.5 ron=0.05 roff=100meg)   ; roff: resistencia abierto</code></pre>
 </section>
 <section id="un-pequeño-reto-para-practicar" class="level2">
 <h2 class="anchored" data-anchor-id="un-pequeño-reto-para-practicar">Un pequeño reto para practicar</h2>

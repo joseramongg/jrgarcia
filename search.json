@@ -382,7 +382,7 @@
     "href": "foro/spice/interruptores.html#la-duda-más-habitual-al-empezar",
     "title": "Interruptores y lógica: dudas y un pequeño reto",
     "section": "La duda más habitual al empezar",
-    "text": "La duda más habitual al empezar\n\n«Con los interruptores abiertos, ngspice dice que por el LED pasan 7.8E-05 mA. ¿No debería ser cero?»\n\nEl interruptor abierto del modelo no es un corte perfecto: es una resistencia de 100 MΩ (roff=100meg). Deja pasar una corriente de fuga minúscula, como uno real. Unas cienmilésimas de miliamperio no encienden ningún LED: a efectos prácticos, está apagado.\n.model llave sw(vt=0.5 ron=0.05 roff=100meg)   \\ roff: resistencia abierto"
+    "text": "La duda más habitual al empezar\n\n«Con los interruptores abiertos, ngspice dice que por el LED pasan 7.8E-05 mA. ¿No debería ser cero?»\n\nEl interruptor abierto del modelo no es un corte perfecto: es una resistencia de 100 MΩ (roff=100meg). Deja pasar una corriente de fuga minúscula, como uno real. Unas cienmilésimas de miliamperio no encienden ningún LED: a efectos prácticos, está apagado.\n.model llave sw(vt=0.5 ron=0.05 roff=100meg)   ; roff: resistencia abierto"
   },
   {
     "objectID": "foro/spice/interruptores.html#un-pequeño-reto-para-practicar",
