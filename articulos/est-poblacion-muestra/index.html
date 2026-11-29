@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="José Ramón García">
+<meta name="description" content="El vocabulario con el que empieza toda la estadística: población y muestra, parámetro y estadístico, y los cuatro tipos de variables. Con datos reales y viendo cómo los representa R: números, factores, factores ordenados y lógicos.">
+
+<title>Población, muestra y tipos de variables – José Ramón García</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../img/logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6f8a7f5ae1f8c77f6b1d4f84921fbcdf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-ee5241c709ff9cb7bd7f16a66975fceb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6f8a7f5ae1f8c77f6b1d4f84921fbcdf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Población, muestra y tipos de variables – José Ramón García">
+<meta property="og:description" content="El vocabulario con el que empieza toda la estadística: población y muestra, parámetro y estadístico, y los cuatro tipos de variables. Con datos reales y viendo cómo los representa R: números, factores, factores ordenados y lógicos.">
+<meta property="og:image" content="https://jrgarcia.es/articulos/est-poblacion-muestra/grafico.png">
+<meta property="og:site_name" content="José Ramón García">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">José Ramón García</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+<input type="checkbox" id="ml-toggle" class="visually-hidden" aria-hidden="true">
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+<label for="ml-toggle" class="ml-velo" aria-hidden="true"></label>
+
+<div class="ml-panel" role="navigation" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  <nav class="ml-nav">
+    <a class="no-external" href="index.html" data-ruta="index.html">Inicio</a>
+    <a class="no-external" href="articulos.html" data-ruta="articulos.html">Artículos</a>
+    <a class="no-external" href="foro.html" data-ruta="foro.html">Foro</a>
+    <a class="no-external" href="trayectoria.html" data-ruta="trayectoria.html">Trayectoria</a>
+  </nav>
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Población, muestra y tipos de variables</h1>
+<p class="subtitle lead">Serie de estadística con R</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">variables</div>
+    <div class="quarto-category">muestreo</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    El vocabulario con el que empieza toda la estadística: población y muestra, parámetro y estadístico, y los cuatro tipos de variables. Con datos reales y viendo cómo los representa R: números, factores, factores ordenados y lógicos.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>José Ramón García </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">30 de noviembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Antes de calcular una media o un p-valor hay que saber <strong>de quién</strong> hablamos y <strong>qué tipo de dato</strong> tenemos entre manos. De eso depende qué resumen tiene sentido, qué gráfico conviene y qué prueba estadística se puede usar. Con esta píldora empieza la <strong>serie de estadística</strong>: un recorrido de lo básico a lo avanzado, siempre con R.</p>
+<p>Usaremos <code>infert</code>, un conjunto de datos que viene con R: 248 mujeres de un estudio sobre infertilidad, con su nivel de estudios, su edad, su número de partos y sus abortos previos.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concepto o función</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Población y muestra</td>
+<td>Distinguir el todo que nos interesa de la parte que observamos</td>
+</tr>
+<tr class="even">
+<td>Parámetro y estadístico</td>
+<td>El valor verdadero frente al calculado con la muestra</td>
+</tr>
+<tr class="odd">
+<td><code>str()</code>, <code>class()</code></td>
+<td>Ver cómo guarda R cada variable</td>
+</tr>
+<tr class="even">
+<td><code>factor(…, ordered = TRUE)</code></td>
+<td>Convertir una variable en categórica ordenada</td>
+</tr>
+<tr class="odd">
+<td><code>sample()</code></td>
+<td>Sacar una muestra aleatoria</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="población-y-muestra" class="level2">
+<h2 class="anchored" data-anchor-id="población-y-muestra">1. Población y muestra</h2>
+<ul>
+<li>La <strong>población</strong> es el conjunto completo de individuos que nos interesa: todos los pacientes con diabetes de un área sanitaria, todas las piezas fabricadas este año…</li>
+<li>La <strong>muestra</strong> es la parte que observamos de verdad. Casi nunca se puede medir a toda la población, así que se estudia una muestra y se <strong>generaliza</strong>.</li>
+<li>Un <strong>parámetro</strong> es un valor de la población (la edad media de <strong>todos</strong>); suele ser desconocido. Un <strong>estadístico</strong> es el mismo cálculo hecho con la muestra, y sirve para estimar el parámetro.</li>
+</ul>
+<p>Para que la generalización funcione, la muestra tiene que ser <strong>representativa</strong>, y la mejor forma de conseguirlo es elegirla <strong>al azar</strong>.</p>
+</section>
+<section id="cómo-guarda-r-las-variables" class="level2">
+<h2 class="anchored" data-anchor-id="cómo-guarda-r-las-variables">2. Cómo guarda R las variables</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(infert)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 'data.frame':    248 obs. of  8 variables:</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ education     : Factor w/ 3 levels "0-5yrs","6-11yrs",..: 1 1 1 1 2 2 2 2 2 2 ...</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ age           : num  26 42 39 34 35 36 23 32 21 28 ...</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ parity        : num  6 1 6 4 3 4 1 2 1 2 ...</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ induced       : num  1 1 2 2 1 2 0 0 0 0 ...</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ case          : num  1 1 1 1 1 1 1 1 1 1 ...</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ spontaneous   : num  2 0 0 0 1 1 0 0 1 0 ...</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ stratum       : int  1 2 3 4 5 6 7 8 9 10 ...</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ pooled.stratum: num  3 1 4 2 32 36 6 22 5 19 ...</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>R ve números (<code>num</code>, <code>int</code>) y un factor. Pero no todos esos números son <strong>cantidades</strong>: <code>case</code> es un sí/no codificado como 1 y 0, e <code>induced</code> cuenta abortos con un tope en «2 o más».</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(infert<span class="sc">$</span>education)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "factor"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(infert<span class="sc">$</span>age)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "numeric"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(infert<span class="sc">$</span>parity)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "numeric"</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(infert<span class="sc">$</span>induced)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   0   1   2</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 143  68  37</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="los-cuatro-tipos-de-variables" class="level2">
+<h2 class="anchored" data-anchor-id="los-cuatro-tipos-de-variables">3. Los cuatro tipos de variables</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Subtipo</th>
+<th>Ejemplo en <code>infert</code></th>
+<th>En R</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Cualitativa</strong> (categorías)</td>
+<td><strong>Nominal</strong>: sin orden</td>
+<td>Caso o control</td>
+<td><code>factor</code> o <code>logical</code></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Ordinal</strong>: con orden</td>
+<td>Nivel de estudios</td>
+<td><code>factor(…, ordered = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Cuantitativa</strong> (números)</td>
+<td><strong>Discreta</strong>: se cuenta</td>
+<td>Número de partos</td>
+<td><code>integer</code> o <code>numeric</code></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Continua</strong>: se mide</td>
+<td>Edad</td>
+<td><code>numeric</code></td>
+</tr>
+</tbody>
+</table>
+<p>Conviene decírselo a R de forma explícita. Creamos una versión con nombres en castellano y los tipos correctos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mujeres <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">estudios   =</span> <span class="fu">factor</span>(infert<span class="sc">$</span>education, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"0-5yrs"</span>, <span class="st">"6-11yrs"</span>, <span class="st">"12+ yrs"</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0-5 años"</span>, <span class="st">"6-11 años"</span>, <span class="st">"12 o más"</span>), <span class="at">ordered =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">edad       =</span> infert<span class="sc">$</span>age,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">partos     =</span> infert<span class="sc">$</span>parity,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">abortos    =</span> <span class="fu">factor</span>(infert<span class="sc">$</span>induced, <span class="at">levels =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"0"</span>, <span class="st">"1"</span>, <span class="st">"2 o más"</span>), <span class="at">ordered =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">caso       =</span> infert<span class="sc">$</span>case <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(mujeres)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 'data.frame':    248 obs. of  5 variables:</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ estudios: Ord.factor w/ 3 levels "0-5 años"&lt;"6-11 años"&lt;..: 1 1 1 1 2 2 2 2 2 2 ...</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ edad    : num  26 42 39 34 35 36 23 32 21 28 ...</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ partos  : num  6 1 6 4 3 4 1 2 1 2 ...</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ abortos : Ord.factor w/ 3 levels "0"&lt;"1"&lt;"2 o más": 2 2 3 3 2 3 1 1 1 1 ...</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  $ caso    : logi  TRUE TRUE TRUE TRUE TRUE TRUE ...</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Un factor <strong>ordenado</strong> sabe que «12 o más» va después de «6-11 años», y se puede comparar:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mujeres<span class="sc">$</span>estudios[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0-5 años  0-5 años  0-5 años  0-5 años  6-11 años</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Levels: 0-5 años &lt; 6-11 años &lt; 12 o más</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>mujeres<span class="sc">$</span>estudios[<span class="dv">1</span>] <span class="sc">&lt;</span> mujeres<span class="sc">$</span>estudios[<span class="dv">5</span>]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="summary-resume-cada-tipo-a-su-manera" class="level2">
+<h2 class="anchored" data-anchor-id="summary-resume-cada-tipo-a-su-manera">4. <code>summary()</code> resume cada tipo a su manera</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mujeres)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       estudios        edad           partos         abortos       caso</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  0-5 años : 12   Min.   :21.00   Min.   :1.000   0      :143   Mode :logical</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  6-11 años:120   1st Qu.:28.00   1st Qu.:1.000   1      : 68   FALSE:165</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  12 o más :116   Median :31.00   Median :2.000   2 o más: 37   TRUE :83</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  Mean   :31.50   Mean   :2.093</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  3rd Qu.:35.25   3rd Qu.:3.000</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  Max.   :44.00   Max.   :6.000</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Para las categóricas, <strong>recuentos</strong>; para las numéricas, <strong>media, mediana y cuartiles</strong>. Si <code>estudios</code> siguiera siendo texto o <code>caso</code> siguiera siendo 0/1, R calcularía una «media del caso» sin sentido. Elegir bien el tipo ahorra errores.</p>
+</section>
+<section id="parámetro-frente-a-estadístico" class="level2">
+<h2 class="anchored" data-anchor-id="parámetro-frente-a-estadístico">5. Parámetro frente a estadístico</h2>
+<p>Imaginemos que estas 248 mujeres son <strong>toda la población</strong>. Su edad media es el <strong>parámetro</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(mujeres<span class="sc">$</span>edad)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 31.50403</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ahora sacamos una <strong>muestra aleatoria</strong> de 30 mujeres y calculamos el <strong>estadístico</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>muestra <span class="ot">&lt;-</span> <span class="fu">sample</span>(mujeres<span class="sc">$</span>edad, <span class="at">size =</span> <span class="dv">30</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(muestra)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 31.96667</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>set.seed()</code> fija el punto de partida del azar, para que el resultado sea reproducible. Con otras muestras, la media cambia:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">5</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(mujeres<span class="sc">$</span>edad, <span class="at">size =</span> <span class="dv">30</span>)))</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(medias, <span class="dv">1</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 32.0 33.1 30.8 30.9 32.5</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="40 medias de edad calculadas con 40 muestras aleatorias de 30 mujeres, dispersas entre 29,5 y 33,7 años alrededor de una línea azul que marca la media de la población, 31,5 años."></p>
+</figure>
+</div>
+<p>Cada muestra da una media distinta, pero todas rondan el valor verdadero. Esa variación de una muestra a otra es el <strong>error de muestreo</strong>, y medirlo es el objetivo de la estadística <strong>inferencial</strong>: los intervalos de confianza y los contrastes que veremos más adelante en la serie.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La estadística <strong>descriptiva</strong> resume los datos que tenemos. La <strong>inferencial</strong> usa la muestra para sacar conclusiones sobre la población, y por eso siempre va acompañada de una medida de incertidumbre.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Error frecuente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Tratar códigos como números.</strong> Si el sexo está guardado como 1 y 2, o la escala ASA como 1, 2 y 3, R los tratará como cantidades: calculará medias y los meterá en un modelo como si «ASA 3» fuera tres veces «ASA 1». Conviértelos en <code>factor()</code> nada más importar los datos.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ver la estructura de los datos</td>
+<td><code>str(datos)</code></td>
+</tr>
+<tr class="even">
+<td>Saber el tipo de una variable</td>
+<td><code>class(x)</code></td>
+</tr>
+<tr class="odd">
+<td>Categórica sin orden</td>
+<td><code>factor(x, labels = c(…))</code></td>
+</tr>
+<tr class="even">
+<td>Categórica con orden</td>
+<td><code>factor(x, levels = c(…), ordered = TRUE)</code></td>
+</tr>
+<tr class="odd">
+<td>Sí/no a partir de 0/1</td>
+<td><code>x == 1</code></td>
+</tr>
+<tr class="even">
+<td>Resumen de cada variable</td>
+<td><code>summary(datos)</code></td>
+</tr>
+<tr class="odd">
+<td>Muestra aleatoria</td>
+<td><code>sample(x, size = 30)</code></td>
+</tr>
+<tr class="even">
+<td>Azar reproducible</td>
+<td><code>set.seed(2026)</code></td>
+</tr>
+<tr class="odd">
+<td>Repetir un cálculo</td>
+<td><code>replicate(5, …)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li><strong>R:</strong> R Core Team (2026). <em>R: A Language and Environment for Statistical Computing</em>, versión 4.6.2. <a href="https://www.r-project.org/">r-project.org</a>. Ayuda de las funciones usadas, desde la consola: <code>?str</code>, <code>?factor</code>, <code>?summary</code>, <code>?sample</code>, <code>?set.seed</code> y <code>?infert</code>.</li>
+<li>Contento Rubio MR. <em>Estadística con aplicaciones en R</em>. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulos 1 y 2: el contexto estadístico y los conceptos fundamentales (variable, universo, población y muestra).</li>
+<li>Los datos: Trichopoulos D, <em>et al.</em> Induced abortion and secondary infertility. <em>BJOG</em>. 1976;83:645-50 (<code>infert</code>, incluido en el paquete <strong>datasets</strong> de R).</li>
+<li>Para los factores en R: la píldora <a href="../r-texto-factores/">Texto y factores: stringr y forcats</a>.</li>
+</ul>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><strong>Siguiente píldora:</strong> resumir una variable numérica en unos pocos números, en <a href="../est-descriptiva/">Media, mediana, desviación típica y cuartiles</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jrgarcia\.es");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="dark_dimmed">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      if (authorPrefersDark) {
+          [baseTheme, altTheme] = [altTheme, baseTheme];
+      }
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "joseramongg/foro";
+    script.dataset.repoId = "R_kgDOV_-dtA";
+    script.dataset.category = "Ciencia de Datos con R";
+    script.dataset.categoryId = "DIC_kwDOV_-dtM4DMOOX";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "es";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 José Ramón García · jrgarcia.es</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a> desde RStudio</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
