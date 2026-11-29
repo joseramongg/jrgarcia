@@ -1,53 +1,18 @@
 [
   {
-    "listing": "/foro/sql.html",
+    "listing": "/foro/spice.html",
     "items": [
-      "/foro/sql/subconsultas-cte-case.html",
-      "/foro/sql/unir-tablas-join.html",
-      "/foro/sql/agrupar-group-by.html",
-      "/foro/sql/null-dato-que-falta.html",
-      "/foro/sql/filtrar-ordenar.html",
-      "/foro/sql/primeros-pasos-sql.html"
-    ]
-  },
-  {
-    "listing": "/foro/r.html",
-    "items": [
-      "/foro/r/funciones-propias.html",
-      "/foro/r/condiciones-bucles.html",
-      "/foro/r/data-frames.html",
-      "/foro/r/elegir-elementos.html",
-      "/foro/r/vectores-tipos.html",
-      "/foro/r/instalar-r-rstudio.html",
-      "/foro/r/tablas-gt.html",
-      "/foro/r/graficos-ggplot2.html",
-      "/foro/r/sql-duckdb.html",
-      "/foro/r/fechas-lubridate.html",
-      "/foro/r/leer-excel-readxl.html",
-      "/foro/r/primeros-pasos-tidyverse.html"
-    ]
-  },
-  {
-    "listing": "/foro.html",
-    "items": [
-      "/foro/r/funciones-propias.html",
-      "/foro/r/condiciones-bucles.html",
-      "/foro/r/data-frames.html",
-      "/foro/r/elegir-elementos.html",
-      "/foro/r/vectores-tipos.html",
-      "/foro/r/instalar-r-rstudio.html",
       "/foro/spice/diodo-rectificador.html",
       "/foro/spice/condensador-carga.html",
       "/foro/spice/led-resistencia.html",
       "/foro/spice/divisor-tension.html",
       "/foro/spice/serie-paralelo.html",
-      "/foro/spice/primeros-pasos-ngspice.html",
-      "/foro/sql/subconsultas-cte-case.html",
-      "/foro/sql/unir-tablas-join.html",
-      "/foro/sql/agrupar-group-by.html",
-      "/foro/sql/null-dato-que-falta.html",
-      "/foro/sql/filtrar-ordenar.html",
-      "/foro/sql/primeros-pasos-sql.html",
+      "/foro/spice/primeros-pasos-ngspice.html"
+    ]
+  },
+  {
+    "listing": "/foro/forth.html",
+    "items": [
       "/foro/forth/bits-registros.html",
       "/foro/forth/variables-memoria.html",
       "/foro/forth/bucles.html",
@@ -55,18 +20,17 @@
       "/foro/forth/definir-palabras.html",
       "/foro/forth/malabares-pila.html",
       "/foro/forth/instalar-gforth.html",
-      "/foro/forth/la-pila-y-un-reto.html",
-      "/foro/r/tablas-gt.html",
-      "/foro/r/graficos-ggplot2.html",
-      "/foro/r/sql-duckdb.html",
-      "/foro/r/fechas-lubridate.html",
-      "/foro/r/leer-excel-readxl.html",
-      "/foro/r/primeros-pasos-tidyverse.html"
+      "/foro/forth/la-pila-y-un-reto.html"
     ]
   },
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/r-tidyr/index.html",
+      "/articulos/r-dplyr-a-fondo/index.html",
+      "/articulos/sql-ventanas-lag-acumulados/index.html",
+      "/articulos/sql-ventanas-rankings/index.html",
+      "/articulos/sql-fechas-texto/index.html",
       "/articulos/r-funciones/index.html",
       "/articulos/r-condiciones-bucles/index.html",
       "/articulos/r-data-frames/index.html",
@@ -104,8 +68,31 @@
     ]
   },
   {
-    "listing": "/foro/forth.html",
+    "listing": "/foro.html",
     "items": [
+      "/foro/r/tidyr.html",
+      "/foro/r/dplyr-a-fondo.html",
+      "/foro/sql/ventanas-lag-acumulados.html",
+      "/foro/sql/ventanas-rankings.html",
+      "/foro/sql/fechas-texto.html",
+      "/foro/r/funciones-propias.html",
+      "/foro/r/condiciones-bucles.html",
+      "/foro/r/data-frames.html",
+      "/foro/r/elegir-elementos.html",
+      "/foro/r/vectores-tipos.html",
+      "/foro/r/instalar-r-rstudio.html",
+      "/foro/spice/diodo-rectificador.html",
+      "/foro/spice/condensador-carga.html",
+      "/foro/spice/led-resistencia.html",
+      "/foro/spice/divisor-tension.html",
+      "/foro/spice/serie-paralelo.html",
+      "/foro/spice/primeros-pasos-ngspice.html",
+      "/foro/sql/subconsultas-cte-case.html",
+      "/foro/sql/unir-tablas-join.html",
+      "/foro/sql/agrupar-group-by.html",
+      "/foro/sql/null-dato-que-falta.html",
+      "/foro/sql/filtrar-ordenar.html",
+      "/foro/sql/primeros-pasos-sql.html",
       "/foro/forth/bits-registros.html",
       "/foro/forth/variables-memoria.html",
       "/foro/forth/bucles.html",
@@ -113,18 +100,46 @@
       "/foro/forth/definir-palabras.html",
       "/foro/forth/malabares-pila.html",
       "/foro/forth/instalar-gforth.html",
-      "/foro/forth/la-pila-y-un-reto.html"
+      "/foro/forth/la-pila-y-un-reto.html",
+      "/foro/r/tablas-gt.html",
+      "/foro/r/graficos-ggplot2.html",
+      "/foro/r/sql-duckdb.html",
+      "/foro/r/fechas-lubridate.html",
+      "/foro/r/leer-excel-readxl.html",
+      "/foro/r/primeros-pasos-tidyverse.html"
     ]
   },
   {
-    "listing": "/foro/spice.html",
+    "listing": "/foro/r.html",
     "items": [
-      "/foro/spice/diodo-rectificador.html",
-      "/foro/spice/condensador-carga.html",
-      "/foro/spice/led-resistencia.html",
-      "/foro/spice/divisor-tension.html",
-      "/foro/spice/serie-paralelo.html",
-      "/foro/spice/primeros-pasos-ngspice.html"
+      "/foro/r/tidyr.html",
+      "/foro/r/dplyr-a-fondo.html",
+      "/foro/r/funciones-propias.html",
+      "/foro/r/condiciones-bucles.html",
+      "/foro/r/data-frames.html",
+      "/foro/r/elegir-elementos.html",
+      "/foro/r/vectores-tipos.html",
+      "/foro/r/instalar-r-rstudio.html",
+      "/foro/r/tablas-gt.html",
+      "/foro/r/graficos-ggplot2.html",
+      "/foro/r/sql-duckdb.html",
+      "/foro/r/fechas-lubridate.html",
+      "/foro/r/leer-excel-readxl.html",
+      "/foro/r/primeros-pasos-tidyverse.html"
+    ]
+  },
+  {
+    "listing": "/foro/sql.html",
+    "items": [
+      "/foro/sql/ventanas-lag-acumulados.html",
+      "/foro/sql/ventanas-rankings.html",
+      "/foro/sql/fechas-texto.html",
+      "/foro/sql/subconsultas-cte-case.html",
+      "/foro/sql/unir-tablas-join.html",
+      "/foro/sql/agrupar-group-by.html",
+      "/foro/sql/null-dato-que-falta.html",
+      "/foro/sql/filtrar-ordenar.html",
+      "/foro/sql/primeros-pasos-sql.html"
     ]
   }
 ]
