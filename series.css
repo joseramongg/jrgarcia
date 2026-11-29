@@ -1,0 +1,35 @@
+/* series.css — colores e iconos de las categorías (artículos y foro) */
+
+/* Colores de cada serie (tema claro) */
+.serie-todas { --c: #323f4b; --tinta: #323f4b; --suave: #eef1f4; --linea: #d5dbe1; }
+.serie-r     { --c: #1f6fb2; --tinta: #174f80; --suave: #e7f0fa; --linea: #c5daef; }
+.serie-sql   { --c: #0f766e; --tinta: #0b5a54; --suave: #e2f4f1; --linea: #b9e2dc; }
+.serie-forth { --c: #b45309; --tinta: #8a3f06; --suave: #fdf0e2; --linea: #f1d3b0; }
+.serie-spice { --c: #be185d; --tinta: #9d174d; --suave: #fce8f1; --linea: #f4c6da; }
+.serie-tec   { --c: #6d28d9; --tinta: #5b21b6; --suave: #f1ebfc; --linea: #dccdf6; }
+
+/* Tema oscuro */
+body.quarto-dark .serie-todas { --c: #9aa5b1; --tinta: #d9dee3; --suave: #2a3138; --linea: #3e4750; }
+body.quarto-dark .serie-r     { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #16283a; --linea: #24445f; }
+body.quarto-dark .serie-sql   { --c: #2bb5a8; --tinta: #8de0d6; --suave: #102c2a; --linea: #1d4b46; }
+body.quarto-dark .serie-forth { --c: #e8913f; --tinta: #f6c493; --suave: #33220f; --linea: #5a3b1a; }
+body.quarto-dark .serie-spice { --c: #ec5f99; --tinta: #f8a9ca; --suave: #351523; --linea: #5c2640; }
+body.quarto-dark .serie-tec   { --c: #a07cf0; --tinta: #cdb8fb; --suave: #241b3a; --linea: #3d2f61; }
+
+
+/* Iconos de categoría */
+.jr-ico { width: 1em; height: 1em; display: block; flex: none; }
+.jr-badge {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 3.25rem; height: 3.25rem; border-radius: .9rem; background: var(--c); color: #fff; font-size: 1.7rem;
+}
+body.quarto-dark .jr-badge { color: #111; }
+.jr-badge.pequeno { width: 1.9rem; height: 1.9rem; border-radius: .55rem; font-size: 1.05rem; }
+
+/* Cabecera de las páginas de cada categoría del foro */
+.cab-cat {
+  display: flex; gap: 1rem; align-items: center; padding: 1rem 1.2rem; margin: .5rem 0 1.5rem;
+  border-radius: 1rem; background: var(--suave); border: 1px solid var(--linea);
+}
+.cab-cat p { margin: 0; color: var(--tinta); font-weight: 600; }
+.cab-cat a { color: var(--tinta); }

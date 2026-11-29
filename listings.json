@@ -22,6 +22,37 @@
     ]
   },
   {
+    "listing": "/foro.html",
+    "items": [
+      "/foro/spice/diodo-rectificador.html",
+      "/foro/spice/condensador-carga.html",
+      "/foro/spice/led-resistencia.html",
+      "/foro/spice/divisor-tension.html",
+      "/foro/spice/serie-paralelo.html",
+      "/foro/spice/primeros-pasos-ngspice.html",
+      "/foro/sql/subconsultas-cte-case.html",
+      "/foro/sql/unir-tablas-join.html",
+      "/foro/sql/agrupar-group-by.html",
+      "/foro/sql/null-dato-que-falta.html",
+      "/foro/sql/filtrar-ordenar.html",
+      "/foro/sql/primeros-pasos-sql.html",
+      "/foro/forth/bits-registros.html",
+      "/foro/forth/variables-memoria.html",
+      "/foro/forth/bucles.html",
+      "/foro/forth/decisiones-if.html",
+      "/foro/forth/definir-palabras.html",
+      "/foro/forth/malabares-pila.html",
+      "/foro/forth/instalar-gforth.html",
+      "/foro/forth/la-pila-y-un-reto.html",
+      "/foro/r/tablas-gt.html",
+      "/foro/r/graficos-ggplot2.html",
+      "/foro/r/sql-duckdb.html",
+      "/foro/r/fechas-lubridate.html",
+      "/foro/r/leer-excel-readxl.html",
+      "/foro/r/primeros-pasos-tidyverse.html"
+    ]
+  },
+  {
     "listing": "/articulos.html",
     "items": [
       "/articulos/spice-rectificador/index.html",

@@ -142,6 +142,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="series.css">
 <link rel="stylesheet" href="articulos.css">
 <link rel="alternate" type="application/rss+xml" title="José Ramón García" href="articulos.xml" data-external="1"><meta property="og:title" content="Artículos – José Ramón García">
 <meta property="og:description" content="Píldoras formativas organizadas en series: empieza por la primera de cada una y avanza a tu ritmo.">
@@ -729,31 +730,14 @@ window.Quarto = {
   <ul class="pagination"></ul>
 </nav>
 </div>
+<script src="series.js"></script>
 <script>
 (function () {
-  // Una entrada por serie: el orden de esta lista es el orden en la página.
-  const SERIES = [
-    { id: 'r', nombre: 'Ciencia de datos con R', corto: 'R', icono: 'R',
-      desc: 'Serie «Paquetes y librerías»: un paquete útil en cada píldora, con el mismo Excel de ventas de ejemplo.',
-      foro: 'foro/r.html', foroTxt: 'Foro de R' },
-    { id: 'sql', nombre: 'SQL con DuckDB', corto: 'SQL', icono: 'SQL',
-      desc: 'Consultas SQL de cero a avanzado sobre la base de datos de una cadena de panaderías.',
-      foro: 'foro/sql.html', foroTxt: 'Foro de SQL' },
-    { id: 'forth', nombre: 'Programación en Forth', corto: 'Forth', icono: ': ;',
-      desc: 'De la pila a los registros de un microcontrolador, construyendo una calculadora de electrónica.',
-      foro: 'foro/forth.html', foroTxt: 'Foro de Forth' },
-    { id: 'spice', nombre: 'Electrónica con SPICE', corto: 'SPICE', icono: 'Ω',
-      desc: 'Electrónica desde cero simulando cada circuito con ngspice antes de montarlo.',
-      foro: 'foro/spice.html', foroTxt: 'Foro de SPICE' },
-    { id: 'tec', nombre: 'Tecnología y gestión', corto: 'Tecnología', icono: 'T',
-      desc: 'Software de gestión y normativa para empresas.',
-      foro: 'foro/velneo.html', foroTxt: 'Foro de Velneo' }
-  ];
-  const ICONO_FORO = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>';
-
+  const SERIES = window.JR_SERIES || [];
+  const ICO = window.JR_ICONOS || {};
   const datos = document.querySelector('.art-datos');
   if (!datos) return;
-  const todas = Array.from(datos.querySelectorAll('.art-tarjeta'));   // ya vienen por fecha, de la más reciente a la más antigua
+  const todas = Array.from(datos.querySelectorAll('.art-tarjeta'));   // por fecha, de la más reciente a la más antigua
   const serieDe = (a) => a.dataset.serie;
   const conocidas = SERIES.filter((s) => todas.some((a) => serieDe(a) === s.id));
 
@@ -773,7 +757,8 @@ window.Quarto = {
       .concat(conocidas.map((s) => ({ id: s.id, nombre: s.nombre, n: todas.filter((a) => serieDe(a) === s.id).length })));
     elChips.innerHTML = lista.map((c) =>
       `<button type="button" class="art-chip serie-${c.id}" data-cat="${c.id}" aria-pressed="${c.id === cat}">` +
-      `<span class="art-punto" aria-hidden="true"></span>${esc(c.nombre)}<span class="art-cuenta">${c.n}</span></button>`).join('');
+      (ICO[c.id] ? `<span class="art-chip-ico">${ICO[c.id]}</span>` : '<span class="art-punto" aria-hidden="true"></span>') +
+      `${esc(c.nombre)}<span class="art-cuenta">${c.n}</span></button>`).join('');
   }
 
   function tarjeta(a, num, primera, s) {
@@ -804,10 +789,10 @@ window.Quarto = {
       sec.setAttribute('aria-label', s.nombre);
       const cuenta = quedan.length === suyas.length ? `${suyas.length} píldoras` : `${quedan.length} de ${suyas.length}`;
       sec.innerHTML =
-        `<div class="art-serie-cab"><div class="art-serie-tit"><div class="art-icono" aria-hidden="true">${esc(s.icono)}</div>` +
+        `<div class="art-serie-cab"><div class="art-serie-tit"><span class="jr-badge">${ICO[s.id] || ''}</span>` +
         `<div><h2>${esc(s.nombre)}</h2><p>${esc(s.desc)}</p></div></div>` +
         `<div class="art-serie-acc"><span class="art-serie-n">${cuenta}</span>` +
-        `<a class="art-foro" href="${s.foro}">${ICONO_FORO}${esc(s.foroTxt)}</a></div></div>` +
+        `<a class="art-foro" href="${s.foro}">${ICO.general}${esc(s.foroTxt)}</a></div></div>` +
         `<div class="art-rejilla"></div>`;
       const rej = sec.querySelector('.art-rejilla');
       quedan.forEach((a) => {
@@ -822,9 +807,10 @@ window.Quarto = {
       const s = SERIES.find((x) => x.id === serieDe(a));
       const li = document.createElement('li');
       li.innerHTML = `<a class="art-fila serie-${s.id}" href="${a.getAttribute('href')}">` +
-        `<span class="art-fila-fecha">${esc(a.dataset.fecha)}</span>` +
+        `<span class="jr-badge pequeno">${ICO[s.id] || ''}</span>` +
+        `<span class="art-fila-tit">${esc(a.querySelector('.art-titulo').textContent)}</span>` +
         `<span class="art-fila-cat">${esc(s.corto)}</span>` +
-        `<span class="art-fila-tit">${esc(a.querySelector('.art-titulo').textContent)}</span></a>`;
+        `<span class="art-fila-fecha">${esc(a.dataset.fecha)}</span></a>`;
       elRec.appendChild(li);
     });
 

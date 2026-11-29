@@ -1,0 +1,31 @@
+/* Página del Foro: reutiliza los bloques de articulos.css y añade la lista de temas */
+
+.foro-intro { margin: 0; font-size: 1.05rem; color: var(--bs-secondary-color, #4b5563); max-width: 46rem; }
+.art-serie-tit h2 a { color: inherit; font-weight: 700; text-decoration: none; }
+.art-serie-tit h2 a:hover { text-decoration: underline; }
+
+.foro-lista { display: flex; flex-direction: column; }
+.foro-tema {
+  display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between;
+  padding: .95rem 1.5rem; border-bottom: 1px solid var(--bs-border-color, #e4e7eb);
+  color: var(--bs-body-color); text-decoration: none;
+}
+.foro-tema:hover { background: var(--suave); color: var(--bs-body-color); }
+.foro-tema-txt { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
+.foro-tema-tit { font-weight: 700; color: var(--tinta); }
+.foro-tema-desc { font-size: .9rem; color: var(--bs-secondary-color, #4b5563); }
+.foro-tema-fecha { flex: none; font-size: .85rem; color: var(--bs-secondary-color, #4b5563); padding-top: .1rem; }
+.foro-sin { margin: 0; padding: 1.1rem 1.5rem; color: var(--bs-secondary-color, #4b5563); border-bottom: 1px solid var(--bs-border-color, #e4e7eb); }
+
+.foro-pie { padding: .8rem 1.5rem; }
+.foro-pie a {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem;
+  font-weight: 600; font-size: .9rem; color: var(--tinta); text-decoration: none;
+}
+.foro-pie a .jr-ico { font-size: 1.1rem; }
+.foro-pie a:hover { text-decoration: underline; }
+
+@media (max-width: 575px) {
+  .foro-tema { flex-direction: column; gap: .3rem; padding: .9rem 1rem; }
+  .foro-pie { padding: .8rem 1rem; }
+}

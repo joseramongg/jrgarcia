@@ -1,21 +1,5 @@
 /* Página de Artículos: series por categoría, filtros y buscador */
 
-/* Colores de cada serie (tema claro) */
-.serie-todas { --c: #323f4b; --tinta: #323f4b; --suave: #eef1f4; --linea: #d5dbe1; }
-.serie-r     { --c: #1f6fb2; --tinta: #174f80; --suave: #e7f0fa; --linea: #c5daef; }
-.serie-sql   { --c: #0f766e; --tinta: #0b5a54; --suave: #e2f4f1; --linea: #b9e2dc; }
-.serie-forth { --c: #b45309; --tinta: #8a3f06; --suave: #fdf0e2; --linea: #f1d3b0; }
-.serie-spice { --c: #be185d; --tinta: #9d174d; --suave: #fce8f1; --linea: #f4c6da; }
-.serie-tec   { --c: #6d28d9; --tinta: #5b21b6; --suave: #f1ebfc; --linea: #dccdf6; }
-
-/* Tema oscuro */
-body.quarto-dark .serie-todas { --c: #9aa5b1; --tinta: #d9dee3; --suave: #2a3138; --linea: #3e4750; }
-body.quarto-dark .serie-r     { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #16283a; --linea: #24445f; }
-body.quarto-dark .serie-sql   { --c: #2bb5a8; --tinta: #8de0d6; --suave: #102c2a; --linea: #1d4b46; }
-body.quarto-dark .serie-forth { --c: #e8913f; --tinta: #f6c493; --suave: #33220f; --linea: #5a3b1a; }
-body.quarto-dark .serie-spice { --c: #ec5f99; --tinta: #f8a9ca; --suave: #351523; --linea: #5c2640; }
-body.quarto-dark .serie-tec   { --c: #a07cf0; --tinta: #cdb8fb; --suave: #241b3a; --linea: #3d2f61; }
-
 .art-pagina { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 1rem; max-width: 1100px; }
 
 /* Barra: buscador + vista */
@@ -42,6 +26,8 @@ body.quarto-dark .serie-tec   { --c: #a07cf0; --tinta: #cdb8fb; --suave: #241b3a
 .art-chip:hover { background: var(--suave); }
 .art-chip[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: #fff; }
 body.quarto-dark .art-chip[aria-pressed="true"] { color: #111; }
+.art-chip-ico { font-size: 1.15rem; color: var(--c); display: inline-flex; }
+.art-chip[aria-pressed="true"] .art-chip-ico { color: inherit; }
 .art-punto { width: .75rem; height: .75rem; border-radius: 50%; background: var(--c); }
 .art-chip[aria-pressed="true"] .art-punto { background: currentColor; }
 .art-cuenta { font-size: .8rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: var(--suave); color: var(--tinta); }
@@ -57,15 +43,11 @@ body.quarto-dark .art-chip[aria-pressed="true"] { color: #111; }
   padding: 1.3rem 1.5rem; background: var(--suave); border-bottom: 1px solid var(--linea);
 }
 .art-serie-tit { display: flex; gap: 1rem; align-items: center; min-width: 0; }
-.art-icono {
-  flex: none; width: 3.25rem; height: 3.25rem; border-radius: .9rem; background: var(--c); color: #fff;
-  display: flex; align-items: center; justify-content: center; font: 700 1.05rem/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
-}
-body.quarto-dark .art-icono { color: #111; }
 .art-serie-tit h2 { margin: 0; font-size: 1.45rem; color: var(--tinta); border: 0; padding: 0; }
 .art-serie-tit p { margin: .2rem 0 0; font-size: .95rem; color: var(--bs-secondary-color, #4b5563); }
 .art-serie-acc { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .art-serie-n { font-size: .9rem; font-weight: 600; color: var(--tinta); }
+.art-foro .jr-ico { font-size: 1.1rem; }
 .art-foro {
   display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem;
   border-radius: .6rem; border: 1px solid var(--linea); background: var(--bs-body-bg); color: var(--tinta);
@@ -93,11 +75,11 @@ body.quarto-dark .art-empieza { color: #111; }
 /* Vista cronológica */
 .art-recientes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
 .art-fila {
-  display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; align-items: center; padding: .9rem 1.1rem;
-  border-radius: .75rem; border: 1px solid var(--bs-border-color, #e4e7eb); border-left: 6px solid var(--c);
+  display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; padding: .75rem 1rem;
+  border-radius: .75rem; border: 1px solid var(--bs-border-color, #e4e7eb);
   color: var(--bs-body-color); text-decoration: none;
 }
 .art-fila:hover { background: var(--suave); color: var(--bs-body-color); }
-.art-fila-fecha { width: 6rem; font-size: .85rem; color: var(--bs-secondary-color, #4b5563); }
+.art-fila-fecha { margin-left: auto; font-size: .85rem; color: var(--bs-secondary-color, #4b5563); }
 .art-fila-cat { font-size: .75rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: var(--suave); color: var(--tinta); }
 .art-fila-tit { flex: 1 1 17rem; font-weight: 600; }
