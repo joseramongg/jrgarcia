@@ -93,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       valueNames: ['listing-title','listing-date','listing-description','listing-categories','listing-path','listing-serie','listing-orden','listing-nivel',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-nivel","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-nivel","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-engine"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -527,6 +527,41 @@ window.Quarto = {
 </div>
 <div id="listing-listado" class="quarto-listing quarto-listing-container-custom">
 <div class="art-datos" hidden="">
+
+<a class="art-tarjeta" href="./articulos/r-git-renv/index.html" data-serie="r" data-orden="18" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Proyectos reproducibles: git y renv</span>
+  <span class="art-desc">Proyectos de RStudio, historial de cambios con git (add, commit, log y diff) y versiones de paquetes congeladas con renv, para que un análisis funcione igual dentro de un año o en otro ordenador.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">git</span><span class="art-etiqueta">renv</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/r-tidy-eval/index.html" data-serie="r" data-orden="17" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Funciones con tidyverse: las llaves dobles</span>
+  <span class="art-desc">Por qué una función propia con dplyr falla con «objeto no encontrado» y cómo arreglarlo: {{ }} para pasar columnas, .data[[ ]] y all_of() para nombres en texto, y across() con los puntos suspensivos.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">dplyr</span><span class="art-etiqueta">programación</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/r-quarto/index.html" data-serie="r" data-orden="16" data-nivel="intermedio" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Informes con Quarto</span>
+  <span class="art-desc">Un documento que mezcla texto, código de R, gráficos y tablas, y se convierte en una página web, un PDF o un Word con un clic: la cabecera, los bloques de código, sus opciones y el código dentro del texto.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">Quarto</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/sql-desde-r/index.html" data-serie="sql" data-orden="14" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">SQL desde R: DBI y dbplyr</span>
+  <span class="art-desc">Conectar R a una base de datos con DBI, lanzar consultas SQL con parámetros, dejar que dplyr escriba el SQL por ti con dbplyr y traer solo el resultado a R.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span><span class="art-etiqueta">R</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/sql-vistas-indices/index.html" data-serie="sql" data-orden="13" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Vistas, índices y EXPLAIN</span>
+  <span class="art-desc">Guardar una consulta con nombre (vistas), acelerar las búsquedas con índices y leer el plan de ejecución con EXPLAIN y EXPLAIN ANALYZE para entender qué hace la base de datos.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
+</a>
 
 <a class="art-tarjeta" href="./articulos/r-purrr/index.html" data-serie="r" data-orden="14" data-nivel="intermedio" data-fecha="30/11/2026">
   <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>

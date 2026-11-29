@@ -1,0 +1,47 @@
+---
+title: "Informe de ventas 2025"
+author: "Zapatería El Paso"
+date: today
+lang: es
+format:
+  html:
+    toc: true
+    embed-resources: true
+execute:
+  echo: false
+  warning: false
+---
+
+```{r}
+library(tidyverse)
+library(readxl)
+ventas <- read_excel("ventas.xlsx", skip = 2, na = "-") |> janitor::clean_names()
+total <- sum(ventas$importe, na.rm = TRUE)
+```
+
+## Resumen
+
+En 2025 se vendieron **`r format(round(total), big.mark = ".")` €** en
+`r nrow(ventas)` operaciones.
+
+## Ventas por tienda
+
+```{r}
+#| fig-cap: "Importe por tienda"
+ventas |>
+  summarise(importe = sum(importe, na.rm = TRUE), .by = tienda) |>
+  ggplot(aes(reorder(tienda, importe), importe)) +
+  geom_col(fill = "#1f6fb2") +
+  coord_flip() +
+  labs(x = NULL, y = "Importe (€)") +
+  theme_minimal()
+```
+
+## Detalle
+
+```{r}
+ventas |>
+  count(tienda, producto) |>
+  pivot_wider(names_from = producto, values_from = n) |>
+  knitr::kable()
+```
