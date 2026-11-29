@@ -15,7 +15,7 @@ body.quarto-dark .pil-datos    { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #16283
 .pil-panel.activo { display: block; }
 .pil-panel.entra { animation: pst-entra .35s ease; }
 .pil-panel > p:last-child { margin-bottom: 0; }
-.pil-panel .tarjetas { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 0; }
+.pil-panel .tarjetas { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 1rem; }
 .pil-panel .tarjeta:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pil-panel .tarjeta { border-color: var(--linea); }
 .pil-panel .tarjeta h4 { color: var(--tinta); }
