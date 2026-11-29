@@ -322,6 +322,342 @@
     "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nBasado en el capítulo «tidyverse» de R Notas para profesionales, con los comandos actualizados a la versión 2.0 de tidyverse."
   },
   {
+    "objectID": "articulos/sql-primeros-pasos/index.html",
+    "href": "articulos/sql-primeros-pasos/index.html",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "",
+    "text": "SQL es el lenguaje para hablar con las bases de datos: lo usan desde una pequeña aplicación de facturación hasta los grandes sistemas de una empresa. Es el mismo en casi todas partes y se lee casi como una frase en inglés: «selecciona estas columnas de esta tabla».\nPara practicar usaremos DuckDB, una base de datos que se instala en un minuto, no necesita servidor y funciona en Windows, Mac y Linux. Toda la serie trabaja con la misma base de datos: una cadena de panaderías ficticia."
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/sql-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nInstrucción\nPara qué sirve\n\n\n\n\nSHOW TABLES\nVer qué tablas hay\n\n\nDESCRIBE tabla\nVer las columnas de una tabla y su tipo\n\n\nSELECT … FROM …\nPedir columnas de una tabla\n\n\nAS\nPoner nombre (alias) a una columna\n\n\nLIMIT n\nQuedarse con las primeras n filas\n\n\nDISTINCT\nQuitar las filas repetidas"
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#instalar-duckdb-solo-una-vez",
+    "href": "articulos/sql-primeros-pasos/index.html#instalar-duckdb-solo-una-vez",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "1. Instalar DuckDB (solo una vez)",
+    "text": "1. Instalar DuckDB (solo una vez)\n\n\n\nSistema\nCómo\n\n\n\n\nWindows\nwinget install DuckDB.cli\n\n\nMac\nbrew install duckdb\n\n\nLinux\ncurl https://install.duckdb.org \\| sh\n\n\n\nTambién puedes descargarlo de duckdb.org."
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#crear-la-base-de-datos",
+    "href": "articulos/sql-primeros-pasos/index.html#crear-la-base-de-datos",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "2. Crear la base de datos",
+    "text": "2. Crear la base de datos\nDescarga panaderia.sql, guárdalo en una carpeta y, desde una terminal abierta en esa carpeta:\nduckdb panaderia.duckdb &lt; panaderia.sql   # crea la base (solo una vez)\nduckdb panaderia.duckdb                   # la abre para consultar\nLa primera orden crea el fichero panaderia.duckdb con cuatro tablas. La segunda abre DuckDB: verás el indicador D esperando tus consultas. Para salir, .quit."
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#qué-hay-dentro",
+    "href": "articulos/sql-primeros-pasos/index.html#qué-hay-dentro",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "3. ¿Qué hay dentro?",
+    "text": "3. ¿Qué hay dentro?\nSHOW TABLES;\n┌───────────┐\n│   name    │\n├───────────┤\n│ empleados │\n│ productos │\n│ tiendas   │\n│ ventas    │\n└───────────┘\nDESCRIBE productos; muestra las columnas de una tabla y su tipo: varchar (texto), integer (número entero), decimal (número con decimales), date (fecha)…\n\n\n\n\n\n\nTipCada consulta termina en punto y coma\n\n\n\nDuckDB no ejecuta nada hasta que encuentra el ;. Si pulsas Intro y no pasa nada, falta el punto y coma. Y las mayúsculas en SELECT o FROM son solo costumbre: SQL las acepta en minúsculas."
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#select-pedir-columnas",
+    "href": "articulos/sql-primeros-pasos/index.html#select-pedir-columnas",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "4. SELECT: pedir columnas",
+    "text": "4. SELECT: pedir columnas\n* significa «todas las columnas»:\nSELECT * FROM tiendas;\n┌───────────┬─────────────────┬────────────────────────┬────────────────┬────────┐\n│ id_tienda │     nombre      │       localidad        │ fecha_apertura │ metros │\n├───────────┼─────────────────┼────────────────────────┼────────────────┼────────┤\n│         1 │ Obrador Central │ Sigüeiro               │ 1998-03-15     │    220 │\n│         2 │ Praza do Pan    │ Santiago de Compostela │ 2006-09-01     │     85 │\n│         3 │ Ensanche        │ Santiago de Compostela │ 2012-05-20     │    110 │\n│         4 │ Milladoiro      │ Ames                   │ 2019-11-04     │     70 │\n│         5 │ Ordes Centro    │ Ordes                  │ 2026-09-21     │   NULL │\n└───────────┴─────────────────┴────────────────────────┴────────────────┴────────┘\n(DuckDB muestra además, bajo cada nombre de columna, su tipo; en esta serie lo omitimos para que las tablas se lean mejor.)\nLo normal es pedir solo las columnas que necesitas, separadas por comas. LIMIT evita que una tabla grande inunde la pantalla:\nSELECT nombre, precio FROM productos LIMIT 5;\n┌────────────────┬──────────────┐\n│     nombre     │    precio    │\n├────────────────┼──────────────┤\n│ Barra gallega  │         1.10 │\n│ Bolla de trigo │         2.40 │\n│ Pan de centeno │         3.20 │\n│ Pan de millo   │         3.50 │\n│ Chapata        │         1.30 │\n└────────────────┴──────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#columnas-calculadas-y-alias",
+    "href": "articulos/sql-primeros-pasos/index.html#columnas-calculadas-y-alias",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "5. Columnas calculadas y alias",
+    "text": "5. Columnas calculadas y alias\nEn el SELECT puedes hacer cuentas. Con AS le das un nombre a la columna nueva:\nSELECT nombre, precio, coste, precio - coste AS margen\nFROM productos\nLIMIT 5;\n┌────────────────┬──────────────┬──────────────┬──────────────┐\n│     nombre     │    precio    │    coste     │    margen    │\n├────────────────┼──────────────┼──────────────┼──────────────┤\n│ Barra gallega  │         1.10 │         0.38 │         0.72 │\n│ Bolla de trigo │         2.40 │         0.85 │         1.55 │\n│ Pan de centeno │         3.20 │         1.30 │         1.90 │\n│ Pan de millo   │         3.50 │         1.45 │         2.05 │\n│ Chapata        │         1.30 │         0.42 │         0.88 │\n└────────────────┴──────────────┴──────────────┴──────────────┘\nLa consulta puede ocupar varias líneas: así se lee mejor."
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#distinct-sin-repetidos",
+    "href": "articulos/sql-primeros-pasos/index.html#distinct-sin-repetidos",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "6. DISTINCT: sin repetidos",
+    "text": "6. DISTINCT: sin repetidos\n¿Qué categorías de producto hay? Cada producto tiene una, y muchas se repiten:\nSELECT DISTINCT categoria FROM productos ORDER BY categoria;\n┌────────────┐\n│ categoria  │\n├────────────┤\n│ Bollería   │\n│ Cafetería  │\n│ Pan        │\n│ Pastelería │\n│ Salado     │\n└────────────┘\n(ORDER BY las ordena; lo veremos en la siguiente píldora.)"
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#chuleta",
+    "href": "articulos/sql-primeros-pasos/index.html#chuleta",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear la base (una vez)\nduckdb panaderia.duckdb &lt; panaderia.sql\n\n\nAbrirla\nduckdb panaderia.duckdb\n\n\nVer las tablas\nSHOW TABLES;\n\n\nVer las columnas\nDESCRIBE tabla;\n\n\nTodas las columnas\nSELECT * FROM tabla;\n\n\nAlgunas columnas\nSELECT col1, col2 FROM tabla;\n\n\nUna columna calculada\nSELECT precio - coste AS margen FROM productos;\n\n\nLas primeras filas\n… LIMIT 5;\n\n\nSin repetidos\nSELECT DISTINCT col FROM tabla;\n\n\nSalir\n.quit"
+  },
+  {
+    "objectID": "articulos/sql-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/sql-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLa documentación de DuckDB: duckdb.org/docs.\nSiguiente píldora: quedarse con las filas que interesan y ordenarlas, con Filtrar y ordenar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+  },
+  {
+    "objectID": "articulos/sql-join/index.html",
+    "href": "articulos/sql-join/index.html",
+    "title": "Unir tablas con JOIN",
+    "section": "",
+    "text": "En una base de datos bien diseñada, cada cosa se guarda una sola vez: el nombre de un producto está en productos, y cada venta solo guarda su número (id_producto). Así, si el producto cambia de nombre, se cambia en un sitio. Para ver juntos la venta y el nombre, hay que unir las tablas con JOIN."
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/sql-join/index.html#lo-que-vamos-a-usar",
+    "title": "Unir tablas con JOIN",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nInstrucción\nPara qué sirve\n\n\n\n\nA JOIN B ON condición\nCombinar las filas de A y B que casan (INNER JOIN)\n\n\nA LEFT JOIN B ON …\nTodas las filas de A, casen o no con B\n\n\ntabla AS t\nAlias de tabla, para escribir menos\n\n\nt.columna\nColumna de una tabla concreta"
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#claves-cómo-se-relacionan-las-tablas",
+    "href": "articulos/sql-join/index.html#claves-cómo-se-relacionan-las-tablas",
+    "title": "Unir tablas con JOIN",
+    "section": "1. Claves: cómo se relacionan las tablas",
+    "text": "1. Claves: cómo se relacionan las tablas\n\nLa clave primaria identifica cada fila: id_producto en productos.\nLa clave ajena apunta a otra tabla: id_producto en ventas dice qué producto se vendió.\n\nUnir es casar cada venta con su producto igualando las dos claves."
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#inner-join",
+    "href": "articulos/sql-join/index.html#inner-join",
+    "title": "Unir tablas con JOIN",
+    "section": "2. INNER JOIN",
+    "text": "2. INNER JOIN\nSELECT v.id_venta, v.fecha, p.nombre AS producto, v.unidades\nFROM ventas AS v\nINNER JOIN productos AS p ON v.id_producto = p.id_producto\nLIMIT 3;\n┌──────────┬────────────┬─────────────────────────┬──────────┐\n│ id_venta │   fecha    │        producto         │ unidades │\n├──────────┼────────────┼─────────────────────────┼──────────┤\n│        1 │ 2025-11-22 │ Napolitana de chocolate │        3 │\n│        2 │ 2026-05-20 │ Ensaimada               │        6 │\n│        3 │ 2026-06-28 │ Croissant               │        4 │\n└──────────┴────────────┴─────────────────────────┴──────────┘\nv y p son alias: v.id_producto es «el id_producto de ventas». Hacen falta porque las dos tablas tienen columnas con el mismo nombre (id_producto, nombre). Basta con escribir JOIN: si no dices nada, es INNER JOIN.\nCon JOIN y GROUP BY juntos, por fin, las ventas con el nombre de cada tienda:\nSELECT t.nombre AS tienda,\n       ROUND(SUM(v.unidades * v.precio_unitario), 2) AS importe\nFROM ventas v\nJOIN tiendas t ON v.id_tienda = t.id_tienda\nGROUP BY t.nombre\nORDER BY importe DESC;\n┌─────────────────┬───────────────┐\n│     tienda      │    importe    │\n├─────────────────┼───────────────┤\n│ Obrador Central │      23941.80 │\n│ Milladoiro      │      22871.50 │\n│ Praza do Pan    │      22648.00 │\n│ Ensanche        │      22307.50 │\n└─────────────────┴───────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#left-join-no-perder-filas",
+    "href": "articulos/sql-join/index.html#left-join-no-perder-filas",
+    "title": "Unir tablas con JOIN",
+    "section": "3. LEFT JOIN: no perder filas",
+    "text": "3. LEFT JOIN: no perder filas\nFaltan tiendas: la de Ordes abrió hace poco y aún no tiene ventas. INNER JOIN solo devuelve lo que casa en las dos tablas, así que Ordes desaparece. LEFT JOIN conserva todas las filas de la tabla de la izquierda:\nSELECT t.nombre AS tienda, COUNT(v.id_venta) AS lineas\nFROM tiendas t\nLEFT JOIN ventas v ON v.id_tienda = t.id_tienda\nGROUP BY t.nombre\nORDER BY lineas DESC;\n┌─────────────────┬────────┐\n│     tienda      │ lineas │\n├─────────────────┼────────┤\n│ Obrador Central │   1286 │\n│ Praza do Pan    │   1246 │\n│ Ensanche        │   1238 │\n│ Milladoiro      │   1230 │\n│ Ordes Centro    │      0 │\n└─────────────────┴────────┘\n\n\n\n\n\n\n\n\n\n\n\nTip«Lo que no tiene…» se busca con LEFT JOIN\n\n\n\nLas filas de la izquierda sin pareja quedan con NULL en las columnas de la derecha. Así se encuentran los productos que nunca se han vendido:\nSELECT p.nombre\nFROM productos p\nLEFT JOIN ventas v ON v.id_producto = p.id_producto\nWHERE v.id_venta IS NULL;\nResultado: Roscón de Reyes."
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#tres-tablas",
+    "href": "articulos/sql-join/index.html#tres-tablas",
+    "title": "Unir tablas con JOIN",
+    "section": "4. Tres tablas",
+    "text": "4. Tres tablas\nSe encadenan tantos JOIN como haga falta. Unidades de pastelería vendidas en cada tienda:\nSELECT t.nombre AS tienda, SUM(v.unidades) AS unidades\nFROM ventas v\nJOIN tiendas   t ON v.id_tienda   = t.id_tienda\nJOIN productos p ON v.id_producto = p.id_producto\nWHERE p.categoria = 'Pastelería'\nGROUP BY t.nombre\nORDER BY unidades DESC;\n┌─────────────────┬──────────┐\n│     tienda      │ unidades │\n├─────────────────┼──────────┤\n│ Obrador Central │      947 │\n│ Ensanche        │      897 │\n│ Praza do Pan    │      895 │\n│ Milladoiro      │      873 │\n└─────────────────┴──────────┘"
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#una-tabla-consigo-misma",
+    "href": "articulos/sql-join/index.html#una-tabla-consigo-misma",
+    "title": "Unir tablas con JOIN",
+    "section": "5. Una tabla consigo misma",
+    "text": "5. Una tabla consigo misma\nEn empleados, id_jefe apunta a otro empleado. Para ver el nombre del jefe se une la tabla consigo misma, con dos alias:\nSELECT e.nombre AS empleado, j.nombre AS jefe\nFROM empleados e\nLEFT JOIN empleados j ON e.id_jefe = j.id_empleado\nWHERE e.id_tienda = 2\nORDER BY e.id_empleado;\n┌───────────────┬───────────────┐\n│   empleado    │     jefe      │\n├───────────────┼───────────────┤\n│ Sabela Míguez │ Carmen Souto  │\n│ Uxía Freire   │ Sabela Míguez │\n│ Martiño Vilar │ Sabela Míguez │\n└───────────────┴───────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#chuleta",
+    "href": "articulos/sql-join/index.html#chuleta",
+    "title": "Unir tablas con JOIN",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCombinar lo que casa\nFROM a JOIN b ON a.id = b.id\n\n\nTodas las filas de la izquierda\nFROM a LEFT JOIN b ON a.id = b.id\n\n\nFilas sin pareja\nLEFT JOIN … WHERE b.id IS NULL\n\n\nAlias de tabla\nFROM ventas v (o ventas AS v)\n\n\nTres tablas\nFROM a JOIN b ON … JOIN c ON …\n\n\nUna tabla consigo misma\nFROM empleados e JOIN empleados j ON e.id_jefe = j.id_empleado"
+  },
+  {
+    "objectID": "articulos/sql-join/index.html#para-seguir-aprendiendo",
+    "href": "articulos/sql-join/index.html#para-seguir-aprendiendo",
+    "title": "Unir tablas con JOIN",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nJOIN en DuckDB: duckdb.org/docs/sql/query_syntax/from.\nSiguiente píldora: consultas dentro de consultas, con Subconsultas, CTE y CASE.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html",
+    "href": "articulos/sql-agrupar/index.html",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "",
+    "text": "Las 5000 líneas de venta de la panadería no dicen nada una a una. Lo que interesa es el resumen: cuánto se vendió en total, por tienda, por producto. Las funciones de agregado convierten muchas filas en una, y GROUP BY hace ese resumen por cada grupo."
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/sql-agrupar/index.html#lo-que-vamos-a-usar",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nInstrucción\nPara qué sirve\n\n\n\n\nCOUNT(*)\nContar filas\n\n\nSUM(col)\nSumar\n\n\nAVG(col)\nMedia\n\n\nMIN(col), MAX(col)\nMínimo y máximo\n\n\nROUND(x, 2)\nRedondear a 2 decimales\n\n\nGROUP BY col\nUn resumen por cada valor de la columna\n\n\nHAVING condición\nFiltrar grupos (después de resumir)"
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#un-resumen-de-toda-la-tabla",
+    "href": "articulos/sql-agrupar/index.html#un-resumen-de-toda-la-tabla",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "1. Un resumen de toda la tabla",
+    "text": "1. Un resumen de toda la tabla\nSELECT COUNT(*)                                   AS lineas,\n       SUM(unidades)                              AS unidades,\n       ROUND(SUM(unidades * precio_unitario), 2)  AS importe,\n       MIN(fecha)                                 AS primera,\n       MAX(fecha)                                 AS ultima\nFROM ventas;\n┌────────┬──────────┬───────────────┬────────────┬────────────┐\n│ lineas │ unidades │    importe    │  primera   │   ultima   │\n├────────┼──────────┼───────────────┼────────────┼────────────┤\n│   5000 │    17605 │      91768.80 │ 2025-01-01 │ 2026-09-30 │\n└────────┴──────────┴───────────────┴────────────┴────────────┘\nUna sola fila: 5000 líneas de venta, 17 605 unidades y casi 92 000 € entre enero de 2025 y septiembre de 2026. El importe de cada línea es unidades * precio_unitario, y SUM los suma todos."
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#group-by-un-resumen-por-grupo",
+    "href": "articulos/sql-agrupar/index.html#group-by-un-resumen-por-grupo",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "2. GROUP BY: un resumen por grupo",
+    "text": "2. GROUP BY: un resumen por grupo\n¿Cuántos productos hay de cada categoría y a qué precio medio?\nSELECT categoria,\n       COUNT(*)              AS productos,\n       ROUND(AVG(precio), 2) AS precio_medio\nFROM productos\nGROUP BY categoria\nORDER BY precio_medio DESC;\n┌────────────┬───────────┬──────────────┐\n│ categoria  │ productos │ precio_medio │\n├────────────┼───────────┼──────────────┤\n│ Pastelería │         5 │        12.16 │\n│ Salado     │         3 │        11.13 │\n│ Pan        │         5 │          2.3 │\n│ Bollería   │         5 │         2.08 │\n│ Cafetería  │         3 │          1.8 │\n└────────────┴───────────┴──────────────┘\nY las ventas de cada tienda:\nSELECT id_tienda,\n       COUNT(*)                                  AS lineas,\n       ROUND(SUM(unidades * precio_unitario), 2) AS importe\nFROM ventas\nGROUP BY id_tienda\nORDER BY id_tienda;\n┌───────────┬────────┬───────────────┐\n│ id_tienda │ lineas │    importe    │\n├───────────┼────────┼───────────────┤\n│         1 │   1286 │      23941.80 │\n│         2 │   1246 │      22648.00 │\n│         3 │   1238 │      22307.50 │\n│         4 │   1230 │      22871.50 │\n└───────────┴────────┴───────────────┘\n(Para ver el nombre de la tienda en lugar de su número hay que unir dos tablas: lo veremos en la siguiente píldora.)\n\n\n\n\n\n\nTipLa regla de oro del GROUP BY\n\n\n\nCada columna del SELECT tiene que estar en el GROUP BY o dentro de una función de agregado. Si no, DuckDB protesta: column \"categoria\" must appear in the GROUP BY clause or must be part of an aggregate function. Tiene sentido: en un grupo de cinco productos, ¿qué nombre debería mostrar?"
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#having-filtrar-grupos",
+    "href": "articulos/sql-agrupar/index.html#having-filtrar-grupos",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "3. HAVING: filtrar grupos",
+    "text": "3. HAVING: filtrar grupos\nWHERE filtra filas antes de agrupar; HAVING filtra grupos después de resumir. ¿Qué productos han vendido más de 900 unidades?\nSELECT id_producto, SUM(unidades) AS unidades\nFROM ventas\nGROUP BY id_producto\nHAVING SUM(unidades) &gt; 900\nORDER BY unidades DESC;\n┌─────────────┬──────────┐\n│ id_producto │ unidades │\n├─────────────┼──────────┤\n│           2 │     1016 │\n│           5 │      986 │\n│          10 │      973 │\n│           6 │      957 │\n│          11 │      935 │\n│          14 │      928 │\n│           4 │      905 │\n│          17 │      901 │\n└─────────────┴──────────┘\nNo se puede poner SUM(unidades) &gt; 900 en el WHERE: cuando se aplica el WHERE, la suma todavía no existe."
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#el-orden-en-que-se-ejecuta-una-consulta",
+    "href": "articulos/sql-agrupar/index.html#el-orden-en-que-se-ejecuta-una-consulta",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "4. El orden en que se ejecuta una consulta",
+    "text": "4. El orden en que se ejecuta una consulta\nSe escribe en un orden y se ejecuta en otro. Entenderlo aclara casi todas las dudas:\n\n\n\nOrden\nCláusula\nQué hace\n\n\n\n\n1\nFROM\nToma la tabla\n\n\n2\nWHERE\nQuita filas\n\n\n3\nGROUP BY\nForma los grupos\n\n\n4\nHAVING\nQuita grupos\n\n\n5\nSELECT\nCalcula las columnas (y sus alias)\n\n\n6\nORDER BY\nOrdena\n\n\n7\nLIMIT\nCorta\n\n\n\nPor eso un alias del SELECT se puede usar en el ORDER BY (va después), pero no en el WHERE (va antes)."
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#chuleta",
+    "href": "articulos/sql-agrupar/index.html#chuleta",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nContar filas\nSELECT COUNT(*) FROM t;\n\n\nTotal, media, mínimo, máximo\nSUM(col), AVG(col), MIN(col), MAX(col)\n\n\nRedondear\nROUND(AVG(precio), 2)\n\n\nUn resumen por grupo\nSELECT grupo, SUM(col) FROM t GROUP BY grupo;\n\n\nFiltrar filas antes\nWHERE fecha &gt;= '2026-01-01'\n\n\nFiltrar grupos después\nHAVING SUM(col) &gt; 900\n\n\n\nOrden de escritura: SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT …."
+  },
+  {
+    "objectID": "articulos/sql-agrupar/index.html#para-seguir-aprendiendo",
+    "href": "articulos/sql-agrupar/index.html#para-seguir-aprendiendo",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nGROUP BY en DuckDB: duckdb.org/docs/sql/query_syntax/groupby.\nSiguiente píldora: combinar tablas, con Unir tablas con JOIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+  },
+  {
+    "objectID": "articulos/spice-rectificador/index.html",
+    "href": "articulos/spice-rectificador/index.html",
+    "title": "El diodo y el rectificador",
+    "section": "",
+    "text": "Un diodo es una válvula de un solo sentido: deja pasar la corriente de ánodo a cátodo (la banda pintada marca el cátodo) y la bloquea al revés. Ya conoces uno: el LED. El 1N4007 es el diodo de silicio más común: conduce a partir de unos 0,7 V y aguanta 1 A.\nSu uso estrella es convertir alterna en continua: así funciona, por dentro, cualquier cargador o fuente de alimentación."
+  },
+  {
+    "objectID": "articulos/spice-rectificador/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/spice-rectificador/index.html#lo-que-vamos-a-usar",
+    "title": "El diodo y el rectificador",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nv1 1 0 sin(0 12 50)\nFuente senoidal: 0 V de media, 12 V de pico, 50 Hz\n\n\nd1 1 2 d1n4007\nUn diodo 1N4007 (ánodo en 1, cátodo en 2)\n\n\n.model d1n4007 d(…)\nSu modelo\n\n\nmeas tran … max / min\nEl valor máximo o mínimo de una señal"
+  },
+  {
+    "objectID": "articulos/spice-rectificador/index.html#media-onda-el-diodo-corta-la-mitad-negativa",
+    "href": "articulos/spice-rectificador/index.html#media-onda-el-diodo-corta-la-mitad-negativa",
+    "title": "El diodo y el rectificador",
+    "section": "1. Media onda: el diodo corta la mitad negativa",
+    "text": "1. Media onda: el diodo corta la mitad negativa\nLa red eléctrica es alterna: la tensión sube, baja y cambia de signo 50 veces por segundo. Un diodo en serie solo deja pasar los semiciclos positivos:\nrectificador de media onda\nv1 1 0 sin(0 12 50)\nd1 1 2 d1n4007\nrl 2 0 1k\n.model d1n4007 d(is=7n rs=0.04 n=2 cjo=10p tt=4u)\n.tran 0.1m 60m\n.control\nrun\nmeas tran vmax_ent max v(1)\nmeas tran vmax_sal max v(2)\n.endc\n.end\nvmax_ent            =  1.199992e+01 at=  2.501191e-02\nvmax_sal            =  1.126020e+01 at=  2.501191e-02\nQué observar\n\nA la salida solo llegan los semiciclos positivos: una tensión que ya no cambia de signo, pero que va a saltos (de 0 a 11 V y vuelta a 0).\nEl pico de salida, 11,26 V, es unos 0,74 V menor que el de entrada: la tensión que se queda el diodo cuando conduce."
+  },
+  {
+    "objectID": "articulos/spice-rectificador/index.html#con-condensador-casi-continua",
+    "href": "articulos/spice-rectificador/index.html#con-condensador-casi-continua",
+    "title": "El diodo y el rectificador",
+    "section": "2. Con condensador: casi continua",
+    "text": "2. Con condensador: casi continua\nPara rellenar los huecos se añade un condensador en paralelo con la carga. Se carga en cada pico y, mientras la entrada baja, va soltando su carga:\n\n\n\n\n\nrectificador con condensador\nv1 1 0 sin(0 12 50)\nd1 1 2 d1n4007\nrl 2 0 1k\nc1 2 0 470u\n.model d1n4007 d(is=7n rs=0.04 n=2 cjo=10p tt=4u)\n.tran 0.1m 100m\n.control\nrun\nmeas tran vmax max v(2) from=60m to=100m\nmeas tran vmin min v(2) from=60m to=100m\n.endc\n.end\nvmax                =  1.117152e+01 at=  6.536245e-02\nvmin                =  1.074035e+01 at=  8.406245e-02\nLa salida ya solo oscila entre 10,74 y 11,17 V: casi continua. Esa pequeña oscilación se llama rizado (aquí, unos 0,43 V). from=60m to=100m mide solo cuando el condensador ya está cargado, sin el arranque.\n\n\n\n\n\n\n\n\n\n\n\nTipMás condensador, menos rizado\n\n\n\nEl rizado depende de cuánto consume la carga y del tamaño del condensador. Prueba a cambiar 470u por 100u o por 2200u y vuelve a simular: con más capacidad, la salida es más plana. Para una continua perfecta, después del condensador se pone un regulador.\n\n\n\n\n\n\n\n\nAdvertenciaNunca con la tensión de la red\n\n\n\nEstos circuitos se montan con un transformador que baja la tensión a 12 V de alterna, o directamente con una fuente de laboratorio. La tensión de la red (230 V) es peligrosa: se simula, pero no se toca."
+  },
+  {
+    "objectID": "articulos/spice-rectificador/index.html#chuleta",
+    "href": "articulos/spice-rectificador/index.html#chuleta",
+    "title": "El diodo y el rectificador",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFuente senoidal\nv1 1 0 sin(0 12 50) (media, pico, frecuencia)\n\n\nDiodo\nd1 ánodo cátodo d1n4007\n\n\nModelo del 1N4007\n.model d1n4007 d(is=7n rs=0.04 n=2 cjo=10p tt=4u)\n\n\nModelo del 1N4148\n.model d1n4148 d(is=2.52n rs=0.568 n=1.752 cjo=4p m=0.4 tt=20n)\n\n\nMáximo de una señal\nmeas tran x max v(2)\n\n\nSolo en un intervalo\n… from=60m to=100m\n\n\nTensión que se queda el diodo\nunos 0,7 V (silicio)"
+  },
+  {
+    "objectID": "articulos/spice-rectificador/index.html#para-seguir-aprendiendo",
+    "href": "articulos/spice-rectificador/index.html#para-seguir-aprendiendo",
+    "title": "El diodo y el rectificador",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Rectifier circuits»: allaboutcircuits.com.\nCon esta píldora se cierra la primera serie de SPICE. Vuelve al principio con Primeros pasos con ngspice.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de diodo son los del curso."
+  },
+  {
+    "objectID": "articulos/spice-led/index.html",
+    "href": "articulos/spice-led/index.html",
+    "title": "El LED y su resistencia",
+    "section": "",
+    "text": "Un LED conectado directamente a una pila de 9 V dura un segundo. No se comporta como una resistencia: por debajo de cierta tensión apenas deja pasar corriente, y por encima la deja pasar casi sin freno. Por eso siempre va acompañado de una resistencia que limita la corriente. Vamos a calcularla y a comprobarla con ngspice."
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/spice-led/index.html#lo-que-vamos-a-usar",
+    "title": "El LED y su resistencia",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nR = (Vpila − VLED) / I\nCalcular la resistencia\n\n\nd1 2 0 ledrojo\nUn diodo (el LED) entre los nudos 2 y 0\n\n\n.model ledrojo d(…)\nCómo se comporta ese diodo\n\n\nprint v(2) i(v1)\nTensión en el LED y corriente"
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#calcular-la-resistencia",
+    "href": "articulos/spice-led/index.html#calcular-la-resistencia",
+    "title": "El LED y su resistencia",
+    "section": "1. Calcular la resistencia",
+    "text": "1. Calcular la resistencia\nUn LED rojo de 5 mm trabaja bien con unos 10 mA y entonces se queda con unos 1,8 V. El resto de la tensión de la pila tiene que quedarse en la resistencia:\n\\[R = \\frac{9 - 1{,}8}{0{,}010} = 720\\ \\Omega\\]\n720 Ω no se vende: se elige el valor normalizado más cercano, 680 Ω.\n\n\n\n\n\n\n\n\n\n\n\nTipEl LED tiene sentido\n\n\n\nLa pata larga es el ánodo (+) y la corta, con el lado plano de la cápsula, el cátodo (−). En SPICE el orden de los nudos también importa: d1 2 0 significa ánodo en el 2 y cátodo en el 0. Al revés, no luce."
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#el-modelo-del-led",
+    "href": "articulos/spice-led/index.html#el-modelo-del-led",
+    "title": "El LED y su resistencia",
+    "section": "2. El modelo del LED",
+    "text": "2. El modelo del LED\nSPICE necesita saber cómo se comporta el componente. Eso se describe con un modelo (.model). Un LED es un diodo (d) con unos parámetros propios:\nled con resistencia\nv1 1 0 dc 9\nr1 1 2 680\nd1 2 0 ledrojo\n.model ledrojo d(is=1e-19 n=1.7 rs=5)\n.control\nop\nprint v(2) i(v1)\n.endc\n.end\nv(2) = 1.776938e+00\ni(v1) = -1.06221e-02\nEl LED se queda con 1,78 V y pasan 10,6 mA: justo lo que buscábamos. Los tres parámetros del modelo (is, n y rs) están ajustados para que un LED rojo de 5 mm dé 1,8 V a 10 mA."
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#cada-color-una-tensión",
+    "href": "articulos/spice-led/index.html#cada-color-una-tensión",
+    "title": "El LED y su resistencia",
+    "section": "3. Cada color, una tensión",
+    "text": "3. Cada color, una tensión\nLos LED de otros colores necesitan más tensión para encenderse. Con la misma resistencia de 680 Ω:\n\n\n\nLED\nTensión en el LED\nCorriente\n\n\n\n\nRojo\n1,78 V\n10,6 mA\n\n\nVerde\n2,10 V\n10,1 mA\n\n\nAzul\n2,99 V\n8,8 mA\n\n\n\nLas curvas lo explican: cada LED casi no conduce hasta su tensión de «arranque», y a partir de ahí la corriente se dispara. Un poco más de tensión significa mucha más corriente.\n\n\n\n\n\nPor eso se limita la corriente con una resistencia y no ajustando la tensión: sin ella, una pequeña variación de la pila quemaría el LED."
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#cuánto-se-calienta-la-resistencia",
+    "href": "articulos/spice-led/index.html#cuánto-se-calienta-la-resistencia",
+    "title": "El LED y su resistencia",
+    "section": "4. ¿Cuánto se calienta la resistencia?",
+    "text": "4. ¿Cuánto se calienta la resistencia?\nLa potencia es tensión por corriente. En la resistencia caen 9 − 1,78 = 7,22 V:\n\\[P = 7{,}22 \\times 0{,}0106 = 0{,}077 \\text{ W}\\]\n77 mW: una resistencia normal de ¼ W (250 mW) va sobrada. SPICE también lo calcula:\nprint (v(1)-v(2))*i(v1)*-1\n(v(1)-v(2))*i(v1)*-1 = 7.672444e-02\n(El *-1 corrige el signo de la corriente de la fuente, como vimos en la primera píldora.)"
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#chuleta",
+    "href": "articulos/spice-led/index.html#chuleta",
+    "title": "El LED y su resistencia",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nResistencia del LED\nR = (Vpila − VLED) / I\n\n\nTensión típica a 10 mA\nrojo 1,8 V · verde 2,1 V · azul y blanco 3,0 V\n\n\nUn LED en SPICE\nd1 2 0 ledrojo\n\n\nSu modelo (rojo)\n.model ledrojo d(is=1e-19 n=1.7 rs=5)\n\n\nModelo verde\n.model ledverde d(is=7.5e-21 n=1.9 rs=5)\n\n\nModelo azul o blanco\n.model ledazul d(is=1.66e-27 n=2 rs=5)\n\n\nPotencia en la resistencia\nP = (Vpila − VLED) × I"
+  },
+  {
+    "objectID": "articulos/spice-led/index.html#para-seguir-aprendiendo",
+    "href": "articulos/spice-led/index.html#para-seguir-aprendiendo",
+    "title": "El LED y su resistencia",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, sobre diodos y LED: allaboutcircuits.com.\nSiguiente píldora: guardar carga y medir el tiempo, con El condensador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de LED son los del curso."
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html",
+    "href": "articulos/spice-condensador/index.html",
+    "title": "El condensador: carga y tiempo",
+    "section": "",
+    "text": "Hasta ahora todo pasaba al instante: conectas la pila y las tensiones aparecen. Con un condensador entra en juego el tiempo. Un condensador son dos placas separadas por un aislante: no deja pasar la corriente continua, pero almacena carga, y se llena poco a poco. Con él se hacen temporizadores, filtros y fuentes de alimentación."
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/spice-condensador/index.html#lo-que-vamos-a-usar",
+    "title": "El condensador: carga y tiempo",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nc1 2 0 100u ic=0\nUn condensador de 100 µF que empieza descargado\n\n\nτ = R × C\nConstante de tiempo (segundos)\n\n\n.tran 10m 5 uic\nSimular 5 segundos, con un dato cada 10 ms\n\n\nmeas\nMedir algo en el resultado (un valor, un tiempo…)\n\n\nwrdata\nGuardar los datos en un fichero para dibujarlos"
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html#la-constante-de-tiempo",
+    "href": "articulos/spice-condensador/index.html#la-constante-de-tiempo",
+    "title": "El condensador: carga y tiempo",
+    "section": "1. La constante de tiempo",
+    "text": "1. La constante de tiempo\nSi el condensador se carga a través de una resistencia, la rapidez la marca la constante de tiempo:\n\\[\\tau = R \\cdot C = 10\\,000\\ \\Omega \\times 0{,}0001\\ \\text{F} = 1\\ \\text{s}\\]\n\nAl cabo de 1 τ, el condensador tiene el 63 % de la tensión de la pila.\nAl cabo de 5 τ, el 99 %: se considera cargado."
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html#el-análisis-transitorio",
+    "href": "articulos/spice-condensador/index.html#el-análisis-transitorio",
+    "title": "El condensador: carga y tiempo",
+    "section": "2. El análisis transitorio",
+    "text": "2. El análisis transitorio\nPara ver cómo cambian las cosas con el tiempo se usa .tran: .tran 10m 5 simula 5 segundos con un paso de 10 ms. ic=0 dice que el condensador empieza vacío, y uic (use initial conditions) que la simulación arranque así, como si acabaras de conectar la pila.\ncarga de un condensador\nv1 1 0 dc 9\nr1 1 2 10k\nc1 2 0 100u ic=0\n.tran 10m 5 uic\n.control\nrun\nmeas tran v_tau find v(2) at=1\nmeas tran t_63 when v(2)=5.69\nmeas tran v_5tau find v(2) at=5\nwrdata carga.txt v(2)\n.endc\n.end\nrun ejecuta el .tran, y cada meas mide algo en el resultado:\nv_tau               =  5.689105e+00\nt_63                =  1.000272e+00\nv_5tau              =  8.939361e+00\n\nfind v(2) at=1: la tensión al cabo de 1 s es 5,69 V, el 63 % de 9 V.\nwhen v(2)=5.69: el momento en que llega a 5,69 V es 1,000 s, justo τ.\nA los 5 s (5 τ), 8,94 V: el 99 %.\n\nwrdata guarda los datos en carga.txt (tiempo y tensión, en columnas) para dibujarlos con cualquier programa: una hoja de cálculo, R, Python…\n\n\n\n\n\n\n\n\n\n\n\nTipVer la gráfica en ngspice\n\n\n\nSi quitas -b y escribes ngspice carga.cir, ngspice abre su consola. Escribe run y después plot v(2): aparece la gráfica en una ventana. Es la forma más rápida de echar un vistazo; wrdata sirve para hacer gráficas cuidadas."
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html#cuidado-con-la-polaridad",
+    "href": "articulos/spice-condensador/index.html#cuidado-con-la-polaridad",
+    "title": "El condensador: carga y tiempo",
+    "section": "3. Cuidado con la polaridad",
+    "text": "3. Cuidado con la polaridad\nLos condensadores electrolíticos (los cilindros, a partir de 1 µF) tienen polaridad: la pata larga es el +, y la franja clara de la cápsula marca el −. Al revés se estropean, e incluso pueden reventar. SPICE no protesta, pero la protoboard sí."
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html#chuleta",
+    "href": "articulos/spice-condensador/index.html#chuleta",
+    "title": "El condensador: carga y tiempo",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn condensador descargado\nc1 2 0 100u ic=0\n\n\nConstante de tiempo\nτ = R × C (ohmios × faradios = segundos)\n\n\nCargado al 63 % / al 99 %\n1 τ / 5 τ\n\n\nSimular en el tiempo\n.tran paso final uic y run\n\n\nValor en un instante\nmeas tran x find v(2) at=1\n\n\nCuándo llega a un valor\nmeas tran t when v(2)=5.69\n\n\nGuardar los datos\nwrdata fichero.txt v(2)\n\n\nGráfica rápida\nplot v(2) (en la consola de ngspice)"
+  },
+  {
+    "objectID": "articulos/spice-condensador/index.html#para-seguir-aprendiendo",
+    "href": "articulos/spice-condensador/index.html#para-seguir-aprendiendo",
+    "title": "El condensador: carga y tiempo",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «RC and L/R time constants»: allaboutcircuits.com.\nSiguiente píldora: de alterna a continua, con El diodo y el rectificador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
     "objectID": "articulos/neoerp/index.html",
     "href": "articulos/neoerp/index.html",
     "title": "neoERP",
@@ -683,7 +1019,7 @@
     "href": "articulos.html",
     "title": "Artículos",
     "section": "",
-    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBits y registros en Forth\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\nelectrónica\n\npíldoras formativas\n\n\n\nHexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nVariables, constantes y memoria en Forth\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\npíldoras formativas\n\n\n\nCuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nBucles en Forth\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\npíldoras formativas\n\n\n\nRepetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nDecisiones con if en Forth\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\npíldoras formativas\n\n\n\nComparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nDefinir palabras en Forth\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\npíldoras formativas\n\n\n\nCómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nMalabares con la pila\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\npíldoras formativas\n\n\n\nLas cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nInstalar gforth y primera sesión\n\n\nPíldora formativa de Forth: aprender paso a paso\n\n\n\nForth\n\ngforth\n\npíldoras formativas\n\n\n\nInstalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nForth: un lenguaje pequeño con mucha potencia\n\n\nPíldora formativa: qué es Forth, para qué sirve y cómo se programa\n\n\n\nForth\n\nelectrónica\n\npíldoras formativas\n\n\n\nUn lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nTablas para informes con gt\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\ngt\n\npíldoras formativas\n\n\n\nDe una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nGráficos con ggplot2: un paso más\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nggplot2\n\npíldoras formativas\n\n\n\nLa gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nSQL dentro de R con duckdb\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nduckdb\n\nSQL\n\npíldoras formativas\n\n\n\nUna base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nTrabajar con fechas con lubridate\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nlubridate\n\npíldoras formativas\n\n\n\nConvertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nLeer ficheros Excel con readxl\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nreadxl\n\npíldoras formativas\n\n\n\nCómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nPrimeros pasos con tidyverse\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\ntidyverse\n\npíldoras formativas\n\n\n\nQué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nLey Antifraude\n\n\nDe obligado cumplimiento a partir de julio de 2025.\n\n\n\ntecnología\n\n\n\nLa Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n\n\n\n\n\n29 de diciembre de 2023\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nneoERP\n\n\nFacilidad de uso y potencia unidas en una herramienta.\n\n\n\ntecnología\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n\n\n\n\n\n18 de diciembre de 2023\n\n\nJosé Ramón García\n\n\n\n\n\nNo hay resultados"
+    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n  \n    \n      \n      Buscar artículos\n      \n    \n    \n      Por series\n      Más recientes\n    \n  \n  \n  Ningún artículo coincide con la búsqueda.\n  \n  \n\n\n\n\n\n  Empieza aquí\n  El diodo y el rectificador\n  Un diodo deja pasar la corriente en un solo sentido. Con él y un condensador convertimos alterna en continua, y lo vemos con una fuente senoidal en ngspice.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El condensador: carga y tiempo\n  Qué es un condensador, la constante de tiempo RC y cómo simular su carga en el tiempo con un análisis transitorio y medidas automáticas.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El LED y su resistencia\n  Por qué un LED necesita una resistencia, cómo se calcula, cómo se describe un LED en SPICE con un modelo y qué cambia con cada color.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El divisor de tensión\n  Dos resistencias para obtener una tensión menor: la fórmula, la simulación, por qué la carga lo estropea y cómo varía la salida con una resistencia variable.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Resistencias en serie y en paralelo\n  En serie se reparten la tensión; en paralelo, la corriente. Lo comprobamos con ngspice y aprendemos el truco del amperímetro de 0 V.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Primeros pasos con ngspice\n  Qué es SPICE, cómo se instala ngspice, cómo se describe un circuito en un netlist y cómo se simula para comprobar la ley de Ohm.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Subconsultas, CTE y CASE\n  Usar el resultado de una consulta dentro de otra, ordenar las consultas largas por pasos con WITH y clasificar filas con CASE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Unir tablas con JOIN\n  Claves primarias y ajenas, INNER JOIN para combinar tablas, LEFT JOIN para no perder filas, uniones de tres tablas y una tabla unida consigo misma.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Resumir datos con GROUP BY y HAVING\n  Contar, sumar y hacer medias con las funciones de agregado, resumir por grupos con GROUP BY y filtrar los grupos con HAVING.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  NULL: el dato que falta\n  Qué es NULL, por qué = NULL no funciona, cómo buscarlo con IS NULL, qué pasa al operar con él y cómo sustituirlo con COALESCE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Filtrar y ordenar con WHERE y ORDER BY\n  Quedarse con las filas que interesan (comparaciones, texto, fechas, AND, OR, IN, BETWEEN y LIKE) y ordenarlas con ORDER BY.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Primeros pasos con SQL y DuckDB\n  Instalar DuckDB, crear la base de datos de una panadería y escribir las primeras consultas: SELECT, columnas calculadas, alias, LIMIT y DISTINCT.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Bits y registros en Forth\n  Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.\n  Forthgforthelectrónica\n\n\n\n  Empieza aquí\n  Variables, constantes y memoria en Forth\n  Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Bucles en Forth\n  Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Decisiones con if en Forth\n  Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Definir palabras en Forth\n  Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Malabares con la pila\n  Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Instalar gforth y primera sesión\n  Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Forth: un lenguaje pequeño con mucha potencia\n  Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n  Forthelectrónica\n\n\n\n  Empieza aquí\n  Tablas para informes con gt\n  De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n  Rgt\n\n\n\n  Empieza aquí\n  Gráficos con ggplot2: un paso más\n  La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n  Rggplot2\n\n\n\n  Empieza aquí\n  SQL dentro de R con duckdb\n  Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n  RduckdbSQL\n\n\n\n  Empieza aquí\n  Trabajar con fechas con lubridate\n  Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n  Rlubridate\n\n\n\n  Empieza aquí\n  Leer ficheros Excel con readxl\n  Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n  Rreadxl\n\n\n\n  Empieza aquí\n  Primeros pasos con tidyverse\n  Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n  Rtidyverse\n\n\n\n  Empieza aquí\n  Ley Antifraude\n  La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n  tecnología\n\n\n\n  Empieza aquí\n  neoERP\n  Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n  tecnología\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "articulos/duckdb-primeros-pasos/index.html",
@@ -1223,6 +1559,356 @@
     "title": "Leer ficheros Excel con readxl",
     "section": "Para seguir aprendiendo",
     "text": "Para seguir aprendiendo\n\nLa web oficial: readxl.tidyverse.org.\nEl capítulo «Spreadsheets» de R for Data Science (2.ª ed.): r4ds.hadley.nz/spreadsheets.\nSiguiente píldora: las fechas de este Excel, con lubridate.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html",
+    "href": "articulos/spice-divisor/index.html",
+    "title": "El divisor de tensión",
+    "section": "",
+    "text": "Tienes una pila de 9 V y necesitas 3 V. O quieres convertir la luz que recibe un sensor en una tensión que pueda leer un microcontrolador. La solución más sencilla son dos resistencias en serie: un divisor de tensión. Está en casi todos los circuitos."
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/spice-divisor/index.html#lo-que-vamos-a-usar",
+    "title": "El divisor de tensión",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nVsal = Vent × R2 / (R1 + R2)\nLa fórmula del divisor\n\n\nop + print v(2)\nLa tensión de salida\n\n\ndc r2 2k 10k 2k\nVariar el valor de una resistencia"
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#la-idea",
+    "href": "articulos/spice-divisor/index.html#la-idea",
+    "title": "El divisor de tensión",
+    "section": "1. La idea",
+    "text": "1. La idea\nEn serie, la tensión se reparte en proporción a cada resistencia (lo vimos en la píldora anterior). Si sacamos la tensión del punto medio, tenemos una fracción de la pila:\n\n\n\n\n\n\\[V_{sal} = 9 \\times \\frac{4{,}7}{10 + 4{,}7} = 2{,}88 \\text{ V}\\]"
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#simularlo",
+    "href": "articulos/spice-divisor/index.html#simularlo",
+    "title": "El divisor de tensión",
+    "section": "2. Simularlo",
+    "text": "2. Simularlo\ndivisor de tension\nv1 1 0 dc 9\nr1 1 2 10k\nr2 2 0 4.7k\n.control\nop\nprint v(2)\n.endc\n.end\nv(2) = 2.877551e+00\n2,88 V, como dice la fórmula."
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#la-trampa-la-carga",
+    "href": "articulos/spice-divisor/index.html#la-trampa-la-carga",
+    "title": "El divisor de tensión",
+    "section": "3. La trampa: la carga",
+    "text": "3. La trampa: la carga\nAhora conectamos algo a la salida, por ejemplo un circuito que se comporta como una resistencia de 4,7 kΩ. Basta con añadir una línea:\nrcarga 2 0 4.7k\nv(2) = 1.712551e+00\n¡La tensión cae de 2,88 V a 1,71 V! La carga queda en paralelo con R2, y el paralelo de dos resistencias de 4,7 kΩ es 2,35 kΩ: el divisor ya no es el que calculamos.\n\n\n\n\n\n\nTipUn divisor no es una fuente\n\n\n\nFunciona bien solo si lo que conectas a la salida tiene una resistencia mucho mayor (diez veces o más) que R2. Para alimentar algo que consume, se usa un regulador de tensión. Para dar una señal a una entrada de un microcontrolador o de un amplificador, que apenas consumen, el divisor es perfecto."
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#una-resistencia-variable",
+    "href": "articulos/spice-divisor/index.html#una-resistencia-variable",
+    "title": "El divisor de tensión",
+    "section": "4. Una resistencia variable",
+    "text": "4. Una resistencia variable\nSi R2 cambia (un potenciómetro, una LDR que varía con la luz, una NTC que varía con la temperatura), la salida cambia con ella. Con dc podemos variar una resistencia, no solo una fuente:\ndivisor con r2 variable\nv1 1 0 dc 9\nr1 1 2 10k\nr2 2 0 10k\n.control\ndc r2 2k 10k 2k\nprint v(2)\n.endc\n.end\nIndex   res-sweep       v(2)\n0       2.000000e+03    1.500000e+00\n1       4.000000e+03    2.571429e+00\n2       6.000000e+03    3.375000e+00\n3       8.000000e+03    4.000000e+00\n4       1.000000e+04    4.500000e+00\nCon R2 igual a R1 (10 kΩ), la salida es justo la mitad: 4,5 V. Con un barrido más amplio se ve la curva completa: la salida sube cada vez más despacio y nunca llega a los 9 V.\n\n\n\n\n\nAsí funcionan los sensores resistivos: una LDR en el lugar de R2 convierte la luz en tensión, y un microcontrolador la lee con su convertidor analógico-digital."
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#chuleta",
+    "href": "articulos/spice-divisor/index.html#chuleta",
+    "title": "El divisor de tensión",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nTensión de salida (fórmula)\nVsal = Vent × R2 / (R1 + R2)\n\n\nLa mitad de la tensión\nR1 = R2\n\n\nSimular\nop y print v(2)\n\n\nAñadir una carga\nrcarga 2 0 4.7k\n\n\nVariar una resistencia\ndc r2 1k 50k 1k\n\n\nRegla práctica\nCarga ≥ 10 × R2"
+  },
+  {
+    "objectID": "articulos/spice-divisor/index.html#para-seguir-aprendiendo",
+    "href": "articulos/spice-divisor/index.html#para-seguir-aprendiendo",
+    "title": "El divisor de tensión",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Voltage divider circuits»: allaboutcircuits.com.\nSiguiente píldora: encender un LED sin quemarlo, con El LED y su resistencia.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html",
+    "href": "articulos/spice-primeros-pasos/index.html",
+    "title": "Primeros pasos con ngspice",
+    "section": "",
+    "text": "SPICE es un programa que simula circuitos electrónicos: le describes el circuito y te dice qué tensiones y corrientes habrá en cada punto, cómo se cargará un condensador o qué forma tendrá una señal. Nació en la Universidad de Berkeley en los años 70 y hoy lo llevan dentro casi todos los simuladores profesionales.\nUsaremos ngspice, la versión libre. Es la forma más barata y segura de aprender electrónica: simulas antes de montar, y cuando montas en la protoboard ya sabes lo que deberías medir."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/spice-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "title": "Primeros pasos con ngspice",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nNetlist (.cir)\nFichero de texto que describe el circuito\n\n\nv1 1 0 dc 9\nUna fuente de tensión continua de 9 V\n\n\nr1 1 0 1k\nUna resistencia de 1 kΩ\n\n\n.control … .endc\nLas órdenes que ejecuta ngspice\n\n\nop\nCalcular el punto de trabajo (tensiones y corrientes en continua)\n\n\ndc\nRepetir el cálculo variando una fuente\n\n\nprint\nEscribir los resultados"
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#instalarlo-solo-una-vez",
+    "href": "articulos/spice-primeros-pasos/index.html#instalarlo-solo-una-vez",
+    "title": "Primeros pasos con ngspice",
+    "section": "1. Instalarlo (solo una vez)",
+    "text": "1. Instalarlo (solo una vez)\n\n\n\nSistema\nCómo\n\n\n\n\nLinux (Ubuntu/Debian)\nsudo apt install ngspice\n\n\nMac\nbrew install ngspice\n\n\nWindows\nDescarga el zip de ngspice.sourceforge.io"
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#el-circuito-más-simple",
+    "href": "articulos/spice-primeros-pasos/index.html#el-circuito-más-simple",
+    "title": "Primeros pasos con ngspice",
+    "section": "2. El circuito más simple",
+    "text": "2. El circuito más simple\nUna pila de 9 V y una resistencia de 1 kΩ:\n\n\n\n\n\nLos números en rosa son los nudos: cada punto de unión del circuito lleva un número, y la masa (el negativo de la pila) es siempre el 0."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#el-netlist-una-línea-por-componente",
+    "href": "articulos/spice-primeros-pasos/index.html#el-netlist-una-línea-por-componente",
+    "title": "Primeros pasos con ngspice",
+    "section": "3. El netlist: una línea por componente",
+    "text": "3. El netlist: una línea por componente\nEl circuito se escribe en un fichero de texto, circuito.cir:\nmi primer circuito\nv1 1 0 dc 9\nr1 1 0 1k\n.control\nop\nprint v(1) i(v1)\n.endc\n.end\n\nLa primera línea es siempre el título (SPICE no la lee como componente).\nCada componente: nombre, nudo, nudo, valor. La primera letra dice qué es: v fuente de tensión, r resistencia, c condensador, d diodo…\nv1 1 0 dc 9: una fuente entre el nudo 1 (+) y el 0 (−) de 9 V de continua.\nr1 1 0 1k: una resistencia entre los nudos 1 y 0 de 1 kΩ.\nEntre .control y .endc van las órdenes: op calcula y print escribe.\n\n\n\n\n\n\n\nTipCuidado con la M\n\n\n\nEn SPICE, los múltiplos se escriben con letras: k (kilo), meg (mega), m (mili), u (micro), n (nano), p (pico). Ojo: M es mili, no mega. Un megaohmio es 1meg. Y SPICE no distingue mayúsculas: 1M también es mili."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#simular",
+    "href": "articulos/spice-primeros-pasos/index.html#simular",
+    "title": "Primeros pasos con ngspice",
+    "section": "4. Simular",
+    "text": "4. Simular\nDesde una terminal, en la carpeta del fichero:\nngspice -b circuito.cir\n-b (batch) ejecuta y sale. Entre algunos avisos informativos verás:\nv(1) = 9.000000e+00\ni(v1) = -9.00000e-03\n\nv(1) es la tensión del nudo 1 respecto a masa: 9 V.\ni(v1) es la corriente que pasa por la fuente: 9 mA (0,009 A), como dice la ley de Ohm: 9 V / 1000 Ω.\n\n¿Por qué sale negativa? SPICE mide la corriente de una fuente entrando por su borne +. Como la pila la empuja hacia fuera por el +, el signo sale al revés. Es normal: te acostumbrarás enseguida."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#ver-la-ley-de-ohm-variar-la-tensión",
+    "href": "articulos/spice-primeros-pasos/index.html#ver-la-ley-de-ohm-variar-la-tensión",
+    "title": "Primeros pasos con ngspice",
+    "section": "5. Ver la ley de Ohm: variar la tensión",
+    "text": "5. Ver la ley de Ohm: variar la tensión\nCon dc repetimos el cálculo para varias tensiones de la fuente: de 0 a 9 V, de 3 en 3.\nley de ohm\nv1 1 0 dc 9\nr1 1 0 1k\n.control\ndc v1 0 9 3\nprint v(1) i(v1)\n.endc\n.end\nIndex   v-sweep         v(1)            i(v1)\n0       0.000000e+00    0.000000e+00    0.000000e+00\n1       3.000000e+00    3.000000e+00    -3.00000e-03\n2       6.000000e+00    6.000000e+00    -6.00000e-03\n3       9.000000e+00    9.000000e+00    -9.00000e-03\n3 V → 3 mA, 6 V → 6 mA, 9 V → 9 mA: doble tensión, doble corriente. Eso es la ley de Ohm: V = I × R."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#si-algo-falla",
+    "href": "articulos/spice-primeros-pasos/index.html#si-algo-falla",
+    "title": "Primeros pasos con ngspice",
+    "section": "6. Si algo falla",
+    "text": "6. Si algo falla\n\nUn nudo «flotando»: todo nudo necesita un camino a masa. Si ngspice habla de singular matrix, revisa que no haya componentes sueltos.\nFalta el .end: es la última línea del fichero.\nUnidades: 1k sin espacio; 1 k son dos cosas distintas."
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#chuleta",
+    "href": "articulos/spice-primeros-pasos/index.html#chuleta",
+    "title": "Primeros pasos con ngspice",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nInstalar en Ubuntu\nsudo apt install ngspice\n\n\nFuente de continua\nv1 1 0 dc 9\n\n\nResistencia\nr1 1 2 1k\n\n\nPunto de trabajo\nop (dentro de .control)\n\n\nVariar una fuente\ndc v1 0 9 1 (de 0 a 9 V, de 1 en 1)\n\n\nVer resultados\nprint v(1) i(v1)\n\n\nTensión entre dos nudos\nprint v(1)-v(2)\n\n\nSimular\nngspice -b circuito.cir\n\n\nMúltiplos\nk · meg · m · u · n · p"
+  },
+  {
+    "objectID": "articulos/spice-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/spice-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "Primeros pasos con ngspice",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nEl manual de ngspice: ngspice.sourceforge.io/docs.html.\nLessons in Electric Circuits, de Tony Kuphaldt, libre y con ejemplos de SPICE: allaboutcircuits.com/textbook.\nSiguiente píldora: varias resistencias, con Serie y paralelo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
+    "objectID": "articulos/spice-serie-paralelo/index.html",
+    "href": "articulos/spice-serie-paralelo/index.html",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "",
+    "text": "Con más de un componente hay dos formas básicas de conectarlos: uno detrás de otro (serie) o uno al lado de otro (paralelo). Cada una tiene su regla, y con ngspice las comprobamos sin tocar un cable."
+  },
+  {
+    "objectID": "articulos/spice-serie-paralelo/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/spice-serie-paralelo/index.html#lo-que-vamos-a-usar",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nSerie\nMisma corriente por todos; la tensión se reparte\n\n\nParalelo\nMisma tensión en todos; la corriente se reparte\n\n\nprint v(1)-v(2)\nTensión entre dos nudos (la «caída» en un componente)\n\n\nvamp 1 2 dc 0\nFuente de 0 V que hace de amperímetro"
+  },
+  {
+    "objectID": "articulos/spice-serie-paralelo/index.html#en-serie-la-tensión-se-reparte",
+    "href": "articulos/spice-serie-paralelo/index.html#en-serie-la-tensión-se-reparte",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "1. En serie: la tensión se reparte",
+    "text": "1. En serie: la tensión se reparte\nTres resistencias de 1 kΩ, 2,2 kΩ y 4,7 kΩ, una detrás de otra:\n\n\n\n\n\ntres resistencias en serie\nv1 1 0 dc 9\nr1 1 2 1k\nr2 2 3 2.2k\nr3 3 0 4.7k\n.control\nop\nprint v(1) v(2) v(3) i(v1)\nprint v(1)-v(2) v(2)-v(3) v(3)\n.endc\n.end\nOjo: en SPICE el decimal es un punto: 2.2k.\nv(1) = 9.000000e+00\nv(2) = 7.860759e+00\nv(3) = 5.354430e+00\ni(v1) = -1.13924e-03\nv(1)-v(2) = 1.139241e+00\nv(2)-v(3) = 2.506329e+00\nv(3) = 5.354430e+00\nQué observar\n\nLa resistencia total es la suma: 1 + 2,2 + 4,7 = 7,9 kΩ. La corriente: 9 V / 7,9 kΩ = 1,14 mA, la misma por las tres.\nCada resistencia se queda con una parte de la tensión, proporcional a su valor: 1,14 V + 2,51 V + 5,35 V = 9 V.\nLa tensión de un nudo (v(2)) se mide respecto a masa; la de un componente, restando sus dos nudos (v(1)-v(2))."
+  },
+  {
+    "objectID": "articulos/spice-serie-paralelo/index.html#en-paralelo-la-corriente-se-reparte",
+    "href": "articulos/spice-serie-paralelo/index.html#en-paralelo-la-corriente-se-reparte",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "2. En paralelo: la corriente se reparte",
+    "text": "2. En paralelo: la corriente se reparte\nLas mismas tres resistencias, ahora todas entre el + y el − de la pila:\n\n\n\n\n\nPara saber la corriente de cada rama usamos un truco: una fuente de 0 V en serie con cada resistencia. No cambia nada en el circuito, pero SPICE mide la corriente que la atraviesa. Es un amperímetro:\ntres resistencias en paralelo\nv1 1 0 dc 9\nva 1 2 dc 0\nvb 1 3 dc 0\nvc 1 4 dc 0\nr1 2 0 1k\nr2 3 0 2.2k\nr3 4 0 4.7k\n.control\nop\nprint i(va) i(vb) i(vc) i(v1)\n.endc\n.end\ni(va) = 9.000000e-03\ni(vb) = 4.090909e-03\ni(vc) = 1.914894e-03\ni(v1) = -1.50058e-02\nQué observar\n\nLas tres resistencias tienen los mismos 9 V, así que cada una deja pasar su corriente: 9 mA, 4,09 mA y 1,91 mA. La de menor resistencia se lleva más.\nLa pila da la suma: 15 mA.\nLa resistencia equivalente es 9 V / 15 mA = 0,6 kΩ: menor que la más pequeña. Cada rama nueva abre otro camino a la corriente.\n\n\n\n\n\n\n\nTipAsí se mide en la protoboard\n\n\n\nEl voltímetro se conecta en paralelo (sus puntas en los dos extremos del componente) y el amperímetro en serie (abriendo el circuito para que la corriente pase por él). La fuente de 0 V de SPICE es exactamente eso: un amperímetro intercalado."
+  },
+  {
+    "objectID": "articulos/spice-serie-paralelo/index.html#chuleta",
+    "href": "articulos/spice-serie-paralelo/index.html#chuleta",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\nSerie\nParalelo\n\n\n\n\nCorriente\nLa misma por todos\nSe reparte (la suma va a la pila)\n\n\nTensión\nSe reparte (suma = pila)\nLa misma en todos\n\n\nResistencia total\nR1 + R2 + R3\n1 / (1/R1 + 1/R2 + 1/R3)\n\n\nDos iguales\n2R\nR/2\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nTensión de un nudo\nprint v(2)\n\n\nTensión en un componente\nprint v(1)-v(2)\n\n\nCorriente de una rama\nvamp 1 2 dc 0 y print i(vamp)\n\n\nDecimales\n2.2k (con punto)"
+  },
+  {
+    "objectID": "articulos/spice-serie-paralelo/index.html#para-seguir-aprendiendo",
+    "href": "articulos/spice-serie-paralelo/index.html#para-seguir-aprendiendo",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, capítulos de circuitos serie y paralelo: allaboutcircuits.com/textbook.\nSiguiente píldora: sacar una tensión menor de una pila, con El divisor de tensión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html",
+    "href": "articulos/sql-filtrar-ordenar/index.html",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "",
+    "text": "Una tabla de ventas puede tener millones de filas, y casi nunca las quieres todas: quieres las de una tienda, las de un mes o las de más de 100 €. WHERE filtra las filas y ORDER BY las ordena. Con estas dos ya respondes a muchas preguntas de negocio.\nSeguimos con la base de datos de la panadería de la primera píldora."
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/sql-filtrar-ordenar/index.html#lo-que-vamos-a-usar",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nInstrucción\nPara qué sirve\n\n\n\n\nWHERE condición\nQuedarse con las filas que la cumplen\n\n\n=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=\nComparar\n\n\nAND, OR, NOT\nCombinar condiciones\n\n\nIN (…)\nIgual a alguno de una lista\n\n\nBETWEEN a AND b\nEntre dos valores (ambos incluidos)\n\n\nLIKE 'patrón%'\nTexto que empieza, termina o contiene algo\n\n\nORDER BY col [DESC]\nOrdenar (de menor a mayor, o al revés)"
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#comparaciones-con-números",
+    "href": "articulos/sql-filtrar-ordenar/index.html#comparaciones-con-números",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "1. Comparaciones con números",
+    "text": "1. Comparaciones con números\nSELECT nombre, precio FROM productos WHERE precio &gt; 10;\n┌────────────────────────┬──────────────┐\n│         nombre         │    precio    │\n├────────────────────────┼──────────────┤\n│ Tarta de Santiago      │        14.50 │\n│ Tarta de queso         │        16.00 │\n│ Empanada de atún       │        12.00 │\n│ Empanada de zamburiñas │        19.50 │\n│ Roscón de Reyes        │        18.00 │\n└────────────────────────┴──────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#texto-y-fechas-entre-comillas-simples",
+    "href": "articulos/sql-filtrar-ordenar/index.html#texto-y-fechas-entre-comillas-simples",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "2. Texto y fechas, entre comillas simples",
+    "text": "2. Texto y fechas, entre comillas simples\nSELECT nombre, localidad\nFROM tiendas\nWHERE localidad = 'Santiago de Compostela';\n┌──────────────┬────────────────────────┐\n│    nombre    │       localidad        │\n├──────────────┼────────────────────────┤\n│ Praza do Pan │ Santiago de Compostela │\n│ Ensanche     │ Santiago de Compostela │\n└──────────────┴────────────────────────┘\n\n\n\n\n\n\nTipComillas simples para los datos\n\n\n\nLos textos y las fechas van entre comillas simples: 'Bollería', '2025-01-31'. Las fechas, en formato año-mes-día. Y el texto distingue mayúsculas: 'bollería' no encuentra nada."
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#varias-condiciones-and-or-in",
+    "href": "articulos/sql-filtrar-ordenar/index.html#varias-condiciones-and-or-in",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "3. Varias condiciones: AND, OR, IN",
+    "text": "3. Varias condiciones: AND, OR, IN\nAND exige que se cumplan las dos:\nSELECT nombre, categoria, precio\nFROM productos\nWHERE categoria = 'Bollería' AND precio &lt; 1.70;\n┌─────────────────────────┬───────────┬──────────────┐\n│         nombre          │ categoria │    precio    │\n├─────────────────────────┼───────────┼──────────────┤\n│ Croissant               │ Bollería  │         1.40 │\n│ Napolitana de chocolate │ Bollería  │         1.60 │\n└─────────────────────────┴───────────┴──────────────┘\nPara «esta categoría o esta otra», IN es más corto que varios OR:\nSELECT nombre, categoria\nFROM productos\nWHERE categoria IN ('Salado', 'Cafetería');\n┌────────────────────────┬───────────┐\n│         nombre         │ categoria │\n├────────────────────────┼───────────┤\n│ Empanada de atún       │ Salado    │\n│ Empanada de zamburiñas │ Salado    │\n│ Empanadilla            │ Salado    │\n│ Café con leche         │ Cafetería │\n│ Café solo              │ Cafetería │\n│ Zumo de naranja        │ Cafetería │\n└────────────────────────┴───────────┘\nSi mezclas AND y OR, usa paréntesis: AND se evalúa antes que OR, y sin paréntesis el resultado puede no ser el que esperas."
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#rangos-y-patrones-between-y-like",
+    "href": "articulos/sql-filtrar-ordenar/index.html#rangos-y-patrones-between-y-like",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "4. Rangos y patrones: BETWEEN y LIKE",
+    "text": "4. Rangos y patrones: BETWEEN y LIKE\n¿Quién entró a trabajar entre 2020 y 2023?\nSELECT nombre, fecha_alta\nFROM empleados\nWHERE fecha_alta BETWEEN '2020-01-01' AND '2023-12-31';\n┌───────────────┬────────────┐\n│    nombre     │ fecha_alta │\n├───────────────┼────────────┤\n│ Brais Lema    │ 2021-09-13 │\n│ Antón Pazos   │ 2023-01-16 │\n│ Martiño Vilar │ 2022-03-21 │\n│ Denís Rial    │ 2020-08-17 │\n└───────────────┴────────────┘\nEn LIKE, % significa «cualquier cosa»: 'Pan%' empieza por «Pan», '%chocolate%' contiene «chocolate».\nSELECT nombre FROM productos WHERE nombre LIKE 'Pan%';\n┌────────────────┐\n│     nombre     │\n├────────────────┤\n│ Pan de centeno │\n│ Pan de millo   │\n└────────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#ordenar-con-order-by",
+    "href": "articulos/sql-filtrar-ordenar/index.html#ordenar-con-order-by",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "5. Ordenar con ORDER BY",
+    "text": "5. Ordenar con ORDER BY\nPor defecto ordena de menor a mayor (ASC); DESC lo invierte. Con LIMIT, tienes un «top»:\nSELECT nombre, precio FROM productos ORDER BY precio DESC LIMIT 3;\n┌────────────────────────┬──────────────┐\n│         nombre         │    precio    │\n├────────────────────────┼──────────────┤\n│ Empanada de zamburiñas │        19.50 │\n│ Roscón de Reyes        │        18.00 │\n│ Tarta de queso         │        16.00 │\n└────────────────────────┴──────────────┘\nPuedes ordenar por varias columnas: primero por la primera y, a igualdad, por la segunda.\nSELECT nombre, categoria, precio\nFROM productos\nORDER BY categoria, precio DESC\nLIMIT 6;\n┌─────────────────────────┬───────────┬──────────────┐\n│         nombre          │ categoria │    precio    │\n├─────────────────────────┼───────────┼──────────────┤\n│ Magdalenas (6 ud)       │ Bollería  │         3.90 │\n│ Palmera                 │ Bollería  │         1.80 │\n│ Ensaimada               │ Bollería  │         1.70 │\n│ Napolitana de chocolate │ Bollería  │         1.60 │\n│ Croissant               │ Bollería  │         1.40 │\n│ Zumo de naranja         │ Cafetería │         2.60 │\n└─────────────────────────┴───────────┴──────────────┘\n\n\n\n\n\nSin ORDER BY, la base de datos devuelve las filas en el orden que le conviene, que puede cambiar de una vez a otra. Si el orden importa, pídelo."
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#chuleta",
+    "href": "articulos/sql-filtrar-ordenar/index.html#chuleta",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFiltrar\nSELECT … FROM t WHERE precio &gt; 10;\n\n\nTexto o fecha\nWHERE localidad = 'Ames' · WHERE fecha &gt;= '2026-01-01'\n\n\nLas dos condiciones\nWHERE a AND b\n\n\nAlguna de las dos\nWHERE a OR b\n\n\nUno de una lista\nWHERE categoria IN ('Pan', 'Salado')\n\n\nEntre dos valores\nWHERE precio BETWEEN 2 AND 5\n\n\nEmpieza por…\nWHERE nombre LIKE 'Pan%'\n\n\nOrdenar\nORDER BY precio · ORDER BY precio DESC\n\n\nLos 3 primeros\nORDER BY precio DESC LIMIT 3\n\n\n\nOrden de escritura: SELECT … FROM … WHERE … ORDER BY … LIMIT …."
+  },
+  {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#para-seguir-aprendiendo",
+    "href": "articulos/sql-filtrar-ordenar/index.html#para-seguir-aprendiendo",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nDocumentación de WHERE en DuckDB: duckdb.org/docs/sql/query_syntax/where.\nSiguiente píldora: el dato que falta, con NULL en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+  },
+  {
+    "objectID": "articulos/sql-null/index.html",
+    "href": "articulos/sql-null/index.html",
+    "title": "NULL: el dato que falta",
+    "section": "",
+    "text": "En la vida real faltan datos: una tienda recién abierta sin medir, un producto sin coste calculado, un empleado que aún no se ha ido (y no tiene fecha de baja). SQL marca esos huecos con NULL, que significa «no se sabe». No es cero ni un texto vacío, y se comporta de una forma especial que conviene conocer desde el principio."
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/sql-null/index.html#lo-que-vamos-a-usar",
+    "title": "NULL: el dato que falta",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nInstrucción\nPara qué sirve\n\n\n\n\nIS NULL\n¿Falta el dato?\n\n\nIS NOT NULL\n¿Está el dato?\n\n\nCOUNT(col)\nContar solo los valores que no son NULL\n\n\nCOALESCE(col, valor)\nSustituir NULL por otro valor"
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#la-trampa-null-no-encuentra-nada",
+    "href": "articulos/sql-null/index.html#la-trampa-null-no-encuentra-nada",
+    "title": "NULL: el dato que falta",
+    "section": "1. La trampa: = NULL no encuentra nada",
+    "text": "1. La trampa: = NULL no encuentra nada\nLa tienda de Ordes no tiene metros. Si los buscas con =:\nSELECT nombre, metros FROM tiendas WHERE metros = NULL;\n┌─────────┬────────┐\n│ nombre  │ metros │\n└─────────┴────────┘\n       0 rows\nNi una fila. Para buscar NULL hay que usar IS NULL:\nSELECT nombre, metros FROM tiendas WHERE metros IS NULL;\n┌──────────────┬────────┐\n│    nombre    │ metros │\n├──────────────┼────────┤\n│ Ordes Centro │   NULL │\n└──────────────┴────────┘\n\n\n\n\n\n\n\n\n\n\n\nTipNULL significa «no se sabe»\n\n\n\n¿Es un dato desconocido igual a 220? No se sabe. ¿Es igual a otro dato desconocido? Tampoco se sabe. Por eso cualquier comparación con NULL da NULL, y WHERE solo deja pasar las filas en las que la condición es verdadera.\n\n\nLo contrario es IS NOT NULL. ¿Quién tiene fecha de baja?\nSELECT nombre, fecha_baja FROM empleados WHERE fecha_baja IS NOT NULL;\n┌───────────────┬────────────┐\n│    nombre     │ fecha_baja │\n├───────────────┼────────────┤\n│ Martiño Vilar │ 2026-06-30 │\n└───────────────┴────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#operar-con-null-da-null",
+    "href": "articulos/sql-null/index.html#operar-con-null-da-null",
+    "title": "NULL: el dato que falta",
+    "section": "2. Operar con NULL da NULL",
+    "text": "2. Operar con NULL da NULL\nEl Roscón de Reyes no tiene coste, así que su margen tampoco se puede calcular:\nSELECT nombre, precio, coste, precio - coste AS margen\nFROM productos\nWHERE id_producto &gt;= 20;\n┌─────────────────┬──────────────┬──────────────┬──────────────┐\n│     nombre      │    precio    │    coste     │    margen    │\n├─────────────────┼──────────────┼──────────────┼──────────────┤\n│ Zumo de naranja │         2.60 │         0.95 │         1.65 │\n│ Roscón de Reyes │        18.00 │         NULL │         NULL │\n└─────────────────┴──────────────┴──────────────┴──────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#al-contar-y-resumir-null-se-ignora",
+    "href": "articulos/sql-null/index.html#al-contar-y-resumir-null-se-ignora",
+    "title": "NULL: el dato que falta",
+    "section": "3. Al contar y resumir, NULL se ignora",
+    "text": "3. Al contar y resumir, NULL se ignora\nCOUNT(*) cuenta filas; COUNT(columna) cuenta solo los valores que no son NULL. Y AVG hace la media de los que hay:\nSELECT COUNT(*) AS tiendas, COUNT(metros) AS con_metros, AVG(metros) AS media\nFROM tiendas;\n┌─────────┬────────────┬────────┐\n│ tiendas │ con_metros │ media  │\n├─────────┼────────────┼────────┤\n│       5 │          4 │ 121.25 │\n└─────────┴────────────┴────────┘\nCinco tiendas, cuatro con metros. La media es de esas cuatro: (220 + 85 + 110 + 70) / 4."
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#sustituir-null-con-coalesce",
+    "href": "articulos/sql-null/index.html#sustituir-null-con-coalesce",
+    "title": "NULL: el dato que falta",
+    "section": "4. Sustituir NULL con COALESCE",
+    "text": "4. Sustituir NULL con COALESCE\nCOALESCE devuelve el primer valor que no sea NULL. Sirve para mostrar un valor por defecto:\nSELECT nombre, COALESCE(metros, 0) AS metros FROM tiendas;\n┌─────────────────┬────────┐\n│     nombre      │ metros │\n├─────────────────┼────────┤\n│ Obrador Central │    220 │\n│ Praza do Pan    │     85 │\n│ Ensanche        │    110 │\n│ Milladoiro      │     70 │\n│ Ordes Centro    │      0 │\n└─────────────────┴────────┘\nÚsalo con cuidado: si después haces la media con ese 0, el resultado baja. Un dato desconocido no es un cero."
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#chuleta",
+    "href": "articulos/sql-null/index.html#chuleta",
+    "title": "NULL: el dato que falta",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFilas donde falta el dato\nWHERE col IS NULL\n\n\nFilas donde está el dato\nWHERE col IS NOT NULL\n\n\nContar filas\nCOUNT(*)\n\n\nContar valores conocidos\nCOUNT(col)\n\n\nSustituir NULL\nCOALESCE(col, 0)\n\n\n¡No!\nWHERE col = NULL (nunca encuentra nada)"
+  },
+  {
+    "objectID": "articulos/sql-null/index.html#para-seguir-aprendiendo",
+    "href": "articulos/sql-null/index.html#para-seguir-aprendiendo",
+    "title": "NULL: el dato que falta",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nNULL en DuckDB: duckdb.org/docs/sql/data_types/nulls.\nSiguiente píldora: resumir miles de filas en unas pocas, con Agrupar con GROUP BY.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html",
+    "href": "articulos/sql-subconsultas-cte/index.html",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "",
+    "text": "Algunas preguntas necesitan dos pasos: «¿qué productos cuestan más que la media?» exige calcular primero la media y después comparar. SQL lo resuelve metiendo una consulta dentro de otra (subconsulta) o poniendo nombre a cada paso (CTE, con WITH). Y CASE permite clasificar filas con reglas propias."
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/sql-subconsultas-cte/index.html#lo-que-vamos-a-usar",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nInstrucción\nPara qué sirve\n\n\n\n\n(SELECT …)\nSubconsulta: una consulta dentro de otra\n\n\nIN (SELECT …) / NOT IN (SELECT …)\n¿Está (o no) en el resultado de otra consulta?\n\n\nWITH nombre AS (SELECT …)\nCTE: un paso con nombre, que se usa después como una tabla\n\n\nCASE WHEN … THEN … ELSE … END\nElegir un valor según condiciones"
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#subconsulta-que-devuelve-un-valor",
+    "href": "articulos/sql-subconsultas-cte/index.html#subconsulta-que-devuelve-un-valor",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "1. Subconsulta que devuelve un valor",
+    "text": "1. Subconsulta que devuelve un valor\nLa media de precios es 5,79 €. En lugar de copiar ese número, se calcula dentro de la propia consulta:\nSELECT nombre, precio\nFROM productos\nWHERE precio &gt; (SELECT AVG(precio) FROM productos)\nORDER BY precio DESC;\n┌────────────────────────┬──────────────┐\n│         nombre         │    precio    │\n├────────────────────────┼──────────────┤\n│ Empanada de zamburiñas │        19.50 │\n│ Roscón de Reyes        │        18.00 │\n│ Tarta de queso         │        16.00 │\n│ Tarta de Santiago      │        14.50 │\n│ Empanada de atún       │        12.00 │\n│ Bica                   │         9.50 │\n└────────────────────────┴──────────────┘\nPrimero se ejecuta la consulta de dentro (la media) y su resultado se usa fuera. Si mañana cambian los precios, la consulta sigue valiendo."
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#subconsulta-que-devuelve-una-lista",
+    "href": "articulos/sql-subconsultas-cte/index.html#subconsulta-que-devuelve-una-lista",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "2. Subconsulta que devuelve una lista",
+    "text": "2. Subconsulta que devuelve una lista\n¿Qué tiendas no tienen ninguna venta?\nSELECT nombre\nFROM tiendas\nWHERE id_tienda NOT IN (SELECT id_tienda FROM ventas);\n┌──────────────┐\n│    nombre    │\n├──────────────┤\n│ Ordes Centro │\n└──────────────┘\nEs otra forma de resolver lo que en la píldora de JOIN hicimos con LEFT JOIN … IS NULL."
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#cte-la-consulta-por-pasos",
+    "href": "articulos/sql-subconsultas-cte/index.html#cte-la-consulta-por-pasos",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "3. CTE: la consulta por pasos",
+    "text": "3. CTE: la consulta por pasos\nCuando una consulta crece, se vuelve difícil de leer. WITH pone nombre a un paso intermedio, que después se usa como si fuera una tabla:\nWITH por_producto AS (\n  SELECT id_producto, SUM(unidades * precio_unitario) AS importe\n  FROM ventas\n  GROUP BY id_producto\n)\nSELECT p.nombre, ROUND(pp.importe, 2) AS importe\nFROM por_producto pp\nJOIN productos p USING (id_producto)\nORDER BY pp.importe DESC\nLIMIT 5;\n┌────────────────────────┬───────────────┐\n│         nombre         │    importe    │\n├────────────────────────┼───────────────┤\n│ Empanada de zamburiñas │      17452.50 │\n│ Tarta de queso         │      13808.00 │\n│ Tarta de Santiago      │      13557.50 │\n│ Empanada de atún       │       9972.00 │\n│ Bica                   │       8816.00 │\n└────────────────────────┴───────────────┘\nSe lee de arriba abajo: «primero, el importe por producto; después, su nombre y los cinco mayores». USING (id_producto) es un atajo de ON pp.id_producto = p.id_producto cuando la columna se llama igual en las dos tablas.\n\n\n\n\n\n\nTipDivide y vencerás\n\n\n\nAnte una pregunta difícil, escribe un WITH por cada paso y comprueba cada uno por separado (con un SELECT * FROM paso). Es la forma más segura de construir consultas largas, y la que mejor entenderás dentro de un mes."
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#case-clasificar-filas",
+    "href": "articulos/sql-subconsultas-cte/index.html#case-clasificar-filas",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "4. CASE: clasificar filas",
+    "text": "4. CASE: clasificar filas\nCASE funciona como un «si… entonces…». Se comprueban las condiciones en orden y se devuelve la primera que se cumple:\nSELECT nombre, precio,\n       CASE WHEN precio &lt; 2  THEN 'Barato'\n            WHEN precio &lt; 10 THEN 'Medio'\n            ELSE 'Caro'\n       END AS gama\nFROM productos\nORDER BY precio\nLIMIT 8 OFFSET 6;\n┌─────────────────┬──────────────┬─────────┐\n│     nombre      │    precio    │  gama   │\n├─────────────────┼──────────────┼─────────┤\n│ Ensaimada       │         1.70 │ Barato  │\n│ Palmera         │         1.80 │ Barato  │\n│ Empanadilla     │         1.90 │ Barato  │\n│ Bolla de trigo  │         2.40 │ Medio   │\n│ Zumo de naranja │         2.60 │ Medio   │\n│ Milhojas        │         2.80 │ Medio   │\n│ Pan de centeno  │         3.20 │ Medio   │\n│ Pan de millo    │         3.50 │ Medio   │\n└─────────────────┴──────────────┴─────────┘\n(OFFSET 6 salta las seis primeras filas, para ver el cambio de gama.) Y como gama es una columna más, se puede agrupar por ella:\nSELECT CASE WHEN precio &lt; 2  THEN 'Barato'\n            WHEN precio &lt; 10 THEN 'Medio'\n            ELSE 'Caro' END AS gama,\n       COUNT(*) AS productos\nFROM productos\nGROUP BY gama\nORDER BY productos DESC;\n┌─────────┬───────────┐\n│  gama   │ productos │\n├─────────┼───────────┤\n│ Barato  │         9 │\n│ Medio   │         7 │\n│ Caro    │         5 │\n└─────────┴───────────┘"
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#todo-junto",
+    "href": "articulos/sql-subconsultas-cte/index.html#todo-junto",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "5. Todo junto",
+    "text": "5. Todo junto\nUna CTE con las ventas de cada mes de 2025, una subconsulta con la media mensual y un CASE que compara:\nWITH mensual AS (\n  SELECT date_trunc('month', fecha) AS mes,\n         SUM(unidades * precio_unitario) AS importe\n  FROM ventas\n  WHERE fecha &lt; '2026-01-01'\n  GROUP BY mes\n)\nSELECT strftime(mes, '%Y-%m') AS mes,\n       ROUND(importe, 0) AS importe,\n       CASE WHEN importe &gt; (SELECT AVG(importe) FROM mensual)\n            THEN 'Por encima' ELSE 'Por debajo' END AS frente_media\nFROM mensual\nORDER BY mes\nLIMIT 6;\n┌─────────┬───────────────┬──────────────┐\n│   mes   │    importe    │ frente_media │\n├─────────┼───────────────┼──────────────┤\n│ 2025-01 │          4004 │ Por debajo   │\n│ 2025-02 │          4255 │ Por debajo   │\n│ 2025-03 │          4614 │ Por encima   │\n│ 2025-04 │          4179 │ Por debajo   │\n│ 2025-05 │          3903 │ Por debajo   │\n│ 2025-06 │          4588 │ Por encima   │\n└─────────┴───────────────┴──────────────┘"
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#chuleta",
+    "href": "articulos/sql-subconsultas-cte/index.html#chuleta",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nComparar con un valor calculado\nWHERE precio &gt; (SELECT AVG(precio) FROM productos)\n\n\nQue esté en otra consulta\nWHERE id IN (SELECT id FROM otra)\n\n\nQue no esté\nWHERE id NOT IN (SELECT id FROM otra)\n\n\nUn paso con nombre\nWITH paso AS (SELECT …) SELECT … FROM paso\n\n\nVarios pasos\nWITH a AS (…), b AS (…) SELECT …\n\n\nClasificar\nCASE WHEN c1 THEN 'x' WHEN c2 THEN 'y' ELSE 'z' END\n\n\nUnir por columna de igual nombre\nJOIN productos USING (id_producto)"
+  },
+  {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#para-seguir-aprendiendo",
+    "href": "articulos/sql-subconsultas-cte/index.html#para-seguir-aprendiendo",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nCTE en DuckDB: duckdb.org/docs/sql/query_syntax/with.\nCASE en DuckDB: duckdb.org/docs/sql/expressions/case.\nCon esta píldora se cierra la primera serie de SQL. Vuelve al principio con Primeros pasos con SQL y DuckDB.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
   },
   {
     "objectID": "docencia.html",

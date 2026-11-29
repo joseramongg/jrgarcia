@@ -1,0 +1,8 @@
+mi primer circuito
+v1 1 0 dc 9
+r1 1 0 1k
+.control
+op
+print v(1) i(v1)
+.endc
+.end

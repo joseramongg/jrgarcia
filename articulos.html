@@ -83,20 +83,21 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-listado .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-subtitle','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      
-      searchColumns: ["listing-date","listing-title","listing-author","listing-subtitle","listing-image","listing-description","listing-categories"],
+      valueNames: ['listing-title','listing-date','listing-description','listing-categories','listing-path','listing-serie','listing-orden',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      page: 25,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-listado'] = new List('listing-listado', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -141,7 +142,9 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="articulos.css">
 <link rel="alternate" type="application/rss+xml" title="José Ramón García" href="articulos.xml" data-external="1"><meta property="og:title" content="Artículos – José Ramón García">
+<meta property="og:description" content="Píldoras formativas organizadas en series: empieza por la primera de cada una y avanza a tu ritmo.">
 <meta property="og:image" content="https://jrgarcia.es/img/logo.png">
 <meta property="og:site_name" content="José Ramón García">
 <meta property="og:image:alt" content="José Ramón García">
@@ -333,10 +336,9 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categorías</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Todas <span class="quarto-category-count">(16)</span></div><div class="category" data-category="ZHVja2Ri">duckdb <span class="quarto-category-count">(1)</span></div><div class="category" data-category="ZWxlY3RyJUMzJUIzbmljYQ==">electrónica <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Rm9ydGg=">Forth <span class="quarto-category-count">(8)</span></div><div class="category" data-category="Z2ZvcnRo">gforth <span class="quarto-category-count">(7)</span></div><div class="category" data-category="Z2dwbG90Mg==">ggplot2 <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Z3Q=">gt <span class="quarto-category-count">(1)</span></div><div class="category" data-category="bHVicmlkYXRl">lubridate <span class="quarto-category-count">(1)</span></div><div class="category" data-category="cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM=">píldoras formativas <span class="quarto-category-count">(14)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(6)</span></div><div class="category" data-category="cmVhZHhs">readxl <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U1FM">SQL <span class="quarto-category-count">(1)</span></div><div class="category" data-category="dGVjbm9sb2clQzMlQURh">tecnología <span class="quarto-category-count">(2)</span></div><div class="category" data-category="dGlkeXZlcnNl">tidyverse <span class="quarto-category-count">(1)</span></div></div></div>
+    
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
 <style>
@@ -488,11 +490,12 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Artículos</h1>
+<p class="subtitle lead">Píldoras formativas organizadas en series: empieza por la primera de cada una y avanza a tu ritmo.</p>
 </div>
 
 
 
-<div class="quarto-title-meta column-page-left">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -504,603 +507,354 @@ window.Quarto = {
 </header>
 
 
-
-
-
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="Rm9ydGglMkNnZm9ydGglMkNlbGVjdHIlQzMlQjNuaWNhJTJDcCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM=" data-listing-date-sort="1795989600000" data-listing-file-modified-sort="1795947659851" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="711">
-<div class="thumbnail"><a href="./articulos/forth-bits/index.html" class="no-external">
-
-<img loading="lazy" src="./articulos/forth-bits/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-bits/index.html" class="no-external">Bits y registros en Forth</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-bits/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
+<div class="art-pagina">
+  <div class="art-barra">
+    <label class="art-buscador">
+      <svg aria-hidden="true" width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      <span class="visually-hidden">Buscar artículos</span>
+      <input type="search" id="art-q" placeholder="Buscar: fechas, pila, JOIN, condensador…" autocomplete="off">
+    </label>
+    <div class="art-vista" role="group" aria-label="Vista">
+      <button type="button" data-vista="series" aria-pressed="true">Por series</button>
+      <button type="button" data-vista="fecha" aria-pressed="false">Más recientes</button>
+    </div>
+  </div>
+  <div class="art-chips" role="group" aria-label="Categorías" id="art-chips"></div>
+  <p class="art-vacio" id="art-vacio" hidden="">Ningún artículo coincide con la búsqueda.</p>
+  <div id="art-series"></div>
+  <ol class="art-recientes" id="art-recientes" hidden=""></ol>
 </div>
-<div class="listing-categories">
+<div id="listing-listado" class="quarto-listing quarto-listing-container-custom">
+<div class="art-datos" hidden="">
 
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZWxlY3RyJUMzJUIzbmljYQ=='); return false;">electrónica</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-bits/index.html" class="no-external">
-<p>Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-bits/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/spice-rectificador/index.html" data-serie="spice" data-orden="6" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">El diodo y el rectificador</span>
+  <span class="art-desc">Un diodo deja pasar la corriente en un solo sentido. Con él y un condensador convertimos alterna en continua, y lo vemos con una fuente senoidal en ngspice.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SPICE</span><span class="art-etiqueta">ngspice</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="Rm9ydGglMkNnZm9ydGglMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795986000000" data-listing-file-modified-sort="1795947659668" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="671">
-<div class="thumbnail"><a href="./articulos/forth-memoria/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-memoria/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-memoria/index.html" class="no-external">Variables, constantes y memoria en Forth</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-memoria/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-memoria/index.html" class="no-external">
-<p>Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-memoria/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/spice-condensador/index.html" data-serie="spice" data-orden="5" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">El condensador: carga y tiempo</span>
+  <span class="art-desc">Qué es un condensador, la constante de tiempo RC y cómo simular su carga en el tiempo con un análisis transitorio y medidas automáticas.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SPICE</span><span class="art-etiqueta">ngspice</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="2" data-categories="Rm9ydGglMkNnZm9ydGglMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795982400000" data-listing-file-modified-sort="1795947659516" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="734">
-<div class="thumbnail"><a href="./articulos/forth-bucles/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-bucles/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-bucles/index.html" class="no-external">Bucles en Forth</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-bucles/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-bucles/index.html" class="no-external">
-<p>Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-bucles/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/spice-led/index.html" data-serie="spice" data-orden="4" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">El LED y su resistencia</span>
+  <span class="art-desc">Por qué un LED necesita una resistencia, cómo se calcula, cómo se describe un LED en SPICE con un modelo y qué cambia con cada color.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SPICE</span><span class="art-etiqueta">ngspice</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="3" data-categories="Rm9ydGglMkNnZm9ydGglMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795978800000" data-listing-file-modified-sort="1795947691072" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="675">
-<div class="thumbnail"><a href="./articulos/forth-decisiones/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-decisiones/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-decisiones/index.html" class="no-external">Decisiones con if en Forth</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-decisiones/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-decisiones/index.html" class="no-external">
-<p>Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-decisiones/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/spice-divisor/index.html" data-serie="spice" data-orden="3" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">El divisor de tensión</span>
+  <span class="art-desc">Dos resistencias para obtener una tensión menor: la fórmula, la simulación, por qué la carga lo estropea y cómo varía la salida con una resistencia variable.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SPICE</span><span class="art-etiqueta">ngspice</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="4" data-categories="Rm9ydGglMkNnZm9ydGglMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795975200000" data-listing-file-modified-sort="1795947581075" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="677">
-<div class="thumbnail"><a href="./articulos/forth-definir-palabras/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-definir-palabras/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-definir-palabras/index.html" class="no-external">Definir palabras en Forth</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-definir-palabras/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-definir-palabras/index.html" class="no-external">
-<p>Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-definir-palabras/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/spice-serie-paralelo/index.html" data-serie="spice" data-orden="2" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Resistencias en serie y en paralelo</span>
+  <span class="art-desc">En serie se reparten la tensión; en paralelo, la corriente. Lo comprobamos con ngspice y aprendemos el truco del amperímetro de 0 V.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SPICE</span><span class="art-etiqueta">ngspice</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="5" data-categories="Rm9ydGglMkNnZm9ydGglMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795971600000" data-listing-file-modified-sort="1795947580909" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="638">
-<div class="thumbnail"><a href="./articulos/forth-malabares-pila/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-malabares-pila/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-malabares-pila/index.html" class="no-external">Malabares con la pila</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-malabares-pila/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-malabares-pila/index.html" class="no-external">
-<p>Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-malabares-pila/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/spice-primeros-pasos/index.html" data-serie="spice" data-orden="1" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Primeros pasos con ngspice</span>
+  <span class="art-desc">Qué es SPICE, cómo se instala ngspice, cómo se describe un circuito en un netlist y cómo se simula para comprobar la ley de Ohm.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SPICE</span><span class="art-etiqueta">ngspice</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="6" data-categories="Rm9ydGglMkNnZm9ydGglMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795968000000" data-listing-file-modified-sort="1795947580679" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="747">
-<div class="thumbnail"><a href="./articulos/forth-instalar-gforth/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-instalar-gforth/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-instalar-gforth/index.html" class="no-external">Instalar gforth y primera sesión</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-instalar-gforth/index.html" class="no-external">Píldora formativa de Forth: aprender paso a paso</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2ZvcnRo'); return false;">gforth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-instalar-gforth/index.html" class="no-external">
-<p>Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-instalar-gforth/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/sql-subconsultas-cte/index.html" data-serie="sql" data-orden="6" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Subconsultas, CTE y CASE</span>
+  <span class="art-desc">Usar el resultado de una consulta dentro de otra, ordenar las consultas largas por pasos con WITH y clasificar filas con CASE.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="7" data-categories="Rm9ydGglMkNlbGVjdHIlQzMlQjNuaWNhJTJDcCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM=" data-listing-date-sort="1795964400000" data-listing-file-modified-sort="1795947780727" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1112">
-<div class="thumbnail"><a href="./articulos/forth-primeros-pasos/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/forth-primeros-pasos/pila.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/forth-primeros-pasos/index.html" class="no-external">Forth: un lenguaje pequeño con mucha potencia</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/forth-primeros-pasos/index.html" class="no-external">Píldora formativa: qué es Forth, para qué sirve y cómo se programa</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Rm9ydGg='); return false;">Forth</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZWxlY3RyJUMzJUIzbmljYQ=='); return false;">electrónica</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/forth-primeros-pasos/index.html" class="no-external">
-<p>Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/forth-primeros-pasos/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/sql-join/index.html" data-serie="sql" data-orden="5" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Unir tablas con JOIN</span>
+  <span class="art-desc">Claves primarias y ajenas, INNER JOIN para combinar tablas, LEFT JOIN para no perder filas, uniones de tres tablas y una tabla unida consigo misma.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="8" data-categories="UiUyQ2d0JTJDcCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM=" data-listing-date-sort="1795960800000" data-listing-file-modified-sort="1795946822243" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="16" data-listing-word-count-sort="3156">
-<div class="thumbnail"><a href="./articulos/gt-primeros-pasos/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/gt-primeros-pasos/tabla.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/gt-primeros-pasos/index.html" class="no-external">Tablas para informes con gt</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/gt-primeros-pasos/index.html" class="no-external">Píldora formativa de R: paquetes y librerías</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z3Q='); return false;">gt</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/gt-primeros-pasos/index.html" class="no-external">
-<p>De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/gt-primeros-pasos/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/sql-agrupar/index.html" data-serie="sql" data-orden="4" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Resumir datos con GROUP BY y HAVING</span>
+  <span class="art-desc">Contar, sumar y hacer medias con las funciones de agregado, resumir por grupos con GROUP BY y filtrar los grupos con HAVING.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="9" data-categories="UiUyQ2dncGxvdDIlMkNwJUMzJUFEbGRvcmFzJTIwZm9ybWF0aXZhcw==" data-listing-date-sort="1795957200000" data-listing-file-modified-sort="1795946822233" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="867">
-<div class="thumbnail"><a href="./articulos/ggplot2-un-paso-mas/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/ggplot2-un-paso-mas/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/ggplot2-un-paso-mas/index.html" class="no-external">Gráficos con ggplot2: un paso más</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/ggplot2-un-paso-mas/index.html" class="no-external">Píldora formativa de R: paquetes y librerías</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('Z2dwbG90Mg=='); return false;">ggplot2</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/ggplot2-un-paso-mas/index.html" class="no-external">
-<p>La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/ggplot2-un-paso-mas/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/sql-null/index.html" data-serie="sql" data-orden="3" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">NULL: el dato que falta</span>
+  <span class="art-desc">Qué es NULL, por qué = NULL no funciona, cómo buscarlo con IS NULL, qué pasa al operar con él y cómo sustituirlo con COALESCE.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="10" data-categories="UiUyQ2R1Y2tkYiUyQ1NRTCUyQ3AlQzMlQURsZG9yYXMlMjBmb3JtYXRpdmFz" data-listing-date-sort="1795953600000" data-listing-file-modified-sort="1795946822223" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1092">
-<div class="thumbnail"><a href="./articulos/duckdb-primeros-pasos/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/duckdb-primeros-pasos/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/duckdb-primeros-pasos/index.html" class="no-external">SQL dentro de R con duckdb</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/duckdb-primeros-pasos/index.html" class="no-external">Píldora formativa de R: paquetes y librerías</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('ZHVja2Ri'); return false;">duckdb</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('U1FM'); return false;">SQL</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/duckdb-primeros-pasos/index.html" class="no-external">
-<p>Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/duckdb-primeros-pasos/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/sql-filtrar-ordenar/index.html" data-serie="sql" data-orden="2" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Filtrar y ordenar con WHERE y ORDER BY</span>
+  <span class="art-desc">Quedarse con las filas que interesan (comparaciones, texto, fechas, AND, OR, IN, BETWEEN y LIKE) y ordenarlas con ORDER BY.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="11" data-categories="UiUyQ2x1YnJpZGF0ZSUyQ3AlQzMlQURsZG9yYXMlMjBmb3JtYXRpdmFz" data-listing-date-sort="1795950000000" data-listing-file-modified-sort="1795946822213" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="864">
-<div class="thumbnail"><a href="./articulos/lubridate-primeros-pasos/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/lubridate-primeros-pasos/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/lubridate-primeros-pasos/index.html" class="no-external">Trabajar con fechas con lubridate</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/lubridate-primeros-pasos/index.html" class="no-external">Píldora formativa de R: paquetes y librerías</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('bHVicmlkYXRl'); return false;">lubridate</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/lubridate-primeros-pasos/index.html" class="no-external">
-<p>Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/lubridate-primeros-pasos/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/sql-primeros-pasos/index.html" data-serie="sql" data-orden="1" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Primeros pasos con SQL y DuckDB</span>
+  <span class="art-desc">Instalar DuckDB, crear la base de datos de una panadería y escribir las primeras consultas: SELECT, columnas calculadas, alias, LIMIT y DISTINCT.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">SQL</span><span class="art-etiqueta">DuckDB</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="12" data-categories="UiUyQ3JlYWR4bCUyQ3AlQzMlQURsZG9yYXMlMjBmb3JtYXRpdmFz" data-listing-date-sort="1795946400000" data-listing-file-modified-sort="1795946822202" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1378">
-<div class="thumbnail"><a href="./articulos/readxl-primeros-pasos/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/readxl-primeros-pasos/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/readxl-primeros-pasos/index.html" class="no-external">Leer ficheros Excel con readxl</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/readxl-primeros-pasos/index.html" class="no-external">Píldora formativa de R: paquetes y librerías</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cmVhZHhs'); return false;">readxl</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/readxl-primeros-pasos/index.html" class="no-external">
-<p>Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/readxl-primeros-pasos/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/forth-bits/index.html" data-serie="forth" data-orden="8" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Bits y registros en Forth</span>
+  <span class="art-desc">Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span><span class="art-etiqueta">electrónica</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="13" data-categories="UiUyQ3RpZHl2ZXJzZSUyQ3AlQzMlQURsZG9yYXMlMjBmb3JtYXRpdmFz" data-listing-date-sort="1795942800000" data-listing-file-modified-sort="1795946822192" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1359">
-<div class="thumbnail"><a href="./articulos/tidyverse-primeros-pasos/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/tidyverse-primeros-pasos/grafico.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/tidyverse-primeros-pasos/index.html" class="no-external">Primeros pasos con tidyverse</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/tidyverse-primeros-pasos/index.html" class="no-external">Píldora formativa de R: paquetes y librerías</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('dGlkeXZlcnNl'); return false;">tidyverse</div>
-
-<div class="listing-category" onclick="window.quartoListingCategory('cCVDMyVBRGxkb3JhcyUyMGZvcm1hdGl2YXM='); return false;">píldoras formativas</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/tidyverse-primeros-pasos/index.html" class="no-external">
-<p>Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/tidyverse-primeros-pasos/index.html" class="no-external">
-<div class="listing-date">
-29 de noviembre de 2026
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/forth-memoria/index.html" data-serie="forth" data-orden="7" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Variables, constantes y memoria en Forth</span>
+  <span class="art-desc">Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="14" data-categories="dGVjbm9sb2clQzMlQURh" data-listing-date-sort="1703804400000" data-listing-file-modified-sort="1795859380000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="417">
-<div class="thumbnail"><a href="./articulos/ley-antifraude/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/ley-antifraude/portada.jpg" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/ley-antifraude/index.html" class="no-external">Ley Antifraude</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/ley-antifraude/index.html" class="no-external">De obligado cumplimiento a partir de julio de 2025.</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('dGVjbm9sb2clQzMlQURh'); return false;">tecnología</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/ley-antifraude/index.html" class="no-external">
-<p>La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/ley-antifraude/index.html" class="no-external">
-<div class="listing-date">
-29 de diciembre de 2023
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/forth-bucles/index.html" data-serie="forth" data-orden="6" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Bucles en Forth</span>
+  <span class="art-desc">Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span></span>
 </a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="15" data-categories="dGVjbm9sb2clQzMlQURh" data-listing-date-sort="1702854000000" data-listing-file-modified-sort="1795859380000" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="241">
-<div class="thumbnail"><a href="./articulos/neoerp/index.html" class="no-external">
 
-<img loading="lazy" src="./articulos/neoerp/neo.png" class="thumbnail-image">
-
-</a></div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./articulos/neoerp/index.html" class="no-external">neoERP</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./articulos/neoerp/index.html" class="no-external">Facilidad de uso y potencia unidas en una herramienta.</a>
-</div>
-<div class="listing-categories">
-
-<div class="listing-category" onclick="window.quartoListingCategory('dGVjbm9sb2clQzMlQURh'); return false;">tecnología</div>
-
-</div>
-<div class="delink listing-description"><a href="./articulos/neoerp/index.html" class="no-external">
-<p>Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.</p>
-</a></div>
-</div>
-<div class="metadata">
-<a href="./articulos/neoerp/index.html" class="no-external">
-<div class="listing-date">
-18 de diciembre de 2023
-</div>
-<div class="listing-author">
-José Ramón García
-</div>
+<a class="art-tarjeta" href="./articulos/forth-decisiones/index.html" data-serie="forth" data-orden="5" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Decisiones con if en Forth</span>
+  <span class="art-desc">Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span></span>
 </a>
-</div>
-</div>
+
+<a class="art-tarjeta" href="./articulos/forth-definir-palabras/index.html" data-serie="forth" data-orden="4" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Definir palabras en Forth</span>
+  <span class="art-desc">Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/forth-malabares-pila/index.html" data-serie="forth" data-orden="3" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Malabares con la pila</span>
+  <span class="art-desc">Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/forth-instalar-gforth/index.html" data-serie="forth" data-orden="2" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Instalar gforth y primera sesión</span>
+  <span class="art-desc">Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">gforth</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/forth-primeros-pasos/index.html" data-serie="forth" data-orden="1" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Forth: un lenguaje pequeño con mucha potencia</span>
+  <span class="art-desc">Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">Forth</span><span class="art-etiqueta">electrónica</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/gt-primeros-pasos/index.html" data-serie="r" data-orden="6" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Tablas para informes con gt</span>
+  <span class="art-desc">De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">gt</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/ggplot2-un-paso-mas/index.html" data-serie="r" data-orden="5" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Gráficos con ggplot2: un paso más</span>
+  <span class="art-desc">La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">ggplot2</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/duckdb-primeros-pasos/index.html" data-serie="r" data-orden="4" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">SQL dentro de R con duckdb</span>
+  <span class="art-desc">Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">duckdb</span><span class="art-etiqueta">SQL</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/lubridate-primeros-pasos/index.html" data-serie="r" data-orden="3" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Trabajar con fechas con lubridate</span>
+  <span class="art-desc">Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">lubridate</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/readxl-primeros-pasos/index.html" data-serie="r" data-orden="2" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Leer ficheros Excel con readxl</span>
+  <span class="art-desc">Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">readxl</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/tidyverse-primeros-pasos/index.html" data-serie="r" data-orden="1" data-fecha="29/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Primeros pasos con tidyverse</span>
+  <span class="art-desc">Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">tidyverse</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/ley-antifraude/index.html" data-serie="tec" data-orden="2" data-fecha="29/12/2023">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">Ley Antifraude</span>
+  <span class="art-desc">La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">tecnología</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/neoerp/index.html" data-serie="tec" data-orden="1" data-fecha="18/12/2023">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
+  <span class="art-titulo">neoERP</span>
+  <span class="art-desc">Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">tecnología</span></span>
+</a>
+
 </div>
 <div class="listing-no-matching d-none">No hay resultados</div>
-</div></main> <!-- /main -->
+<nav id="listado-pagination" class="listing-pagination" aria-label="Page Navigation">
+  <ul class="pagination"></ul>
+</nav>
+</div>
+<script>
+(function () {
+  // Una entrada por serie: el orden de esta lista es el orden en la página.
+  const SERIES = [
+    { id: 'r', nombre: 'Ciencia de datos con R', corto: 'R', icono: 'R',
+      desc: 'Serie «Paquetes y librerías»: un paquete útil en cada píldora, con el mismo Excel de ventas de ejemplo.',
+      foro: 'foro/r.html', foroTxt: 'Foro de R' },
+    { id: 'sql', nombre: 'SQL con DuckDB', corto: 'SQL', icono: 'SQL',
+      desc: 'Consultas SQL de cero a avanzado sobre la base de datos de una cadena de panaderías.',
+      foro: 'foro.html', foroTxt: 'Foro' },
+    { id: 'forth', nombre: 'Programación en Forth', corto: 'Forth', icono: ': ;',
+      desc: 'De la pila a los registros de un microcontrolador, construyendo una calculadora de electrónica.',
+      foro: 'foro/forth.html', foroTxt: 'Foro de Forth' },
+    { id: 'spice', nombre: 'Electrónica con SPICE', corto: 'SPICE', icono: 'Ω',
+      desc: 'Electrónica desde cero simulando cada circuito con ngspice antes de montarlo.',
+      foro: 'foro.html', foroTxt: 'Foro' },
+    { id: 'tec', nombre: 'Tecnología y gestión', corto: 'Tecnología', icono: 'T',
+      desc: 'Software de gestión y normativa para empresas.',
+      foro: 'foro/velneo.html', foroTxt: 'Foro de Velneo' }
+  ];
+  const ICONO_FORO = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>';
+
+  const datos = document.querySelector('.art-datos');
+  if (!datos) return;
+  const todas = Array.from(datos.querySelectorAll('.art-tarjeta'));   // ya vienen por fecha, de la más reciente a la más antigua
+  const serieDe = (a) => a.dataset.serie;
+  const conocidas = SERIES.filter((s) => todas.some((a) => serieDe(a) === s.id));
+
+  let cat = 'todas', vista = 'series', q = '';
+  try { const g = localStorage.getItem('art-vista'); if (g === 'fecha' || g === 'series') vista = g; } catch (e) {}
+
+  const elChips = document.getElementById('art-chips');
+  const elSeries = document.getElementById('art-series');
+  const elRec = document.getElementById('art-recientes');
+  const elVacio = document.getElementById('art-vacio');
+  const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const coincide = (a) => !q || normal(a.textContent).includes(q);
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function chips() {
+    const lista = [{ id: 'todas', nombre: 'Todas', n: todas.length }]
+      .concat(conocidas.map((s) => ({ id: s.id, nombre: s.nombre, n: todas.filter((a) => serieDe(a) === s.id).length })));
+    elChips.innerHTML = lista.map((c) =>
+      `<button type="button" class="art-chip serie-${c.id}" data-cat="${c.id}" aria-pressed="${c.id === cat}">` +
+      `<span class="art-punto" aria-hidden="true"></span>${esc(c.nombre)}<span class="art-cuenta">${c.n}</span></button>`).join('');
+  }
+
+  function tarjeta(a, num, primera, s) {
+    const t = a.cloneNode(true);
+    t.querySelectorAll('.art-etiqueta').forEach((e) => {
+      const x = normal(e.textContent);
+      if (x === normal(s.corto) || x === normal(s.nombre)) e.remove();
+    });
+    t.querySelector('.art-num').textContent = num;
+    if (!primera) t.querySelector('.art-empieza').remove();
+    return t;
+  }
+
+  function pintar() {
+    elChips.querySelectorAll('.art-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    document.querySelectorAll('.art-vista button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === vista)));
+    const visibles = conocidas.filter((s) => cat === 'todas' || cat === s.id);
+    let total = 0;
+
+    elSeries.innerHTML = '';
+    visibles.forEach((s) => {
+      const suyas = todas.filter((a) => serieDe(a) === s.id).sort((x, y) => x.dataset.orden - y.dataset.orden);
+      const quedan = suyas.filter(coincide);
+      if (!quedan.length) return;
+      total += quedan.length;
+      const sec = document.createElement('section');
+      sec.className = `art-serie serie-${s.id}`;
+      sec.setAttribute('aria-label', s.nombre);
+      const cuenta = quedan.length === suyas.length ? `${suyas.length} píldoras` : `${quedan.length} de ${suyas.length}`;
+      sec.innerHTML =
+        `<div class="art-serie-cab"><div class="art-serie-tit"><div class="art-icono" aria-hidden="true">${esc(s.icono)}</div>` +
+        `<div><h2>${esc(s.nombre)}</h2><p>${esc(s.desc)}</p></div></div>` +
+        `<div class="art-serie-acc"><span class="art-serie-n">${cuenta}</span>` +
+        `<a class="art-foro" href="${s.foro}">${ICONO_FORO}${esc(s.foroTxt)}</a></div></div>` +
+        `<div class="art-rejilla"></div>`;
+      const rej = sec.querySelector('.art-rejilla');
+      quedan.forEach((a) => {
+        const n = String(suyas.indexOf(a) + 1).padStart(2, '0');
+        rej.appendChild(tarjeta(a, n, suyas.indexOf(a) === 0 && !q, s));
+      });
+      elSeries.appendChild(sec);
+    });
+
+    elRec.innerHTML = '';
+    todas.filter((a) => visibles.some((s) => s.id === serieDe(a)) && coincide(a)).forEach((a) => {
+      const s = SERIES.find((x) => x.id === serieDe(a));
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="art-fila serie-${s.id}" href="${a.getAttribute('href')}">` +
+        `<span class="art-fila-fecha">${esc(a.dataset.fecha)}</span>` +
+        `<span class="art-fila-cat">${esc(s.corto)}</span>` +
+        `<span class="art-fila-tit">${esc(a.querySelector('.art-titulo').textContent)}</span></a>`;
+      elRec.appendChild(li);
+    });
+
+    elSeries.hidden = vista !== 'series';
+    elRec.hidden = vista !== 'fecha';
+    elVacio.hidden = total > 0;
+  }
+
+  elChips.addEventListener('click', (e) => {
+    const b = e.target.closest('.art-chip'); if (!b) return;
+    cat = b.dataset.cat; pintar();
+  });
+  document.querySelectorAll('.art-vista button').forEach((b) => b.addEventListener('click', () => {
+    vista = b.dataset.vista;
+    try { localStorage.setItem('art-vista', vista); } catch (e) {}
+    pintar();
+  }));
+  document.getElementById('art-q').addEventListener('input', (e) => { q = normal(e.target.value.trim()); pintar(); });
+
+  // Permite enlazar a una categoría: articulos.html#sql
+  const h = location.hash.slice(1);
+  if (conocidas.some((s) => s.id === h)) cat = h;
+  chips(); pintar();
+})();
+</script>
+
+
+
+
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

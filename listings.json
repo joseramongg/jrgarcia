@@ -13,6 +13,18 @@
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/spice-rectificador/index.html",
+      "/articulos/spice-condensador/index.html",
+      "/articulos/spice-led/index.html",
+      "/articulos/spice-divisor/index.html",
+      "/articulos/spice-serie-paralelo/index.html",
+      "/articulos/spice-primeros-pasos/index.html",
+      "/articulos/sql-subconsultas-cte/index.html",
+      "/articulos/sql-join/index.html",
+      "/articulos/sql-agrupar/index.html",
+      "/articulos/sql-null/index.html",
+      "/articulos/sql-filtrar-ordenar/index.html",
+      "/articulos/sql-primeros-pasos/index.html",
       "/articulos/forth-bits/index.html",
       "/articulos/forth-memoria/index.html",
       "/articulos/forth-bucles/index.html",
