@@ -153,12 +153,28 @@
     <lastmod>2026-11-29T13:55:03.563Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/est-poblacion-muestra.html</loc>
-    <lastmod>2026-11-29T20:21:14.746Z</lastmod>
+    <loc>https://jrgarcia.es/foro/r/est-regresion-simple.html</loc>
+    <lastmod>2026-11-29T20:42:04.891Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/est-descriptiva.html</loc>
-    <lastmod>2026-11-29T20:21:15.880Z</lastmod>
+    <loc>https://jrgarcia.es/foro/r/est-probabilidad.html</loc>
+    <lastmod>2026-11-29T20:21:19.214Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-intervalos-confianza.html</loc>
+    <lastmod>2026-11-29T20:42:01.565Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-distribuciones.html</loc>
+    <lastmod>2026-11-29T20:41:59.321Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-contraste-hipotesis.html</loc>
+    <lastmod>2026-11-29T20:42:02.715Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-anova.html</loc>
+    <lastmod>2026-11-29T20:42:03.822Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r/dplyr-a-fondo.html</loc>
@@ -417,12 +433,28 @@
     <lastmod>2026-11-29T11:42:04.663Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/est-probabilidad/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/est-teorema-central/index.html</loc>
+    <lastmod>2026-11-29T20:33:56.629Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-regresion-multiple/index.html</loc>
+    <lastmod>2026-11-29T20:37:06.163Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-poblacion-muestra/index.html</loc>
     <lastmod>2026-11-29T20:20:23.373Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/est-frecuencias-graficos/index.html</loc>
     <lastmod>2026-11-29T20:20:23.373Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-descriptiva/index.html</loc>
+    <lastmod>2026-11-29T20:20:23.373Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-bootstrap/index.html</loc>
+    <lastmod>2026-11-29T20:37:41.197Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/duckdb-primeros-pasos/index.html</loc>
@@ -433,12 +465,28 @@
     <lastmod>2026-11-29T19:25:38.310Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/est-descriptiva/index.html</loc>
-    <lastmod>2026-11-29T20:20:23.373Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/est-anova/index.html</loc>
+    <lastmod>2026-11-29T20:35:39.065Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/est-poblacion-muestra/index.html</loc>
-    <lastmod>2026-11-29T20:20:23.373Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/est-contraste-hipotesis/index.html</loc>
+    <lastmod>2026-11-29T20:35:02.676Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-distribuciones/index.html</loc>
+    <lastmod>2026-11-29T20:33:27.183Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-intervalos-confianza/index.html</loc>
+    <lastmod>2026-11-29T20:34:25.813Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-probabilidad/index.html</loc>
+    <lastmod>2026-11-29T20:37:58.304Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-regresion-simple/index.html</loc>
+    <lastmod>2026-11-29T20:36:15.697Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-bits/index.html</loc>
@@ -701,12 +749,28 @@
     <lastmod>2026-11-29T13:55:03.563Z</lastmod>
   </url>
   <url>
+    <loc>https://jrgarcia.es/foro/r/est-bootstrap.html</loc>
+    <lastmod>2026-11-29T20:42:07.201Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-descriptiva.html</loc>
+    <lastmod>2026-11-29T20:21:15.880Z</lastmod>
+  </url>
+  <url>
     <loc>https://jrgarcia.es/foro/r/est-frecuencias-graficos.html</loc>
     <lastmod>2026-11-29T20:21:18.020Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/est-probabilidad.html</loc>
-    <lastmod>2026-11-29T20:21:19.214Z</lastmod>
+    <loc>https://jrgarcia.es/foro/r/est-poblacion-muestra.html</loc>
+    <lastmod>2026-11-29T20:21:14.746Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-regresion-multiple.html</loc>
+    <lastmod>2026-11-29T20:42:05.967Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/est-teorema-central.html</loc>
+    <lastmod>2026-11-29T20:42:00.397Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r/funciones-propias.html</loc>
