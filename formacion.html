@@ -376,11 +376,9 @@ ul.task-list li input[type="checkbox"] {
   </div>
   <nav class="ml-nav">
     <a class="no-external" href="index.html" data-ruta="index.html">Inicio</a>
-    <a class="no-external" href="experiencia.html" data-ruta="experiencia.html">Experiencia</a>
-    <a class="no-external" href="formacion.html" data-ruta="formacion.html">Formación</a>
-    <a class="no-external" href="docencia.html" data-ruta="docencia.html">Docencia</a>
     <a class="no-external" href="articulos.html" data-ruta="articulos.html">Artículos</a>
     <a class="no-external" href="foro.html" data-ruta="foro.html">Foro</a>
+    <a class="no-external" href="trayectoria.html" data-ruta="trayectoria.html">Trayectoria</a>
   </nav>
   <div class="ml-item">
     <div class="ml-social">
@@ -417,7 +415,9 @@ ul.task-list li input[type="checkbox"] {
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });

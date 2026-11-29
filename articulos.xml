@@ -150,7 +150,9 @@
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -459,7 +461,9 @@ rend = 9.427338e+01</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -804,7 +808,9 @@ font-style: inherit;"># proporción que cumple la especificación</span></span><
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -1110,7 +1116,9 @@ meas ac fc1b when vdb(2)=-3</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -1427,7 +1435,9 @@ vmax2               =  1.141146e+01 at=  2.140469e-03</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -1739,7 +1749,9 @@ pm = 2.721222e-01</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -2065,7 +2077,9 @@ vsal_min            =  -2.374860e+00 at=  2.232800e-03</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -2377,7 +2391,9 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -2683,7 +2699,9 @@ Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -2976,7 +2994,9 @@ vmax50              =  2.065249e+00 at=  1.496236e+03</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -3309,7 +3329,9 @@ g100k               =  -3.999197e+01</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -3617,7 +3639,9 @@ vm(2) = 9.959972e-02</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -3935,7 +3959,9 @@ i_5tau              =  -9.932623e-02</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -4246,7 +4272,9 @@ v(11) = 3.692302e+00</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -4605,7 +4633,9 @@ A=1 B=1  LED: 10.6194 mA</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -4909,7 +4939,9 @@ v(2)*(-i(v1)) = 1.887490e-02</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -5269,7 +5301,9 @@ font-style: inherit;">"temperatura"</span>))</span></code></pre></div></div>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -5616,7 +5650,9 @@ led-off PC .puerto ..o............. ok</code></pre>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -5934,7 +5970,9 @@ create principal  ' (lit) , 7 , ' (llama) , cuadrado-vm , ' . , ' (fin) ,</code>
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -6243,7 +6281,9 @@ variable estado
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });

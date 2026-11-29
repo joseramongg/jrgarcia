@@ -145,6 +145,7 @@ window.Quarto = {
 <link rel="stylesheet" href="series.css">
 <link rel="stylesheet" href="articulos.css">
 <link rel="stylesheet" href="foro.css">
+<link rel="stylesheet" href="pestanas.css">
 <meta property="og:title" content="Foro – José Ramón García">
 <meta property="og:description" content="Un espacio para preguntar, compartir y debatir">
 <meta property="og:image" content="https://jrgarcia.es/img/logo.png">
@@ -441,11 +442,9 @@ window.Quarto = {
   </div>
   <nav class="ml-nav">
     <a class="no-external" href="index.html" data-ruta="index.html">Inicio</a>
-    <a class="no-external" href="experiencia.html" data-ruta="experiencia.html">Experiencia</a>
-    <a class="no-external" href="formacion.html" data-ruta="formacion.html">Formación</a>
-    <a class="no-external" href="docencia.html" data-ruta="docencia.html">Docencia</a>
     <a class="no-external" href="articulos.html" data-ruta="articulos.html">Artículos</a>
     <a class="no-external" href="foro.html" data-ruta="foro.html">Foro</a>
+    <a class="no-external" href="trayectoria.html" data-ruta="trayectoria.html">Trayectoria</a>
   </nav>
   <div class="ml-item">
     <div class="ml-social">
@@ -482,7 +481,9 @@ window.Quarto = {
     var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
     document.querySelectorAll('.ml-nav a').forEach(function (a) {
       var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -523,9 +524,9 @@ window.Quarto = {
       <button type="button" data-vista="fecha" aria-pressed="false">Más recientes</button>
     </div>
   </div>
-  <div class="art-chips" role="group" aria-label="Categorías" id="foro-chips"></div>
+  <div class="pst-tabs" role="tablist" aria-label="Categorías" id="foro-chips"></div>
   <p class="art-vacio" id="foro-vacio" hidden="">Ningún tema coincide con la búsqueda.</p>
-  <div id="foro-cats"></div>
+  <div id="foro-cats" class="pst-panel"></div>
   <ol class="art-recientes" id="foro-recientes" hidden=""></ol>
 </div>
 <div id="listing-temas-foro" class="quarto-listing quarto-listing-container-custom">
@@ -1225,7 +1226,7 @@ window.Quarto = {
   const nombre = (s) => s.foroNombre || s.nombre;
   const GH = 'https://github.com/joseramongg/foro/discussions';
 
-  let cat = 'todas', vista = 'categorias', q = '';
+  let cat = (SERIES[0] || {}).id, vista = 'categorias', q = '';
   try { const g = localStorage.getItem('foro-vista'); if (g === 'fecha' || g === 'categorias') vista = g; } catch (e) {}
 
   const elChips = document.getElementById('foro-chips');
@@ -1237,16 +1238,20 @@ window.Quarto = {
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nTemas = (n) => n === 1 ? '1 tema' : `${n} temas`;
 
-  elChips.innerHTML = [{ id: 'todas', nombre: 'Todas', n: temas.length }]
-    .concat(SERIES.map((s) => ({ id: s.id, nombre: nombre(s), n: temas.filter((a) => serieDe(a) === s.id).length })))
-    .map((c) => `<button type="button" class="art-chip serie-${c.id}" data-cat="${c.id}">` +
-      (ICO[c.id] ? `<span class="art-chip-ico">${ICO[c.id]}</span>` : '<span class="art-punto" aria-hidden="true"></span>') +
-      `${esc(c.nombre)}<span class="art-cuenta">${c.n}</span></button>`).join('');
+  function chips() {
+    elChips.innerHTML = SERIES.map((s) => {
+      const suyos = temas.filter((a) => serieDe(a) === s.id);
+      const n = suyos.filter(coincide).length;
+      const txt = q ? `${n} de ${suyos.length}` : nTemas(suyos.length);
+      return `<button type="button" role="tab" class="pst-tab serie-${s.id}${q && !n ? ' pst-cero' : ''}" data-cat="${s.id}" aria-selected="${s.id === cat}">` +
+        `<span class="pst-badge">${ICO[s.id] || ''}</span><span><b>${esc(s.corto)}</b><small>${txt}</small></span></button>`;
+    }).join('');
+  }
 
   function pintar() {
-    elChips.querySelectorAll('.art-chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+    chips();
     document.querySelectorAll('.art-vista button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === vista)));
-    const visibles = SERIES.filter((s) => cat === 'todas' || cat === s.id);
+    const visibles = SERIES.filter((s) => cat === s.id);
     let total = 0;
 
     elCats.innerHTML = '';
@@ -1288,7 +1293,7 @@ window.Quarto = {
     elVacio.hidden = !(q && total === 0);
   }
 
-  elChips.addEventListener('click', (e) => { const b = e.target.closest('.art-chip'); if (b) { cat = b.dataset.cat; pintar(); } });
+  elChips.addEventListener('click', (e) => { const b = e.target.closest('.pst-tab'); if (b) { cat = b.dataset.cat; history.replaceState(null, '', '#' + cat); pintar(); } });
   document.querySelectorAll('.art-vista button').forEach((b) => b.addEventListener('click', () => {
     vista = b.dataset.vista;
     try { localStorage.setItem('foro-vista', vista); } catch (e) {}
