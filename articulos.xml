@@ -12,6 +12,373 @@
 <generator>quarto-1.8.25</generator>
 <lastBuildDate>Sat, 28 Nov 2026 23:00:00 GMT</lastBuildDate>
 <item>
+  <title>Forth: un lenguaje pequeño con mucha potencia</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-primeros-pasos/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-primeros-pasos/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p><strong>Forth</strong> es un lenguaje de programación creado por <strong>Charles H. Moore</strong> a finales de los años 60, y usado por primera vez en serio hacia 1970 para controlar un radiotelescopio. Más de cincuenta años después sigue vivo en un terreno muy concreto: allí donde hay <strong>poca memoria, poco hardware y mucha necesidad de control</strong>.</p>
+<p>Su idea es sencilla y radical: el lenguaje casi no trae nada de serie, y tú lo vas <strong>ampliando con tus propias palabras</strong> hasta que habla el idioma de tu problema.</p>
+<section id="por-qué-es-tan-potente" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-es-tan-potente">Por qué es tan potente</h2>
+<ul>
+<li><strong>Es diminuto.</strong> Un sistema Forth completo (intérprete, compilador y editor) cabe en unos pocos kilobytes. Funciona en microcontroladores donde otros lenguajes ni arrancan.</li>
+<li><strong>Es interactivo dentro de la propia máquina.</strong> Conectas un cable serie a la placa, escribes una orden y se ejecuta al momento. Sin compilar en el PC, sin grabar y reiniciar: pruebas cada pieza en cuanto la escribes.</li>
+<li><strong>Es extensible.</strong> Todo lo que defines pasa a formar parte del lenguaje, con el mismo rango que lo que venía de serie. Puedes crear incluso tus propias estructuras de control.</li>
+<li><strong>Es alto y bajo nivel a la vez.</strong> Con el mismo lenguaje bajas hasta un bit de un registro del microcontrolador y subes hasta órdenes que se leen casi como castellano.</li>
+<li><strong>Es rápido y transparente.</strong> No hay capas ocultas: puedes entender cómo funciona por dentro el sistema entero.</li>
+</ul>
+</section>
+<section id="dónde-se-usa" class="level2">
+<h2 class="anchored" data-anchor-id="dónde-se-usa">Dónde se usa</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Microcontroladores</strong></td>
+<td>Mecrisp-Stellaris convierte una placa STM32 de pocos euros en un ordenador interactivo programable por cable serie</td>
+</tr>
+<tr class="even">
+<td><strong>Arranque de ordenadores</strong></td>
+<td>Open Firmware, el sistema que arrancaba las estaciones Sun y los Mac PowerPC, estaba basado en Forth</td>
+</tr>
+<tr class="odd">
+<td><strong>Espacio</strong></td>
+<td>El procesador RTX2010, que ejecuta Forth directamente en el silicio, voló en el módulo Philae de la misión Rosetta</td>
+</tr>
+<tr class="even">
+<td><strong>Instrumentación y control</strong></td>
+<td>Telescopios, equipos de laboratorio, maquinaria industrial</td>
+</tr>
+<tr class="odd">
+<td><strong>Sistemas mínimos</strong></td>
+<td>Proyectos como Collapse OS, un sistema operativo pensado para funcionar con electrónica recuperada</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="los-conceptos-básicos" class="level2">
+<h2 class="anchored" data-anchor-id="los-conceptos-básicos">Los conceptos básicos</h2>
+<p>Los ejemplos que siguen son salidas reales de <strong>gforth</strong>, la versión libre de Forth para PC. Lo que escribes va antes del resultado; <code>ok</code> es la respuesta del intérprete.</p>
+<section id="la-pila" class="level3">
+<h3 class="anchored" data-anchor-id="la-pila">1. La pila</h3>
+<p>Forth guarda los números en una <strong>pila</strong>: cada número se pone encima del anterior. Las operaciones <strong>sacan</strong> sus datos de arriba y <strong>dejan</strong> el resultado. Por eso el operador va <strong>después</strong> de los números (notación polaca inversa, como las calculadoras HP):</p>
+<pre class="forth"><code>2 3 + 4 * .  20  ok</code></pre>
+<p>Se lee así: mete 2, mete 3, súmalos (queda 5), mete 4, multiplica (queda 20) y <code>.</code> imprime el resultado. Es (2 + 3) × 4, sin paréntesis:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-primeros-pasos/pila.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la pila paso a paso: 2; 3 sobre 2; + deja 5; 4 sobre 5; * deja 20."></p>
+</figure>
+</div>
+</section>
+<section id="las-palabras" class="level3">
+<h3 class="anchored" data-anchor-id="las-palabras">2. Las palabras</h3>
+<p>En Forth todo son <strong>palabras</strong> separadas por espacios: <code>+</code>, <code>.</code>, <code>dup</code>… Para ejecutar una basta con escribir su nombre, sin paréntesis ni comas. Todas se guardan en el <strong>diccionario</strong>.</p>
+</section>
+<section id="definir-palabras-nuevas-y" class="level3">
+<h3 class="anchored" data-anchor-id="definir-palabras-nuevas-y">3. Definir palabras nuevas: <code>:</code> y <code>;</code></h3>
+<p>Una definición empieza con <code>:</code>, sigue con el nombre y termina con <code>;</code>. El comentario entre paréntesis (comentario de pila) indica qué recibe y qué deja la palabra:</p>
+<pre class="forth"><code>: cuadrado ( n -- n*n )  dup * ;  ok
+12 cuadrado .  144  ok</code></pre>
+<p><code>dup</code> duplica el número de arriba y <code>*</code> los multiplica. Y una palabra nueva se usa igual que las de serie, también para construir otras:</p>
+<pre class="forth"><code>: cuarta ( n -- n^4 )  cuadrado cuadrado ;  ok
+3 cuarta .  81  ok</code></pre>
+</section>
+<section id="decisiones-y-bucles" class="level3">
+<h3 class="anchored" data-anchor-id="decisiones-y-bucles">4. Decisiones y bucles</h3>
+<p>Las decisiones van dentro de las definiciones con <code>if … else … then</code>. Una comparación deja en la pila verdadero o falso, y <code>if</code> lo consume:</p>
+<pre class="forth"><code>: caliente? ( grados -- )  30 &gt; if ." Hace calor" else ." Temperatura agradable" then ;  ok
+35 caliente?  Hace calor ok
+22 caliente?  Temperatura agradable ok</code></pre>
+<p>Para repetir, <code>do … loop</code>, donde <code>i</code> es el contador:</p>
+<pre class="forth"><code>: cuenta ( n -- )  1+ 1 do  i .  loop ;  ok
+5 cuenta  1 2 3 4 5  ok</code></pre>
+</section>
+<section id="crear-un-lenguaje-para-tu-problema" class="level3">
+<h3 class="anchored" data-anchor-id="crear-un-lenguaje-para-tu-problema">5. Crear un lenguaje para tu problema</h3>
+<p>Aquí está la verdadera potencia de Forth. Defines palabras pequeñas y las combinas en otras de más nivel, hasta que el programa <strong>se lee como la descripción del problema</strong>:</p>
+<pre class="forth"><code>: encender ( -- )  ." [LED encendido]" ;
+: apagar   ( -- )  ." [LED apagado]" ;
+: esperar  ( -- )  ."  ... " ;
+: parpadear ( n -- )  0 ?do  encender esperar apagar esperar  loop ;
+
+2 parpadear
+[LED encendido] ... [LED apagado] ... [LED encendido] ... [LED apagado] ...  ok</code></pre>
+<p>En el PC, <code>encender</code> y <code>apagar</code> solo escriben texto. En una placa STM32 se cambian por palabras que activan un pin de verdad, y <code>parpadear</code> <strong>no hay que tocarla</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>El consejo clásico
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>«No escribas tu programa en Forth. Escribe en Forth un lenguaje para tu problema, y después escribe tu programa en ese lenguaje.» Es la idea central de <em>Thinking Forth</em>, de Leo Brodie.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td>
+<td><code>( a b -- c )</code></td>
+<td>Las cuatro operaciones (la división es entera)</td>
+</tr>
+<tr class="even">
+<td><code>.</code></td>
+<td><code>( n -- )</code></td>
+<td>Saca el número de arriba y lo imprime</td>
+</tr>
+<tr class="odd">
+<td><code>.s</code></td>
+<td><code>( -- )</code></td>
+<td>Muestra la pila sin tocarla</td>
+</tr>
+<tr class="even">
+<td><code>dup</code></td>
+<td><code>( a -- a a )</code></td>
+<td>Duplica el de arriba</td>
+</tr>
+<tr class="odd">
+<td><code>drop</code></td>
+<td><code>( a -- )</code></td>
+<td>Tira el de arriba</td>
+</tr>
+<tr class="even">
+<td><code>swap</code></td>
+<td><code>( a b -- b a )</code></td>
+<td>Intercambia los dos de arriba</td>
+</tr>
+<tr class="odd">
+<td><code>over</code></td>
+<td><code>( a b -- a b a )</code></td>
+<td>Copia el segundo encima</td>
+</tr>
+<tr class="even">
+<td><code>: nombre … ;</code></td>
+<td></td>
+<td>Define una palabra nueva</td>
+</tr>
+<tr class="odd">
+<td><code>if … else … then</code></td>
+<td><code>( bandera -- )</code></td>
+<td>Decide (solo dentro de una definición)</td>
+</tr>
+<tr class="even">
+<td><code>do … loop</code></td>
+<td><code>( límite inicio -- )</code></td>
+<td>Repite; <code>i</code> es el contador</td>
+</tr>
+<tr class="odd">
+<td><code>." texto"</code></td>
+<td></td>
+<td>Escribe un texto</td>
+</tr>
+<tr class="even">
+<td><code>see nombre</code></td>
+<td></td>
+<td>Muestra cómo está definida una palabra</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pruébalo" class="level2">
+<h2 class="anchored" data-anchor-id="pruébalo">Pruébalo</h2>
+<p>Instala <strong>gforth</strong> y escribe los ejemplos en su intérprete:</p>
+<ul>
+<li><strong>Mac:</strong> <code>brew install gforth</code></li>
+<li><strong>Linux (Ubuntu/Debian):</strong> <code>sudo apt install gforth</code></li>
+<li><strong>Windows:</strong> instalador en <a href="https://gforth.org/">gforth.org</a> o <code>sudo apt install gforth</code> dentro de WSL.</li>
+</ul>
+<p>Para seguir aprendiendo:</p>
+<ul>
+<li><em>Starting Forth</em>, de Leo Brodie, el clásico para empezar, en línea: <a href="https://www.forth.com/starting-forth/">forth.com/starting-forth</a>.</li>
+<li><em>Thinking Forth</em>, del mismo autor, sobre cómo diseñar programas, de descarga libre: <a href="https://thinking-forth.sourceforge.net/">thinking-forth.sourceforge.net</a>.</li>
+<li>¿Dudas o ideas? Pregunta en el <a href="../../foro.html">foro</a>, en la categoría <a href="https://github.com/joseramongg/foro/discussions/categories/programaci%C3%B3n-en-forth">Programación en Forth</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth», que sigue el temario de</em> Starting Forth <em>y adapta las ideas de</em> Thinking Forth <em>(Leo Brodie, licencia <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-primeros-pasos/</guid>
+  <pubDate>Sat, 28 Nov 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-primeros-pasos/pila.png" medium="image" type="image/png" height="59" width="144"/>
+</item>
+<item>
   <title>Primeros pasos con tidyverse</title>
   <dc:creator>José Ramón García</dc:creator>
   <link>https://jrgarcia.es/articulos/tidyverse-primeros-pasos/</link>
