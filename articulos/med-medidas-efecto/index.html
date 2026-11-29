@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="José Ramón García">
+<meta name="description" content="El tema más preguntado del MIR, con R: riesgo relativo, reducción absoluta del riesgo y número necesario a tratar en un ensayo del NEJM, y la odds ratio en un estudio de casos y controles real.">
+
+<title>Tipos de estudio y medidas de efecto: RR, OR, RAR y NNT – José Ramón García</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../img/logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6f8a7f5ae1f8c77f6b1d4f84921fbcdf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-ee5241c709ff9cb7bd7f16a66975fceb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6f8a7f5ae1f8c77f6b1d4f84921fbcdf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Tipos de estudio y medidas de efecto: RR, OR, RAR y NNT – José Ramón García">
+<meta property="og:description" content="El tema más preguntado del MIR, con R: riesgo relativo, reducción absoluta del riesgo y número necesario a tratar en un ensayo del NEJM, y la odds ratio en un estudio de casos y controles real.">
+<meta property="og:image" content="https://jrgarcia.es/articulos/med-medidas-efecto/grafico.png">
+<meta property="og:site_name" content="José Ramón García">
+<meta property="og:image:height" content="750">
+<meta property="og:image:width" content="1050">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">José Ramón García</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+<input type="checkbox" id="ml-toggle" class="visually-hidden" aria-hidden="true">
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+<label for="ml-toggle" class="ml-velo" aria-hidden="true"></label>
+
+<div class="ml-panel" role="navigation" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  <nav class="ml-nav">
+    <a class="no-external" href="index.html" data-ruta="index.html">Inicio</a>
+    <a class="no-external" href="articulos.html" data-ruta="articulos.html">Artículos</a>
+    <a class="no-external" href="foro.html" data-ruta="foro.html">Foro</a>
+    <a class="no-external" href="trayectoria.html" data-ruta="trayectoria.html">Trayectoria</a>
+  </nav>
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Tipos de estudio y medidas de efecto: RR, OR, RAR y NNT</h1>
+<p class="subtitle lead">Serie especial de R · Medicina y Bioestadística</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">bioestadística</div>
+    <div class="quarto-category">epidemiología</div>
+    <div class="quarto-category">epiR</div>
+    <div class="quarto-category">MIR</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    El tema más preguntado del MIR, con R: riesgo relativo, reducción absoluta del riesgo y número necesario a tratar en un ensayo del NEJM, y la odds ratio en un estudio de casos y controles real.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>José Ramón García </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">30 de noviembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>«Reduce el riesgo un 46 %» y «hay que tratar a 13 pacientes para evitar un caso» describen <strong>el mismo resultado</strong>. La primera frase impresiona más; la segunda sirve más para decidir en la consulta. Saber pasar de una a otra, y saber cuál se puede calcular según el <strong>diseño del estudio</strong>, es el tema más preguntado de la historia del MIR.</p>
+<p>Usaremos dos estudios reales: el <strong>ensayo de indometacina rectal</strong> frente a la pancreatitis post-CPRE (ya conocido de <a href="../med-tabla-1/">la Tabla 1</a>) y el clásico <strong>estudio de casos y controles</strong> de cáncer de esófago de Ille-et-Vilaine (Francia), que viene incluido en R.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Medida</th>
+<th>Fórmula</th>
+<th>Se usa en</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Riesgo (incidencia)</td>
+<td>casos / expuestos</td>
+<td>Cohortes y ensayos</td>
+</tr>
+<tr class="even">
+<td>RR, riesgo relativo</td>
+<td>riesgo tratados / riesgo control</td>
+<td>Cohortes y ensayos</td>
+</tr>
+<tr class="odd">
+<td>RRR, reducción relativa del riesgo</td>
+<td>1 − RR</td>
+<td>Cohortes y ensayos</td>
+</tr>
+<tr class="even">
+<td>RAR, reducción absoluta del riesgo</td>
+<td>riesgo control − riesgo tratados</td>
+<td>Cohortes y ensayos</td>
+</tr>
+<tr class="odd">
+<td>NNT, número necesario a tratar</td>
+<td>1 / RAR</td>
+<td>Ensayos</td>
+</tr>
+<tr class="even">
+<td>OR, <em>odds ratio</em></td>
+<td>(a·d) / (b·c)</td>
+<td><strong>Casos y controles</strong> (y regresión logística)</td>
+</tr>
+</tbody>
+</table>
+<p>En R, el paquete <strong>epiR</strong> lo calcula todo con sus intervalos de confianza: <code>install.packages("epiR")</code>.</p>
+</section>
+<section id="los-riesgos-de-cada-grupo" class="level2">
+<h2 class="anchored" data-anchor-id="los-riesgos-de-cada-grupo">1. Los riesgos de cada grupo</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(medicaldata)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(epiR)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>indo <span class="ot">&lt;-</span> indo_rct <span class="sc">|&gt;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">grupo =</span> <span class="fu">factor</span>(rx, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Placebo"</span>, <span class="st">"Indometacina"</span>)),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>            <span class="at">pancreatitis =</span> outcome <span class="sc">==</span> <span class="st">"1_yes"</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>riesgos <span class="ot">&lt;-</span> indo <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(grupo) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">casos =</span> <span class="fu">sum</span>(pancreatitis), <span class="at">riesgo =</span> <span class="fu">mean</span>(pancreatitis))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>riesgos</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 4</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   grupo            n casos riesgo</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;        &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 Placebo        307    52 0.169</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Indometacina   295    27 0.0915</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="las-medidas-a-mano" class="level2">
+<h2 class="anchored" data-anchor-id="las-medidas-a-mano">2. Las medidas, a mano</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>r_placebo <span class="ot">&lt;-</span> riesgos<span class="sc">$</span>riesgo[<span class="dv">1</span>]</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>r_indo    <span class="ot">&lt;-</span> riesgos<span class="sc">$</span>riesgo[<span class="dv">2</span>]</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">RR  =</span> r_indo <span class="sc">/</span> r_placebo,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">RRR =</span> <span class="dv">1</span> <span class="sc">-</span> r_indo <span class="sc">/</span> r_placebo,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">RAR =</span> r_placebo <span class="sc">-</span> r_indo,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">NNT =</span> <span class="dv">1</span> <span class="sc">/</span> (r_placebo <span class="sc">-</span> r_indo))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;          RR         RRR         RAR         NNT</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  0.54035202  0.45964798  0.07785568 12.84427741</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>RR = 0,54:</strong> con indometacina, el riesgo es el 54 % del riesgo con placebo.</li>
+<li><strong>RRR = 46 %:</strong> la indometacina reduce el riesgo <strong>un 46 %</strong> (en términos relativos).</li>
+<li><strong>RAR = 7,8 puntos:</strong> de cada 100 pacientes, 7,8 pancreatitis menos.</li>
+<li><strong>NNT = 13:</strong> hay que tratar a <strong>13 pacientes</strong> para evitar una pancreatitis (el NNT se redondea siempre hacia arriba).</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Pictograma de 100 pacientes por grupo: con indometacina, 9 puntos coloreados de pancreatitis; con placebo, 17. Texto: tratar a 13 evita una pancreatitis (NNT = 13)."></p>
+</figure>
+</div>
+</section>
+<section id="con-intervalos-de-confianza-epi.2by2" class="level2">
+<h2 class="anchored" data-anchor-id="con-intervalos-de-confianza-epi.2by2">3. Con intervalos de confianza: <code>epi.2by2()</code></h2>
+<p>epiR espera la tabla con los <strong>expuestos</strong> (tratados) en la primera fila y los <strong>casos</strong> en la primera columna:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">table</span>(<span class="fu">fct_rev</span>(indo<span class="sc">$</span>grupo), <span class="fu">fct_rev</span>(<span class="fu">factor</span>(indo<span class="sc">$</span>pancreatitis)))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>tabla</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                TRUE FALSE</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Indometacina   27   268</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Placebo        52   255</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">epi.2by2</span>(tabla, <span class="at">method =</span> <span class="st">"cohort.count"</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              Outcome+    Outcome-      Total                 Inc risk *</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Exposure+          27         268        295       9.15 (6.12 to 13.04)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Exposure-          52         255        307     16.94 (12.92 to 21.61)</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Total              79         523        602     13.12 (10.53 to 16.08)</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Point estimates and 95% CIs:</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -------------------------------------------------------------------</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Inc risk ratio                                 0.54 (0.35, 0.84)</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Inc odds ratio                                 0.49 (0.30, 0.81)</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Attrib risk in the exposed *                   -7.79 (-13.12, -2.45)</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Attrib fraction in the exposed (%)            -85.06 (-186.05, -20.28)</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Attrib risk in the population *                -3.82 (-8.80, 1.17)</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Attrib fraction in the population (%)         -29.07 (-34.36, -22.68)</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -------------------------------------------------------------------</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Uncorrected chi2 test that OR = 1: chi2(1) = 7.999 Pr&gt;chi2 = 0.005</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Fisher exact test that OR = 1: Pr&gt;chi2 = 0.005</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  Wald confidence limits</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  CI: confidence interval</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  * Outcomes per 100 population units</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>Inc risk ratio:</strong> el RR, 0,54 (IC 95 %: 0,35 a 0,84).</li>
+<li><strong>Attrib risk in the exposed:</strong> la diferencia de riesgos, −7,79 por 100 (IC 95 %: −13,12 a −2,45). Es la RAR con signo negativo porque el «expuesto» tiene menos riesgo.</li>
+<li><strong>El IC del NNT</strong> sale invirtiendo los extremos de la RAR: 100 / 13,12 = 7,6 y 100 / 2,45 = 40,8. Es decir, <strong>NNT = 13 (IC 95 %: 8 a 41)</strong>.</li>
+</ul>
+</section>
+<section id="casos-y-controles-solo-la-or" class="level2">
+<h2 class="anchored" data-anchor-id="casos-y-controles-solo-la-or">4. Casos y controles: solo la OR</h2>
+<p>En un estudio de casos y controles se eligen <strong>personas con la enfermedad</strong> (casos) y <strong>sin ella</strong> (controles), y se mira hacia atrás su exposición. En <code>esoph</code>, 200 casos de cáncer de esófago y 775 controles, con su consumo de alcohol:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>esoph <span class="sc">|&gt;</span> <span class="fu">head</span>(<span class="dv">4</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   agegp     alcgp    tobgp ncases ncontrols</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 25-34 0-39g/day 0-9g/day      0        40</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 25-34 0-39g/day    10-19      0        10</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 25-34 0-39g/day    20-29      0         6</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 25-34 0-39g/day      30+      0         5</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>cc <span class="ot">&lt;-</span> esoph <span class="sc">|&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">alcohol_alto =</span> alcgp <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"80-119"</span>, <span class="st">"120+"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(alcohol_alto) <span class="sc">|&gt;</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">casos =</span> <span class="fu">sum</span>(ncases), <span class="at">controles =</span> <span class="fu">sum</span>(ncontrols))</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>cc</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 3</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   alcohol_alto casos controles</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;lgl&gt;        &lt;dbl&gt;     &lt;dbl&gt;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 FALSE          104       666</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 TRUE            96       109</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tabla_cc <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(cc<span class="sc">$</span>casos[<span class="dv">2</span>], cc<span class="sc">$</span>controles[<span class="dv">2</span>], cc<span class="sc">$</span>casos[<span class="dv">1</span>], cc<span class="sc">$</span>controles[<span class="dv">1</span>]),</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                   <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="at">alcohol =</span> <span class="fu">c</span>(<span class="st">"&gt;= 80 g/día"</span>, <span class="st">"&lt; 80 g/día"</span>), <span class="fu">c</span>(<span class="st">"Caso"</span>, <span class="st">"Control"</span>)))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">epi.2by2</span>(tabla_cc, <span class="at">method =</span> <span class="st">"case.control"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;              Outcome+    Outcome-      Total                 Odds</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Exposed +          96         109        205  0.88 (0.67 to 1.16)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Exposed -         104         666        770  0.16 (0.13 to 0.19)</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Total             200         775        975  0.26 (0.22 to 0.30)</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Point estimates and 95% CIs:</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -------------------------------------------------------------------</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Exposure odds ratio                            5.64 (4.00, 7.95)</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Attrib fraction (est) in the exposed (%)      82.27 (75.01, 87.42)</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Attrib fraction (est) in the population (%)   39.49 (36.63, 42.92)</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; -------------------------------------------------------------------</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Beber 80 g de alcohol o más al día multiplica por <strong>5,6</strong> la <em>odds</em> de cáncer de esófago (IC 95 %: 4,0 a 8,0). Fíjate en que epiR <strong>no da riesgos ni RR</strong>: con <code>method = "case.control"</code> no tiene sentido calcularlos.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Por qué en casos y controles no hay RR
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El investigador decide cuántos controles recoge. Con 775 controles, el «riesgo» de cáncer entre los bebedores sería 96 / 205 = 47 %; con el doble de controles, bajaría a 96 / 314 = 31 %. Ese porcentaje no describe a la población: depende del diseño. La OR, en cambio, no cambia, y cuando la enfermedad es <strong>rara</strong> (menos del 10 %) se aproxima al RR.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Cómo se escribe en el artículo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>«La pancreatitis post-CPRE apareció en el 9,2 % del grupo de indometacina y en el 16,9 % del grupo placebo (RR 0,54; IC 95 %: 0,35-0,84), una reducción absoluta del riesgo de 7,8 puntos porcentuales (IC 95 %: 2,5-13,1) y un número necesario a tratar de 13 (IC 95 %: 8-41).»</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Trampa de examen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>Ensayo clínico y cohortes → RR, RAR y NNT. Casos y controles → solo OR.</strong> Es la pregunta clásica del MIR.</li>
+<li><strong>La RRR exagera.</strong> Un 46 % de reducción relativa puede ser una RAR enorme o minúscula según el riesgo basal. Para decidir, mira la <strong>RAR</strong> y el <strong>NNT</strong>.</li>
+<li><strong>OR ≈ RR solo si la enfermedad es rara.</strong> Aquí, con un 13 % de pancreatitis, la OR (0,49) ya se aleja algo del RR (0,54), y siempre hacia el extremo.</li>
+<li>Si el tratamiento <strong>aumenta</strong> el riesgo, 1/aumento absoluto es el <strong>NNH</strong> (número necesario para dañar).</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Riesgos por grupo</td>
+<td><code>group_by(grupo) |&gt; summarise(riesgo = mean(evento))</code></td>
+</tr>
+<tr class="even">
+<td>RR, RAR y OR con IC (cohortes, ensayos)</td>
+<td><code>epi.2by2(tabla, method = "cohort.count")</code></td>
+</tr>
+<tr class="odd">
+<td>OR (casos y controles)</td>
+<td><code>epi.2by2(tabla, method = "case.control")</code></td>
+</tr>
+<tr class="even">
+<td>Orden de la tabla para epiR</td>
+<td>expuestos arriba, casos a la izquierda</td>
+</tr>
+<tr class="odd">
+<td>NNT</td>
+<td><code>1 / RAR</code> (redondeado hacia arriba)</td>
+</tr>
+<tr class="even">
+<td>IC del NNT</td>
+<td>invertir los límites del IC de la RAR</td>
+</tr>
+<tr class="odd">
+<td>Invertir el orden de un factor</td>
+<td><code>fct_rev(x)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li><strong>Epi R Handbook</strong> (Batra, Neale, et al.&nbsp;<em>Manual de R para Epidemiología</em>, 2021; licencia CC BY-NC-SA 4.0): <a href="https://epirhandbook.com/es/new_pages/regression.es.html">Regresión univariante y multivariable</a>, apartado de tablas 2×2 y medidas de asociación.</li>
+<li>Elmunzer BJ, <em>et al.</em> A randomized trial of rectal indomethacin to prevent post-ERCP pancreatitis. <em>N Engl J Med</em>. 2012;366:1414-22. Datos: paquete <strong>medicaldata</strong>.</li>
+<li>Breslow NE, Day NE. <em>Statistical Methods in Cancer Research. Vol. 1: The Analysis of Case-Control Studies</em>. IARC, 1980. Datos: <code>esoph</code>, incluido en R.</li>
+<li>Laupacis A, Sackett DL, Roberts RS. An assessment of clinically useful measures of the consequences of treatment. <em>N Engl J Med</em>. 1988;318:1728-33.</li>
+</ul>
+<p><em>Contenido formativo: no sustituye al asesoramiento de un bioestadístico ni al juicio clínico.</em></p>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><strong>Siguiente artículo:</strong> ¿sirve este marcador?, en <a href="../med-pruebas-diagnosticas/">Pruebas diagnósticas: sensibilidad, VPP y curva ROC</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jrgarcia\.es");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="dark_dimmed">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      if (authorPrefersDark) {
+          [baseTheme, altTheme] = [altTheme, baseTheme];
+      }
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "joseramongg/foro";
+    script.dataset.repoId = "R_kgDOV_-dtA";
+    script.dataset.category = "Ciencia de Datos con R";
+    script.dataset.categoryId = "DIC_kwDOV_-dtM4DMOOX";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "es";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 José Ramón García · jrgarcia.es</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a> desde RStudio</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

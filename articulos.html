@@ -93,7 +93,7 @@ ul.task-list li input[type="checkbox"] {
       valueNames: ['listing-title','listing-date','listing-description','listing-categories','listing-path','listing-serie','listing-orden','listing-nivel','listing-especial',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-nivel","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-especial","listing-engine"],
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-comments","listing-title","listing-subtitle","listing-date","listing-serie","listing-orden","listing-nivel","listing-author","listing-description","listing-categories","listing-image","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-especial","listing-resources","listing-engine"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -528,6 +528,55 @@ window.Quarto = {
 </div>
 <div id="listing-listado" class="quarto-listing quarto-listing-container-custom">
 <div class="art-datos" hidden="">
+
+<a class="art-tarjeta" href="./articulos/med-poster/index.html" data-serie="r" data-orden="34" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">El póster médico con Quarto</span>
+  <span class="art-desc">Un póster de congreso en tamaño A0, con su Tabla 1, su curva de supervivencia y su modelo de Cox, generado desde los datos con Quarto y Typst. Si cambian los datos, el póster se rehace con un clic.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">Quarto</span><span class="art-etiqueta">Typst</span><span class="art-etiqueta">póster</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-metaanalisis/index.html" data-serie="r" data-orden="33" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Metaanálisis y forest plot</span>
+  <span class="art-desc">Siete ensayos de aspirina tras un infarto combinados en un metaanálisis con el paquete meta: efecto común frente a efectos aleatorios, heterogeneidad (I²), forest plot y por qué un solo ensayo gigante puede cambiar la conclusión.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">metaanálisis</span><span class="art-etiqueta">forest plot</span><span class="art-etiqueta">meta</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-cox/index.html" data-serie="r" data-orden="32" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Regresión de Cox y hazard ratio</span>
+  <span class="art-desc">Ajustar la supervivencia por varias variables con el modelo de Cox: qué significa un hazard ratio, cómo se comprueba la hipótesis de riesgos proporcionales y cómo se presenta en tabla y en forest plot.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">supervivencia</span><span class="art-etiqueta">regresión de Cox</span><span class="art-etiqueta">gtsummary</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-kaplan-meier/index.html" data-serie="r" data-orden="31" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Supervivencia: Kaplan-Meier y log-rank</span>
+  <span class="art-desc">Qué es la censura, cómo se estima una curva de Kaplan-Meier, la mediana de supervivencia y la supervivencia a un año, y cómo se comparan dos curvas con la prueba de log-rank, con los datos de un estudio real de cáncer de pulmón avanzado.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">supervivencia</span><span class="art-etiqueta">Kaplan-Meier</span><span class="art-etiqueta">ggsurvfit</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-regresion-logistica/index.html" data-serie="r" data-orden="30" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Regresión logística: OR ajustadas y confusión</span>
+  <span class="art-desc">Con una cohorte poblacional real de cadenas ligeras libres: por qué una OR cruda de 6,5 se queda en 2,9 al ajustar por edad, cómo se ajusta e interpreta una regresión logística en R y cómo se presenta la tabla cruda frente a ajustada.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">regresión logística</span><span class="art-etiqueta">confusión</span><span class="art-etiqueta">gtsummary</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-pruebas-diagnosticas/index.html" data-serie="r" data-orden="29" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Pruebas diagnósticas: sensibilidad, valores predictivos y curva ROC</span>
+  <span class="art-desc">¿Sirve este marcador? Sensibilidad, especificidad, valores predictivos y cocientes de probabilidad con epiR; la curva ROC, el área bajo la curva y el punto de corte con pROC; y por qué el VPP depende de la prevalencia.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">pruebas diagnósticas</span><span class="art-etiqueta">pROC</span><span class="art-etiqueta">curva ROC</span></span>
+</a>
+
+<a class="art-tarjeta" href="./articulos/med-medidas-efecto/index.html" data-serie="r" data-orden="28" data-nivel="avanzado" data-fecha="30/11/2026">
+  <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
+  <span class="art-titulo">Tipos de estudio y medidas de efecto: RR, OR, RAR y NNT</span>
+  <span class="art-desc">El tema más preguntado del MIR, con R: riesgo relativo, reducción absoluta del riesgo y número necesario a tratar en un ensayo del NEJM, y la odds ratio en un estudio de casos y controles real.</span>
+  <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">bioestadística</span><span class="art-etiqueta">epidemiología</span><span class="art-etiqueta">epiR</span><span class="art-etiqueta">MIR</span></span>
+</a>
 
 <a class="art-tarjeta" href="./articulos/med-elegir-test/index.html" data-serie="r" data-orden="27" data-nivel="avanzado" data-fecha="30/11/2026">
   <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span><span class="art-especial"><svg class="jr-ico" aria-hidden="true" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"></path></svg>Medicina</span></span>
