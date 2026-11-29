@@ -510,6 +510,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
 <p>Una carga de 24 Ω a 12 V (una lámpara o un motor pequeño: 0,5 A) y una puerta controlada con los 3,3 V de un microcontrolador:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: Vg de 3,3 voltios y Rg de 100 ohmios hasta la puerta del MOSFET M1 de canal N; la carga Rd de 24 ohmios va entre los 12 voltios de Vdd y el drenador; el surtidor, a masa." width="381"></p>
+</figure>
+</div>
 <pre class="spice"><code>mosfet como interruptor
 vdd 3 0 dc 12
 vg 1 0 dc 3.3

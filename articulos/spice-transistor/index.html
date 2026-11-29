@@ -510,6 +510,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
 <p>Una entrada de 3,3 V (la de un microcontrolador) llega a la <strong>base</strong> por una resistencia de 1 kΩ. El LED y su resistencia van entre 9 V y el <strong>colector</strong>; el <strong>emisor</strong>, a masa:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: entrada Vin de 3,3 voltios, resistencia Rb de 1 kiloohmio hasta la base del transistor Q1 2N2222; entre los 9 voltios de Vcc y el colector, Rc de 680 ohmios y un LED rojo; el emisor va a masa." width="381"></p>
+</figure>
+</div>
 <pre class="spice"><code>transistor como interruptor de un led
 vcc 3 0 dc 9
 vin 1 0 dc 3.3

@@ -540,6 +540,11 @@ window.Quarto = {
 <section id="simularlo" class="level2">
 <h2 class="anchored" data-anchor-id="simularlo">2. Simularlo</h2>
 <p>Un circuito <strong>RLC serie</strong>: resistencia de 10 Ω, bobina y condensador, y miramos la tensión del condensador (nudo 3):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, R1 de 10 ohmios entre los nudos 1 y 2, bobina L1 de 10 milihenrios entre los nudos 2 y 3, y condensador C1 de 1 microfaradio entre el nudo 3 y masa." width="388"></p>
+</figure>
+</div>
 <pre class="spice"><code>rlc serie
 v1 1 0 ac 1
 r1 1 2 10

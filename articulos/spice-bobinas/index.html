@@ -541,6 +541,11 @@ window.Quarto = {
 <section id="simularlo" class="level2">
 <h2 class="anchored" data-anchor-id="simularlo">2. Simularlo</h2>
 <p>Una fuente de 10 V, 100 Ω y una bobina de 100 mH. La corriente final, cuando la bobina ya no frena, es la de la resistencia sola: 10 V / 100 Ω = 100 mA.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 10 voltios, R1 de 100 ohmios entre los nudos 1 y 2, y bobina L1 de 100 milihenrios entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
 <pre class="spice"><code>bobina en serie con una resistencia
 v1 1 0 dc 10
 r1 1 2 100

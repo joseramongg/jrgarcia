@@ -525,6 +525,11 @@ e2 out 0 b 0 1
 <section id="el-amplificador-no-inversor" class="level2">
 <h2 class="anchored" data-anchor-id="el-amplificador-no-inversor">2. El amplificador no inversor</h2>
 <p>La señal entra por la entrada +. La salida vuelve a la entrada − a través de un divisor (R2 = 10 kΩ y R1 = 1 kΩ). El operacional ajusta la salida hasta que sus dos entradas tienen la misma tensión, y eso da una ganancia de <strong>1 + R2 / R1 = 11</strong>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema del amplificador no inversor: Vin llega a la entrada + del operacional X1; la salida, nudo 3, vuelve a la entrada − por R2 de 10 kiloohmios, y R1 de 1 kiloohmio va de la entrada − a masa." width="423"></p>
+</figure>
+</div>
 <pre class="spice"><code>amplificador no inversor y saturacion
 vin 1 0 dc 0 ac 1 sin(0 0.5 1k)
 x1 1 2 3 opamp

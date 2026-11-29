@@ -202,6 +202,11 @@
 </section>
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-buck/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la fuente buck: Vin de 12 voltios, interruptor S1 controlado por PWM al 44 % entre los nudos in y sw, diodo Schottky D1 de masa al nudo sw, bobina L1 de 100 microhenrios entre sw y out, y en la salida C1 de 100 microfaradios y la carga RL de 5 ohmios." width="467"></p>
+</figure>
+</div>
 <pre class="spice"><code>buck conmutado en lazo abierto
 vin in 0 dc 12
 vpwm ctl 0 pulse(0 5 0 10n 10n 4.4u 10u)
@@ -514,6 +519,11 @@ rend = 9.427338e+01</code></pre>
 <section id="el-bucle" class="level2">
 <h2 class="anchored" data-anchor-id="el-bucle">1. El bucle</h2>
 <p>El filtro RC de siempre (1 kΩ ± 5 % y 100 nF ± 10 %). En cada vuelta, <code>alter</code> sortea valores nuevos, <code>run</code> simula y <code>meas</code> mide la frecuencia de corte:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-montecarlo/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, R1 de 1 kiloohmio más o menos 5 % entre los nudos 1 y 2, y C1 de 100 nanofaradios más o menos 10 % entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
 <pre class="spice"><code>monte carlo de un filtro rc
 v1 1 0 ac 1
 r1 1 2 1k
@@ -861,6 +871,11 @@ font-style: inherit;"># proporción que cumple la especificación</span></span><
 <section id="un-filtro-como-subcircuito" class="level2">
 <h2 class="anchored" data-anchor-id="un-filtro-como-subcircuito">1. Un filtro como subcircuito</h2>
 <p>El filtro RC de la <a href="../spice-filtros/">píldora de Bode</a> convertido en una pieza con dos parámetros, <code>r</code> y <code>c</code>, que tienen valores por defecto:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-subcircuitos/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema del subcircuito filtro_rc dentro de un recuadro discontinuo: R1 de valor r entre los terminales entrada y salida, y C1 de valor c de la salida a masa." width="366"></p>
+</figure>
+</div>
 <pre class="spice"><code>filtros con subcircuito y parametros
 .param rbase=1k
 .subckt filtro_rc entrada salida params: r=1k c=100n
@@ -1184,6 +1199,11 @@ e2 out 0 b 0 1
 <section id="el-amplificador-no-inversor" class="level2">
 <h2 class="anchored" data-anchor-id="el-amplificador-no-inversor">2. El amplificador no inversor</h2>
 <p>La señal entra por la entrada +. La salida vuelve a la entrada − a través de un divisor (R2 = 10 kΩ y R1 = 1 kΩ). El operacional ajusta la salida hasta que sus dos entradas tienen la misma tensión, y eso da una ganancia de <strong>1 + R2 / R1 = 11</strong>:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-operacional/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema del amplificador no inversor: Vin llega a la entrada + del operacional X1; la salida, nudo 3, vuelve a la entrada − por R2 de 10 kiloohmios, y R1 de 1 kiloohmio va de la entrada − a masa." width="423"></p>
+</figure>
+</div>
 <pre class="spice"><code>amplificador no inversor y saturacion
 vin 1 0 dc 0 ac 1 sin(0 0.5 1k)
 x1 1 2 3 opamp
@@ -1488,6 +1508,11 @@ vmax2               =  1.141146e+01 at=  2.140469e-03</code></pre>
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
 <p>Una carga de 24 Ω a 12 V (una lámpara o un motor pequeño: 0,5 A) y una puerta controlada con los 3,3 V de un microcontrolador:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-mosfet/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: Vg de 3,3 voltios y Rg de 100 ohmios hasta la puerta del MOSFET M1 de canal N; la carga Rd de 24 ohmios va entre los 12 voltios de Vdd y el drenador; el surtidor, a masa." width="381"></p>
+</figure>
+</div>
 <pre class="spice"><code>mosfet como interruptor
 vdd 3 0 dc 12
 vg 1 0 dc 3.3
@@ -1805,6 +1830,11 @@ pm = 2.721222e-01</code></pre>
 </section>
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-amplificador/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema del amplificador en emisor común: Vin de 10 milivoltios entra por Cin de 10 microfaradios a la base de Q1, polarizada por el divisor R1 de 47 kiloohmios y R2 de 10 kiloohmios; Rc de 4,7 kiloohmios al colector, Re de 1 kiloohmio con Ce de 100 microfaradios en el emisor, y la salida por Cout de 10 microfaradios a la carga RL de 100 kiloohmios. Alimentación de 12 voltios." width="522"></p>
+</figure>
+</div>
 <pre class="spice"><code>amplificador en emisor comun
 vcc 1 0 dc 12
 vin 10 0 ac 1 sin(0 0.01 1k)
@@ -2130,6 +2160,11 @@ vsal_min            =  -2.374860e+00 at=  2.232800e-03</code></pre>
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
 <p>Una entrada de 3,3 V (la de un microcontrolador) llega a la <strong>base</strong> por una resistencia de 1 kΩ. El LED y su resistencia van entre 9 V y el <strong>colector</strong>; el <strong>emisor</strong>, a masa:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-transistor/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: entrada Vin de 3,3 voltios, resistencia Rb de 1 kiloohmio hasta la base del transistor Q1 2N2222; entre los 9 voltios de Vcc y el colector, Rc de 680 ohmios y un LED rojo; el emisor va a masa." width="381"></p>
+</figure>
+</div>
 <pre class="spice"><code>transistor como interruptor de un led
 vcc 3 0 dc 9
 vin 1 0 dc 3.3
@@ -2444,6 +2479,11 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
 <section id="una-onda-cuadrada" class="level2">
 <h2 class="anchored" data-anchor-id="una-onda-cuadrada">1. Una onda cuadrada</h2>
 <p>La fuente <code>pulse</code> sube y baja entre −1 y 1 V: tarda 1 µs en cambiar, está 0,5 ms arriba y se repite cada 1 ms (1 kHz):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-fourier/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: generador de pulsos V1 de más y menos 1 voltio a 1 kilohercio con una resistencia R1 de 1 kiloohmio entre el nudo 1 y masa." width="274"></p>
+</figure>
+</div>
 <pre class="spice"><code>onda cuadrada de 1 khz
 v1 1 0 pulse(-1 1 0 1u 1u 0.5m 1m)
 r1 1 0 1k
@@ -2753,6 +2793,11 @@ Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
 <section id="simularlo" class="level2">
 <h2 class="anchored" data-anchor-id="simularlo">2. Simularlo</h2>
 <p>Un circuito <strong>RLC serie</strong>: resistencia de 10 Ω, bobina y condensador, y miramos la tensión del condensador (nudo 3):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-resonancia/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, R1 de 10 ohmios entre los nudos 1 y 2, bobina L1 de 10 milihenrios entre los nudos 2 y 3, y condensador C1 de 1 microfaradio entre el nudo 3 y masa." width="388"></p>
+</figure>
+</div>
 <pre class="spice"><code>rlc serie
 v1 1 0 ac 1
 r1 1 2 10
@@ -3078,6 +3123,11 @@ vmax50              =  2.065249e+00 at=  1.496236e+03</code></pre>
 <section id="el-barrido" class="level2">
 <h2 class="anchored" data-anchor-id="el-barrido">2. El barrido</h2>
 <p>El mismo filtro (1,59 kΩ y 100 nF), ahora con <code>ac dec</code>, que reparte los puntos en escala logarítmica: <strong>10 por década</strong> (de 10 a 100 Hz, de 100 a 1000…):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-filtros/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, R1 de 1,59 kiloohmios entre los nudos 1 y 2, y condensador C1 de 100 nanofaradios entre el nudo 2 y masa; la salida es el nudo 2." width="302"></p>
+</figure>
+</div>
 <pre class="spice"><code>filtro paso bajo rc
 v1 1 0 ac 1
 r1 1 2 1.59k
@@ -3391,6 +3441,11 @@ g100k               =  -3.999197e+01</code></pre>
 <section id="un-filtro-rc-en-alterna" class="level2">
 <h2 class="anchored" data-anchor-id="un-filtro-rc-en-alterna">2. Un filtro RC en alterna</h2>
 <p>Una resistencia de 1,59 kΩ y un condensador de 100 nF. En continua, el condensador es un circuito abierto y la salida sería igual a la entrada. En alterna, depende de la frecuencia:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-alterna/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio y 1 kilohercio, R1 de 1,59 kiloohmios entre los nudos 1 y 2, y condensador C1 de 100 nanofaradios entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
 <pre class="spice"><code>filtro rc en alterna
 v1 1 0 ac 1 sin(0 1 1k)
 r1 1 2 1.59k
@@ -3694,6 +3749,11 @@ vm(2) = 9.959972e-02</code></pre>
 <section id="simularlo" class="level2">
 <h2 class="anchored" data-anchor-id="simularlo">2. Simularlo</h2>
 <p>Una fuente de 10 V, 100 Ω y una bobina de 100 mH. La corriente final, cuando la bobina ya no frena, es la de la resistencia sola: 10 V / 100 Ω = 100 mA.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-bobinas/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 10 voltios, R1 de 100 ohmios entre los nudos 1 y 2, y bobina L1 de 100 milihenrios entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
 <pre class="spice"><code>bobina en serie con una resistencia
 v1 1 0 dc 10
 r1 1 2 100
@@ -4041,6 +4101,11 @@ v1#input_impedance = 3.000000e+03</code></pre>
 <section id="comprobarlo-con-una-carga" class="level2">
 <h2 class="anchored" data-anchor-id="comprobarlo-con-una-carga">3. Comprobarlo con una carga</h2>
 <p>Conectamos una carga de 1 kΩ al circuito original <strong>y</strong> al equivalente (una pila de 8 V con 1166,67 Ω), en el mismo netlist:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-thevenin/equivalente.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema del equivalente de Thévenin: pila Vth de 8 voltios y Rth de 1,17 kiloohmios entre los nudos 10 y 11; la salida A es el nudo 11." width="325"></p>
+</figure>
+</div>
 <pre class="spice"><code>original con carga y equivalente de thevenin con la misma carga
 v1 1 0 dc 12
 r1 1 2 1k
@@ -4682,6 +4747,11 @@ A=1 B=1  LED: 10.6194 mA</code></pre>
 <section id="la-fórmula" class="level2">
 <h2 class="anchored" data-anchor-id="la-fórmula">1. La fórmula</h2>
 <p>La potencia es <strong>tensión por corriente</strong>: P = V × I. Con la ley de Ohm se escribe también P = V² / R. Una resistencia de 100 Ω con 9 V:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-potencia/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 9 voltios y una resistencia R1 de 100 ohmios entre el nudo 1 y masa." width="274"></p>
+</figure>
+</div>
 <p><img src="https://latex.codecogs.com/png.latex?P%20=%20%5Cfrac%7B9%5E2%7D%7B100%7D%20=%200%7B,%7D81%20%5Ctext%7B%20W%7D"></p>
 <p>Las resistencias normales de las protoboards son de <strong>¼ W</strong> (0,25 W). Esta se quemaría.</p>
 </section>

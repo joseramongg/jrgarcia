@@ -548,6 +548,11 @@ window.Quarto = {
 <section id="un-filtro-rc-en-alterna" class="level2">
 <h2 class="anchored" data-anchor-id="un-filtro-rc-en-alterna">2. Un filtro RC en alterna</h2>
 <p>Una resistencia de 1,59 kΩ y un condensador de 100 nF. En continua, el condensador es un circuito abierto y la salida sería igual a la entrada. En alterna, depende de la frecuencia:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio y 1 kilohercio, R1 de 1,59 kiloohmios entre los nudos 1 y 2, y condensador C1 de 100 nanofaradios entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
 <pre class="spice"><code>filtro rc en alterna
 v1 1 0 ac 1 sin(0 1 1k)
 r1 1 2 1.59k

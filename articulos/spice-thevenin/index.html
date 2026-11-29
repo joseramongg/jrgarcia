@@ -539,6 +539,11 @@ v1#input_impedance = 3.000000e+03</code></pre>
 <section id="comprobarlo-con-una-carga" class="level2">
 <h2 class="anchored" data-anchor-id="comprobarlo-con-una-carga">3. Comprobarlo con una carga</h2>
 <p>Conectamos una carga de 1 kΩ al circuito original <strong>y</strong> al equivalente (una pila de 8 V con 1166,67 Ω), en el mismo netlist:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="equivalente.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema del equivalente de Thévenin: pila Vth de 8 voltios y Rth de 1,17 kiloohmios entre los nudos 10 y 11; la salida A es el nudo 11." width="325"></p>
+</figure>
+</div>
 <pre class="spice"><code>original con carga y equivalente de thevenin con la misma carga
 v1 1 0 dc 12
 r1 1 2 1k
