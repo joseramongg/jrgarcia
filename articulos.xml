@@ -24,7 +24,7 @@
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -333,7 +333,7 @@ rend = 9.427338e+01</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -678,7 +678,7 @@ font-style: inherit;"># proporción que cumple la especificación</span></span><
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -984,7 +984,7 @@ meas ac fc1b when vdb(2)=-3</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -1301,7 +1301,7 @@ vmax2               =  1.141146e+01 at=  2.140469e-03</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -1613,7 +1613,7 @@ pm = 2.721222e-01</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -1939,7 +1939,7 @@ vsal_min            =  -2.374860e+00 at=  2.232800e-03</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -2251,7 +2251,7 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -2557,7 +2557,7 @@ Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -2850,7 +2850,7 @@ vmax50              =  2.065249e+00 at=  1.496236e+03</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -3183,7 +3183,7 @@ g100k               =  -3.999197e+01</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -3491,7 +3491,7 @@ vm(2) = 9.959972e-02</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -3809,7 +3809,7 @@ i_5tau              =  -9.932623e-02</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -4120,7 +4120,7 @@ v(11) = 3.692302e+00</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -4479,7 +4479,7 @@ A=1 B=1  LED: 10.6194 mA</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -4783,7 +4783,7 @@ v(2)*(-i(v1)) = 1.887490e-02</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -5143,7 +5143,7 @@ font-style: inherit;">"temperatura"</span>))</span></code></pre></div></div>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -5490,7 +5490,7 @@ led-off PC .puerto ..o............. ok</code></pre>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -5808,7 +5808,7 @@ create principal  ' (lit) , 7 , ' (llama) , cuadrado-vm , ' . , ' (fin) ,</code>
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
@@ -6117,7 +6117,7 @@ variable estado
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
     --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
     --ml-hover: rgba(39,128,227,.16);
