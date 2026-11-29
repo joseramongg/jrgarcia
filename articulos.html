@@ -752,14 +752,14 @@ window.Quarto = {
   <span class="art-etiquetas"><span class="art-etiqueta">R</span><span class="art-etiqueta">tidyverse</span></span>
 </a>
 
-<a class="art-tarjeta" href="./articulos/ley-antifraude/index.html" data-serie="tec" data-orden="2" data-nivel="básico" data-fecha="29/12/2023">
+<a class="art-tarjeta" href="./articulos/ley-antifraude/index.html" data-serie="tec" data-orden="2" data-nivel="" data-fecha="29/12/2023">
   <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
   <span class="art-titulo">Ley Antifraude</span>
   <span class="art-desc">La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.</span>
   <span class="art-etiquetas"><span class="art-etiqueta">tecnología</span></span>
 </a>
 
-<a class="art-tarjeta" href="./articulos/neoerp/index.html" data-serie="tec" data-orden="1" data-nivel="básico" data-fecha="18/12/2023">
+<a class="art-tarjeta" href="./articulos/neoerp/index.html" data-serie="tec" data-orden="1" data-nivel="" data-fecha="18/12/2023">
   <span class="art-cab"><span class="art-num"></span><span class="art-empieza">Empieza aquí</span></span>
   <span class="art-titulo">neoERP</span>
   <span class="art-desc">Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.</span>
@@ -829,7 +829,8 @@ window.Quarto = {
       const sec = document.createElement('section');
       sec.className = `art-serie serie-${s.id}`;
       sec.setAttribute('aria-label', s.nombre);
-      const cuenta = quedan.length === suyas.length ? `${suyas.length} píldoras` : `${quedan.length} de ${suyas.length}`;
+      const unidad = s.niveles === false ? 'artículos' : 'píldoras';
+      const cuenta = quedan.length === suyas.length ? `${suyas.length} ${unidad}` : `${quedan.length} de ${suyas.length}`;
       sec.innerHTML =
         `<div class="art-serie-cab"><div class="art-serie-tit"><span class="jr-badge">${ICO[s.id] || ''}</span>` +
         `<div><h2>${esc(s.nombre)}</h2><p>${esc(s.desc)}</p></div></div>` +
@@ -840,18 +841,20 @@ window.Quarto = {
       const niveles = [['básico', 'Nivel básico', 'Para empezar desde cero'],
                        ['intermedio', 'Nivel intermedio', 'Con lo básico ya dominado'],
                        ['avanzado', 'Nivel avanzado', 'Para ir a fondo']];
-      const grupos = niveles.map(([id, tit, sub]) => ({ id, tit, sub, items: quedan.filter((a) => (a.dataset.nivel || 'básico') === id) }))
-                            .filter((g) => g.items.length);
+      const grupos = s.niveles === false
+        ? [{ id: '', items: quedan }]   // serie sin niveles: una sola rejilla
+        : niveles.map(([id, tit, sub]) => ({ id, tit, sub, items: quedan.filter((a) => (a.dataset.nivel || 'básico') === id) }))
+                 .filter((g) => g.items.length);
       grupos.forEach((g) => {
         const bloque = document.createElement('div');
         bloque.className = `art-nivel nivel-${g.id === 'básico' ? 'basico' : g.id}`;
         const total = suyas.filter((a) => (a.dataset.nivel || 'básico') === g.id).length;
-        bloque.innerHTML = `<div class="art-nivel-cab"><span class="art-nivel-tit">${g.tit}</span>` +
+        bloque.innerHTML = !g.id ? '<div class="art-rejilla"></div>' : `<div class="art-nivel-cab"><span class="art-nivel-tit">${g.tit}</span>` +
           `<span class="art-nivel-sub">${g.sub} · ${total} ${total === 1 ? 'píldora' : 'píldoras'}</span></div><div class="art-rejilla"></div>`;
         const rej = bloque.querySelector('.art-rejilla');
         g.items.forEach((a) => {
           const n = String(suyas.indexOf(a) + 1).padStart(2, '0');
-          rej.appendChild(tarjeta(a, n, suyas.indexOf(a) === 0 && !q, s));
+          rej.appendChild(tarjeta(a, s.niveles === false ? '' : n, suyas.indexOf(a) === 0 && !q && s.niveles !== false, s));
         });
         cont.appendChild(bloque);
       });

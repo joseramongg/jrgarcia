@@ -28,7 +28,7 @@
       desc: 'Electrónica desde cero simulando cada circuito con ngspice antes de montarlo.',
       foro: 'foro/spice.html', foroTxt: 'Foro de SPICE', carpetaForo: 'spice', ghSlug: 'electrónica-con-spice',
       foroDesc: 'Simular circuitos con ngspice antes de montarlos: dudas y retos.' },
-    { id: 'tec', nombre: 'Tecnología y gestión', corto: 'Tecnología',
+    { id: 'tec', nombre: 'Tecnología y gestión', corto: 'Tecnología', niveles: false,
       desc: 'Software de gestión y normativa para empresas.',
       foro: 'foro/velneo.html', foroTxt: 'Foro de Velneo', carpetaForo: 'velneo', ghSlug: 'programación-en-velneo',
       foroNombre: 'Programación en Velneo',
