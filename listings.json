@@ -79,6 +79,10 @@
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/r-clases-s3-s4/index.html",
+      "/articulos/r-listas-matrices/index.html",
+      "/articulos/r-errores-condiciones/index.html",
+      "/articulos/r-familia-apply/index.html",
       "/articulos/est-bootstrap/index.html",
       "/articulos/est-regresion-multiple/index.html",
       "/articulos/est-regresion-simple/index.html",
@@ -199,6 +203,10 @@
       "/foro/spice/subcircuitos.html",
       "/foro/spice/operacional.html",
       "/foro/spice/mosfet.html",
+      "/foro/r/clases-s3-s4.html",
+      "/foro/r/listas-matrices.html",
+      "/foro/r/errores-condiciones.html",
+      "/foro/r/familia-apply.html",
       "/foro/r/est-bootstrap.html",
       "/foro/r/est-regresion-multiple.html",
       "/foro/r/est-regresion-simple.html",
@@ -307,6 +315,10 @@
   {
     "listing": "/foro/r.html",
     "items": [
+      "/foro/r/clases-s3-s4.html",
+      "/foro/r/listas-matrices.html",
+      "/foro/r/errores-condiciones.html",
+      "/foro/r/familia-apply.html",
       "/foro/r/est-bootstrap.html",
       "/foro/r/est-regresion-multiple.html",
       "/foro/r/est-regresion-simple.html",

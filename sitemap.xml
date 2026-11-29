@@ -141,16 +141,20 @@
     <lastmod>2026-11-29T19:52:21.157Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/instalar-r-rstudio.html</loc>
-    <lastmod>2026-11-29T13:55:03.565Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/foro/r/git-renv.html</loc>
+    <loc>https://jrgarcia.es/foro/r/leer-excel-readxl.html</loc>
     <lastmod>2026-11-29T13:55:03.563Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/fechas-lubridate.html</loc>
-    <lastmod>2026-11-29T13:55:03.563Z</lastmod>
+    <loc>https://jrgarcia.es/foro/r/graficos-ggplot2.html</loc>
+    <lastmod>2026-11-29T13:55:03.564Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/funciones-propias.html</loc>
+    <lastmod>2026-11-29T13:55:03.566Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/familia-apply.html</loc>
+    <lastmod>2026-11-29T21:28:55.072Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r/est-regresion-simple.html</loc>
@@ -177,12 +181,16 @@
     <lastmod>2026-11-29T20:42:03.822Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/dplyr-a-fondo.html</loc>
-    <lastmod>2026-11-29T13:55:03.564Z</lastmod>
+    <loc>https://jrgarcia.es/foro/r/elegir-elementos.html</loc>
+    <lastmod>2026-11-29T13:55:03.563Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/condiciones-bucles.html</loc>
+    <loc>https://jrgarcia.es/foro/r/data-frames.html</loc>
     <lastmod>2026-11-29T13:55:03.565Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/clases-s3-s4.html</loc>
+    <lastmod>2026-11-29T21:28:58.310Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/general.html</loc>
@@ -345,16 +353,24 @@
     <lastmod>2026-11-29T12:46:19.476Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-git-renv/index.html</loc>
-    <lastmod>2026-11-29T12:33:20.169Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-instalar-rstudio/index.html</loc>
+    <lastmod>2026-11-29T11:45:53.793Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-elegir-elementos/index.html</loc>
-    <lastmod>2026-11-29T11:45:54.099Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-funciones/index.html</loc>
+    <lastmod>2026-11-29T11:45:54.489Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-data-frames/index.html</loc>
-    <lastmod>2026-11-29T11:45:54.226Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-errores-condiciones/index.html</loc>
+    <lastmod>2026-11-29T21:24:06.330Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-dplyr-a-fondo/index.html</loc>
+    <lastmod>2026-11-29T12:16:44.300Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-condiciones-bucles/index.html</loc>
+    <lastmod>2026-11-29T11:45:54.275Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/neoerp/index.html</loc>
@@ -565,20 +581,28 @@
     <lastmod>2026-11-29T19:25:38.330Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-condiciones-bucles/index.html</loc>
-    <lastmod>2026-11-29T11:45:54.275Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-clases-s3-s4/index.html</loc>
+    <lastmod>2026-11-29T21:25:22.718Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-dplyr-a-fondo/index.html</loc>
-    <lastmod>2026-11-29T12:16:44.300Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-data-frames/index.html</loc>
+    <lastmod>2026-11-29T11:45:54.226Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-funciones/index.html</loc>
-    <lastmod>2026-11-29T11:45:54.489Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-elegir-elementos/index.html</loc>
+    <lastmod>2026-11-29T11:45:54.099Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-instalar-rstudio/index.html</loc>
-    <lastmod>2026-11-29T11:45:53.793Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-familia-apply/index.html</loc>
+    <lastmod>2026-11-29T21:23:25.752Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-git-renv/index.html</loc>
+    <lastmod>2026-11-29T12:33:20.169Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-listas-matrices/index.html</loc>
+    <lastmod>2026-11-29T21:24:42.175Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/r-proyecto-final/index.html</loc>
@@ -741,12 +765,16 @@
     <lastmod>2026-11-29T11:11:03.731Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/data-frames.html</loc>
+    <loc>https://jrgarcia.es/foro/r/condiciones-bucles.html</loc>
     <lastmod>2026-11-29T13:55:03.565Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/elegir-elementos.html</loc>
-    <lastmod>2026-11-29T13:55:03.563Z</lastmod>
+    <loc>https://jrgarcia.es/foro/r/dplyr-a-fondo.html</loc>
+    <lastmod>2026-11-29T13:55:03.564Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/errores-condiciones.html</loc>
+    <lastmod>2026-11-29T21:28:56.116Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r/est-bootstrap.html</loc>
@@ -773,16 +801,20 @@
     <lastmod>2026-11-29T20:42:00.397Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/r/funciones-propias.html</loc>
-    <lastmod>2026-11-29T13:55:03.566Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/foro/r/graficos-ggplot2.html</loc>
-    <lastmod>2026-11-29T13:55:03.564Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/foro/r/leer-excel-readxl.html</loc>
+    <loc>https://jrgarcia.es/foro/r/fechas-lubridate.html</loc>
     <lastmod>2026-11-29T13:55:03.563Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/git-renv.html</loc>
+    <lastmod>2026-11-29T13:55:03.563Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/instalar-r-rstudio.html</loc>
+    <lastmod>2026-11-29T13:55:03.565Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/r/listas-matrices.html</loc>
+    <lastmod>2026-11-29T21:28:57.230Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r/med-elegir-test.html</loc>
@@ -918,6 +950,6 @@
   </url>
   <url>
     <loc>https://jrgarcia.es/index.html</loc>
-    <lastmod>2026-11-29T21:06:08.814Z</lastmod>
+    <lastmod>2026-11-29T21:28:51.155Z</lastmod>
   </url>
 </urlset>
