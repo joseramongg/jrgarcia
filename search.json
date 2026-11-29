@@ -756,6 +756,62 @@
     "text": "Respuestas"
   },
   {
+    "objectID": "foro/forth/tablas-decision.html",
+    "href": "foro/forth/tablas-decision.html",
+    "title": "Tablas de decisión: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Programación en Forth\nNuevo tema en Programación en Forth: menos if, más tablas. Lo básico está en la píldora formativa Menos if: tablas de decisión."
+  },
+  {
+    "objectID": "foro/forth/tablas-decision.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/forth/tablas-decision.html#la-duda-más-habitual-al-empezar",
+    "title": "Tablas de decisión: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Mi case no escribe nada cuando el número no está en la lista. ¿Está roto?»\n\nNo: si ningún of coincide, case no hace nada… salvo que pongas algo antes de endcase: esa es la rama por defecto. Ahí puedes avisar del valor inesperado:\n: .banda ( n -- )\n  case  0 of .\" negro\" endof  1 of .\" marrón\" endof\n        .\" ?\"  endcase ;"
+  },
+  {
+    "objectID": "foro/forth/tablas-decision.html#un-pequeño-reto-para-practicar",
+    "href": "foro/forth/tablas-decision.html#un-pequeño-reto-para-practicar",
+    "title": "Tablas de decisión: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nAmplía el semáforo de la píldora con un cuarto estado, «ámbar parpadeante», sin tocar .estado y cambiando solo una cosa en avanza:\n: parpadeo .\" ámbar parpadeante\" ;\ncreate semaforo ...\n: avanza ( -- )  ... ;\n0 estado ! .estado space avanza .estado …\n\\ verde ámbar rojo ámbar parpadeante verde\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nAñade ' parpadeo , al final de la tabla y cambia el 3 mod de avanza por 4 mod. .estado no se toca: esa es la gracia de la tabla.\n\n\n\nDeja tu solución en las respuestas. ¿Cuántos if habrías necesitado sin tabla? 🙂"
+  },
+  {
+    "objectID": "foro/forth/tablas-decision.html#respuestas",
+    "href": "foro/forth/tablas-decision.html#respuestas",
+    "title": "Tablas de decisión: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/forth/mecrisp.html",
+    "href": "foro/forth/mecrisp.html",
+    "title": "Mecrisp en la Blue Pill: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Programación en Forth\nNuevo tema en Programación en Forth: Forth en la Blue Pill. Lo básico está en la píldora formativa Mecrisp en la Blue Pill: el primer LED."
+  },
+  {
+    "objectID": "foro/forth/mecrisp.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/forth/mecrisp.html#la-duda-más-habitual-al-empezar",
+    "title": "Mecrisp en la Blue Pill: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«He grabado Mecrisp, abro picocom, pulso reset y no aparece nada.»\n\nLo más habitual es el cableado del adaptador USB-serie: TX y RX van cruzados (el TX del adaptador a PA10, el RX a PA9) y las masas tienen que estar unidas. Comprueba también la velocidad (115200) y el puerto (ls /dev/ttyUSB*).\npicocom -b 115200 --imap lfcrlf /dev/ttyUSB0"
+  },
+  {
+    "objectID": "foro/forth/mecrisp.html#un-pequeño-reto-para-practicar",
+    "href": "foro/forth/mecrisp.html#un-pequeño-reto-para-practicar",
+    "title": "Mecrisp en la Blue Pill: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon la placa simulada (include simulada.fs), escribe led-parpadea ( n -- ) que haga parpadear el LED de la placa n veces, 300 ms encendido y 300 ms apagado, y comprueba con el reloj simulado que tarda n × 600 ms:\ninclude simulada.fs\n: led-parpadea ( n -- )  ... ;\n0 reloj !  4 led-parpadea  reloj @ .      \\ 2400\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nUn do … loop con led-on 300 ms led-off 300 ms dentro. Pon el reloj a 0 antes de probar, porque ms va sumando.\n\n\n\nDeja tu solución en las respuestas, y si tienes la placa, cuéntanos qué tal ha ido. 🙂"
+  },
+  {
+    "objectID": "foro/forth/mecrisp.html#respuestas",
+    "href": "foro/forth/mecrisp.html#respuestas",
+    "title": "Mecrisp en la Blue Pill: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
     "objectID": "foro/forth/la-pila-y-un-reto.html",
     "href": "foro/forth/la-pila-y-un-reto.html",
     "title": "¿Por qué en Forth los números van primero? La pila y un pequeño reto",
@@ -963,7 +1019,7 @@
     "href": "foro/forth.html#temas",
     "title": "Programación en Forth",
     "section": "Temas",
-    "text": "Temas\n\n\n\n\n\n\nTema\n\n\n\nFecha\n\n\n\nDe qué va\n\n\n\n\n\n\n\n\nEstilo y nombres: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nSi Forth distingue mayúsculas y un reto: poner buenos nombres a unas palabras mal nombradas.\n\n\n\n\n\n\nDescomponer y factorizar: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nSi tantas palabras pequeñas hacen el programa más lento y un reto: factorizar el cálculo de un LED.\n\n\n\n\n\n\nimmediate y el compilador: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué literal da error en el intérprete y un reto: una constante calculada al compilar.\n\n\n\n\n\n\ncreate does&gt;: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué una palabra creada deja un número enorme y un reto: precios que se escriben en euros solos.\n\n\n\n\n\n\nFicheros y bloques: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nCómo saber si open-file ha funcionado y un reto: contar las líneas de un fichero.\n\n\n\n\n\n\nEl diccionario y execute: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nCuándo usar ’ y cuándo [’] y un reto: una tabla de operaciones elegidas por número.\n\n\n\n\n\n\nTextos y cadenas: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué type da Stack underflow y un reto: una palabra que dice si dos textos son iguales.\n\n\n\n\n\n\nDobles y salida con formato: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué 1234567. . imprime 0 y un reto: escribir una temperatura en grados con un decimal.\n\n\n\n\n\n\nComa fija y pila de retorno: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué 7 2 / da 3 y un reto: la potencia en milivatios con */.\n\n\n\n\n\n\nBits y registros en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué las cuentas salen mal después de hex y un reto: conmutar y consultar un bit.\n\n\n\n\n\n\nVariables y memoria en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué una variable imprime un número enorme y un reto: recorrer la tabla E12 con un bucle.\n\n\n\n\n\n\nBucles en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué do … loop da una vuelta de menos y un reto: una tabla de la ley de Ohm.\n\n\n\n\n\n\nDecisiones con if en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué if da error en el intérprete y un reto: comprobar la tensión de una batería de litio.\n\n\n\n\n\n\nDefinir palabras en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nCómo detectar una palabra que deja basura en la pila y un reto: la corriente en miliamperios.\n\n\n\n\n\n\nMalabares con la pila: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nQué significa Stack underflow y un reto: calcular P = V² / R moviendo la pila.\n\n\n\n\n\n\nInstalar gforth y primera sesión: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué 2 3 + no muestra el resultado y un reto: tu primera palabra en un fichero.\n\n\n\n\n\n\n¿Por qué en Forth los números van primero? La pila y un pequeño reto\n\n\n29/11/2026\n\n\nLa pila explicada en una línea y un reto: definir área y perímetro de un rectángulo.\n\n\n\n\n\n\nNo hay resultados"
+    "text": "Temas\n\n\n\n\n\n\nTema\n\n\n\nFecha\n\n\n\nDe qué va\n\n\n\n\n\n\n\n\nEl termómetro registrador: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué la temperatura va en décimas de grado y un reto: una alerta cuando pasa de 30 °C.\n\n\n\n\n\n\nMecrisp en la Blue Pill: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nQué revisar si la placa no responde por el puerto serie y un reto: un parpadeo comprobado con el reloj simulado.\n\n\n\n\n\n\nCómo se construye un Forth: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nSi Forth es interpretado o compilado y un reto: un cálculo escrito a mano como código enhebrado.\n\n\n\n\n\n\nTablas de decisión: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nQué pasa cuando case no encuentra el valor y un reto: un semáforo con cuatro estados.\n\n\n\n\n\n\nEstilo y nombres: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nSi Forth distingue mayúsculas y un reto: poner buenos nombres a unas palabras mal nombradas.\n\n\n\n\n\n\nDescomponer y factorizar: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nSi tantas palabras pequeñas hacen el programa más lento y un reto: factorizar el cálculo de un LED.\n\n\n\n\n\n\nimmediate y el compilador: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué literal da error en el intérprete y un reto: una constante calculada al compilar.\n\n\n\n\n\n\ncreate does&gt;: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué una palabra creada deja un número enorme y un reto: precios que se escriben en euros solos.\n\n\n\n\n\n\nFicheros y bloques: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nCómo saber si open-file ha funcionado y un reto: contar las líneas de un fichero.\n\n\n\n\n\n\nEl diccionario y execute: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nCuándo usar ’ y cuándo [’] y un reto: una tabla de operaciones elegidas por número.\n\n\n\n\n\n\nTextos y cadenas: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué type da Stack underflow y un reto: una palabra que dice si dos textos son iguales.\n\n\n\n\n\n\nDobles y salida con formato: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué 1234567. . imprime 0 y un reto: escribir una temperatura en grados con un decimal.\n\n\n\n\n\n\nComa fija y pila de retorno: dudas y un pequeño reto\n\n\n30/11/2026\n\n\nPor qué 7 2 / da 3 y un reto: la potencia en milivatios con */.\n\n\n\n\n\n\nBits y registros en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué las cuentas salen mal después de hex y un reto: conmutar y consultar un bit.\n\n\n\n\n\n\nVariables y memoria en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué una variable imprime un número enorme y un reto: recorrer la tabla E12 con un bucle.\n\n\n\n\n\n\nBucles en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué do … loop da una vuelta de menos y un reto: una tabla de la ley de Ohm.\n\n\n\n\n\n\nDecisiones con if en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué if da error en el intérprete y un reto: comprobar la tensión de una batería de litio.\n\n\n\n\n\n\nDefinir palabras en Forth: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nCómo detectar una palabra que deja basura en la pila y un reto: la corriente en miliamperios.\n\n\n\n\n\n\nMalabares con la pila: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nQué significa Stack underflow y un reto: calcular P = V² / R moviendo la pila.\n\n\n\n\n\n\nInstalar gforth y primera sesión: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué 2 3 + no muestra el resultado y un reto: tu primera palabra en un fichero.\n\n\n\n\n\n\n¿Por qué en Forth los números van primero? La pila y un pequeño reto\n\n\n29/11/2026\n\n\nLa pila explicada en una línea y un reto: definir área y perímetro de un rectángulo.\n\n\n\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "foro/forth.html#conversación-abierta",
@@ -2527,60 +2583,186 @@
     "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 10, sobre entrada y salida de texto: forth.com/starting-forth.\nSiguiente píldora: las palabras como datos, con El diccionario, ’ y execute.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
-    "objectID": "articulos/forth-memoria/index.html",
-    "href": "articulos/forth-memoria/index.html",
-    "title": "Variables, constantes y memoria en Forth",
+    "objectID": "articulos/forth-tablas-decision/index.html",
+    "href": "articulos/forth-tablas-decision/index.html",
+    "title": "Menos if: tablas de decisión",
     "section": "",
-    "text": "La pila es perfecta para los datos de paso, pero algunos datos tienen que quedarse: una tensión de alimentación, una lectura, una tabla de valores. Para eso Forth guarda números en memoria. Hoy la calculadora aprende la serie E12, los valores normalizados de las resistencias."
+    "text": "Un programa lleno de if anidados es difícil de leer, de probar y de cambiar. Thinking Forth dedica un capítulo entero a minimizar las estructuras de control, con trucos que valen en cualquier lenguaje. La idea: muchas decisiones no hace falta tomarlas, o pueden tomarse una sola vez y guardarse en una tabla."
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#lo-que-vamos-a-usar",
-    "href": "articulos/forth-memoria/index.html#lo-que-vamos-a-usar",
-    "title": "Variables, constantes y memoria en Forth",
+    "objectID": "articulos/forth-tablas-decision/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/forth-tablas-decision/index.html#lo-que-vamos-a-usar",
+    "title": "Menos if: tablas de decisión",
     "section": "Lo que vamos a usar",
-    "text": "Lo que vamos a usar\n\n\n\nPalabra\nPila\nQué hace\n\n\n\n\nconstant\n( n \"nombre\" -- )\nCrea un valor fijo\n\n\nvariable\n( \"nombre\" -- )\nCrea una celda de memoria\n\n\n!\n( n dirección -- )\nGuarda un número en memoria (store)\n\n\n@\n( dirección -- n )\nLee un número de memoria (fetch)\n\n\n?\n( dirección -- )\nLee e imprime (@ .)\n\n\n+!\n( n dirección -- )\nSuma n a lo que hay en memoria\n\n\nvalue / to\n\nUn valor que se lee sin @ y se cambia con to\n\n\ncreate , cells allot\n\nCrear tablas"
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nTécnica\nHerramienta\n\n\n\n\nQue decida quien usa la palabra\nDos palabras en lugar de una con bandera\n\n\nCombinar condiciones\nand, or (en lugar de if dentro de if)\n\n\nElegir entre varios valores\ncase … of … endof … endcase\n\n\nCalcular en vez de decidir\nmin, max y las banderas como números\n\n\nMáquinas de estados\nUna tabla de palabras (xt)"
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#constantes",
-    "href": "articulos/forth-memoria/index.html#constantes",
-    "title": "Variables, constantes y memoria en Forth",
-    "section": "1. Constantes",
-    "text": "1. Constantes\nPara valores que no cambian. Al escribir su nombre, dejan su valor en la pila:\n1000 constant r1  ok\nr1 . 1000  ok"
+    "objectID": "articulos/forth-tablas-decision/index.html#que-decida-quien-la-usa",
+    "href": "articulos/forth-tablas-decision/index.html#que-decida-quien-la-usa",
+    "title": "Menos if: tablas de decisión",
+    "section": "1. Que decida quien la usa",
+    "text": "1. Que decida quien la usa\nUna palabra que recibe una bandera tiene que preguntar con if:\n: .led-mal ( f -- ) if .\" encendido\" else .\" apagado\" then ;  ok\n-1 .led-mal encendido ok\nPero quien la llama ya sabe lo que quiere. Mejor dos palabras, sin decisión dentro: led-on y led-off, como en la biblioteca de la placa de la siguiente píldora."
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#variables-guarda-lee",
-    "href": "articulos/forth-memoria/index.html#variables-guarda-lee",
-    "title": "Variables, constantes y memoria en Forth",
-    "section": "2. Variables: ! guarda, @ lee",
-    "text": "2. Variables: ! guarda, @ lee\nUna variable es una celda de memoria con nombre. Al escribir su nombre, deja en la pila su dirección, no su valor:\nvariable vin  ok\n12 vin !  ok\nvin @ . 12  ok\nvin ? 12  ok\n3 vin +!  ok\nvin ? 15  ok\nSe leen así: «12, en vin, guarda»; «vin, lee, imprime». +! suma sin tener que leer y volver a guardar.\n\n\n\n\n\n\nTipEl nombre de una variable es una dirección\n\n\n\nvin . no imprime 12, sino dónde está guardado:\nvin . 130684509578664  ok\nPara el valor, siempre vin @ (o vin ?). Este es el error más habitual al empezar con variables."
+    "objectID": "articulos/forth-tablas-decision/index.html#combinar-condiciones",
+    "href": "articulos/forth-tablas-decision/index.html#combinar-condiciones",
+    "title": "Menos if: tablas de decisión",
+    "section": "2. Combinar condiciones",
+    "text": "2. Combinar condiciones\nEn lugar de anidar if, combina las banderas. Alarma si la batería pasa de 4200 mV o la temperatura de 45,0 °C:\n: alarma? ( mv decimas -- f )  450 &gt;  swap 4200 &gt;  or ;  ok\n4000 500 alarma? . -1  ok\n4000 300 alarma? . 0  ok"
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#value-lo-mejor-de-los-dos",
-    "href": "articulos/forth-memoria/index.html#value-lo-mejor-de-los-dos",
-    "title": "Variables, constantes y memoria en Forth",
-    "section": "3. value: lo mejor de los dos",
-    "text": "3. value: lo mejor de los dos\nUn value se lee como una constante (sin @) pero se puede cambiar con to:\n12 value tension  ok\ntension . 12  ok\n24 to tension  ok\ntension . 24  ok"
+    "objectID": "articulos/forth-tablas-decision/index.html#case-para-elegir-entre-valores",
+    "href": "articulos/forth-tablas-decision/index.html#case-para-elegir-entre-valores",
+    "title": "Menos if: tablas de decisión",
+    "section": "3. case para elegir entre valores",
+    "text": "3. case para elegir entre valores\nCuando hay que elegir según un valor, case es más claro que una cascada de if. El color de una banda del código de resistencias:\n: .banda ( n -- )\n  case  0 of .\" negro\" endof  1 of .\" marrón\" endof  2 of .\" rojo\" endof\n        3 of .\" naranja\" endof  4 of .\" amarillo\" endof  .\" ?\"  endcase ;\n1 .banda space 0 .banda space 2 .banda marrón negro rojo ok\n(1-0-rojo: 10 × 100 = 1 kΩ.)"
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#tablas-con-create",
-    "href": "articulos/forth-memoria/index.html#tablas-con-create",
-    "title": "Variables, constantes y memoria en Forth",
-    "section": "4. Tablas con create",
-    "text": "4. Tablas con create\ncreate pone un nombre a un trozo de memoria, y , va guardando números uno detrás de otro. Así queda la serie E12 (los valores de resistencia normalizados de cada década):\ncreate e12  10 , 12 , 15 , 18 , 22 , 27 , 33 , 39 , 47 , 56 , 68 , 82 ,  ok\ne12 @ . 10  ok\ne12 3 cells + @ . 18  ok\ne12 deja la dirección del primero. cells convierte un número de posiciones en bytes (cada celda ocupa 8 en un PC de 64 bits), así que e12 3 cells + es la dirección del cuarto valor: las posiciones empiezan en 0.\n\n\n\n\n\nLo natural es convertirlo en una palabra:\n: e12@ ( n -- valor )  cells e12 + @ ;  ok\n5 e12@ . 27  ok\nPara una tabla vacía, allot reserva espacio sin rellenarlo:\ncreate lecturas 10 cells allot  ok\n55 lecturas 2 cells + !  ok\nlecturas 2 cells + @ . 55  ok"
+    "objectID": "articulos/forth-tablas-decision/index.html#calcular-en-lugar-de-decidir",
+    "href": "articulos/forth-tablas-decision/index.html#calcular-en-lugar-de-decidir",
+    "title": "Menos if: tablas de decisión",
+    "section": "4. Calcular en lugar de decidir",
+    "text": "4. Calcular en lugar de decidir\nPara dejar un valor entre 0 y 1000 (por ejemplo, el ciclo de un PWM), no hacen falta dos if: max y min lo resuelven.\n: limitar ( n -- n' )  0 max 1000 min ;  ok\n1500 limitar . 1000  ok\n-20 limitar . 0  ok\n640 limitar . 640  ok\nY como una bandera es un número (−1 o 0), se puede usar en cuentas. El signo de un número:\n: signo ( n -- -1|1 )  0&lt; 2* 1+ ;  ok\n-7 signo . 7 signo . -1 1  ok\nLa bandera −1 da −1 × 2 + 1 = −1, y la bandera 0 da 0 × 2 + 1 = 1."
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#chuleta",
-    "href": "articulos/forth-memoria/index.html#chuleta",
-    "title": "Variables, constantes y memoria en Forth",
+    "objectID": "articulos/forth-tablas-decision/index.html#una-máquina-de-estados-con-una-tabla",
+    "href": "articulos/forth-tablas-decision/index.html#una-máquina-de-estados-con-una-tabla",
+    "title": "Menos if: tablas de decisión",
+    "section": "5. Una máquina de estados con una tabla",
+    "text": "5. Una máquina de estados con una tabla\nUn semáforo pasa de verde a ámbar, de ámbar a rojo y de rojo a verde. Con if serían tres casos anidados; con una tabla de palabras (como en la píldora del diccionario), el estado elige directamente qué hacer:\n: verde .\" verde\" ;  : ambar .\" ámbar\" ;  : rojo .\" rojo\" ;\ncreate semaforo ' verde , ' ambar , ' rojo ,\nvariable estado\n: .estado ( -- )  estado @ cells semaforo + @ execute ;\n: avanza ( -- )  estado @ 1+ 3 mod estado ! ;\n0 estado !  ok\n.estado space avanza .estado space avanza .estado space avanza .estado verde ámbar rojo verde ok\n3 mod hace que, después del 2, vuelva al 0. Añadir un estado es añadir una celda a la tabla, sin tocar la lógica.\n\n\n\n\n\n\n\n\n\n\n\nTipDecide una vez, no cada vez\n\n\n\nSi una decisión se repite en muchos sitios (¿qué placa?, ¿qué idioma?, ¿qué estado?), tómala una vez y guárdala: en una tabla, en una palabra diferida con defer, o eligiendo qué fichero cargar. El resto del programa ya no pregunta."
+  },
+  {
+    "objectID": "articulos/forth-tablas-decision/index.html#chuleta",
+    "href": "articulos/forth-tablas-decision/index.html#chuleta",
+    "title": "Menos if: tablas de decisión",
     "section": "Chuleta",
-    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn valor fijo\n1000 constant r1\n\n\nUna variable\nvariable vin\n\n\nGuardar\n12 vin !\n\n\nLeer\nvin @\n\n\nLeer e imprimir\nvin ?\n\n\nSumar a una variable\n3 vin +!\n\n\nValor cambiable sin @\n12 value tension · 24 to tension\n\n\nTabla con valores\ncreate t  1 , 2 , 3 ,\n\n\nTabla vacía de 10\ncreate t 10 cells allot\n\n\nElemento n de la tabla\nt n cells + @"
+    "text": "Chuleta\n\n\n\nEn lugar de…\nUsa…\n\n\n\n\nUna palabra con bandera\nDos palabras: led-on / led-off\n\n\nif dentro de if\nand / or entre banderas\n\n\nVarios if según un valor\ncase … of … endof … endcase\n\n\nRecortar con if\n0 max 1000 min\n\n\nDecidir el signo\n0&lt; 2* 1+\n\n\nMuchos estados con if\nUna tabla de xt y execute"
   },
   {
-    "objectID": "articulos/forth-memoria/index.html#para-seguir-aprendiendo",
-    "href": "articulos/forth-memoria/index.html#para-seguir-aprendiendo",
-    "title": "Variables, constantes y memoria en Forth",
+    "objectID": "articulos/forth-tablas-decision/index.html#para-seguir-aprendiendo",
+    "href": "articulos/forth-tablas-decision/index.html#para-seguir-aprendiendo",
+    "title": "Menos if: tablas de decisión",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 8, sobre variables, constantes y tablas: forth.com/starting-forth.\nSiguiente píldora: bajar hasta el bit, con Bits y registros.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nThinking Forth, capítulo 8, «Minimizing Control Structures»: thinking-forth.sourceforge.net.\nSiguiente píldora: cómo funciona Forth por dentro, con Cómo se construye un Forth.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0) y de mi curso «Forth con gforth»."
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html",
+    "href": "articulos/forth-por-dentro/index.html",
+    "title": "Cómo se construye un Forth",
+    "section": "",
+    "text": "Una de las cosas más asombrosas de Forth es que cabe entero en la cabeza: un sistema completo son unos pocos kilobytes, y su mecanismo central se explica en una página. En esta píldora lo construimos: un pequeño «Forth dentro de Forth» que funciona como el de verdad. Es el paso previo para entender sistemas mínimos como Collapse OS."
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/forth-por-dentro/index.html#lo-que-vamos-a-usar",
+    "title": "Cómo se construye un Forth",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nIdea\nEn una frase\n\n\n\n\nCódigo enhebrado\nUna definición es una lista de direcciones de otras palabras\n\n\nIntérprete interno (NEXT)\nEl bucle que recorre esa lista y ejecuta cada una\n\n\n(lit)\nCómo se guarda un número dentro de una definición\n\n\nPila de retorno\nDónde se apunta por dónde seguir al llamar a otra palabra\n\n\nIntérprete externo\nEl que lee lo que escribes, busca cada palabra y la ejecuta"
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#código-enhebrado",
+    "href": "articulos/forth-por-dentro/index.html#código-enhebrado",
+    "title": "Cómo se construye un Forth",
+    "section": "1. Código enhebrado",
+    "text": "1. Código enhebrado\nCuando escribes : cuadrado dup * ;, Forth no traduce a código máquina: guarda una lista con las direcciones de dup y de * (sus xt, como en la píldora del diccionario). Ejecutar cuadrado es recorrer esa lista como las cuentas de un collar: por eso se llama código enhebrado.\n: cuadrado dup * ;  ok\nsee cuadrado\n: cuadrado\n  dup * ; ok"
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#un-intérprete-interno-de-juguete",
+    "href": "articulos/forth-por-dentro/index.html#un-intérprete-interno-de-juguete",
+    "title": "Cómo se construye un Forth",
+    "section": "2. Un intérprete interno de juguete",
+    "text": "2. Un intérprete interno de juguete\nLo construimos con lo que ya sabes. El «hilo» será una tabla de xt; ip (instruction pointer) apunta a la siguiente casilla, y corre es el bucle que lee y ejecuta, el famoso NEXT:\nvariable ip  variable corriendo\n: siguiente ( -- x )  ip @ @  1 cells ip +! ;     \\ lee lo que apunta ip y avanza\n: (fin) ( -- )  0 corriendo ! ;\n: corre ( dir -- )  ip !  -1 corriendo !\n  begin corriendo @ while  siguiente execute  repeat ;\nPara meter números en el hilo hace falta (lit): lee el número que lo sigue y salta por encima. Es lo que hace el compilador con cada número de una definición:\n: (lit) ( -- n )  siguiente ;\ncreate calculo  ' (lit) , 6 , ' (lit) , 7 , ' * , ' . , ' (fin) ,\ncalculo corre 42  ok\nAcabamos de ejecutar un programa (6 × 7) escrito como una lista de direcciones."
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#llamar-a-otra-palabra-la-pila-de-retorno",
+    "href": "articulos/forth-por-dentro/index.html#llamar-a-otra-palabra-la-pila-de-retorno",
+    "title": "Cómo se construye un Forth",
+    "section": "3. Llamar a otra palabra: la pila de retorno",
+    "text": "3. Llamar a otra palabra: la pila de retorno\nPara que un hilo llame a otro hay que apuntar por dónde íbamos y volver después. Usamos una pila de retorno propia, para verla:\ncreate rpila  16 cells allot   variable rp  0 rp !\n: rpush ( n -- )  rpila rp @ cells + !  1 rp +! ;\n: rpop ( -- n )  -1 rp +!  rpila rp @ cells + @ ;\n: (llama) ( -- )  siguiente  ip @ rpush  ip ! ;   \\ guarda por dónde iba y salta\n: (vuelve) ( -- )  rpop ip ! ;                     \\ es el exit (el ;)\ncreate cuadrado-vm  ' dup , ' * , ' (vuelve) ,\ncreate principal  ' (lit) , 7 , ' (llama) , cuadrado-vm , ' . , ' (fin) ,\nprincipal corre 49  ok\n\n\n\n\n\nEsto es exactamente lo que pasa cada vez que una palabra de dos puntos llama a otra, y por eso la pila de retorno es tan delicada: si dejas basura en ella, la palabra «vuelve» a una dirección equivocada."
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#el-intérprete-externo",
+    "href": "articulos/forth-por-dentro/index.html#el-intérprete-externo",
+    "title": "Cómo se construye un Forth",
+    "section": "4. El intérprete externo",
+    "text": "4. El intérprete externo\nLo que ves al teclear es el intérprete externo: lee una palabra, la busca en el diccionario y, si la encuentra, la ejecuta (o la compila, si estás dentro de :); si no, intenta leerla como número. evaluate hace ese trabajo con un texto:\ns\" 2 3 + .\" evaluate 5  ok\nY el compilador, en el fondo, solo añade direcciones con , a la memoria libre (here):\nhere . 10 , here . 127580806409152 127580806409160  ok\n, ha guardado el 10 y here ha avanzado 8 bytes, una celda.\n\n\n\n\n\n\nTipLo que falta para un Forth de verdad\n\n\n\nEscribir las primitivas (dup, +, @…) en ensamblador, las cabeceras del diccionario (nombre y enlace a la palabra anterior), el intérprete externo y el compilador (:, ;, (lit) y los saltos de if y de los bucles). Son unos pocos cientos de líneas: por eso hay Forth para casi cualquier procesador, y por eso Collapse OS puede reconstruirse a sí mismo con muy poco hardware."
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#chuleta",
+    "href": "articulos/forth-por-dentro/index.html#chuleta",
+    "title": "Cómo se construye un Forth",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\n\nConcepto\nEn el juguete\nEn un Forth real\n\n\n\n\nDefinición\ncreate hilo ' a , ' b ,\n: palabra a b ;\n\n\nPuntero de instrucción\nip\nun registro del procesador\n\n\nBucle NEXT\ncorre\ndos o tres instrucciones máquina\n\n\nNúmero en el código\n(lit) n\nlit (lo pone el compilador)\n\n\nLlamar / volver\n(llama) / (vuelve)\nentrar en la palabra / exit (el ;)\n\n\nEjecutar un texto\nevaluate\nel intérprete externo"
+  },
+  {
+    "objectID": "articulos/forth-por-dentro/index.html#para-seguir-aprendiendo",
+    "href": "articulos/forth-por-dentro/index.html#para-seguir-aprendiendo",
+    "title": "Cómo se construye un Forth",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nMoving Forth, de Brad Rodriguez, sobre cómo se implementa Forth: bradrodriguez.com/papers/moving1.htm.\nCollapse OS, un sistema mínimo escrito en Forth: collapseos.org.\nSiguiente píldora: Forth en un microcontrolador de verdad, con Mecrisp en la Blue Pill.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth» (fase 21)."
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html",
+    "href": "articulos/forth-mecrisp/index.html",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "",
+    "text": "Llegó el momento de sacar Forth del PC. Mecrisp-Stellaris es un Forth para los microcontroladores ARM, como el STM32F103 de la Blue Pill, una placa que cuesta unos pocos euros. Una vez grabado, la placa se convierte en un ordenador interactivo: conectas un cable, escribes 2 3 + . y responde 5 ok., como gforth. Todo lo de la serie funciona allí."
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/forth-mecrisp/index.html#lo-que-vamos-a-usar",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nPieza\nPara qué\n\n\n\n\nBlue Pill (STM32F103)\nLa placa\n\n\nST-Link V2\nGrabar Mecrisp en la placa, una sola vez\n\n\nAdaptador USB-serie\nLa consola: por ahí escribes en Forth\n\n\nst-flash\nEl programa que graba\n\n\npicocom\nEl terminal para hablar con la placa\n\n\nblue-pill.fs / simulada.fs\nEl vocabulario de la placa, real o simulada"
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#grabar-mecrisp-una-vez",
+    "href": "articulos/forth-mecrisp/index.html#grabar-mecrisp-una-vez",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "1. Grabar Mecrisp (una vez)",
+    "text": "1. Grabar Mecrisp (una vez)\nDescarga Mecrisp-Stellaris de mecrisp.sourceforge.net. Con el ST-Link conectado a las cuatro patas del extremo de la placa (SWDIO, SWCLK, GND y 3,3 V):\nst-flash erase\nst-flash write stm32f103/mecrisp-stellaris-stm32f103.bin 0x08000000\nEn Ubuntu, st-flash está en el paquete stlink-tools; en Mac, brew install stlink; en Windows, STM32CubeProgrammer hace lo mismo."
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#hablar-con-la-placa",
+    "href": "articulos/forth-mecrisp/index.html#hablar-con-la-placa",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "2. Hablar con la placa",
+    "text": "2. Hablar con la placa\nEl adaptador USB-serie se conecta cruzado: su TX a la pata PA10 de la placa, su RX a PA9, y las masas unidas. Después:\npicocom -b 115200 --imap lfcrlf /dev/ttyUSB0\nPulsa el botón de reset: aparece el saludo de Mecrisp y ya puedes escribir Forth. Para salir de picocom, Ctrl-A y Ctrl-X.\n\n\n\n\n\n\nNotaLo que se puede probar sin placa\n\n\n\nLos comandos de este apartado y del anterior solo funcionan con la placa conectada; están tomados de mi curso. El código Forth de los apartados siguientes sí está ejecutado aquí, en gforth, con una placa simulada que tiene las mismas palabras."
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#un-vocabulario-que-esconde-el-hardware",
+    "href": "articulos/forth-mecrisp/index.html#un-vocabulario-que-esconde-el-hardware",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "3. Un vocabulario que esconde el hardware",
+    "text": "3. Un vocabulario que esconde el hardware\nEncender un LED en un STM32 es escribir en unos registros: direcciones de memoria con un significado especial. La biblioteca de la placa lo esconde detrás de unas pocas palabras (la idea de Pensar en Forth). Así son las del LED en blue-pill.fs:\n$40011000 constant PC                                     \\ el puerto C\n: alto   ( n puerto -- )  swap pin swap $10 + ! ;         \\ BSRR: pone el pin a 1\n: bajo   ( n puerto -- )  swap pin swap $14 + ! ;         \\ BRR: pone el pin a 0\n: led-on   ( -- )  13 PC bajo ;                           \\ el LED de la placa, en PC13\n: led-off  ( -- )  13 PC alto ;\n(El LED de la Blue Pill se enciende con el pin a 0: está conectado al revés.) pin es la máscara del bit, la misma idea que bit en la píldora de bits y registros."
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#probarlo-antes-en-el-pc",
+    "href": "articulos/forth-mecrisp/index.html#probarlo-antes-en-el-pc",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "4. Probarlo antes en el PC",
+    "text": "4. Probarlo antes en el PC\nsimulada.fs tiene las mismas palabras, pero los puertos son variables y ms no espera: suma a un reloj simulado. .puerto dibuja los 16 pines (o encendido, . apagado, el pin 0 a la derecha). Un LED en la pata PA1, con una resistencia de 150 Ω:\n\n\n\n\n\ninclude simulada.fs  ok\nplaca-init  1 PA salida  ok\n1 PA alto  PA .puerto ..............o. ok\n1 PA bajo  PA .puerto ................ ok\nY el LED de la propia placa, en PC13 (al revés: led-on pone el pin a 0):\nled-on  PC .puerto ................ ok\nled-off PC .puerto ..o............. ok"
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#parpadear",
+    "href": "articulos/forth-mecrisp/index.html#parpadear",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "5. Parpadear",
+    "text": "5. Parpadear\n: parpadea ( n -- )  0 do  led-on 300 ms  led-off 300 ms  loop ;  ok\n0 reloj !  5 parpadea  reloj @ . 3000  ok\nCinco parpadeos de 600 ms: 3000 ms en el reloj simulado. En la placa, se carga blue-pill.fs en lugar de simulada.fs y se escribe exactamente lo mismo: placa-init 5 parpadea. Allí ms espera de verdad y el LED parpadea.\n\n\n\n\n\n\nTipQue sobreviva al apagar\n\n\n\nLo que escribes en Mecrisp vive en la RAM y se pierde al quitar la corriente. Para guardarlo en la memoria flash, envía el código entre compiletoflash y compiletoram."
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#chuleta",
+    "href": "articulos/forth-mecrisp/index.html#chuleta",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nGrabar Mecrisp\nst-flash write mecrisp-stellaris-stm32f103.bin 0x08000000\n\n\nAbrir la consola\npicocom -b 115200 --imap lfcrlf /dev/ttyUSB0\n\n\nPreparar la placa\nplaca-init\n\n\nUn pin como salida\n1 PA salida\n\n\nEncenderlo / apagarlo\n1 PA alto · 1 PA bajo\n\n\nLED de la placa\nled-on · led-off\n\n\nEsperar\n300 ms\n\n\nGuardar en la flash\ncompiletoflash … compiletoram\n\n\nProbar en el PC\ninclude simulada.fs"
+  },
+  {
+    "objectID": "articulos/forth-mecrisp/index.html#para-seguir-aprendiendo",
+    "href": "articulos/forth-mecrisp/index.html#para-seguir-aprendiendo",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nMecrisp-Stellaris: mecrisp.sourceforge.net.\nLa descarga de Mecrisp incluye un fichero de documentación con todas sus palabras (mecrisp-stellaris-glossary.txt).\nSiguiente píldora: un proyecto completo, con Un termómetro registrador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth» (fase 22), con su biblioteca blue-pill.fs y su placa simulada."
   },
   {
     "objectID": "articulos/forth-instalar-gforth/index.html",
@@ -2993,7 +3175,7 @@
     "href": "articulos.html",
     "title": "Artículos",
     "section": "",
-    "text": "☰\n\n\n\n  \n    \n  \n  \n    Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n  \n    \n      \n      Buscar artículos\n      \n    \n    \n      Por series\n      Más recientes\n    \n  \n  \n  Ningún artículo coincide con la búsqueda.\n  \n  \n\n\n\n\n\n  Empieza aquí\n  Estilo y nombres en Forth\n  Las convenciones que hacen legible un programa en Forth: nombres que dicen lo que hacen (?, ., !, @, &gt;), comentarios de pila, una definición por línea y cómo organizar un fichero.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Pensar en Forth: descomponer y factorizar\n  Las ideas de Thinking Forth: dividir un problema en palabras pequeñas, factorizar cuando una palabra crece, y por qué una palabra de una línea es más fácil de probar y de reutilizar que una larga.\n  Forthgforth\n\n\n\n  Empieza aquí\n  immediate: ampliar el compilador\n  Compilar e interpretar: palabras immediate que se ejecutan mientras se compila, [ ] y literal para calcular durante la compilación, y postpone para crear tus propias estructuras de control.\n  Forthgforth\n\n\n\n  Empieza aquí\n  create … does&gt;: palabras que crean palabras\n  Las palabras definidoras: con create y does&gt; se crean familias de palabras que comparten comportamiento, como resistencias con nombre, tablas que se consultan por posición, LEDs o contadores.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Ficheros y bloques\n  Guardar datos en un fichero de texto y leerlo línea a línea con las palabras de ficheros de gforth, gestionar los errores con throw, y los bloques: la forma clásica (y mínima) de guardar código y datos en Forth.\n  Forthgforth\n\n\n\n  Empieza aquí\n  El diccionario, ' y execute\n  Bajo el capó de Forth: el diccionario donde viven las palabras, la dirección de ejecución que se obtiene con ' y se usa con execute, tablas de palabras, palabras diferidas con defer e is, y marker para volver atrás.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Textos y cadenas en Forth\n  Caracteres y cadenas en Forth: char y emit, s\" que deja dirección y longitud, type para escribir, compare para comparar, convertir un texto en número y guardar un texto en memoria.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Números dobles y salida con formato\n  Números de doble precisión y la salida con imagen: &lt;# # #s hold #&gt; para escribir céntimos como euros, milivoltios como voltios o números con ceros a la izquierda.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Coma fija y la pila de retorno\n  Cómo hacer cuentas con decimales usando solo enteros: unidades pequeñas, la palabra */ que multiplica y divide sin desbordar, porcentajes, y la pila de retorno (&gt;r, r&gt; y r@) para apartar un número un momento.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Proyecto final: un análisis de principio a fin\n  Todo lo aprendido en la serie, junto: una pregunta, los datos de un Excel, limpieza, transformación, gráficos, un modelo, un informe en Quarto y un proyecto reproducible con git y renv.\n  Rproyecto\n\n\n\n  Empieza aquí\n  Rendimiento: por qué una consulta es lenta\n  Leer un EXPLAIN ANALYZE de PostgreSQL, ver la diferencia entre recorrer toda la tabla y usar un índice, y escribir los filtros de forma que el índice se pueda aprovechar.\n  SQLPostgreSQL\n\n\n\n  Empieza aquí\n  Del DuckDB de la serie a PostgreSQL\n  Qué es PostgreSQL y en qué se diferencia de DuckDB, cómo arrancarlo, las órdenes básicas de psql, cargar la base de la panadería y las pocas cosas que cambian al escribir SQL.\n  SQLPostgreSQL\n\n\n\n  Empieza aquí\n  Cohortes y retención\n  ¿Vuelven los clientes? Agrupar a los clientes por el trimestre de su primera compra (cohortes), medir qué parte sigue comprando después y presentarlo como una tabla de retención.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Modelos con lm, glm y broom\n  Ajustar una regresión lineal con lm(), leer sus coeficientes, intervalos y R², añadir variables, predecir y revisar los residuos con broom, y una regresión logística con glm() para predecir un sí o un no.\n  Rmodelosestadística\n\n\n\n  Empieza aquí\n  Pruebas con testthat y tu primer paquete\n  Convertir tus funciones en un paquete de R con usethis y devtools, documentarlas con roxygen2 y escribir pruebas con testthat que avisan en cuanto algo deja de funcionar.\n  Rtestthatpaquetes\n\n\n\n  Empieza aquí\n  Patrones: top-N, duplicados, huecos e islas\n  Tres problemas clásicos (los N mejores de cada grupo, encontrar filas repetidas y detectar rachas y huecos en una serie de fechas) resueltos con funciones ventana.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT\n  Subtotales y totales en la misma consulta con ROLLUP y CUBE, cómo distinguir una fila de total con GROUPING(), y tablas cruzadas con PIVOT y UNPIVOT, como una tabla dinámica de Excel.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  CTE recursivas: jerarquías y calendarios\n  Consultas que se llaman a sí mismas con WITH RECURSIVE: recorrer un organigrama nivel a nivel, construir la ruta jefe &gt; empleado y generar un calendario para que aparezcan los días sin ventas.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Proyectos reproducibles: git y renv\n  Proyectos de RStudio, historial de cambios con git (add, commit, log y diff) y versiones de paquetes congeladas con renv, para que un análisis funcione igual dentro de un año o en otro ordenador.\n  Rgitrenv\n\n\n\n  Empieza aquí\n  Funciones con tidyverse: las llaves dobles\n  Por qué una función propia con dplyr falla con «objeto no encontrado» y cómo arreglarlo: {{ }} para pasar columnas, .data[[ ]] y all_of() para nombres en texto, y across() con los puntos suspensivos.\n  Rdplyrprogramación\n\n\n\n  Empieza aquí\n  Informes con Quarto\n  Un documento que mezcla texto, código de R, gráficos y tablas, y se convierte en una página web, un PDF o un Word con un clic: la cabecera, los bloques de código, sus opciones y el código dentro del texto.\n  RQuarto\n\n\n\n  Empieza aquí\n  SQL desde R: DBI y dbplyr\n  Conectar R a una base de datos con DBI, lanzar consultas SQL con parámetros, dejar que dplyr escriba el SQL por ti con dbplyr y traer solo el resultado a R.\n  SQLDuckDBR\n\n\n\n  Empieza aquí\n  Vistas, índices y EXPLAIN\n  Guardar una consulta con nombre (vistas), acelerar las búsquedas con índices y leer el plan de ejecución con EXPLAIN y EXPLAIN ANALYZE para entender qué hace la base de datos.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  purrr: repetir sin bucles\n  Aplicar una función a cada elemento con map() y sus variantes, recorrer dos listas a la vez con map2(), y un caso real: dividir una tabla por tiendas, guardar un CSV de cada una y volver a leerlos todos.\n  Rpurrr\n\n\n\n  Empieza aquí\n  Texto y factores: stringr y forcats\n  Limpiar y transformar textos con stringr (espacios, mayúsculas, buscar, sustituir y trocear) y controlar las categorías con forcats: ordenarlas, renombrarlas y agrupar las pequeñas.\n  Rstringrforcats\n\n\n\n  Empieza aquí\n  Diseñar una base de datos: normalización\n  Por qué una tabla con datos repetidos acaba dando problemas, cómo repartir la información en tablas relacionadas (las formas normales explicadas sin jerga) y cómo se vuelve a juntar con JOIN.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  INSERT, UPDATE, DELETE y transacciones\n  Añadir filas, cambiar valores y borrar con seguridad, ver qué se ha tocado con RETURNING, añadir columnas con ALTER TABLE y deshacer los errores con una transacción.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Crear tablas y restricciones\n  CREATE TABLE con sus tipos de datos y las restricciones que protegen los datos: PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT, CHECK y claves ajenas. Y cómo crear una tabla a partir de una consulta.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  tidyr: cambiar la forma de una tabla\n  Datos ordenados (tidy), pasar de formato largo a ancho y al revés con pivot_wider() y pivot_longer(), separar una columna en varias y tratar los huecos con replace_na(), drop_na() y complete().\n  Rtidyr\n\n\n\n  Empieza aquí\n  dplyr a fondo: contar, resumir y unir tablas\n  Más allá de los cinco verbos: count(), resúmenes por grupos con .by, across() para varias columnas, case_when(), slice_max() y las uniones de tablas left_join() y anti_join().\n  Rdplyr\n\n\n\n  Empieza aquí\n  Ventanas: LAG, acumulados y medias móviles\n  Comparar cada mes con el anterior (LAG y LEAD), calcular totales acumulados, medias móviles con marcos de filas y reiniciar los cálculos por tienda.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Funciones ventana: rankings y porcentajes\n  Calcular sobre un grupo de filas sin perder el detalle: OVER, PARTITION BY, ROW_NUMBER, RANK y DENSE_RANK, el primero de cada grupo con QUALIFY y el porcentaje sobre el total.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Fechas y texto en SQL\n  Sacar el año, el mes o el día de la semana de una fecha, agrupar por meses, calcular antigüedades y plazos, y limpiar y combinar textos.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Funciones propias\n  Crear tus propias funciones: argumentos, valores por defecto, qué devuelven, cómo avisar de un error con stop() y cómo combinar funciones pequeñas.\n  Rfunciones\n\n\n\n  Empieza aquí\n  Condiciones y bucles\n  Tomar decisiones con if y else, clasificar un vector entero con ifelse(), repetir con for y while, y por qué en R muchas veces no hace falta ningún bucle.\n  Rprogramación\n\n\n\n  Empieza aquí\n  Data frames: tablas de datos\n  La tabla de datos de R: crearla, ver su estructura, sacar columnas con $, elegir filas y columnas con corchetes, filtrar y añadir una columna calculada.\n  Rdata frames\n\n\n\n  Empieza aquí\n  Elegir elementos: [, [[ y $\n  Sacar valores de un vector por posición, por nombre o con una condición, cambiar un valor, y la diferencia entre [ y [[ en las listas.\n  Rvectoreslistas\n\n\n\n  Empieza aquí\n  Vectores y tipos de datos\n  El vector, el ladrillo de R: crearlo con c(), operar con él de una vez, los tipos de datos (número, texto y lógico), por qué R los convierte solos y qué hacer con los NA.\n  Rvectores\n\n\n\n  Empieza aquí\n  Instalar R y RStudio: tu primer script\n  Qué son R y RStudio, cómo se instalan, los cuatro paneles de RStudio, R como calculadora, guardar resultados en objetos y escribir tu primer script.\n  RRStudio\n\n\n\n  Empieza aquí\n  El diodo y el rectificador\n  Un diodo deja pasar la corriente en un solo sentido. Con él y un condensador convertimos alterna en continua, y lo vemos con una fuente senoidal en ngspice.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El condensador: carga y tiempo\n  Qué es un condensador, la constante de tiempo RC y cómo simular su carga en el tiempo con un análisis transitorio y medidas automáticas.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El LED y su resistencia\n  Por qué un LED necesita una resistencia, cómo se calcula, cómo se describe un LED en SPICE con un modelo y qué cambia con cada color.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El divisor de tensión\n  Dos resistencias para obtener una tensión menor: la fórmula, la simulación, por qué la carga lo estropea y cómo varía la salida con una resistencia variable.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Resistencias en serie y en paralelo\n  En serie se reparten la tensión; en paralelo, la corriente. Lo comprobamos con ngspice y aprendemos el truco del amperímetro de 0 V.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Primeros pasos con ngspice\n  Qué es SPICE, cómo se instala ngspice, cómo se describe un circuito en un netlist y cómo se simula para comprobar la ley de Ohm.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Subconsultas, CTE y CASE\n  Usar el resultado de una consulta dentro de otra, ordenar las consultas largas por pasos con WITH y clasificar filas con CASE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Unir tablas con JOIN\n  Claves primarias y ajenas, INNER JOIN para combinar tablas, LEFT JOIN para no perder filas, uniones de tres tablas y una tabla unida consigo misma.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Resumir datos con GROUP BY y HAVING\n  Contar, sumar y hacer medias con las funciones de agregado, resumir por grupos con GROUP BY y filtrar los grupos con HAVING.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  NULL: el dato que falta\n  Qué es NULL, por qué = NULL no funciona, cómo buscarlo con IS NULL, qué pasa al operar con él y cómo sustituirlo con COALESCE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Filtrar y ordenar con WHERE y ORDER BY\n  Quedarse con las filas que interesan (comparaciones, texto, fechas, AND, OR, IN, BETWEEN y LIKE) y ordenarlas con ORDER BY.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Primeros pasos con SQL y DuckDB\n  Instalar DuckDB, crear la base de datos de una panadería y escribir las primeras consultas: SELECT, columnas calculadas, alias, LIMIT y DISTINCT.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Bits y registros en Forth\n  Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.\n  Forthgforthelectrónica\n\n\n\n  Empieza aquí\n  Variables, constantes y memoria en Forth\n  Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Bucles en Forth\n  Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Decisiones con if en Forth\n  Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Definir palabras en Forth\n  Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Malabares con la pila\n  Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Instalar gforth y primera sesión\n  Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Forth: un lenguaje pequeño con mucha potencia\n  Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n  Forthelectrónica\n\n\n\n  Empieza aquí\n  Tablas para informes con gt\n  De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n  Rgt\n\n\n\n  Empieza aquí\n  Gráficos con ggplot2: un paso más\n  La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n  Rggplot2\n\n\n\n  Empieza aquí\n  SQL dentro de R con duckdb\n  Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n  RduckdbSQL\n\n\n\n  Empieza aquí\n  Trabajar con fechas con lubridate\n  Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n  Rlubridate\n\n\n\n  Empieza aquí\n  Leer ficheros Excel con readxl\n  Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n  Rreadxl\n\n\n\n  Empieza aquí\n  Primeros pasos con tidyverse\n  Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n  Rtidyverse\n\n\n\n  Empieza aquí\n  Ley Antifraude\n  La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n  tecnología\n\n\n\n  Empieza aquí\n  neoERP\n  Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n  tecnología\n\n\n\nNo hay resultados"
+    "text": "☰\n\n\n\n  \n    \n  \n  \n    Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n  \n    \n      \n      Buscar artículos\n      \n    \n    \n      Por series\n      Más recientes\n    \n  \n  \n  Ningún artículo coincide con la búsqueda.\n  \n  \n\n\n\n\n\n  Empieza aquí\n  Proyecto: un termómetro registrador\n  Todo junto en un proyecto útil: leer una sonda de temperatura NTC con el ADC, convertir las lecturas en grados con una tabla de calibración e interpolación, escribir un registro minuto a minuto y analizarlo después en R.\n  ForthMecrispelectrónica\n\n\n\n  Empieza aquí\n  Mecrisp en la Blue Pill: el primer LED\n  Forth en un microcontrolador STM32 de pocos euros: el kit, grabar Mecrisp-Stellaris, hablar con la placa por el puerto serie, un vocabulario que esconde los registros, y encender y hacer parpadear un LED (probándolo antes en gforth con una placa simulada).\n  ForthMecrispelectrónica\n\n\n\n  Empieza aquí\n  Cómo se construye un Forth\n  El código enhebrado, el intérprete interno y el externo: construimos en una docena de líneas un pequeño Forth dentro de Forth, con su pila de retorno, para entender cómo funciona el lenguaje por dentro.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Menos if: tablas de decisión\n  Cómo quitar estructuras de control: que decida quien usa la palabra, combinar condiciones con and y or, case, calcular en lugar de decidir, y una máquina de estados hecha con una tabla de palabras.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Estilo y nombres en Forth\n  Las convenciones que hacen legible un programa en Forth: nombres que dicen lo que hacen (?, ., !, @, &gt;), comentarios de pila, una definición por línea y cómo organizar un fichero.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Pensar en Forth: descomponer y factorizar\n  Las ideas de Thinking Forth: dividir un problema en palabras pequeñas, factorizar cuando una palabra crece, y por qué una palabra de una línea es más fácil de probar y de reutilizar que una larga.\n  Forthgforth\n\n\n\n  Empieza aquí\n  immediate: ampliar el compilador\n  Compilar e interpretar: palabras immediate que se ejecutan mientras se compila, [ ] y literal para calcular durante la compilación, y postpone para crear tus propias estructuras de control.\n  Forthgforth\n\n\n\n  Empieza aquí\n  create … does&gt;: palabras que crean palabras\n  Las palabras definidoras: con create y does&gt; se crean familias de palabras que comparten comportamiento, como resistencias con nombre, tablas que se consultan por posición, LEDs o contadores.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Ficheros y bloques\n  Guardar datos en un fichero de texto y leerlo línea a línea con las palabras de ficheros de gforth, gestionar los errores con throw, y los bloques: la forma clásica (y mínima) de guardar código y datos en Forth.\n  Forthgforth\n\n\n\n  Empieza aquí\n  El diccionario, ' y execute\n  Bajo el capó de Forth: el diccionario donde viven las palabras, la dirección de ejecución que se obtiene con ' y se usa con execute, tablas de palabras, palabras diferidas con defer e is, y marker para volver atrás.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Textos y cadenas en Forth\n  Caracteres y cadenas en Forth: char y emit, s\" que deja dirección y longitud, type para escribir, compare para comparar, convertir un texto en número y guardar un texto en memoria.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Números dobles y salida con formato\n  Números de doble precisión y la salida con imagen: &lt;# # #s hold #&gt; para escribir céntimos como euros, milivoltios como voltios o números con ceros a la izquierda.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Coma fija y la pila de retorno\n  Cómo hacer cuentas con decimales usando solo enteros: unidades pequeñas, la palabra */ que multiplica y divide sin desbordar, porcentajes, y la pila de retorno (&gt;r, r&gt; y r@) para apartar un número un momento.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Proyecto final: un análisis de principio a fin\n  Todo lo aprendido en la serie, junto: una pregunta, los datos de un Excel, limpieza, transformación, gráficos, un modelo, un informe en Quarto y un proyecto reproducible con git y renv.\n  Rproyecto\n\n\n\n  Empieza aquí\n  Rendimiento: por qué una consulta es lenta\n  Leer un EXPLAIN ANALYZE de PostgreSQL, ver la diferencia entre recorrer toda la tabla y usar un índice, y escribir los filtros de forma que el índice se pueda aprovechar.\n  SQLPostgreSQL\n\n\n\n  Empieza aquí\n  Del DuckDB de la serie a PostgreSQL\n  Qué es PostgreSQL y en qué se diferencia de DuckDB, cómo arrancarlo, las órdenes básicas de psql, cargar la base de la panadería y las pocas cosas que cambian al escribir SQL.\n  SQLPostgreSQL\n\n\n\n  Empieza aquí\n  Cohortes y retención\n  ¿Vuelven los clientes? Agrupar a los clientes por el trimestre de su primera compra (cohortes), medir qué parte sigue comprando después y presentarlo como una tabla de retención.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Modelos con lm, glm y broom\n  Ajustar una regresión lineal con lm(), leer sus coeficientes, intervalos y R², añadir variables, predecir y revisar los residuos con broom, y una regresión logística con glm() para predecir un sí o un no.\n  Rmodelosestadística\n\n\n\n  Empieza aquí\n  Pruebas con testthat y tu primer paquete\n  Convertir tus funciones en un paquete de R con usethis y devtools, documentarlas con roxygen2 y escribir pruebas con testthat que avisan en cuanto algo deja de funcionar.\n  Rtestthatpaquetes\n\n\n\n  Empieza aquí\n  Patrones: top-N, duplicados, huecos e islas\n  Tres problemas clásicos (los N mejores de cada grupo, encontrar filas repetidas y detectar rachas y huecos en una serie de fechas) resueltos con funciones ventana.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT\n  Subtotales y totales en la misma consulta con ROLLUP y CUBE, cómo distinguir una fila de total con GROUPING(), y tablas cruzadas con PIVOT y UNPIVOT, como una tabla dinámica de Excel.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  CTE recursivas: jerarquías y calendarios\n  Consultas que se llaman a sí mismas con WITH RECURSIVE: recorrer un organigrama nivel a nivel, construir la ruta jefe &gt; empleado y generar un calendario para que aparezcan los días sin ventas.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Proyectos reproducibles: git y renv\n  Proyectos de RStudio, historial de cambios con git (add, commit, log y diff) y versiones de paquetes congeladas con renv, para que un análisis funcione igual dentro de un año o en otro ordenador.\n  Rgitrenv\n\n\n\n  Empieza aquí\n  Funciones con tidyverse: las llaves dobles\n  Por qué una función propia con dplyr falla con «objeto no encontrado» y cómo arreglarlo: {{ }} para pasar columnas, .data[[ ]] y all_of() para nombres en texto, y across() con los puntos suspensivos.\n  Rdplyrprogramación\n\n\n\n  Empieza aquí\n  Informes con Quarto\n  Un documento que mezcla texto, código de R, gráficos y tablas, y se convierte en una página web, un PDF o un Word con un clic: la cabecera, los bloques de código, sus opciones y el código dentro del texto.\n  RQuarto\n\n\n\n  Empieza aquí\n  SQL desde R: DBI y dbplyr\n  Conectar R a una base de datos con DBI, lanzar consultas SQL con parámetros, dejar que dplyr escriba el SQL por ti con dbplyr y traer solo el resultado a R.\n  SQLDuckDBR\n\n\n\n  Empieza aquí\n  Vistas, índices y EXPLAIN\n  Guardar una consulta con nombre (vistas), acelerar las búsquedas con índices y leer el plan de ejecución con EXPLAIN y EXPLAIN ANALYZE para entender qué hace la base de datos.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  purrr: repetir sin bucles\n  Aplicar una función a cada elemento con map() y sus variantes, recorrer dos listas a la vez con map2(), y un caso real: dividir una tabla por tiendas, guardar un CSV de cada una y volver a leerlos todos.\n  Rpurrr\n\n\n\n  Empieza aquí\n  Texto y factores: stringr y forcats\n  Limpiar y transformar textos con stringr (espacios, mayúsculas, buscar, sustituir y trocear) y controlar las categorías con forcats: ordenarlas, renombrarlas y agrupar las pequeñas.\n  Rstringrforcats\n\n\n\n  Empieza aquí\n  Diseñar una base de datos: normalización\n  Por qué una tabla con datos repetidos acaba dando problemas, cómo repartir la información en tablas relacionadas (las formas normales explicadas sin jerga) y cómo se vuelve a juntar con JOIN.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  INSERT, UPDATE, DELETE y transacciones\n  Añadir filas, cambiar valores y borrar con seguridad, ver qué se ha tocado con RETURNING, añadir columnas con ALTER TABLE y deshacer los errores con una transacción.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Crear tablas y restricciones\n  CREATE TABLE con sus tipos de datos y las restricciones que protegen los datos: PRIMARY KEY, NOT NULL, UNIQUE, DEFAULT, CHECK y claves ajenas. Y cómo crear una tabla a partir de una consulta.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  tidyr: cambiar la forma de una tabla\n  Datos ordenados (tidy), pasar de formato largo a ancho y al revés con pivot_wider() y pivot_longer(), separar una columna en varias y tratar los huecos con replace_na(), drop_na() y complete().\n  Rtidyr\n\n\n\n  Empieza aquí\n  dplyr a fondo: contar, resumir y unir tablas\n  Más allá de los cinco verbos: count(), resúmenes por grupos con .by, across() para varias columnas, case_when(), slice_max() y las uniones de tablas left_join() y anti_join().\n  Rdplyr\n\n\n\n  Empieza aquí\n  Ventanas: LAG, acumulados y medias móviles\n  Comparar cada mes con el anterior (LAG y LEAD), calcular totales acumulados, medias móviles con marcos de filas y reiniciar los cálculos por tienda.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Funciones ventana: rankings y porcentajes\n  Calcular sobre un grupo de filas sin perder el detalle: OVER, PARTITION BY, ROW_NUMBER, RANK y DENSE_RANK, el primero de cada grupo con QUALIFY y el porcentaje sobre el total.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Fechas y texto en SQL\n  Sacar el año, el mes o el día de la semana de una fecha, agrupar por meses, calcular antigüedades y plazos, y limpiar y combinar textos.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Funciones propias\n  Crear tus propias funciones: argumentos, valores por defecto, qué devuelven, cómo avisar de un error con stop() y cómo combinar funciones pequeñas.\n  Rfunciones\n\n\n\n  Empieza aquí\n  Condiciones y bucles\n  Tomar decisiones con if y else, clasificar un vector entero con ifelse(), repetir con for y while, y por qué en R muchas veces no hace falta ningún bucle.\n  Rprogramación\n\n\n\n  Empieza aquí\n  Data frames: tablas de datos\n  La tabla de datos de R: crearla, ver su estructura, sacar columnas con $, elegir filas y columnas con corchetes, filtrar y añadir una columna calculada.\n  Rdata frames\n\n\n\n  Empieza aquí\n  Elegir elementos: [, [[ y $\n  Sacar valores de un vector por posición, por nombre o con una condición, cambiar un valor, y la diferencia entre [ y [[ en las listas.\n  Rvectoreslistas\n\n\n\n  Empieza aquí\n  Vectores y tipos de datos\n  El vector, el ladrillo de R: crearlo con c(), operar con él de una vez, los tipos de datos (número, texto y lógico), por qué R los convierte solos y qué hacer con los NA.\n  Rvectores\n\n\n\n  Empieza aquí\n  Instalar R y RStudio: tu primer script\n  Qué son R y RStudio, cómo se instalan, los cuatro paneles de RStudio, R como calculadora, guardar resultados en objetos y escribir tu primer script.\n  RRStudio\n\n\n\n  Empieza aquí\n  El diodo y el rectificador\n  Un diodo deja pasar la corriente en un solo sentido. Con él y un condensador convertimos alterna en continua, y lo vemos con una fuente senoidal en ngspice.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El condensador: carga y tiempo\n  Qué es un condensador, la constante de tiempo RC y cómo simular su carga en el tiempo con un análisis transitorio y medidas automáticas.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El LED y su resistencia\n  Por qué un LED necesita una resistencia, cómo se calcula, cómo se describe un LED en SPICE con un modelo y qué cambia con cada color.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El divisor de tensión\n  Dos resistencias para obtener una tensión menor: la fórmula, la simulación, por qué la carga lo estropea y cómo varía la salida con una resistencia variable.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Resistencias en serie y en paralelo\n  En serie se reparten la tensión; en paralelo, la corriente. Lo comprobamos con ngspice y aprendemos el truco del amperímetro de 0 V.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Primeros pasos con ngspice\n  Qué es SPICE, cómo se instala ngspice, cómo se describe un circuito en un netlist y cómo se simula para comprobar la ley de Ohm.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Subconsultas, CTE y CASE\n  Usar el resultado de una consulta dentro de otra, ordenar las consultas largas por pasos con WITH y clasificar filas con CASE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Unir tablas con JOIN\n  Claves primarias y ajenas, INNER JOIN para combinar tablas, LEFT JOIN para no perder filas, uniones de tres tablas y una tabla unida consigo misma.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Resumir datos con GROUP BY y HAVING\n  Contar, sumar y hacer medias con las funciones de agregado, resumir por grupos con GROUP BY y filtrar los grupos con HAVING.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  NULL: el dato que falta\n  Qué es NULL, por qué = NULL no funciona, cómo buscarlo con IS NULL, qué pasa al operar con él y cómo sustituirlo con COALESCE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Filtrar y ordenar con WHERE y ORDER BY\n  Quedarse con las filas que interesan (comparaciones, texto, fechas, AND, OR, IN, BETWEEN y LIKE) y ordenarlas con ORDER BY.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Primeros pasos con SQL y DuckDB\n  Instalar DuckDB, crear la base de datos de una panadería y escribir las primeras consultas: SELECT, columnas calculadas, alias, LIMIT y DISTINCT.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Bits y registros en Forth\n  Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.\n  Forthgforthelectrónica\n\n\n\n  Empieza aquí\n  Variables, constantes y memoria en Forth\n  Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Bucles en Forth\n  Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Decisiones con if en Forth\n  Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Definir palabras en Forth\n  Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Malabares con la pila\n  Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Instalar gforth y primera sesión\n  Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Forth: un lenguaje pequeño con mucha potencia\n  Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n  Forthelectrónica\n\n\n\n  Empieza aquí\n  Tablas para informes con gt\n  De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n  Rgt\n\n\n\n  Empieza aquí\n  Gráficos con ggplot2: un paso más\n  La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n  Rggplot2\n\n\n\n  Empieza aquí\n  SQL dentro de R con duckdb\n  Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n  RduckdbSQL\n\n\n\n  Empieza aquí\n  Trabajar con fechas con lubridate\n  Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n  Rlubridate\n\n\n\n  Empieza aquí\n  Leer ficheros Excel con readxl\n  Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n  Rreadxl\n\n\n\n  Empieza aquí\n  Primeros pasos con tidyverse\n  Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n  Rtidyverse\n\n\n\n  Empieza aquí\n  Ley Antifraude\n  La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n  tecnología\n\n\n\n  Empieza aquí\n  neoERP\n  Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n  tecnología\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "articulos/duckdb-primeros-pasos/index.html",
@@ -3486,6 +3668,62 @@
     "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 2, sobre las palabras de pila: forth.com/starting-forth.\nSiguiente píldora: guardar estos cálculos como palabras propias, con Definir palabras.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
+    "objectID": "articulos/forth-memoria/index.html",
+    "href": "articulos/forth-memoria/index.html",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "",
+    "text": "La pila es perfecta para los datos de paso, pero algunos datos tienen que quedarse: una tensión de alimentación, una lectura, una tabla de valores. Para eso Forth guarda números en memoria. Hoy la calculadora aprende la serie E12, los valores normalizados de las resistencias."
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/forth-memoria/index.html#lo-que-vamos-a-usar",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nPalabra\nPila\nQué hace\n\n\n\n\nconstant\n( n \"nombre\" -- )\nCrea un valor fijo\n\n\nvariable\n( \"nombre\" -- )\nCrea una celda de memoria\n\n\n!\n( n dirección -- )\nGuarda un número en memoria (store)\n\n\n@\n( dirección -- n )\nLee un número de memoria (fetch)\n\n\n?\n( dirección -- )\nLee e imprime (@ .)\n\n\n+!\n( n dirección -- )\nSuma n a lo que hay en memoria\n\n\nvalue / to\n\nUn valor que se lee sin @ y se cambia con to\n\n\ncreate , cells allot\n\nCrear tablas"
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#constantes",
+    "href": "articulos/forth-memoria/index.html#constantes",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "1. Constantes",
+    "text": "1. Constantes\nPara valores que no cambian. Al escribir su nombre, dejan su valor en la pila:\n1000 constant r1  ok\nr1 . 1000  ok"
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#variables-guarda-lee",
+    "href": "articulos/forth-memoria/index.html#variables-guarda-lee",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "2. Variables: ! guarda, @ lee",
+    "text": "2. Variables: ! guarda, @ lee\nUna variable es una celda de memoria con nombre. Al escribir su nombre, deja en la pila su dirección, no su valor:\nvariable vin  ok\n12 vin !  ok\nvin @ . 12  ok\nvin ? 12  ok\n3 vin +!  ok\nvin ? 15  ok\nSe leen así: «12, en vin, guarda»; «vin, lee, imprime». +! suma sin tener que leer y volver a guardar.\n\n\n\n\n\n\nTipEl nombre de una variable es una dirección\n\n\n\nvin . no imprime 12, sino dónde está guardado:\nvin . 130684509578664  ok\nPara el valor, siempre vin @ (o vin ?). Este es el error más habitual al empezar con variables."
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#value-lo-mejor-de-los-dos",
+    "href": "articulos/forth-memoria/index.html#value-lo-mejor-de-los-dos",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "3. value: lo mejor de los dos",
+    "text": "3. value: lo mejor de los dos\nUn value se lee como una constante (sin @) pero se puede cambiar con to:\n12 value tension  ok\ntension . 12  ok\n24 to tension  ok\ntension . 24  ok"
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#tablas-con-create",
+    "href": "articulos/forth-memoria/index.html#tablas-con-create",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "4. Tablas con create",
+    "text": "4. Tablas con create\ncreate pone un nombre a un trozo de memoria, y , va guardando números uno detrás de otro. Así queda la serie E12 (los valores de resistencia normalizados de cada década):\ncreate e12  10 , 12 , 15 , 18 , 22 , 27 , 33 , 39 , 47 , 56 , 68 , 82 ,  ok\ne12 @ . 10  ok\ne12 3 cells + @ . 18  ok\ne12 deja la dirección del primero. cells convierte un número de posiciones en bytes (cada celda ocupa 8 en un PC de 64 bits), así que e12 3 cells + es la dirección del cuarto valor: las posiciones empiezan en 0.\n\n\n\n\n\nLo natural es convertirlo en una palabra:\n: e12@ ( n -- valor )  cells e12 + @ ;  ok\n5 e12@ . 27  ok\nPara una tabla vacía, allot reserva espacio sin rellenarlo:\ncreate lecturas 10 cells allot  ok\n55 lecturas 2 cells + !  ok\nlecturas 2 cells + @ . 55  ok"
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#chuleta",
+    "href": "articulos/forth-memoria/index.html#chuleta",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn valor fijo\n1000 constant r1\n\n\nUna variable\nvariable vin\n\n\nGuardar\n12 vin !\n\n\nLeer\nvin @\n\n\nLeer e imprimir\nvin ?\n\n\nSumar a una variable\n3 vin +!\n\n\nValor cambiable sin @\n12 value tension · 24 to tension\n\n\nTabla con valores\ncreate t  1 , 2 , 3 ,\n\n\nTabla vacía de 10\ncreate t 10 cells allot\n\n\nElemento n de la tabla\nt n cells + @"
+  },
+  {
+    "objectID": "articulos/forth-memoria/index.html#para-seguir-aprendiendo",
+    "href": "articulos/forth-memoria/index.html#para-seguir-aprendiendo",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 8, sobre variables, constantes y tablas: forth.com/starting-forth.\nSiguiente píldora: bajar hasta el bit, con Bits y registros.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+  },
+  {
     "objectID": "articulos/forth-primeros-pasos/index.html",
     "href": "articulos/forth-primeros-pasos/index.html",
     "title": "Forth: un lenguaje pequeño con mucha potencia",
@@ -3526,6 +3764,69 @@
     "title": "Forth: un lenguaje pequeño con mucha potencia",
     "section": "Pruébalo",
     "text": "Pruébalo\nInstala gforth y escribe los ejemplos en su intérprete:\n\nMac: brew install gforth\nLinux (Ubuntu/Debian): sudo apt install gforth\nWindows: instalador en gforth.org o sudo apt install gforth dentro de WSL.\n\nPara seguir aprendiendo:\n\nStarting Forth, de Leo Brodie, el clásico para empezar, en línea: forth.com/starting-forth.\nThinking Forth, del mismo autor, sobre cómo diseñar programas, de descarga libre: thinking-forth.sourceforge.net.\nSiguiente píldora: ponerlo en marcha, con Instalar gforth y primera sesión.\n¿Dudas o ideas? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth», que sigue el temario de Starting Forth y adapta las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html",
+    "href": "articulos/forth-termometro/index.html",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "",
+    "text": "Cerramos la serie con un proyecto que une todo: la placa de la píldora anterior, una sonda de temperatura, coma fija, tablas, salida con formato y un bucle que no termina. Registraremos la temperatura de una habitación cada minuto durante días y analizaremos el resultado en R. Es el puente entre la electrónica y los datos."
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/forth-termometro/index.html#lo-que-vamos-a-usar",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\n\n\n\n\nPieza\nPara qué\n\n\n\n\nNTC de 10 kΩ + resistencia de 10 kΩ\nUn divisor de tensión que cambia con la temperatura\n\n\nADC de la placa (adc@)\nLeer la tensión: un número de 0 a 4095\n\n\nTabla de calibración\n15 lecturas conocidas, de −10 a 60 °C\n\n\nInterpolación\nCalcular la temperatura entre dos puntos de la tabla\n\n\n.decimas\nEscribir 215 como 21,5\n\n\npicocom --logfile\nGuardar en el PC lo que escribe la placa"
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#la-sonda-un-divisor-de-tensión",
+    "href": "articulos/forth-termometro/index.html#la-sonda-un-divisor-de-tensión",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "1. La sonda: un divisor de tensión",
+    "text": "1. La sonda: un divisor de tensión\nUna NTC es una resistencia que baja cuando sube la temperatura: 10 kΩ a 25 °C. Puesta en un divisor de tensión con otra de 10 kΩ, la tensión en la pata PA0 cambia con la temperatura, y el ADC la convierte en un número entre 0 y 4095."
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#la-tabla-de-calibración",
+    "href": "articulos/forth-termometro/index.html#la-tabla-de-calibración",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "2. La tabla de calibración",
+    "text": "2. La tabla de calibración\nLa relación no es una recta. Con la fórmula de la NTC (B = 3950) se calculan las lecturas a 15 temperaturas, de −10 a 60 °C de 5 en 5, y se guardan en una tabla:\ncreate tabla-ntc  3495 , 3337 , 3156 , 2955 , 2738 , 2510 , 2278 , 2048 ,\n                  1825 , 1614 , 1419 , 1241 , 1081 , 940 , 815 ,\n15 constant n-ntc\n: ntc@ ( i -- cuentas )  cells tabla-ntc + @ ;"
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#de-cuentas-a-grados-interpolar",
+    "href": "articulos/forth-termometro/index.html#de-cuentas-a-grados-interpolar",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "3. De cuentas a grados: interpolar",
+    "text": "3. De cuentas a grados: interpolar\ntramo busca entre qué dos puntos de la tabla cae una lectura; cuentas&gt;decimas interpola en línea recta entre ellos y devuelve décimas de grado (coma fija, como en la píldora de coma fija):\n: tramo ( c -- c i )  0 begin  2dup 1+ ntc@ &lt;  over n-ntc 2 - &lt; and  while 1+ repeat ;\n: cuentas&gt;decimas ( c -- t )\n  tramo &gt;r  r@ ntc@ swap -  50 r@ ntc@ r@ 1+ ntc@ - */  r&gt; 50 * + 100 - ;\n2048 cuentas&gt;decimas . 250  ok\n2048 cuentas son 25,0 °C. Cada tramo de la tabla son 50 décimas (5 °C); */ reparte la diferencia sin desbordar, y el 100 - corrige que la tabla empieza en −10 °C."
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#una-línea-por-minuto",
+    "href": "articulos/forth-termometro/index.html#una-línea-por-minuto",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "4. Una línea por minuto",
+    "text": "4. Una línea por minuto\nLa salida es una línea minuto;temperatura, con coma decimal y punto y coma: el formato que R lee directamente con read.csv2().\n: .decimas ( t -- )  s&gt;d &lt;# # [char] , hold #s #&gt; type ;\n: temperatura ( -- t )  0 adc@ cuentas&gt;decimas ;\nvariable minuto\n: linea ( -- )  minuto @ 0 &lt;# #s #&gt; type  [char] ; emit  temperatura .decimas cr ;\nEn gforth, con la placa simulada, adc-sim! hace de sonda. Cinco minutos con la habitación calentándose:\nplaca-init adc-init  0 minuto !  ok\n: simula ( cuentas -- )  0 adc-sim!  linea  1 minuto +! ;  ok\n2278 simula  2250 simula  2210 simula  2163 simula  2130 simula\n0;20,0\n1;20,6\n2;21,4\n3;22,5\n4;23,2\n ok"
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#en-la-placa-y-en-r",
+    "href": "articulos/forth-termometro/index.html#en-la-placa-y-en-r",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "5. En la placa y en R",
+    "text": "5. En la placa y en R\nEn la placa, el bucle que registra cada minuto hasta que pulses una tecla:\n: registra ( -- )  0 minuto !  begin  linea  1 minuto +!  60000 ms  key? until ;\nplaca-init adc-init 0 adc-pin registra\nEn el PC, picocom guarda en un fichero todo lo que escribe la placa:\npicocom -b 115200 --logfile registro.csv /dev/ttyUSB0\nY en R, una línea basta para tener los datos listos para un gráfico de ggplot2:\nregistro &lt;- read.csv2(\"registro.csv\", header = FALSE, col.names = c(\"minuto\", \"temperatura\"))\n\n\n\n\n\n\nNotaLo que está ejecutado y lo que no\n\n\n\nEl código Forth de los apartados 2 a 4 está ejecutado en gforth con la placa simulada de mi curso. El bucle registra, el comando de picocom y la lectura en R necesitan la placa conectada.\n\n\n\n\n\n\n\n\nTipMejoras para seguir\n\n\n\nPromediar varias lecturas del ADC para quitar ruido, escribir también la hora, avisar con el LED si se pasa de un umbral (con la máquina de estados) o guardar la biblioteca en la flash con compiletoflash."
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#chuleta",
+    "href": "articulos/forth-termometro/index.html#chuleta",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nPieza\nCódigo\n\n\n\n\nTabla de calibración\ncreate tabla-ntc 3495 , 3337 , …\n\n\nLeer la tabla\n: ntc@ ( i -- c ) cells tabla-ntc + @ ;\n\n\nLectura a décimas\ncuentas&gt;decimas (interpolación con */)\n\n\nEscribir con coma\ns&gt;d &lt;# # [char] , hold #s #&gt; type\n\n\nUna línea CSV\nminuto ; temperatura\n\n\nBucle hasta pulsar una tecla\nbegin … key? until\n\n\nGuardar en el PC\npicocom … --logfile registro.csv\n\n\nLeer en R\nread.csv2(\"registro.csv\", header = FALSE)"
+  },
+  {
+    "objectID": "articulos/forth-termometro/index.html#para-seguir-aprendiendo",
+    "href": "articulos/forth-termometro/index.html#para-seguir-aprendiendo",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nCon esta píldora se cierra la serie de Forth, de cero a avanzado. Vuelve al principio con la presentación de Forth, o cuéntanos tu proyecto en el foro.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth» (fase 23)."
   },
   {
     "objectID": "articulos/ggplot2-un-paso-mas/index.html",
@@ -5204,6 +5505,62 @@
     "objectID": "foro/forth/malabares-pila.html#respuestas",
     "href": "foro/forth/malabares-pila.html#respuestas",
     "title": "Malabares con la pila: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/forth/por-dentro.html",
+    "href": "foro/forth/por-dentro.html",
+    "title": "Cómo se construye un Forth: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Programación en Forth\nNuevo tema en Programación en Forth: Forth por dentro. Lo básico está en la píldora formativa Cómo se construye un Forth."
+  },
+  {
+    "objectID": "foro/forth/por-dentro.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/forth/por-dentro.html#la-duda-más-habitual-al-empezar",
+    "title": "Cómo se construye un Forth: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Entonces, ¿Forth es interpretado o compilado?»\n\nLas dos cosas. El intérprete externo lee lo que escribes y ejecuta cada palabra al momento. Dentro de : … ;, el compilador convierte la definición en una lista de direcciones (código enhebrado), que después recorre el intérprete interno muy deprisa. Y algunos Forth compilan además a código máquina.\n2 3 + .            \\ intérprete externo: se ejecuta al momento\n: cinco 2 3 + ;    \\ compilador: se guarda una lista de direcciones"
+  },
+  {
+    "objectID": "foro/forth/por-dentro.html#un-pequeño-reto-para-practicar",
+    "href": "foro/forth/por-dentro.html#un-pequeño-reto-para-practicar",
+    "title": "Cómo se construye un Forth: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon el intérprete de juguete de la píldora, escribe a mano un hilo que calcule (2 + 3) × 4 y lo escriba:\ncreate reto  ' (lit) , 2 , ... ' (fin) ,\nreto corre      \\ 20\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nComo en notación polaca inversa: 2 3 + 4 * .. Cada número va precedido de ' (lit) , y cada palabra, con ' palabra ,. No olvides ' (fin) , al final.\n\n\n\nDeja tu hilo en las respuestas. ¿Te atreves a que llame a cuadrado-vm? 🙂"
+  },
+  {
+    "objectID": "foro/forth/por-dentro.html#respuestas",
+    "href": "foro/forth/por-dentro.html#respuestas",
+    "title": "Cómo se construye un Forth: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/forth/termometro.html",
+    "href": "foro/forth/termometro.html",
+    "title": "El termómetro registrador: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Programación en Forth\nÚltimo tema de la serie en Programación en Forth: el termómetro registrador. Lo básico está en la píldora formativa Proyecto: un termómetro registrador."
+  },
+  {
+    "objectID": "foro/forth/termometro.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/forth/termometro.html#la-duda-más-habitual-al-empezar",
+    "title": "El termómetro registrador: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«¿Por qué guardo la temperatura en décimas (215) y no como 21,5?»\n\nMecrisp, como la mayoría de los Forth para microcontroladores, no tiene números con decimales. Con coma fija (décimas de grado), todo son enteros: exacto y rápido. La coma solo aparece al escribir, con la salida con imagen:\n: .decimas ( t -- )  s&gt;d &lt;# # [char] , hold #s #&gt; type ;\n215 .decimas 21,5 ok"
+  },
+  {
+    "objectID": "foro/forth/termometro.html#un-pequeño-reto-para-practicar",
+    "href": "foro/forth/termometro.html#un-pequeño-reto-para-practicar",
+    "title": "El termómetro registrador: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nDefine alerta? que deje verdadero si la temperatura pasa de 30,0 °C, y pruébala con la placa simulada:\n: alerta? ( -- f )  ... ;\nadc-init 1614 0 adc-sim!  alerta? .      \\ -1 (35 ºC)\n2278 0 adc-sim!  alerta? .               \\ 0 (20 ºC)\n\n\n\n\n\n\nTipPista\n\n\n\n\n\ntemperatura ya devuelve décimas: compárala con 300. Con el alerta? hecho, en la placa podrías encender el LED con alerta? if led-on else led-off then… o mejor, sin if.\n\n\n\nDeja tu solución en las respuestas. ¡Enhorabuena por terminar la serie de Forth! 🙂"
+  },
+  {
+    "objectID": "foro/forth/termometro.html#respuestas",
+    "href": "foro/forth/termometro.html#respuestas",
+    "title": "El termómetro registrador: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },

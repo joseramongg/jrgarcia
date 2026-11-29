@@ -10,7 +10,1341 @@
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Prospector laboral, docente de FP para el Empleo y gestión empresarial. Análisis de datos con R y SQL.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 30 Nov 2026 14:04:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 15:03:00 GMT</lastBuildDate>
+<item>
+  <title>Proyecto: un termómetro registrador</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-termometro/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-termometro/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Cerramos la serie con un proyecto que une todo: la placa de la <a href="../forth-mecrisp/">píldora anterior</a>, una sonda de temperatura, coma fija, tablas, salida con formato y un bucle que no termina. Registraremos la temperatura de una habitación <strong>cada minuto durante días</strong> y analizaremos el resultado en R. Es el puente entre la electrónica y los datos.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pieza</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NTC de 10 kΩ + resistencia de 10 kΩ</td>
+<td>Un divisor de tensión que cambia con la temperatura</td>
+</tr>
+<tr class="even">
+<td>ADC de la placa (<code>adc@</code>)</td>
+<td>Leer la tensión: un número de 0 a 4095</td>
+</tr>
+<tr class="odd">
+<td>Tabla de calibración</td>
+<td>15 lecturas conocidas, de −10 a 60 °C</td>
+</tr>
+<tr class="even">
+<td>Interpolación</td>
+<td>Calcular la temperatura entre dos puntos de la tabla</td>
+</tr>
+<tr class="odd">
+<td><code>.decimas</code></td>
+<td>Escribir 215 como 21,5</td>
+</tr>
+<tr class="even">
+<td><code>picocom --logfile</code></td>
+<td>Guardar en el PC lo que escribe la placa</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-sonda-un-divisor-de-tensión" class="level2">
+<h2 class="anchored" data-anchor-id="la-sonda-un-divisor-de-tensión">1. La sonda: un divisor de tensión</h2>
+<p>Una <strong>NTC</strong> es una resistencia que <strong>baja cuando sube la temperatura</strong>: 10 kΩ a 25 °C. Puesta en un <a href="../spice-divisor/">divisor de tensión</a> con otra de 10 kΩ, la tensión en la pata PA0 cambia con la temperatura, y el ADC la convierte en un número entre 0 y 4095.</p>
+</section>
+<section id="la-tabla-de-calibración" class="level2">
+<h2 class="anchored" data-anchor-id="la-tabla-de-calibración">2. La tabla de calibración</h2>
+<p>La relación no es una recta. Con la fórmula de la NTC (B = 3950) se calculan las lecturas a 15 temperaturas, de −10 a 60 °C de 5 en 5, y se guardan en una tabla:</p>
+<pre class="forth"><code>create tabla-ntc  3495 , 3337 , 3156 , 2955 , 2738 , 2510 , 2278 , 2048 ,
+                  1825 , 1614 , 1419 , 1241 , 1081 , 940 , 815 ,
+15 constant n-ntc
+: ntc@ ( i -- cuentas )  cells tabla-ntc + @ ;</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-termometro/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Curva de calibración de la NTC: la lectura del ADC baja de unas 3500 cuentas a -10 grados a unas 800 a 60 grados; destacado el punto de 2048 cuentas, que corresponde a 25,0 grados."></p>
+</figure>
+</div>
+</section>
+<section id="de-cuentas-a-grados-interpolar" class="level2">
+<h2 class="anchored" data-anchor-id="de-cuentas-a-grados-interpolar">3. De cuentas a grados: interpolar</h2>
+<p><code>tramo</code> busca entre qué dos puntos de la tabla cae una lectura; <code>cuentas&gt;decimas</code> interpola en línea recta entre ellos y devuelve <strong>décimas de grado</strong> (coma fija, como en la <a href="../forth-coma-fija/">píldora de coma fija</a>):</p>
+<pre class="forth"><code>: tramo ( c -- c i )  0 begin  2dup 1+ ntc@ &lt;  over n-ntc 2 - &lt; and  while 1+ repeat ;
+: cuentas&gt;decimas ( c -- t )
+  tramo &gt;r  r@ ntc@ swap -  50 r@ ntc@ r@ 1+ ntc@ - */  r&gt; 50 * + 100 - ;</code></pre>
+<pre class="forth"><code>2048 cuentas&gt;decimas . 250  ok</code></pre>
+<p>2048 cuentas son 25,0 °C. Cada tramo de la tabla son 50 décimas (5 °C); <code>*/</code> reparte la diferencia sin desbordar, y el <code>100 -</code> corrige que la tabla empieza en −10 °C.</p>
+</section>
+<section id="una-línea-por-minuto" class="level2">
+<h2 class="anchored" data-anchor-id="una-línea-por-minuto">4. Una línea por minuto</h2>
+<p>La salida es una línea <code>minuto;temperatura</code>, con coma decimal y punto y coma: el formato que R lee directamente con <code>read.csv2()</code>.</p>
+<pre class="forth"><code>: .decimas ( t -- )  s&gt;d &lt;# # [char] , hold #s #&gt; type ;
+: temperatura ( -- t )  0 adc@ cuentas&gt;decimas ;
+variable minuto
+: linea ( -- )  minuto @ 0 &lt;# #s #&gt; type  [char] ; emit  temperatura .decimas cr ;</code></pre>
+<p>En gforth, con la placa simulada, <code>adc-sim!</code> hace de sonda. Cinco minutos con la habitación calentándose:</p>
+<pre class="forth"><code>placa-init adc-init  0 minuto !  ok
+: simula ( cuentas -- )  0 adc-sim!  linea  1 minuto +! ;  ok
+2278 simula  2250 simula  2210 simula  2163 simula  2130 simula
+0;20,0
+1;20,6
+2;21,4
+3;22,5
+4;23,2
+ ok</code></pre>
+</section>
+<section id="en-la-placa-y-en-r" class="level2">
+<h2 class="anchored" data-anchor-id="en-la-placa-y-en-r">5. En la placa y en R</h2>
+<p>En la placa, el bucle que registra cada minuto hasta que pulses una tecla:</p>
+<pre class="forth"><code>: registra ( -- )  0 minuto !  begin  linea  1 minuto +!  60000 ms  key? until ;
+placa-init adc-init 0 adc-pin registra</code></pre>
+<p>En el PC, picocom guarda en un fichero todo lo que escribe la placa:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">picocom</span> <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-b</span> 115200 <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">--logfile</span> registro.csv /dev/ttyUSB0</span></code></pre></div></div>
+<p>Y en R, una línea basta para tener los datos listos para un gráfico de <a href="../ggplot2-un-paso-mas/">ggplot2</a>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1">registro <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">read.csv2</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"registro.csv"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">header =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">FALSE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col.names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"minuto"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"temperatura"</span>))</span></code></pre></div></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Lo que está ejecutado y lo que no
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El código Forth de los apartados 2 a 4 está ejecutado en gforth con la placa simulada de mi curso. El bucle <code>registra</code>, el comando de picocom y la lectura en R necesitan la placa conectada.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Mejoras para seguir
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Promediar varias lecturas del ADC para quitar ruido, escribir también la hora, avisar con el LED si se pasa de un umbral (con la <a href="../forth-tablas-decision/">máquina de estados</a>) o guardar la biblioteca en la flash con <code>compiletoflash</code>.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Pieza</th>
+<th>Código</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tabla de calibración</td>
+<td><code>create tabla-ntc 3495 , 3337 , …</code></td>
+</tr>
+<tr class="even">
+<td>Leer la tabla</td>
+<td><code>: ntc@ ( i -- c ) cells tabla-ntc + @ ;</code></td>
+</tr>
+<tr class="odd">
+<td>Lectura a décimas</td>
+<td><code>cuentas&gt;decimas</code> (interpolación con <code>*/</code>)</td>
+</tr>
+<tr class="even">
+<td>Escribir con coma</td>
+<td><code>s&gt;d &lt;# # [char] , hold #s #&gt; type</code></td>
+</tr>
+<tr class="odd">
+<td>Una línea CSV</td>
+<td><code>minuto ; temperatura</code></td>
+</tr>
+<tr class="even">
+<td>Bucle hasta pulsar una tecla</td>
+<td><code>begin … key? until</code></td>
+</tr>
+<tr class="odd">
+<td>Guardar en el PC</td>
+<td><code>picocom … --logfile registro.csv</code></td>
+</tr>
+<tr class="even">
+<td>Leer en R</td>
+<td><code>read.csv2("registro.csv", header = FALSE)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li>Con esta píldora se cierra la serie de Forth, de cero a avanzado. Vuelve al principio con la <a href="../forth-primeros-pasos/">presentación de Forth</a>, o cuéntanos tu proyecto en el foro.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth» (fase 23).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>Mecrisp</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-termometro/</guid>
+  <pubDate>Mon, 30 Nov 2026 15:03:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-termometro/grafico.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
+<item>
+  <title>Mecrisp en la Blue Pill: el primer LED</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-mecrisp/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-mecrisp/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Llegó el momento de sacar Forth del PC. <strong>Mecrisp-Stellaris</strong> es un Forth para los microcontroladores ARM, como el STM32F103 de la <strong>Blue Pill</strong>, una placa que cuesta unos pocos euros. Una vez grabado, la placa se convierte en un ordenador interactivo: conectas un cable, escribes <code>2 3 + .</code> y responde <code>5 ok.</code>, como gforth. Todo lo de la serie funciona allí.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pieza</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Blue Pill (STM32F103)</td>
+<td>La placa</td>
+</tr>
+<tr class="even">
+<td>ST-Link V2</td>
+<td>Grabar Mecrisp en la placa, una sola vez</td>
+</tr>
+<tr class="odd">
+<td>Adaptador USB-serie</td>
+<td>La consola: por ahí escribes en Forth</td>
+</tr>
+<tr class="even">
+<td><code>st-flash</code></td>
+<td>El programa que graba</td>
+</tr>
+<tr class="odd">
+<td><code>picocom</code></td>
+<td>El terminal para hablar con la placa</td>
+</tr>
+<tr class="even">
+<td><code>blue-pill.fs</code> / <code>simulada.fs</code></td>
+<td>El vocabulario de la placa, real o simulada</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="grabar-mecrisp-una-vez" class="level2">
+<h2 class="anchored" data-anchor-id="grabar-mecrisp-una-vez">1. Grabar Mecrisp (una vez)</h2>
+<p>Descarga Mecrisp-Stellaris de <a href="https://mecrisp.sourceforge.net/">mecrisp.sourceforge.net</a>. Con el ST-Link conectado a las cuatro patas del extremo de la placa (SWDIO, SWCLK, GND y 3,3 V):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">st-flash</span> erase</span>
+<span id="cb1-2"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">st-flash</span> write stm32f103/mecrisp-stellaris-stm32f103.bin 0x08000000</span></code></pre></div></div>
+<p>En Ubuntu, <code>st-flash</code> está en el paquete <code>stlink-tools</code>; en Mac, <code>brew install stlink</code>; en Windows, STM32CubeProgrammer hace lo mismo.</p>
+</section>
+<section id="hablar-con-la-placa" class="level2">
+<h2 class="anchored" data-anchor-id="hablar-con-la-placa">2. Hablar con la placa</h2>
+<p>El adaptador USB-serie se conecta <strong>cruzado</strong>: su TX a la pata <strong>PA10</strong> de la placa, su RX a <strong>PA9</strong>, y las masas unidas. Después:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">picocom</span> <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-b</span> 115200 <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">--imap</span> lfcrlf /dev/ttyUSB0</span></code></pre></div></div>
+<p>Pulsa el botón de reset: aparece el saludo de Mecrisp y ya puedes escribir Forth. Para salir de picocom, <code>Ctrl-A</code> y <code>Ctrl-X</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Lo que se puede probar sin placa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Los comandos de este apartado y del anterior solo funcionan con la placa conectada; están tomados de mi curso. El código Forth de los apartados siguientes sí está ejecutado aquí, en gforth, con una <strong>placa simulada</strong> que tiene las mismas palabras.</p>
+</div>
+</div>
+</section>
+<section id="un-vocabulario-que-esconde-el-hardware" class="level2">
+<h2 class="anchored" data-anchor-id="un-vocabulario-que-esconde-el-hardware">3. Un vocabulario que esconde el hardware</h2>
+<p>Encender un LED en un STM32 es escribir en unos <strong>registros</strong>: direcciones de memoria con un significado especial. La biblioteca de la placa lo esconde detrás de unas pocas palabras (la idea de <a href="../forth-factorizar/">Pensar en Forth</a>). Así son las del LED en <code>blue-pill.fs</code>:</p>
+<pre class="forth"><code>$40011000 constant PC                                     \ el puerto C
+: alto   ( n puerto -- )  swap pin swap $10 + ! ;         \ BSRR: pone el pin a 1
+: bajo   ( n puerto -- )  swap pin swap $14 + ! ;         \ BRR: pone el pin a 0
+: led-on   ( -- )  13 PC bajo ;                           \ el LED de la placa, en PC13
+: led-off  ( -- )  13 PC alto ;</code></pre>
+<p>(El LED de la Blue Pill se enciende con el pin a <strong>0</strong>: está conectado al revés.) <code>pin</code> es la máscara del bit, la misma idea que <code>bit</code> en la <a href="../forth-bits/">píldora de bits y registros</a>.</p>
+</section>
+<section id="probarlo-antes-en-el-pc" class="level2">
+<h2 class="anchored" data-anchor-id="probarlo-antes-en-el-pc">4. Probarlo antes en el PC</h2>
+<p><code>simulada.fs</code> tiene <strong>las mismas palabras</strong>, pero los puertos son variables y <code>ms</code> no espera: suma a un reloj simulado. <code>.puerto</code> dibuja los 16 pines (<code>o</code> encendido, <code>.</code> apagado, el pin 0 a la derecha). Un LED en la pata <strong>PA1</strong>, con una resistencia de 150 Ω:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-mecrisp/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: la pata PA1 de la Blue Pill va a una resistencia de 150 ohmios y a un LED rojo hacia masa; con el pin a 3,3 voltios el LED se enciende."></p>
+</figure>
+</div>
+<pre class="forth"><code>include simulada.fs  ok
+placa-init  1 PA salida  ok
+1 PA alto  PA .puerto ..............o. ok
+1 PA bajo  PA .puerto ................ ok</code></pre>
+<p>Y el LED de la propia placa, en PC13 (al revés: <code>led-on</code> pone el pin a 0):</p>
+<pre class="forth"><code>led-on  PC .puerto ................ ok
+led-off PC .puerto ..o............. ok</code></pre>
+</section>
+<section id="parpadear" class="level2">
+<h2 class="anchored" data-anchor-id="parpadear">5. Parpadear</h2>
+<pre class="forth"><code>: parpadea ( n -- )  0 do  led-on 300 ms  led-off 300 ms  loop ;  ok
+0 reloj !  5 parpadea  reloj @ . 3000  ok</code></pre>
+<p>Cinco parpadeos de 600 ms: 3000 ms en el reloj simulado. <strong>En la placa</strong>, se carga <code>blue-pill.fs</code> en lugar de <code>simulada.fs</code> y se escribe exactamente lo mismo: <code>placa-init 5 parpadea</code>. Allí <code>ms</code> espera de verdad y el LED parpadea.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Que sobreviva al apagar
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lo que escribes en Mecrisp vive en la RAM y se pierde al quitar la corriente. Para guardarlo en la memoria flash, envía el código entre <code>compiletoflash</code> y <code>compiletoram</code>.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grabar Mecrisp</td>
+<td><code>st-flash write mecrisp-stellaris-stm32f103.bin 0x08000000</code></td>
+</tr>
+<tr class="even">
+<td>Abrir la consola</td>
+<td><code>picocom -b 115200 --imap lfcrlf /dev/ttyUSB0</code></td>
+</tr>
+<tr class="odd">
+<td>Preparar la placa</td>
+<td><code>placa-init</code></td>
+</tr>
+<tr class="even">
+<td>Un pin como salida</td>
+<td><code>1 PA salida</code></td>
+</tr>
+<tr class="odd">
+<td>Encenderlo / apagarlo</td>
+<td><code>1 PA alto</code> · <code>1 PA bajo</code></td>
+</tr>
+<tr class="even">
+<td>LED de la placa</td>
+<td><code>led-on</code> · <code>led-off</code></td>
+</tr>
+<tr class="odd">
+<td>Esperar</td>
+<td><code>300 ms</code></td>
+</tr>
+<tr class="even">
+<td>Guardar en la flash</td>
+<td><code>compiletoflash</code> … <code>compiletoram</code></td>
+</tr>
+<tr class="odd">
+<td>Probar en el PC</td>
+<td><code>include simulada.fs</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li>Mecrisp-Stellaris: <a href="https://mecrisp.sourceforge.net/">mecrisp.sourceforge.net</a>.</li>
+<li>La descarga de Mecrisp incluye un fichero de documentación con todas sus palabras (<code>mecrisp-stellaris-glossary.txt</code>).</li>
+<li><strong>Siguiente píldora:</strong> un proyecto completo, con <a href="../forth-termometro/">Un termómetro registrador</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth» (fase 22), con su biblioteca <code>blue-pill.fs</code> y su placa simulada.</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>Mecrisp</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-mecrisp/</guid>
+  <pubDate>Mon, 30 Nov 2026 15:02:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-mecrisp/grafico.png" medium="image" type="image/png" height="63" width="144"/>
+</item>
+<item>
+  <title>Cómo se construye un Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-por-dentro/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-por-dentro/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Una de las cosas más asombrosas de Forth es que <strong>cabe entero en la cabeza</strong>: un sistema completo son unos pocos kilobytes, y su mecanismo central se explica en una página. En esta píldora lo construimos: un pequeño «Forth dentro de Forth» que funciona como el de verdad. Es el paso previo para entender sistemas mínimos como Collapse OS.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>En una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Código enhebrado</td>
+<td>Una definición es una <strong>lista de direcciones</strong> de otras palabras</td>
+</tr>
+<tr class="even">
+<td>Intérprete interno (<code>NEXT</code>)</td>
+<td>El bucle que recorre esa lista y ejecuta cada una</td>
+</tr>
+<tr class="odd">
+<td><code>(lit)</code></td>
+<td>Cómo se guarda un número dentro de una definición</td>
+</tr>
+<tr class="even">
+<td>Pila de retorno</td>
+<td>Dónde se apunta por dónde seguir al llamar a otra palabra</td>
+</tr>
+<tr class="odd">
+<td>Intérprete externo</td>
+<td>El que lee lo que escribes, busca cada palabra y la ejecuta</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="código-enhebrado" class="level2">
+<h2 class="anchored" data-anchor-id="código-enhebrado">1. Código enhebrado</h2>
+<p>Cuando escribes <code>: cuadrado dup * ;</code>, Forth no traduce a código máquina: guarda una <strong>lista con las direcciones</strong> de <code>dup</code> y de <code>*</code> (sus <em>xt</em>, como en la <a href="../forth-diccionario/">píldora del diccionario</a>). Ejecutar <code>cuadrado</code> es recorrer esa lista como las cuentas de un collar: por eso se llama <strong>código enhebrado</strong>.</p>
+<pre class="forth"><code>: cuadrado dup * ;  ok
+see cuadrado
+: cuadrado
+  dup * ; ok</code></pre>
+</section>
+<section id="un-intérprete-interno-de-juguete" class="level2">
+<h2 class="anchored" data-anchor-id="un-intérprete-interno-de-juguete">2. Un intérprete interno de juguete</h2>
+<p>Lo construimos con lo que ya sabes. El «hilo» será una tabla de <em>xt</em>; <code>ip</code> (<em>instruction pointer</em>) apunta a la siguiente casilla, y <code>corre</code> es el bucle que lee y ejecuta, el famoso <code>NEXT</code>:</p>
+<pre class="forth"><code>variable ip  variable corriendo
+: siguiente ( -- x )  ip @ @  1 cells ip +! ;     \ lee lo que apunta ip y avanza
+: (fin) ( -- )  0 corriendo ! ;
+: corre ( dir -- )  ip !  -1 corriendo !
+  begin corriendo @ while  siguiente execute  repeat ;</code></pre>
+<p>Para meter <strong>números</strong> en el hilo hace falta <code>(lit)</code>: lee el número que lo sigue y salta por encima. Es lo que hace el compilador con cada número de una definición:</p>
+<pre class="forth"><code>: (lit) ( -- n )  siguiente ;
+create calculo  ' (lit) , 6 , ' (lit) , 7 , ' * , ' . , ' (fin) ,</code></pre>
+<pre class="forth"><code>calculo corre 42  ok</code></pre>
+<p>Acabamos de ejecutar un programa (6 × 7) escrito como una lista de direcciones.</p>
+</section>
+<section id="llamar-a-otra-palabra-la-pila-de-retorno" class="level2">
+<h2 class="anchored" data-anchor-id="llamar-a-otra-palabra-la-pila-de-retorno">3. Llamar a otra palabra: la pila de retorno</h2>
+<p>Para que un hilo llame a otro hay que apuntar <strong>por dónde íbamos</strong> y volver después. Usamos una pila de retorno propia, para verla:</p>
+<pre class="forth"><code>create rpila  16 cells allot   variable rp  0 rp !
+: rpush ( n -- )  rpila rp @ cells + !  1 rp +! ;
+: rpop ( -- n )  -1 rp +!  rpila rp @ cells + @ ;
+: (llama) ( -- )  siguiente  ip @ rpush  ip ! ;   \ guarda por dónde iba y salta
+: (vuelve) ( -- )  rpop ip ! ;                     \ es el exit (el ;)
+create cuadrado-vm  ' dup , ' * , ' (vuelve) ,
+create principal  ' (lit) , 7 , ' (llama) , cuadrado-vm , ' . , ' (fin) ,</code></pre>
+<pre class="forth"><code>principal corre 49  ok</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-por-dentro/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tabla paso a paso de principal corre: (lit) 7 deja 7; (llama) apunta la vuelta en la pila de retorno; dup deja 7 7; asterisco deja 49; (vuelve) recupera la dirección; el punto escribe 49."></p>
+</figure>
+</div>
+<p>Esto es exactamente lo que pasa cada vez que una palabra de dos puntos llama a otra, y por eso la <a href="../forth-coma-fija/">pila de retorno</a> es tan delicada: si dejas basura en ella, la palabra «vuelve» a una dirección equivocada.</p>
+</section>
+<section id="el-intérprete-externo" class="level2">
+<h2 class="anchored" data-anchor-id="el-intérprete-externo">4. El intérprete externo</h2>
+<p>Lo que ves al teclear es el <strong>intérprete externo</strong>: lee una palabra, la busca en el diccionario y, si la encuentra, la ejecuta (o la compila, si estás dentro de <code>:</code>); si no, intenta leerla como número. <code>evaluate</code> hace ese trabajo con un texto:</p>
+<pre class="forth"><code>s" 2 3 + ." evaluate 5  ok</code></pre>
+<p>Y el compilador, en el fondo, solo añade direcciones con <code>,</code> a la memoria libre (<code>here</code>):</p>
+<pre class="forth"><code>here . 10 , here . 127580806409152 127580806409160  ok</code></pre>
+<p><code>,</code> ha guardado el 10 y <code>here</code> ha avanzado 8 bytes, una celda.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Lo que falta para un Forth de verdad
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Escribir las primitivas (<code>dup</code>, <code>+</code>, <code>@</code>…) en ensamblador, las cabeceras del diccionario (nombre y enlace a la palabra anterior), el intérprete externo y el compilador (<code>:</code>, <code>;</code>, <code>(lit)</code> y los saltos de <code>if</code> y de los bucles). Son unos pocos cientos de líneas: por eso hay Forth para casi cualquier procesador, y por eso Collapse OS puede reconstruirse a sí mismo con muy poco hardware.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Concepto</th>
+<th>En el juguete</th>
+<th>En un Forth real</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Definición</td>
+<td><code>create hilo ' a , ' b ,</code></td>
+<td><code>: palabra a b ;</code></td>
+</tr>
+<tr class="even">
+<td>Puntero de instrucción</td>
+<td><code>ip</code></td>
+<td>un registro del procesador</td>
+</tr>
+<tr class="odd">
+<td>Bucle <code>NEXT</code></td>
+<td><code>corre</code></td>
+<td>dos o tres instrucciones máquina</td>
+</tr>
+<tr class="even">
+<td>Número en el código</td>
+<td><code>(lit) n</code></td>
+<td><code>lit</code> (lo pone el compilador)</td>
+</tr>
+<tr class="odd">
+<td>Llamar / volver</td>
+<td><code>(llama)</code> / <code>(vuelve)</code></td>
+<td>entrar en la palabra / <code>exit</code> (el <code>;</code>)</td>
+</tr>
+<tr class="even">
+<td>Ejecutar un texto</td>
+<td><code>evaluate</code></td>
+<td>el intérprete externo</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Moving Forth</em>, de Brad Rodriguez, sobre cómo se implementa Forth: <a href="https://www.bradrodriguez.com/papers/moving1.htm">bradrodriguez.com/papers/moving1.htm</a>.</li>
+<li>Collapse OS, un sistema mínimo escrito en Forth: <a href="http://collapseos.org/">collapseos.org</a>.</li>
+<li><strong>Siguiente píldora:</strong> Forth en un microcontrolador de verdad, con <a href="../forth-mecrisp/">Mecrisp en la Blue Pill</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth» (fase 21).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-por-dentro/</guid>
+  <pubDate>Mon, 30 Nov 2026 15:01:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-por-dentro/grafico.png" medium="image" type="image/png" height="68" width="144"/>
+</item>
+<item>
+  <title>Menos if: tablas de decisión</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-tablas-decision/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-tablas-decision/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Un programa lleno de <code>if</code> anidados es difícil de leer, de probar y de cambiar. <em>Thinking Forth</em> dedica un capítulo entero a <strong>minimizar las estructuras de control</strong>, con trucos que valen en cualquier lenguaje. La idea: muchas decisiones <strong>no hace falta tomarlas</strong>, o pueden tomarse una sola vez y guardarse en una tabla.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Técnica</th>
+<th>Herramienta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Que decida quien usa la palabra</td>
+<td>Dos palabras en lugar de una con bandera</td>
+</tr>
+<tr class="even">
+<td>Combinar condiciones</td>
+<td><code>and</code>, <code>or</code> (en lugar de <code>if</code> dentro de <code>if</code>)</td>
+</tr>
+<tr class="odd">
+<td>Elegir entre varios valores</td>
+<td><code>case … of … endof … endcase</code></td>
+</tr>
+<tr class="even">
+<td>Calcular en vez de decidir</td>
+<td><code>min</code>, <code>max</code> y las banderas como números</td>
+</tr>
+<tr class="odd">
+<td>Máquinas de estados</td>
+<td>Una tabla de palabras (xt)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="que-decida-quien-la-usa" class="level2">
+<h2 class="anchored" data-anchor-id="que-decida-quien-la-usa">1. Que decida quien la usa</h2>
+<p>Una palabra que recibe una bandera tiene que preguntar con <code>if</code>:</p>
+<pre class="forth"><code>: .led-mal ( f -- ) if ." encendido" else ." apagado" then ;  ok
+-1 .led-mal encendido ok</code></pre>
+<p>Pero quien la llama <strong>ya sabe</strong> lo que quiere. Mejor dos palabras, sin decisión dentro: <code>led-on</code> y <code>led-off</code>, como en la biblioteca de la placa de la <a href="../forth-mecrisp/">siguiente píldora</a>.</p>
+</section>
+<section id="combinar-condiciones" class="level2">
+<h2 class="anchored" data-anchor-id="combinar-condiciones">2. Combinar condiciones</h2>
+<p>En lugar de anidar <code>if</code>, combina las banderas. Alarma si la batería pasa de 4200 mV <strong>o</strong> la temperatura de 45,0 °C:</p>
+<pre class="forth"><code>: alarma? ( mv decimas -- f )  450 &gt;  swap 4200 &gt;  or ;  ok
+4000 500 alarma? . -1  ok
+4000 300 alarma? . 0  ok</code></pre>
+</section>
+<section id="case-para-elegir-entre-valores" class="level2">
+<h2 class="anchored" data-anchor-id="case-para-elegir-entre-valores">3. <code>case</code> para elegir entre valores</h2>
+<p>Cuando hay que elegir según un valor, <code>case</code> es más claro que una cascada de <code>if</code>. El color de una banda del código de resistencias:</p>
+<pre class="forth"><code>: .banda ( n -- )
+  case  0 of ." negro" endof  1 of ." marrón" endof  2 of ." rojo" endof
+        3 of ." naranja" endof  4 of ." amarillo" endof  ." ?"  endcase ;</code></pre>
+<pre class="forth"><code>1 .banda space 0 .banda space 2 .banda marrón negro rojo ok</code></pre>
+<p>(1-0-rojo: 10 × 100 = 1 kΩ.)</p>
+</section>
+<section id="calcular-en-lugar-de-decidir" class="level2">
+<h2 class="anchored" data-anchor-id="calcular-en-lugar-de-decidir">4. Calcular en lugar de decidir</h2>
+<p>Para dejar un valor entre 0 y 1000 (por ejemplo, el ciclo de un PWM), no hacen falta dos <code>if</code>: <code>max</code> y <code>min</code> lo resuelven.</p>
+<pre class="forth"><code>: limitar ( n -- n' )  0 max 1000 min ;  ok
+1500 limitar . 1000  ok
+-20 limitar . 0  ok
+640 limitar . 640  ok</code></pre>
+<p>Y como una bandera es un número (−1 o 0), se puede <strong>usar en cuentas</strong>. El signo de un número:</p>
+<pre class="forth"><code>: signo ( n -- -1|1 )  0&lt; 2* 1+ ;  ok
+-7 signo . 7 signo . -1 1  ok</code></pre>
+<p>La bandera −1 da −1 × 2 + 1 = −1, y la bandera 0 da 0 × 2 + 1 = 1.</p>
+</section>
+<section id="una-máquina-de-estados-con-una-tabla" class="level2">
+<h2 class="anchored" data-anchor-id="una-máquina-de-estados-con-una-tabla">5. Una máquina de estados con una tabla</h2>
+<p>Un semáforo pasa de verde a ámbar, de ámbar a rojo y de rojo a verde. Con <code>if</code> serían tres casos anidados; con una <strong>tabla de palabras</strong> (como en la <a href="../forth-diccionario/">píldora del diccionario</a>), el estado <strong>elige directamente</strong> qué hacer:</p>
+<pre class="forth"><code>: verde ." verde" ;  : ambar ." ámbar" ;  : rojo ." rojo" ;
+create semaforo ' verde , ' ambar , ' rojo ,
+variable estado
+: .estado ( -- )  estado @ cells semaforo + @ execute ;
+: avanza ( -- )  estado @ 1+ 3 mod estado ! ;</code></pre>
+<pre class="forth"><code>0 estado !  ok
+.estado space avanza .estado space avanza .estado space avanza .estado verde ámbar rojo verde ok</code></pre>
+<p><code>3 mod</code> hace que, después del 2, vuelva al 0. Añadir un estado es añadir una celda a la tabla, sin tocar la lógica.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-tablas-decision/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la máquina de estados: tres cajas, verde, ámbar y rojo, con sus palabras en la tabla, y una flecha de vuelta al estado 0 con 1+ 3 mod."></p>
+</figure>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Decide una vez, no cada vez
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si una decisión se repite en muchos sitios (¿qué placa?, ¿qué idioma?, ¿qué estado?), tómala <strong>una vez</strong> y guárdala: en una tabla, en una palabra diferida con <code>defer</code>, o eligiendo qué fichero cargar. El resto del programa ya no pregunta.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>En lugar de…</th>
+<th>Usa…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Una palabra con bandera</td>
+<td>Dos palabras: <code>led-on</code> / <code>led-off</code></td>
+</tr>
+<tr class="even">
+<td><code>if</code> dentro de <code>if</code></td>
+<td><code>and</code> / <code>or</code> entre banderas</td>
+</tr>
+<tr class="odd">
+<td>Varios <code>if</code> según un valor</td>
+<td><code>case … of … endof … endcase</code></td>
+</tr>
+<tr class="even">
+<td>Recortar con <code>if</code></td>
+<td><code>0 max 1000 min</code></td>
+</tr>
+<tr class="odd">
+<td>Decidir el signo</td>
+<td><code>0&lt; 2* 1+</code></td>
+</tr>
+<tr class="even">
+<td>Muchos estados con <code>if</code></td>
+<td>Una tabla de xt y <code>execute</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Thinking Forth</em>, capítulo 8, «Minimizing Control Structures»: <a href="https://thinking-forth.sourceforge.net/">thinking-forth.sourceforge.net</a>.</li>
+<li><strong>Siguiente píldora:</strong> cómo funciona Forth por dentro, con <a href="../forth-por-dentro/">Cómo se construye un Forth</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+<p><em>Adaptado de las ideas de</em> Thinking Forth <em>(Leo Brodie, licencia <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>) y de mi curso «Forth con gforth».</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-tablas-decision/</guid>
+  <pubDate>Mon, 30 Nov 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-tablas-decision/grafico.png" medium="image" type="image/png" height="32" width="144"/>
+</item>
 <item>
   <title>Estilo y nombres en Forth</title>
   <dc:creator>José Ramón García</dc:creator>
@@ -7055,2134 +8389,6 @@ font-style: inherit;">3</span>;</span></code></pre></div></div>
   <guid>https://jrgarcia.es/articulos/sql-patrones/</guid>
   <pubDate>Mon, 30 Nov 2026 11:02:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/sql-patrones/grafico.png" medium="image" type="image/png" height="21" width="144"/>
-</item>
-<item>
-  <title>Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/sql-rollup-pivot/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/sql-rollup-pivot/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Un informe de ventas casi siempre necesita <strong>subtotales</strong> (por tienda) y un <strong>total</strong> al final, o una <strong>tabla cruzada</strong> con una columna por año, como una tabla dinámica de Excel. Con <code>GROUP BY</code> normal habría que hacer varias consultas y juntarlas. SQL tiene herramientas que lo hacen de una vez.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Escritura</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>GROUP BY ROLLUP (a, b)</code></td>
-<td>Detalle, subtotal por <code>a</code> y total general</td>
-</tr>
-<tr class="even">
-<td><code>GROUP BY CUBE (a, b)</code></td>
-<td>Todas las combinaciones de subtotales</td>
-</tr>
-<tr class="odd">
-<td><code>GROUPING(col)</code></td>
-<td>1 si la fila es un subtotal de esa columna</td>
-</tr>
-<tr class="even">
-<td><code>PIVOT tabla ON col USING agregado</code></td>
-<td>Convertir los valores de una columna en columnas</td>
-</tr>
-<tr class="odd">
-<td><code>UNPIVOT tabla ON cols INTO NAME … VALUE …</code></td>
-<td>El camino inverso</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="rollup-subtotales-y-total" class="level2">
-<h2 class="anchored" data-anchor-id="rollup-subtotales-y-total">1. <code>ROLLUP</code>: subtotales y total</h2>
-<p>Importe de pan y salado en dos tiendas, con el subtotal de cada tienda y el total:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> t.nombre <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> tienda, p.categoria,</span>
-<span id="cb1-2">       <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ROUND</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">SUM</span>(v.unidades <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> v.precio_unitario)) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> importe</span>
-<span id="cb1-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> ventas v</span>
-<span id="cb1-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> tiendas t <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> (id_tienda)</span>
-<span id="cb1-5"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> productos p <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> (id_producto)</span>
-<span id="cb1-6"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> t.id_tienda <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">IN</span> (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AND</span> p.categoria <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">IN</span> (<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Pan'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Salado'</span>)</span>
-<span id="cb1-7"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ROLLUP</span> (t.nombre, p.categoria)</span>
-<span id="cb1-8"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> t.nombre <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULLS</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">LAST</span>, p.categoria <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULLS</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">LAST</span>;</span></code></pre></div></div>
-<pre><code>┌─────────────────┬───────────┬─────────┐
-│     tienda      │ categoria │ importe │
-├─────────────────┼───────────┼─────────┤
-│ Obrador Central │ Pan       │    2693 │
-│ Obrador Central │ Salado    │    7506 │
-│ Obrador Central │ NULL      │   10199 │
-│ Praza do Pan    │ Pan       │    2418 │
-│ Praza do Pan    │ Salado    │    7258 │
-│ Praza do Pan    │ NULL      │    9676 │
-│ NULL            │ NULL      │   19875 │
-└─────────────────┴───────────┴─────────┘</code></pre>
-<p>Las filas con <code>NULL</code> son los subtotales: <code>NULL</code> en categoría significa «todas las categorías» de esa tienda, y <code>NULL</code> en las dos, el total general. <code>NULLS LAST</code> las coloca al final de cada grupo.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/sql-rollup-pivot/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tabla con el importe de pan y salado de dos tiendas, con una fila de subtotal resaltada debajo de cada tienda y el total general al final."></p>
-</figure>
-</div>
-</section>
-<section id="cube-todas-las-combinaciones" class="level2">
-<h2 class="anchored" data-anchor-id="cube-todas-las-combinaciones">2. <code>CUBE</code>: todas las combinaciones</h2>
-<p><code>CUBE</code> añade además los subtotales <strong>por la segunda columna</strong>: el total de pan y el de salado sumando las dos tiendas.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- la misma consulta, con GROUP BY CUBE (t.nombre, p.categoria)</span></span></code></pre></div></div>
-<pre><code>│ NULL            │ Pan       │    5110 │
-│ NULL            │ Salado    │   14764 │
-│ NULL            │ NULL      │   19875 │</code></pre>
-<p>(Las seis primeras filas son las mismas que con <code>ROLLUP</code>.)</p>
-</section>
-<section id="distinguir-los-totales-grouping" class="level2">
-<h2 class="anchored" data-anchor-id="distinguir-los-totales-grouping">3. Distinguir los totales: <code>GROUPING()</code></h2>
-<p>Si una columna puede tener <code>NULL</code> de verdad, ¿cómo sabes si una fila es un total? <code>GROUPING(col)</code> vale 1 en las filas de subtotal. Con <code>COALESCE</code> se pone una etiqueta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COALESCE</span>(t.nombre, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'TOTAL'</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> tienda,</span>
-<span id="cb5-2">       <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ROUND</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">SUM</span>(v.unidades <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> v.precio_unitario)) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> importe,</span>
-<span id="cb5-3">       <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">GROUPING</span>(t.nombre) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> es_total</span>
-<span id="cb5-4"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> ventas v <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> tiendas t <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> (id_tienda)</span>
-<span id="cb5-5"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ROLLUP</span> (t.nombre)</span>
-<span id="cb5-6"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> es_total, importe <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">DESC</span>;</span></code></pre></div></div>
-<pre><code>┌─────────────────┬─────────┬──────────┐
-│     tienda      │ importe │ es_total │
-├─────────────────┼─────────┼──────────┤
-│ Obrador Central │   23942 │        0 │
-│ Milladoiro      │   22872 │        0 │
-│ Praza do Pan    │   22648 │        0 │
-│ Ensanche        │   22308 │        0 │
-│ TOTAL           │   91769 │        1 │
-└─────────────────┴─────────┴──────────┘</code></pre>
-</section>
-<section id="pivot-una-tabla-cruzada" class="level2">
-<h2 class="anchored" data-anchor-id="pivot-una-tabla-cruzada">4. <code>PIVOT</code>: una tabla cruzada</h2>
-<p><code>PIVOT</code> convierte los valores de una columna (los años) en <strong>columnas</strong>, igual que arrastrar un campo a «Columnas» en una tabla dinámica:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WITH</span> base <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> (</span>
-<span id="cb7-2">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> t.nombre <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> tienda, <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">year</span>(v.fecha) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> anio,</span>
-<span id="cb7-3">         v.unidades <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> v.precio_unitario <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> importe</span>
-<span id="cb7-4">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> ventas v <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> tiendas t <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> (id_tienda)</span>
-<span id="cb7-5">)</span>
-<span id="cb7-6">PIVOT base <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ON</span> anio <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">USING</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ROUND</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">SUM</span>(importe)) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> tienda</span>
-<span id="cb7-7"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> tienda;</span></code></pre></div></div>
-<pre><code>┌─────────────────┬───────┬───────┐
-│     tienda      │ 2025  │ 2026  │
-├─────────────────┼───────┼───────┤
-│ Ensanche        │ 12797 │  9510 │
-│ Milladoiro      │ 12562 │ 10310 │
-│ Obrador Central │ 13983 │  9959 │
-│ Praza do Pan    │ 12711 │  9937 │
-└─────────────────┴───────┴───────┘</code></pre>
-<p>(2026 tiene solo hasta septiembre.) Y <code>UNPIVOT</code> hace lo contrario: si guardas la tabla anterior como <code>anual</code>, <code>UNPIVOT anual ON "2025", "2026" INTO NAME anio VALUE importe</code> la devuelve a una fila por tienda y año. Es lo mismo que <code>pivot_wider()</code> y <code>pivot_longer()</code> en la <a href="../r-tidyr/">píldora de tidyr</a>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Calcula en largo, presenta en ancho
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Los resúmenes, filtros y uniones son más fáciles con una fila por observación. Haz <code>PIVOT</code> solo al final, para presentar el resultado.</p>
-</div>
-</div>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Subtotales y total</td>
-<td><code>GROUP BY ROLLUP (a, b)</code></td>
-</tr>
-<tr class="even">
-<td>Todas las combinaciones</td>
-<td><code>GROUP BY CUBE (a, b)</code></td>
-</tr>
-<tr class="odd">
-<td>Totales al final</td>
-<td><code>ORDER BY a NULLS LAST</code></td>
-</tr>
-<tr class="even">
-<td>¿Es fila de total?</td>
-<td><code>GROUPING(a)</code> (1 = sí)</td>
-</tr>
-<tr class="odd">
-<td>Etiquetar el total</td>
-<td><code>COALESCE(a, 'TOTAL')</code></td>
-</tr>
-<tr class="even">
-<td>Una columna por valor</td>
-<td><code>PIVOT t ON col USING SUM(x) GROUP BY fila</code></td>
-</tr>
-<tr class="odd">
-<td>De columnas a filas</td>
-<td><code>UNPIVOT t ON c1, c2 INTO NAME nombre VALUE valor</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><code>GROUPING SETS</code>, <code>ROLLUP</code> y <code>CUBE</code> en DuckDB: <a href="https://duckdb.org/docs/stable/sql/query_syntax/grouping_sets">duckdb.org/docs/sql/query_syntax/grouping_sets</a>.</li>
-<li><code>PIVOT</code>: <a href="https://duckdb.org/docs/stable/sql/statements/pivot">duckdb.org/docs/sql/statements/pivot</a>.</li>
-<li><strong>Siguiente píldora:</strong> los problemas clásicos de entrevista, con <a href="../sql-patrones/">Patrones: top-N, duplicados, huecos e islas</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SQL</category>
-  <category>DuckDB</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/sql-rollup-pivot/</guid>
-  <pubDate>Mon, 30 Nov 2026 11:01:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/sql-rollup-pivot/grafico.png" medium="image" type="image/png" height="64" width="144"/>
-</item>
-<item>
-  <title>CTE recursivas: jerarquías y calendarios</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/sql-cte-recursivas/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/sql-cte-recursivas/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Hay preguntas que no tienen un número fijo de pasos. «¿Quién depende, directa o indirectamente, de la gerente?» puede necesitar dos <code>JOIN</code>… o diez, según lo profundo que sea el organigrama. Una <strong>CTE recursiva</strong> resuelve esto: una consulta que <strong>se usa a sí misma</strong> hasta que no encuentra nada nuevo.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Escritura</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>WITH RECURSIVE nombre AS (…)</code></td>
-<td>Declarar una CTE recursiva</td>
-</tr>
-<tr class="even">
-<td>Parte inicial</td>
-<td>La primera fila o filas (el punto de partida)</td>
-</tr>
-<tr class="odd">
-<td><code>UNION ALL</code></td>
-<td>Separa la parte inicial de la recursiva</td>
-</tr>
-<tr class="even">
-<td>Parte recursiva</td>
-<td>Une la tabla con la propia CTE para dar el siguiente paso</td>
-</tr>
-<tr class="odd">
-<td>Condición de parada</td>
-<td>Un <code>WHERE</code> que hace que la recursión termine</td>
-</tr>
-<tr class="even">
-<td><code>generate_series()</code></td>
-<td>Atajo de DuckDB para series de números o fechas</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="la-idea-con-un-ejemplo-mínimo" class="level2">
-<h2 class="anchored" data-anchor-id="la-idea-con-un-ejemplo-mínimo">1. La idea con un ejemplo mínimo</h2>
-<p>Contar del 1 al 5:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WITH</span> RECURSIVE cuenta(n) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> (</span>
-<span id="cb1-2">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>                                   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- parte inicial</span></span>
-<span id="cb1-3">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">UNION</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ALL</span></span>
-<span id="cb1-4">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> n <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> cuenta <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> n <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>       <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- parte recursiva y parada</span></span>
-<span id="cb1-5">)</span>
-<span id="cb1-6"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> cuenta;</span></code></pre></div></div>
-<pre><code>┌───────┐
-│   n   │
-├───────┤
-│     1 │
-│     2 │
-│     3 │
-│     4 │
-│     5 │
-└───────┘</code></pre>
-<p>Primero se calcula la parte inicial (<code>1</code>). Después, la parte recursiva se aplica <strong>a las filas del paso anterior</strong> (<code>1</code> → <code>2</code>, <code>2</code> → <code>3</code>…) hasta que el <code>WHERE</code> no deja pasar ninguna.</p>
-</section>
-<section id="recorrer-un-organigrama" class="level2">
-<h2 class="anchored" data-anchor-id="recorrer-un-organigrama">2. Recorrer un organigrama</h2>
-<p>En <code>empleados</code>, <code>id_jefe</code> apunta al jefe de cada persona. Empezamos por quien no tiene jefe y, en cada paso, añadimos a quienes dependen de los ya encontrados:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WITH</span> RECURSIVE jerarquia <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> (</span>
-<span id="cb3-2">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> id_empleado, nombre, puesto, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> nivel, nombre <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> ruta</span>
-<span id="cb3-3">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> empleados</span>
-<span id="cb3-4">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> id_jefe <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">IS</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">NULL</span></span>
-<span id="cb3-5">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">UNION</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ALL</span></span>
-<span id="cb3-6">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> e.id_empleado, e.nombre, e.puesto, j.nivel <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, j.ruta <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">||</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">' &gt; '</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">||</span> e.nombre</span>
-<span id="cb3-7">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> empleados e</span>
-<span id="cb3-8">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> jerarquia j <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ON</span> e.id_jefe <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> j.id_empleado</span>
-<span id="cb3-9">)</span>
-<span id="cb3-10"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> nivel, nombre, puesto, ruta</span>
-<span id="cb3-11"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> jerarquia</span>
-<span id="cb3-12"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> ruta</span>
-<span id="cb3-13"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">LIMIT</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>;</span></code></pre></div></div>
-<pre><code>┌───────┬───────────────┬─────────────┬─────────────────────────────────────────────┐
-│ nivel │    nombre     │   puesto    │                    ruta                     │
-├───────┼───────────────┼─────────────┼─────────────────────────────────────────────┤
-│     1 │ Carmen Souto  │ Gerente     │ Carmen Souto                                │
-│     2 │ Iria Castro   │ Pastelera   │ Carmen Souto &gt; Iria Castro                  │
-│     2 │ Lúa Barreiro  │ Encargada   │ Carmen Souto &gt; Lúa Barreiro                 │
-│     3 │ Aldara Gómez  │ Dependienta │ Carmen Souto &gt; Lúa Barreiro &gt; Aldara Gómez  │
-│     3 │ Roi Sanmartín │ Dependiente │ Carmen Souto &gt; Lúa Barreiro &gt; Roi Sanmartín │
-│     2 │ Noa Regueiro  │ Dependienta │ Carmen Souto &gt; Noa Regueiro                 │
-│     3 │ Antón Pazos   │ Dependiente │ Carmen Souto &gt; Noa Regueiro &gt; Antón Pazos   │
-│     2 │ Olalla Fraga  │ Repartidora │ Carmen Souto &gt; Olalla Fraga                 │
-└───────┴───────────────┴─────────────┴─────────────────────────────────────────────┘</code></pre>
-<p>Ordenar por la ruta dibuja el árbol: cada persona aparece debajo de su jefe. Y contar por nivel da la forma del organigrama:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-- … la misma CTE …</span></span>
-<span id="cb5-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> nivel, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> empleados <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> jerarquia <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> nivel <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> nivel;</span></code></pre></div></div>
-<pre><code>┌───────┬───────────┐
-│ nivel │ empleados │
-├───────┼───────────┤
-│     1 │         1 │
-│     2 │         7 │
-│     3 │         8 │
-└───────┴───────────┘</code></pre>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/sql-cte-recursivas/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Organigrama en tres niveles: la gerente Carmen Souto arriba, siete personas en el segundo nivel y ocho en el tercero."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Toda recursión necesita un final
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Si la parte recursiva siempre encuentra filas nuevas (por ejemplo, un empleado que es jefe de su propio jefe), la consulta no termina. En los ejemplos numéricos, pon siempre un <code>WHERE</code> que limite los pasos.</p>
-</div>
-</div>
-</section>
-<section id="un-calendario-que-aparezcan-los-días-sin-ventas" class="level2">
-<h2 class="anchored" data-anchor-id="un-calendario-que-aparezcan-los-días-sin-ventas">3. Un calendario: que aparezcan los días sin ventas</h2>
-<p><code>GROUP BY fecha</code> solo devuelve los días <strong>en los que hubo ventas</strong>: los días vacíos desaparecen. Generando primero todos los días y uniéndolos con <code>LEFT JOIN</code>, aparecen con su cero:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WITH</span> RECURSIVE dias(fecha) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> (</span>
-<span id="cb7-2">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-03-28'</span></span>
-<span id="cb7-3">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">UNION</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ALL</span></span>
-<span id="cb7-4">  <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> dias <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-04-03'</span></span>
-<span id="cb7-5">)</span>
-<span id="cb7-6"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> d.fecha, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(v.id_venta) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> lineas</span>
-<span id="cb7-7"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> dias d</span>
-<span id="cb7-8"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">LEFT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">JOIN</span> ventas v <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ON</span> v.fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> d.fecha <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AND</span> v.id_tienda <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span></span>
-<span id="cb7-9"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">GROUP</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> d.fecha</span>
-<span id="cb7-10"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ORDER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">BY</span> d.fecha;</span></code></pre></div></div>
-<pre><code>┌────────────┬────────┐
-│   fecha    │ lineas │
-├────────────┼────────┤
-│ 2026-03-28 │      2 │
-│ 2026-03-29 │      2 │
-│ 2026-03-30 │      2 │
-│ 2026-03-31 │      0 │
-│ 2026-04-01 │      3 │
-│ 2026-04-02 │      0 │
-│ 2026-04-03 │      2 │
-└────────────┴────────┘</code></pre>
-<p>DuckDB tiene un atajo para lo mismo, <code>generate_series()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">CAST</span>(generate_series <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> fecha</span>
-<span id="cb9-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> generate_series(<span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-01-01'</span>, <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2026-01-03'</span>, <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTERVAL</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DAY</span>);</span></code></pre></div></div>
-<p>Saber hacerlo con <code>WITH RECURSIVE</code> sirve en cualquier base de datos.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Una CTE recursiva</td>
-<td><code>WITH RECURSIVE x AS (inicio UNION ALL paso) SELECT …</code></td>
-</tr>
-<tr class="even">
-<td>Recorrer una jerarquía</td>
-<td>inicio: <code>WHERE id_jefe IS NULL</code>; paso: <code>JOIN x ON e.id_jefe = x.id</code></td>
-</tr>
-<tr class="odd">
-<td>Llevar la cuenta del nivel</td>
-<td><code>1 AS nivel</code> … <code>x.nivel + 1</code></td>
-</tr>
-<tr class="even">
-<td>Construir la ruta</td>
-<td><code>nombre AS ruta</code> … <code>x.ruta \|\| ' &gt; ' \|\| e.nombre</code></td>
-</tr>
-<tr class="odd">
-<td>Serie de fechas</td>
-<td><code>SELECT fecha + 1 FROM dias WHERE fecha &lt; fin</code></td>
-</tr>
-<tr class="even">
-<td>Atajo en DuckDB</td>
-<td><code>generate_series(inicio, fin, INTERVAL 1 DAY)</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li>CTE recursivas en DuckDB: <a href="https://duckdb.org/docs/stable/sql/query_syntax/with">duckdb.org/docs/sql/query_syntax/with</a>.</li>
-<li><strong>Siguiente píldora:</strong> subtotales y tablas cruzadas, con <a href="../sql-rollup-pivot/">ROLLUP, CUBE y PIVOT</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SQL</category>
-  <category>DuckDB</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/sql-cte-recursivas/</guid>
-  <pubDate>Mon, 30 Nov 2026 11:00:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/sql-cte-recursivas/grafico.png" medium="image" type="image/png" height="53" width="144"/>
-</item>
-<item>
-  <title>Proyectos reproducibles: git y renv</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/r-git-renv/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/r-git-renv/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Un análisis que solo funciona hoy y en tu ordenador vale poco. Dentro de seis meses no recordarás qué cambiaste, un paquete se habrá actualizado y el script fallará, o tendrás que pasárselo a otra persona. Tres herramientas lo evitan: los <strong>proyectos de RStudio</strong> (todo en una carpeta), <strong>git</strong> (el historial de cambios) y <strong>renv</strong> (las versiones de los paquetes).</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Herramienta</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Proyecto de RStudio (<code>.Rproj</code>)</td>
-<td>Una carpeta por análisis, con rutas relativas</td>
-</tr>
-<tr class="even">
-<td><code>git init</code></td>
-<td>Empezar a guardar el historial de una carpeta</td>
-</tr>
-<tr class="odd">
-<td><code>git add</code> · <code>git commit -m "…"</code></td>
-<td>Preparar y guardar una versión</td>
-</tr>
-<tr class="even">
-<td><code>git log</code> · <code>git diff</code></td>
-<td>Ver el historial y lo que ha cambiado</td>
-</tr>
-<tr class="odd">
-<td><code>renv::init()</code></td>
-<td>Crear una librería de paquetes propia del proyecto</td>
-</tr>
-<tr class="even">
-<td><code>renv::snapshot()</code> · <code>renv::restore()</code></td>
-<td>Guardar las versiones / reinstalarlas</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="un-proyecto-por-análisis" class="level2">
-<h2 class="anchored" data-anchor-id="un-proyecto-por-análisis">1. Un proyecto por análisis</h2>
-<p><em>File → New Project → New Directory</em> crea una carpeta con un fichero <code>.Rproj</code>. Al abrirlo, RStudio trabaja <strong>dentro de esa carpeta</strong>: los datos se leen con rutas relativas (<code>read_excel("datos/ventas.xlsx")</code>) y el proyecto funciona igual si lo mueves o lo copias a otro ordenador.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Nunca <code>setwd("C:/Users/…")</code>
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Una ruta absoluta en un script solo funciona en tu ordenador. Con un proyecto, todas las rutas parten de su carpeta y no hace falta <code>setwd()</code>.</p>
-</div>
-</div>
-</section>
-<section id="git-el-historial-de-cambios" class="level2">
-<h2 class="anchored" data-anchor-id="git-el-historial-de-cambios">2. git: el historial de cambios</h2>
-<p>git guarda <strong>fotos</strong> (<em>commits</em>) de tu proyecto. Puedes ver qué cambió, cuándo y por qué, y volver atrás si algo se estropea. Se usa desde la pestaña <strong>Terminal</strong> de RStudio (o desde su pestaña <strong>Git</strong>, que hace lo mismo con botones):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> init                                  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># una vez por proyecto</span></span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> add analisis.R                        <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># preparar el fichero</span></span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> commit <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-m</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Primer análisis"</span>           <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># guardar la foto con un mensaje</span></span>
-<span id="cb1-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> log <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--oneline</span>                         <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># ver el historial</span></span>
-<span id="cb1-5"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">cf542b2</span> Primer análisis</span></code></pre></div></div>
-<p>Al modificar el script, git sabe qué ha cambiado:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> diff <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--stat</span></span>
-<span id="cb2-2"> <span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">analisis.R</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">|</span> <span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">1</span> +</span>
-<span id="cb2-3"> <span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">1</span> file changed, 1 insertion<span class="er" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">(</span><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">+</span><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">)</span></span></code></pre></div></div>
-<p>La rutina es siempre la misma: <strong>editar → <code>git add</code> → <code>git commit</code></strong>, con un mensaje que explique el porqué («Corrijo el filtro de 2025», no «cambios»). La primera vez, git te pedirá tu nombre y correo: <code>git config --global user.name "Tu nombre"</code> y <code>git config --global user.email "tu@correo"</code>.</p>
-</section>
-<section id="renv-los-paquetes-congelados" class="level2">
-<h2 class="anchored" data-anchor-id="renv-los-paquetes-congelados">3. renv: los paquetes congelados</h2>
-<p>Tu análisis funciona con dplyr 1.2; dentro de un año habrá otra versión que quizá cambie algo. <strong>renv</strong> da a cada proyecto su propia librería de paquetes y apunta sus versiones exactas en un fichero, <code>renv.lock</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">renv<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">init</span>()</span>
-<span id="cb3-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; …</span></span>
-<span id="cb3-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; - readxl        [* -&gt; 1.6.0]</span></span>
-<span id="cb3-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; - rlang         [* -&gt; 1.3.0]</span></span>
-<span id="cb3-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; - tibble        [* -&gt; 3.3.1]</span></span>
-<span id="cb3-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; …</span></span>
-<span id="cb3-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; - Lockfile written to ".../miproyecto/renv.lock".</span></span></code></pre></div></div>
-<p>renv ha mirado qué paquetes usa tu código (aquí, readxl y sus dependencias) y los ha apuntado con su versión. El día a día:</p>
-<ul>
-<li>Instalas o actualizas un paquete → <code>renv::snapshot()</code> para apuntarlo en el <code>renv.lock</code>.</li>
-<li>Abres el proyecto en otro ordenador → <code>renv::restore()</code> instala <strong>exactamente</strong> esas versiones.</li>
-<li><code>renv::status()</code> avisa si lo instalado y lo apuntado no coinciden.</li>
-</ul>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/r-git-renv/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: arriba, la rutina de git, editar, git add, git commit y git log; abajo, renv::init crea renv.lock y renv::restore reinstala los paquetes en otro ordenador."></p>
-</figure>
-</div>
-</section>
-<section id="git-y-renv-juntos" class="level2">
-<h2 class="anchored" data-anchor-id="git-y-renv-juntos">4. git y renv juntos</h2>
-<p>El <code>renv.lock</code> es un fichero de texto pequeño: se guarda en git con todo lo demás. Así el historial incluye <strong>el código y las versiones de los paquetes</strong> con las que funcionaba:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> add <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-A</span></span>
-<span id="cb4-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> status <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--short</span></span>
-<span id="cb4-3"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">A</span>  .Rprofile</span>
-<span id="cb4-4"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">M</span>  analisis.R</span>
-<span id="cb4-5"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">A</span>  renv.lock</span>
-<span id="cb4-6"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">A</span>  renv/.gitignore</span>
-<span id="cb4-7"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">A</span>  renv/activate.R</span>
-<span id="cb4-8"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">A</span>  renv/settings.json</span></code></pre></div></div>
-<p>(renv ya se encarga de que la librería de paquetes, que ocupa mucho, no entre en git.)</p>
-</section>
-<section id="y-para-compartir-github" class="level2">
-<h2 class="anchored" data-anchor-id="y-para-compartir-github">5. Y para compartir: GitHub</h2>
-<p>Un servicio como <strong>GitHub</strong> o <strong>GitLab</strong> guarda una copia de tu repositorio en internet: sirve de copia de seguridad, para trabajar entre varios ordenadores (<code>git push</code> para subir, <code>git pull</code> para bajar) y para compartir el análisis. El paquete <strong>usethis</strong> lo prepara desde R con <code>usethis::use_github()</code>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Empezar el historial</td>
-<td><code>git init</code></td>
-</tr>
-<tr class="even">
-<td>Guardar una versión</td>
-<td><code>git add -A</code> · <code>git commit -m "mensaje"</code></td>
-</tr>
-<tr class="odd">
-<td>Ver el historial</td>
-<td><code>git log --oneline</code></td>
-</tr>
-<tr class="even">
-<td>Ver qué ha cambiado</td>
-<td><code>git diff</code></td>
-</tr>
-<tr class="odd">
-<td>Deshacer cambios sin guardar de un fichero</td>
-<td><code>git restore fichero.R</code></td>
-</tr>
-<tr class="even">
-<td>Librería propia del proyecto</td>
-<td><code>renv::init()</code></td>
-</tr>
-<tr class="odd">
-<td>Apuntar las versiones</td>
-<td><code>renv::snapshot()</code></td>
-</tr>
-<tr class="even">
-<td>Reinstalarlas en otro ordenador</td>
-<td><code>renv::restore()</code></td>
-</tr>
-<tr class="odd">
-<td>¿Está todo al día?</td>
-<td><code>renv::status()</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>Happy Git and GitHub for the useR</em>, de Jenny Bryan, gratis en línea: <a href="https://happygitwithr.com/">happygitwithr.com</a>.</li>
-<li>renv: <a href="https://rstudio.github.io/renv/">rstudio.github.io/renv</a>.</li>
-<li><strong>Siguiente píldora:</strong> comprobar que tus funciones hacen lo que deben, con <a href="../r-testthat-paquete/">Pruebas con testthat y tu primer paquete</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>git</category>
-  <category>renv</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/r-git-renv/</guid>
-  <pubDate>Mon, 30 Nov 2026 10:04:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/r-git-renv/grafico.png" medium="image" type="image/png" height="40" width="144"/>
-</item>
-<item>
-  <title>Funciones con tidyverse: las llaves dobles</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/r-tidy-eval/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/r-tidy-eval/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>En el <a href="../r-funciones/">nivel básico</a> aprendiste a crear funciones, y en el intermedio a usar dplyr. Al juntar las dos cosas aparece una sorpresa: una función que resume «por la columna que yo le diga» <strong>no funciona</strong>. La razón es que dplyr deja escribir las columnas sin comillas, y dentro de una función hay que decirle explícitamente que un argumento es una columna. Se resuelve con muy poco: unas llaves dobles.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Escritura</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>{ argumento }</code></td>
-<td>Pasar una columna (escrita sin comillas) a dplyr o ggplot2</td>
-</tr>
-<tr class="even">
-<td><code>.data[[texto]]</code></td>
-<td>Usar una columna cuyo nombre está en un texto</td>
-</tr>
-<tr class="odd">
-<td><code>all_of(texto)</code></td>
-<td>Lo mismo, para elegir columnas (<code>select</code>, <code>.by</code>…)</td>
-</tr>
-<tr class="even">
-<td><code>...</code></td>
-<td>Recibir varias columnas y pasarlas a <code>across()</code></td>
-</tr>
-<tr class="odd">
-<td><code>.names = "total_{.col}"</code></td>
-<td>Nombrar las columnas que crea <code>across()</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="el-problema" class="level2">
-<h2 class="anchored" data-anchor-id="el-problema">1. El problema</h2>
-<p>Queremos una función que resuma el importe por la columna que elijamos:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(readxl)</span>
-<span id="cb1-3">ventas <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">read_excel</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"ventas.xlsx"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">skip =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"-"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> janitor<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">clean_names</span>()</span>
-<span id="cb1-4"></span>
-<span id="cb1-5">resumir_mal <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(datos, grupo) {</span>
-<span id="cb1-6">  datos <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">importe =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sum</span>(importe, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> grupo)</span>
-<span id="cb1-7">}</span>
-<span id="cb1-8"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">resumir_mal</span>(ventas, tienda)</span>
-<span id="cb1-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Error: objeto 'tienda' no encontrado</span></span></code></pre></div></div>
-<p>R intenta encontrar un <strong>objeto</strong> llamado <code>tienda</code> antes de dárselo a dplyr, y no existe: <code>tienda</code> es una columna de la tabla, no un objeto.</p>
-</section>
-<section id="la-solución" class="level2">
-<h2 class="anchored" data-anchor-id="la-solución">2. La solución: <code>{ }</code></h2>
-<p>Rodear el argumento con <strong>llaves dobles</strong> le dice a dplyr: «esto es una columna que me han pasado; búscala en la tabla».</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">resumir_por <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(datos, grupo, variable) {</span>
-<span id="cb2-2">  datos <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb2-3">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">total =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sum</span>({{ variable }}, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> {{ grupo }}) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb2-4">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">arrange</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">desc</span>(total))</span>
-<span id="cb2-5">}</span>
-<span id="cb2-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">resumir_por</span>(ventas, tienda, importe)</span>
-<span id="cb2-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 3 × 2</span></span>
-<span id="cb2-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda    total</span></span>
-<span id="cb2-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;     &lt;dbl&gt;</span></span>
-<span id="cb2-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Santiago 10997.</span></span>
-<span id="cb2-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 A Coruña  8930.</span></span>
-<span id="cb2-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Vigo      6757.</span></span>
-<span id="cb2-13"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">resumir_por</span>(ventas, producto, unidades)</span>
-<span id="cb2-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 4 × 2</span></span>
-<span id="cb2-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   producto   total</span></span>
-<span id="cb2-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;      &lt;dbl&gt;</span></span>
-<span id="cb2-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Botas        120</span></span>
-<span id="cb2-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Deportivas   118</span></span>
-<span id="cb2-19"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Zapatos      110</span></span>
-<span id="cb2-20"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 4 Sandalias     72</span></span></code></pre></div></div>
-<p>La misma función sirve para cualquier pareja de columnas.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/r-tidy-eval/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: la llamada resumir_por con tienda pasa por summarise con .by igual a llaves dobles grupo y se convierte en .by igual a tienda."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Una regla fácil de recordar
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Si un argumento de tu función va a <strong>usarse como columna</strong> dentro de dplyr o ggplot2, escríbelo entre llaves dobles allí donde lo uses: <code>{ grupo }</code>. Funciona en <code>summarise()</code>, <code>mutate()</code>, <code>filter()</code>, <code>count()</code>, <code>arrange()</code> y también en <code>aes()</code> de ggplot2.</p>
-</div>
-</div>
-</section>
-<section id="cuando-el-nombre-viene-como-texto" class="level2">
-<h2 class="anchored" data-anchor-id="cuando-el-nombre-viene-como-texto">3. Cuando el nombre viene como texto</h2>
-<p>A veces el nombre de la columna está en un texto (lo elige un usuario, sale de un bucle). Entonces se usa <code>.data[[ ]]</code> o <code>all_of()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> (g <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"tienda"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"producto"</span>)) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">print</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">count</span>(ventas, .data[[g]]))</span>
-<span id="cb3-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 3 × 2</span></span>
-<span id="cb3-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda       n</span></span>
-<span id="cb3-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 A Coruña    83</span></span>
-<span id="cb3-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Santiago    96</span></span>
-<span id="cb3-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Vigo        61</span></span>
-<span id="cb3-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 4 × 2</span></span>
-<span id="cb3-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   producto       n</span></span>
-<span id="cb3-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Botas         62</span></span>
-<span id="cb3-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; ...</span></span>
-<span id="cb3-11"></span>
-<span id="cb3-12">resumir_texto <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(datos, grupo) {</span>
-<span id="cb3-13">  datos <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">n</span>(), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">all_of</span>(grupo))</span>
-<span id="cb3-14">}</span>
-<span id="cb3-15"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">resumir_texto</span>(ventas, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"tienda"</span>)</span></code></pre></div></div>
-</section>
-<section id="varias-columnas-con-..." class="level2">
-<h2 class="anchored" data-anchor-id="varias-columnas-con-...">4. Varias columnas con <code>...</code></h2>
-<p>Los puntos suspensivos recogen <strong>todas las columnas que pases</strong> y se entregan a <code>across()</code>. Con <code>.names</code> decides cómo se llaman las nuevas:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">totales <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(datos, grupo, ...) {</span>
-<span id="cb4-2">  datos <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb4-3">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">across</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(...), \(x) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sum</span>(x, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na.rm =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.names =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"total_{.col}"</span>),</span>
-<span id="cb4-4">              <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> {{ grupo }})</span>
-<span id="cb4-5">}</span>
-<span id="cb4-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">totales</span>(ventas, tienda, unidades, importe)</span>
-<span id="cb4-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 3 × 3</span></span>
-<span id="cb4-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   tienda   total_unidades total_importe</span></span>
-<span id="cb4-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;             &lt;dbl&gt;         &lt;dbl&gt;</span></span>
-<span id="cb4-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Vigo                103         6757.</span></span>
-<span id="cb4-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Santiago            175        10997.</span></span>
-<span id="cb4-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 A Coruña            142         8930.</span></span></code></pre></div></div>
-</section>
-<section id="también-en-gráficos" class="level2">
-<h2 class="anchored" data-anchor-id="también-en-gráficos">5. También en gráficos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">grafico_por <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(datos, grupo) {</span>
-<span id="cb5-2">  datos <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb5-3">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">count</span>({{ grupo }}) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb5-4">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> {{ grupo }}, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> n)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb5-5">    <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>()</span>
-<span id="cb5-6">}</span>
-<span id="cb5-7"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">grafico_por</span>(ventas, producto)   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># un gráfico de barras por producto</span></span></code></pre></div></div>
-<p>Así se construye una pequeña <strong>biblioteca de funciones</strong> propias para los informes de siempre: un resumen por grupo, un gráfico estándar con tus colores, una tabla con tu formato.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Pasar una columna</td>
-<td><code>function(datos, col) datos \|&gt; summarise(m = mean({{ col }}))</code></td>
-</tr>
-<tr class="even">
-<td>Agrupar por una columna pasada</td>
-<td><code>.by = {{ grupo }}</code></td>
-</tr>
-<tr class="odd">
-<td>Columna en un gráfico</td>
-<td><code>aes(x = {{ col }})</code></td>
-</tr>
-<tr class="even">
-<td>Nombre de columna en texto</td>
-<td><code>.data[[nombre]]</code></td>
-</tr>
-<tr class="odd">
-<td>Elegir columnas por texto</td>
-<td><code>select(all_of(nombres))</code> · <code>.by = all_of(nombre)</code></td>
-</tr>
-<tr class="even">
-<td>Varias columnas</td>
-<td><code>function(datos, ...) across(c(...), …)</code></td>
-</tr>
-<tr class="odd">
-<td>Nombres nuevos con <code>across</code></td>
-<td><code>.names = "total_{.col}"</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>Programming with dplyr</em>: <a href="https://dplyr.tidyverse.org/articles/programming.html">dplyr.tidyverse.org/articles/programming.html</a>.</li>
-<li><em>R for Data Science</em> (2.ª ed.), capítulo «Functions»: <a href="https://r4ds.hadley.nz/functions">r4ds.hadley.nz/functions</a>.</li>
-<li><strong>Siguiente píldora:</strong> proyectos que se pueden repetir en cualquier ordenador, con <a href="../r-git-renv/">git y renv</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>dplyr</category>
-  <category>programación</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/r-tidy-eval/</guid>
-  <pubDate>Mon, 30 Nov 2026 10:03:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/r-tidy-eval/grafico.png" medium="image" type="image/png" height="21" width="144"/>
 </item>
 </channel>
 </rss>

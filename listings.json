@@ -54,6 +54,10 @@
   {
     "listing": "/foro/forth.html",
     "items": [
+      "/foro/forth/termometro.html",
+      "/foro/forth/mecrisp.html",
+      "/foro/forth/por-dentro.html",
+      "/foro/forth/tablas-decision.html",
       "/foro/forth/estilo.html",
       "/foro/forth/factorizar.html",
       "/foro/forth/immediate.html",
@@ -76,6 +80,10 @@
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/forth-termometro/index.html",
+      "/articulos/forth-mecrisp/index.html",
+      "/articulos/forth-por-dentro/index.html",
+      "/articulos/forth-tablas-decision/index.html",
       "/articulos/forth-estilo/index.html",
       "/articulos/forth-factorizar/index.html",
       "/articulos/forth-immediate/index.html",
@@ -148,6 +156,10 @@
   {
     "listing": "/foro.html",
     "items": [
+      "/foro/forth/termometro.html",
+      "/foro/forth/mecrisp.html",
+      "/foro/forth/por-dentro.html",
+      "/foro/forth/tablas-decision.html",
       "/foro/forth/estilo.html",
       "/foro/forth/factorizar.html",
       "/foro/forth/immediate.html",
