@@ -23,12 +23,12 @@
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -332,12 +332,12 @@ rend = 9.427338e+01</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -677,12 +677,12 @@ font-style: inherit;"># proporción que cumple la especificación</span></span><
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -983,12 +983,12 @@ meas ac fc1b when vdb(2)=-3</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -1300,12 +1300,12 @@ vmax2               =  1.141146e+01 at=  2.140469e-03</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -1612,12 +1612,12 @@ pm = 2.721222e-01</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -1938,12 +1938,12 @@ vsal_min            =  -2.374860e+00 at=  2.232800e-03</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -2250,12 +2250,12 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -2556,12 +2556,12 @@ Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -2849,12 +2849,12 @@ vmax50              =  2.065249e+00 at=  1.496236e+03</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -3182,12 +3182,12 @@ g100k               =  -3.999197e+01</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -3490,12 +3490,12 @@ vm(2) = 9.959972e-02</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -3808,12 +3808,12 @@ i_5tau              =  -9.932623e-02</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -4119,12 +4119,12 @@ v(11) = 3.692302e+00</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -4478,12 +4478,12 @@ A=1 B=1  LED: 10.6194 mA</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -4782,12 +4782,12 @@ v(2)*(-i(v1)) = 1.887490e-02</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -5142,12 +5142,12 @@ font-style: inherit;">"temperatura"</span>))</span></code></pre></div></div>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -5489,12 +5489,12 @@ led-off PC .puerto ..o............. ok</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -5807,12 +5807,12 @@ create principal  ' (lit) , 7 , ' (llama) , cuadrado-vm , ' . , ' (fin) ,</code>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
@@ -6116,12 +6116,12 @@ variable estado
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #343A40;            /* texto y enlaces */
     --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
     --ml-activo-texto: #0F4C81;
     --ml-aro: #268BD4;
   }
