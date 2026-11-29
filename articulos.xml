@@ -10,7 +10,2684 @@
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Prospector laboral, docente de FP para el Empleo y gestión empresarial. Análisis de datos con R y SQL.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Sun, 29 Nov 2026 14:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 29 Nov 2026 22:00:00 GMT</lastBuildDate>
+<item>
+  <title>Bits y registros en Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-bits/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-bits/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En un microcontrolador, encender un LED es <strong>poner un bit a 1</strong> en un registro. Forth se mueve muy bien a ese nivel: con media docena de palabras manejas bits uno a uno. Hoy simulamos un registro en el PC; en una placa STM32 el código sería casi igual, pero con la dirección del registro de verdad.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hex</code> / <code>decimal</code></td>
+<td><code>( -- )</code></td>
+<td>Cambia la base en que se leen y escriben los números</td>
+</tr>
+<tr class="even">
+<td><code>$FF</code> <code>%1010</code></td>
+<td></td>
+<td>Un número en hexadecimal o en binario, sin cambiar de base</td>
+</tr>
+<tr class="odd">
+<td><code>and</code></td>
+<td><code>( a b -- c )</code></td>
+<td>1 donde <strong>los dos</strong> tienen 1</td>
+</tr>
+<tr class="even">
+<td><code>or</code></td>
+<td><code>( a b -- c )</code></td>
+<td>1 donde <strong>alguno</strong> tiene 1</td>
+</tr>
+<tr class="odd">
+<td><code>xor</code></td>
+<td><code>( a b -- c )</code></td>
+<td>1 donde <strong>solo uno</strong> tiene 1</td>
+</tr>
+<tr class="even">
+<td><code>invert</code></td>
+<td><code>( a -- b )</code></td>
+<td>Cambia todos los bits</td>
+</tr>
+<tr class="odd">
+<td><code>lshift</code></td>
+<td><code>( a n -- b )</code></td>
+<td>Desplaza n bits a la izquierda</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hexadecimal-y-binario" class="level2">
+<h2 class="anchored" data-anchor-id="hexadecimal-y-binario">1. Hexadecimal y binario</h2>
+<p><code>hex</code> y <code>decimal</code> cambian la base <strong>de todo lo que viene después</strong>:</p>
+<pre class="forth"><code>255 hex . FF  ok
+decimal  ok
+hex 20 decimal . 32  ok</code></pre>
+<p>Para escribir un solo número en otra base, sin cambiar de modo, usa un prefijo: <code>$</code> para hexadecimal y <code>%</code> para binario:</p>
+<pre class="forth"><code>$FF . 255  ok
+%1010 . 10  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>La base se queda puesta
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Después de <code>hex</code>, <strong>todo</strong> se lee en hexadecimal hasta que escribas <code>decimal</code>. Un <code>100</code> pasa a valer 256 y las cuentas «salen mal» sin dar ningún error. Vuelve siempre a <code>decimal</code>, o usa los prefijos <code>$</code> y <code>%</code>.</p>
+</div>
+</div>
+<p>Para ver un número en binario definimos <code>.bin</code>: guarda la base actual, imprime en base 2 y la restaura:</p>
+<pre class="forth"><code>: .bin ( n -- )  base @ swap  2 base !  .  base ! ;  ok
+10 .bin 1010  ok</code></pre>
+<p><code>base</code> es una <strong>variable</strong> del sistema (ya sabes leerla con <code>@</code> y escribirla con <code>!</code>).</p>
+</section>
+<section id="las-operaciones-bit-a-bit" class="level2">
+<h2 class="anchored" data-anchor-id="las-operaciones-bit-a-bit">2. Las operaciones bit a bit</h2>
+<pre class="forth"><code>%1100 %1010 and .bin 1000  ok
+%1100 %1010 or .bin 1110  ok
+%1100 %1010 xor .bin 110  ok
+1 3 lshift .bin 1000  ok</code></pre>
+<p><code>1 n lshift</code> deja un número con <strong>solo el bit n a 1</strong>. Es la <strong>máscara</strong> de ese bit:</p>
+<pre class="forth"><code>: bit ( n -- mascara )  1 swap lshift ;  ok
+13 bit .bin 10000000000000  ok</code></pre>
+</section>
+<section id="un-registro-simulado" class="level2">
+<h2 class="anchored" data-anchor-id="un-registro-simulado">3. Un registro simulado</h2>
+<p>Una variable hace de registro de salida (<code>odr</code>, como en los STM32). Encender un bit es hacer <code>or</code> con su máscara; apagarlo, <code>and</code> con la máscara invertida:</p>
+<pre class="forth"><code>variable odr  ok
+0 odr !  ok
+: encender ( n -- )  bit odr @ or odr ! ;  ok
+: apagar ( n -- )  bit invert odr @ and odr ! ;  ok
+13 encender 0 encender  ok
+odr @ .bin 10000000000001  ok
+13 apagar  ok
+odr @ .bin 1  ok</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-bits/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Registro de 16 bits numerados del 15 al 0: los bits 13 y 0 a uno, resaltados, y el resto a cero. Debajo, las palabras 13 bit, odr arroba or y odr exclamación."></p>
+</figure>
+</div>
+<p>El bit 13 no es casual: en la placa <strong>Blue Pill</strong> el LED está en el pin PC13. En una placa real, <code>odr</code> sería la dirección del registro del puerto C (en Mecrisp-Stellaris hay incluso palabras listas para ello, como <code>bis!</code> y <code>bic!</code>), y <code>encender</code> y <code>apagar</code> se usarían igual.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pasar a hexadecimal / volver</td>
+<td><code>hex</code> · <code>decimal</code></td>
+</tr>
+<tr class="even">
+<td>Un número hex o binario suelto</td>
+<td><code>$FF</code> · <code>%1010</code></td>
+</tr>
+<tr class="odd">
+<td>Ver en binario</td>
+<td><code>: .bin ( n -- )  base @ swap 2 base ! . base ! ;</code></td>
+</tr>
+<tr class="even">
+<td>Máscara del bit n</td>
+<td><code>1 n lshift</code></td>
+</tr>
+<tr class="odd">
+<td>Poner un bit a 1</td>
+<td><code>valor mascara or</code></td>
+</tr>
+<tr class="even">
+<td>Poner un bit a 0</td>
+<td><code>valor mascara invert and</code></td>
+</tr>
+<tr class="odd">
+<td>Cambiar un bit</td>
+<td><code>valor mascara xor</code></td>
+</tr>
+<tr class="even">
+<td>¿Está a 1?</td>
+<td><code>valor mascara and 0&lt;&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 7, sobre números, bases y operaciones lógicas: <a href="https://www.forth.com/starting-forth/7-signed-double-length-numbers/">forth.com/starting-forth</a>.</li>
+<li>Mecrisp-Stellaris, Forth para microcontroladores STM32: <a href="https://mecrisp.sourceforge.net/">mecrisp.sourceforge.net</a>.</li>
+<li>Con esta píldora se cierra la primera serie de Forth. Vuelve al principio con la <a href="../forth-primeros-pasos/">presentación de Forth</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-bits/</guid>
+  <pubDate>Sun, 29 Nov 2026 22:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-bits/grafico.png" medium="image" type="image/png" height="35" width="144"/>
+</item>
+<item>
+  <title>Variables, constantes y memoria en Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-memoria/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-memoria/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>La pila es perfecta para los datos de paso, pero algunos datos tienen que <strong>quedarse</strong>: una tensión de alimentación, una lectura, una tabla de valores. Para eso Forth guarda números en <strong>memoria</strong>. Hoy la calculadora aprende la serie E12, los valores normalizados de las resistencias.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>constant</code></td>
+<td><code>( n "nombre" -- )</code></td>
+<td>Crea un valor fijo</td>
+</tr>
+<tr class="even">
+<td><code>variable</code></td>
+<td><code>( "nombre" -- )</code></td>
+<td>Crea una celda de memoria</td>
+</tr>
+<tr class="odd">
+<td><code>!</code></td>
+<td><code>( n dirección -- )</code></td>
+<td>Guarda un número en memoria (<em>store</em>)</td>
+</tr>
+<tr class="even">
+<td><code>@</code></td>
+<td><code>( dirección -- n )</code></td>
+<td>Lee un número de memoria (<em>fetch</em>)</td>
+</tr>
+<tr class="odd">
+<td><code>?</code></td>
+<td><code>( dirección -- )</code></td>
+<td>Lee e imprime (<code>@ .</code>)</td>
+</tr>
+<tr class="even">
+<td><code>+!</code></td>
+<td><code>( n dirección -- )</code></td>
+<td>Suma n a lo que hay en memoria</td>
+</tr>
+<tr class="odd">
+<td><code>value</code> / <code>to</code></td>
+<td></td>
+<td>Un valor que se lee sin <code>@</code> y se cambia con <code>to</code></td>
+</tr>
+<tr class="even">
+<td><code>create</code> <code>,</code> <code>cells</code> <code>allot</code></td>
+<td></td>
+<td>Crear tablas</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="constantes" class="level2">
+<h2 class="anchored" data-anchor-id="constantes">1. Constantes</h2>
+<p>Para valores que no cambian. Al escribir su nombre, dejan su valor en la pila:</p>
+<pre class="forth"><code>1000 constant r1  ok
+r1 . 1000  ok</code></pre>
+</section>
+<section id="variables-guarda-lee" class="level2">
+<h2 class="anchored" data-anchor-id="variables-guarda-lee">2. Variables: <code>!</code> guarda, <code>@</code> lee</h2>
+<p>Una variable es <strong>una celda de memoria con nombre</strong>. Al escribir su nombre, deja en la pila su <strong>dirección</strong>, no su valor:</p>
+<pre class="forth"><code>variable vin  ok
+12 vin !  ok
+vin @ . 12  ok
+vin ? 12  ok
+3 vin +!  ok
+vin ? 15  ok</code></pre>
+<p>Se leen así: «12, en vin, guarda»; «vin, lee, imprime». <code>+!</code> suma sin tener que leer y volver a guardar.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>El nombre de una variable es una dirección
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>vin .</code> no imprime 12, sino <strong>dónde</strong> está guardado:</p>
+<pre class="forth"><code>vin . 130684509578664  ok</code></pre>
+<p>Para el valor, siempre <code>vin @</code> (o <code>vin ?</code>). Este es el error más habitual al empezar con variables.</p>
+</div>
+</div>
+</section>
+<section id="value-lo-mejor-de-los-dos" class="level2">
+<h2 class="anchored" data-anchor-id="value-lo-mejor-de-los-dos">3. <code>value</code>: lo mejor de los dos</h2>
+<p>Un <code>value</code> se lee como una constante (sin <code>@</code>) pero se puede cambiar con <code>to</code>:</p>
+<pre class="forth"><code>12 value tension  ok
+tension . 12  ok
+24 to tension  ok
+tension . 24  ok</code></pre>
+</section>
+<section id="tablas-con-create" class="level2">
+<h2 class="anchored" data-anchor-id="tablas-con-create">4. Tablas con <code>create</code></h2>
+<p><code>create</code> pone un nombre a un trozo de memoria, y <code>,</code> va guardando números uno detrás de otro. Así queda la serie E12 (los valores de resistencia normalizados de cada década):</p>
+<pre class="forth"><code>create e12  10 , 12 , 15 , 18 , 22 , 27 , 33 , 39 , 47 , 56 , 68 , 82 ,  ok
+e12 @ . 10  ok
+e12 3 cells + @ . 18  ok</code></pre>
+<p><code>e12</code> deja la dirección del primero. <code>cells</code> convierte un número de posiciones en bytes (cada celda ocupa 8 en un PC de 64 bits), así que <code>e12 3 cells +</code> es la dirección del cuarto valor: las posiciones empiezan en 0.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-memoria/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de memoria: doce celdas seguidas con los valores de la serie E12, de 10 a 82, numeradas de 0 a 11; la celda 3, con el valor 18, resaltada; e12 3 cells + @ da 18."></p>
+</figure>
+</div>
+<p>Lo natural es convertirlo en una palabra:</p>
+<pre class="forth"><code>: e12@ ( n -- valor )  cells e12 + @ ;  ok
+5 e12@ . 27  ok</code></pre>
+<p>Para una tabla vacía, <code>allot</code> reserva espacio sin rellenarlo:</p>
+<pre class="forth"><code>create lecturas 10 cells allot  ok
+55 lecturas 2 cells + !  ok
+lecturas 2 cells + @ . 55  ok</code></pre>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Un valor fijo</td>
+<td><code>1000 constant r1</code></td>
+</tr>
+<tr class="even">
+<td>Una variable</td>
+<td><code>variable vin</code></td>
+</tr>
+<tr class="odd">
+<td>Guardar</td>
+<td><code>12 vin !</code></td>
+</tr>
+<tr class="even">
+<td>Leer</td>
+<td><code>vin @</code></td>
+</tr>
+<tr class="odd">
+<td>Leer e imprimir</td>
+<td><code>vin ?</code></td>
+</tr>
+<tr class="even">
+<td>Sumar a una variable</td>
+<td><code>3 vin +!</code></td>
+</tr>
+<tr class="odd">
+<td>Valor cambiable sin <code>@</code></td>
+<td><code>12 value tension</code> · <code>24 to tension</code></td>
+</tr>
+<tr class="even">
+<td>Tabla con valores</td>
+<td><code>create t  1 , 2 , 3 ,</code></td>
+</tr>
+<tr class="odd">
+<td>Tabla vacía de 10</td>
+<td><code>create t 10 cells allot</code></td>
+</tr>
+<tr class="even">
+<td>Elemento n de la tabla</td>
+<td><code>t n cells + @</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 8, sobre variables, constantes y tablas: <a href="https://www.forth.com/starting-forth/8-variables-constants-arrays/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> bajar hasta el bit, con <a href="../forth-bits/">Bits y registros</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-memoria/</guid>
+  <pubDate>Sun, 29 Nov 2026 21:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-memoria/grafico.png" medium="image" type="image/png" height="38" width="144"/>
+</item>
+<item>
+  <title>Bucles en Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-bucles/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-bucles/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Repetir es lo que mejor hace un ordenador. En Forth hay dos tipos de bucle: los que se repiten <strong>un número de veces</strong> (<code>do … loop</code>) y los que se repiten <strong>hasta que pase algo</strong> (<code>begin … until</code>). Hoy la calculadora saca una tabla completa de un divisor de tensión.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>do … loop</code></td>
+<td><code>( límite inicio -- )</code></td>
+<td>Repite desde inicio hasta límite − 1</td>
+</tr>
+<tr class="even">
+<td><code>i</code></td>
+<td><code>( -- n )</code></td>
+<td>El valor del contador</td>
+</tr>
+<tr class="odd">
+<td><code>+loop</code></td>
+<td><code>( paso -- )</code></td>
+<td>Como <code>loop</code>, pero avanza de <code>paso</code> en <code>paso</code></td>
+</tr>
+<tr class="even">
+<td><code>?do … loop</code></td>
+<td><code>( límite inicio -- )</code></td>
+<td>Como <code>do</code>, pero no entra si son iguales</td>
+</tr>
+<tr class="odd">
+<td><code>begin … until</code></td>
+<td><code>( bandera -- )</code></td>
+<td>Repite hasta que la bandera sea verdadera</td>
+</tr>
+<tr class="even">
+<td><code>n .r</code></td>
+<td><code>( valor ancho -- )</code></td>
+<td>Imprime alineado a la derecha</td>
+</tr>
+</tbody>
+</table>
+<p>Como <code>if</code>, todos funcionan <strong>solo dentro de una definición</strong>.</p>
+</section>
+<section id="do-loop" class="level2">
+<h2 class="anchored" data-anchor-id="do-loop">1. <code>do … loop</code></h2>
+<p>Primero el <strong>límite</strong> y después el <strong>inicio</strong>. <code>i</code> deja en la pila el valor del contador en cada vuelta:</p>
+<pre class="forth"><code>: cuenta ( -- )  5 0 do  i .  loop ;  ok
+cuenta 0 1 2 3 4  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>El límite no se alcanza
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>do</code> se detiene <strong>antes</strong> de llegar al límite: <code>5 0 do</code> da 0, 1, 2, 3 y 4 (cinco vueltas). Para contar del 1 al 5, el límite es 6: <code>6 1 do</code>.</p>
+</div>
+</div>
+<pre class="forth"><code>: cuenta2 ( -- )  6 1 do  i .  loop ;  ok
+cuenta2 1 2 3 4 5  ok</code></pre>
+</section>
+<section id="loop-saltos-de-más-de-uno" class="level2">
+<h2 class="anchored" data-anchor-id="loop-saltos-de-más-de-uno">2. <code>+loop</code>: saltos de más de uno</h2>
+<p><code>+loop</code> saca un número de la pila y suma eso al contador:</p>
+<pre class="forth"><code>: de-mil ( -- )  5001 1000 do  i .  1000 +loop ;  ok
+de-mil 1000 2000 3000 4000 5000  ok</code></pre>
+</section>
+<section id="una-tabla-el-divisor-de-tensión" class="level2">
+<h2 class="anchored" data-anchor-id="una-tabla-el-divisor-de-tensión">3. Una tabla: el divisor de tensión</h2>
+<p>Un divisor de tensión con R1 = 1000 Ω y 12 V de entrada da a la salida Vout = 12 × R2 / (R1 + R2). Trabajamos en <strong>milivoltios</strong> para no perder precisión con la división entera:</p>
+<pre class="forth"><code>: divisor ( r2 -- mv )  dup 12000 * swap 1000 + / ;  ok
+2000 divisor . 8000  ok</code></pre>
+<p>Ahora, una tabla para R2 de 1000 a 5000 Ω. <code>cr</code> salta de línea y <code>.r</code> alinea cada número en una columna del ancho indicado:</p>
+<pre class="forth"><code>: tabla ( -- )  6000 1000 do  cr i 5 .r  i divisor 8 .r  1000 +loop ;  ok
+tabla
+ 1000    6000
+ 2000    8000
+ 3000    9000
+ 4000    9600
+ 5000   10000 ok</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-bucles/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Captura de gforth: la definición de tabla y su resultado, cinco filas con R2 de 1000 a 5000 ohmios y la tensión de salida en milivoltios, de 6000 a 10000."></p>
+</figure>
+</div>
+</section>
+<section id="do-cuando-puede-no-haber-vueltas" class="level2">
+<h2 class="anchored" data-anchor-id="do-cuando-puede-no-haber-vueltas">4. <code>?do</code>: cuando puede no haber vueltas</h2>
+<p>Si el límite y el inicio son iguales, <code>do</code> da la vuelta… ¡muchísimas veces! <code>?do</code> comprueba antes y, en ese caso, no entra:</p>
+<pre class="forth"><code>: vueltas ( n -- )  0 ?do  ." *"  loop ;  ok
+3 vueltas *** ok
+0 vueltas  ok</code></pre>
+<p>Usa <code>?do</code> siempre que el número de vueltas venga de fuera y pueda ser cero.</p>
+</section>
+<section id="begin-until-repetir-hasta-que-pase-algo" class="level2">
+<h2 class="anchored" data-anchor-id="begin-until-repetir-hasta-que-pase-algo">5. <code>begin … until</code>: repetir hasta que pase algo</h2>
+<p><code>until</code> saca una bandera: si es falsa, vuelve a <code>begin</code>; si es verdadera, sale.</p>
+<pre class="forth"><code>: duplica ( n -- )  begin  dup .  2*  dup 1000 &gt;  until  drop ;  ok
+100 duplica 100 200 400 800  ok</code></pre>
+<p>Duplica e imprime el número hasta que pasa de 1000. <code>2*</code> multiplica por dos.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Repetir n veces (de 0 a n − 1)</td>
+<td><code>n 0 do … loop</code></td>
+</tr>
+<tr class="even">
+<td>Contar de 1 a n</td>
+<td><code>n 1+ 1 do i . loop</code></td>
+</tr>
+<tr class="odd">
+<td>El contador</td>
+<td><code>i</code></td>
+</tr>
+<tr class="even">
+<td>Avanzar de 10 en 10</td>
+<td><code>… do … 10 +loop</code></td>
+</tr>
+<tr class="odd">
+<td>Que no entre con 0 vueltas</td>
+<td><code>n 0 ?do … loop</code></td>
+</tr>
+<tr class="even">
+<td>Repetir hasta que se cumpla algo</td>
+<td><code>begin … condición until</code></td>
+</tr>
+<tr class="odd">
+<td>Saltar de línea</td>
+<td><code>cr</code></td>
+</tr>
+<tr class="even">
+<td>Imprimir alineado</td>
+<td><code>n ancho .r</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 6, sobre los bucles: <a href="https://www.forth.com/starting-forth/6-forth-do-loops/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> guardar datos en memoria, con <a href="../forth-memoria/">Variables, constantes y memoria</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-bucles/</guid>
+  <pubDate>Sun, 29 Nov 2026 20:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-bucles/grafico.png" medium="image" type="image/png" height="38" width="144"/>
+</item>
+<item>
+  <title>Decisiones con if en Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-decisiones/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-decisiones/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Hasta ahora nuestras palabras siempre hacían lo mismo. Para que <strong>decidan</strong> necesitamos dos cosas: una comparación que diga «sí» o «no» y una estructura que actúe según la respuesta. Hoy la calculadora aprende a avisar si una resistencia se va a quemar.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>=</code> <code>&lt;&gt;</code></td>
+<td><code>( a b -- bandera )</code></td>
+<td>Igual / distinto</td>
+</tr>
+<tr class="even">
+<td><code>&lt;</code> <code>&gt;</code></td>
+<td><code>( a b -- bandera )</code></td>
+<td>Menor / mayor</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;=</code> <code>&gt;=</code></td>
+<td><code>( a b -- bandera )</code></td>
+<td>Menor o igual / mayor o igual</td>
+</tr>
+<tr class="even">
+<td><code>0=</code></td>
+<td><code>( n -- bandera )</code></td>
+<td>¿Es cero?</td>
+</tr>
+<tr class="odd">
+<td><code>and</code> <code>or</code></td>
+<td><code>( b1 b2 -- bandera )</code></td>
+<td>Y / O</td>
+</tr>
+<tr class="even">
+<td><code>if … then</code></td>
+<td><code>( bandera -- )</code></td>
+<td>Si es verdad, haz…</td>
+</tr>
+<tr class="odd">
+<td><code>if … else … then</code></td>
+<td><code>( bandera -- )</code></td>
+<td>Si es verdad, haz…; si no, haz…</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comparaciones-y-banderas" class="level2">
+<h2 class="anchored" data-anchor-id="comparaciones-y-banderas">1. Comparaciones y banderas</h2>
+<p>Una comparación saca dos números y deja una <strong>bandera</strong>: <code>-1</code> si es verdad, <code>0</code> si es falso.</p>
+<pre class="forth"><code>5 3 &gt; . -1  ok
+5 3 &lt; . 0  ok
+4 4 = . -1  ok
+0 0= . -1  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Verdadero es -1
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En Forth, <strong>falso es 0</strong> y <strong>verdadero es -1</strong> (todos los bits a 1). En realidad, <code>if</code> toma como verdadero <strong>cualquier número distinto de cero</strong>. El -1 tiene una ventaja: se combina bien con <code>and</code> y <code>or</code>.</p>
+</div>
+</div>
+</section>
+<section id="if-else-then" class="level2">
+<h2 class="anchored" data-anchor-id="if-else-then">2. <code>if … else … then</code></h2>
+<p><code>if</code> saca la bandera de la pila. Si es verdadera, ejecuta lo que va hasta <code>else</code>; si es falsa, lo que va entre <code>else</code> y <code>then</code>. <code>then</code> marca el final (léelo como «y después, sigue»).</p>
+<p>¿Aguanta la resistencia? Comparamos la potencia que va a disipar con la máxima que soporta:</p>
+<pre class="forth"><code>: aguanta? ( p max -- )  &gt; if ." ¡Se quema!" else ." Aguanta" then ;  ok
+3 1 aguanta? ¡Se quema! ok
+1 2 aguanta? Aguanta ok</code></pre>
+<p>3 W en una resistencia de 1 W: se quema. 1 W en una de 2 W: aguanta. Si no necesitas el «si no», basta con <code>if … then</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-decisiones/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la pila: 3, luego 1 encima; mayor que deja -1; if lo consume y la pila queda vacía, y se escribe ¡Se quema!"></p>
+</figure>
+</div>
+</section>
+<section id="solo-dentro-de-una-definición" class="level2">
+<h2 class="anchored" data-anchor-id="solo-dentro-de-una-definición">3. Solo dentro de una definición</h2>
+<p><code>if</code> <strong>no funciona en el intérprete</strong>, solo dentro de <code>: … ;</code>:</p>
+<pre class="forth"><code>if ." hola" then
+:5: Interpreting a compile-only word
+&gt;&gt;&gt;if&lt;&lt;&lt; ." hola" then</code></pre>
+<p><em>Compile-only word</em> significa «palabra que solo se puede usar dentro de una definición».</p>
+</section>
+<section id="decisiones-anidadas" class="level2">
+<h2 class="anchored" data-anchor-id="decisiones-anidadas">4. Decisiones anidadas</h2>
+<p>Un LED necesita entre 5 y 20 mA. Con dos <code>if</code>, uno dentro de otro (una definición larga se lee mejor en varias líneas, en tu fichero <code>electronica.fs</code>):</p>
+<pre class="forth"><code>: led ( ma -- )
+  dup 5 &lt; if  drop ." Poca corriente"
+          else  20 &gt; if ." ¡Demasiada!" else ." Correcta" then
+          then ;</code></pre>
+<pre class="forth"><code>2 led Poca corriente ok
+15 led Correcta ok
+30 led ¡Demasiada! ok</code></pre>
+<p>Cada <code>if</code> tiene su <code>then</code>. El <code>dup</code> es necesario porque la primera comparación consume el número y la segunda también lo necesita. En la rama de «poca corriente» sobra, y lo tiramos con <code>drop</code>.</p>
+</section>
+<section id="combinar-condiciones" class="level2">
+<h2 class="anchored" data-anchor-id="combinar-condiciones">5. Combinar condiciones</h2>
+<p>Como las banderas son -1 y 0, <code>and</code> y <code>or</code> las combinan:</p>
+<pre class="forth"><code>: en-rango? ( n -- bandera )  dup 5 &gt;= swap 20 &lt;= and ;  ok
+12 en-rango? . -1  ok
+25 en-rango? . 0  ok</code></pre>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Comparar</td>
+<td><code>a b =</code>, <code>a b &lt;&gt;</code>, <code>a b &lt;</code>, <code>a b &gt;</code>, <code>a b &lt;=</code>, <code>a b &gt;=</code></td>
+</tr>
+<tr class="even">
+<td>¿Es cero?</td>
+<td><code>n 0=</code></td>
+</tr>
+<tr class="odd">
+<td>Si…</td>
+<td><code>condición if … then</code></td>
+</tr>
+<tr class="even">
+<td>Si… si no…</td>
+<td><code>condición if … else … then</code></td>
+</tr>
+<tr class="odd">
+<td>Las dos condiciones</td>
+<td><code>c1 c2 and</code></td>
+</tr>
+<tr class="even">
+<td>Alguna de las dos</td>
+<td><code>c1 c2 or</code></td>
+</tr>
+<tr class="odd">
+<td>Escribir un texto</td>
+<td><code>." texto"</code> (dentro de una definición)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 4, sobre las decisiones: <a href="https://www.forth.com/starting-forth/4-conditional-if-then-statements/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> repetir operaciones, con <a href="../forth-bucles/">Bucles en Forth</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-decisiones/</guid>
+  <pubDate>Sun, 29 Nov 2026 19:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-decisiones/grafico.png" medium="image" type="image/png" height="45" width="144"/>
+</item>
+<item>
+  <title>Definir palabras en Forth</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-definir-palabras/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-definir-palabras/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Programar en Forth es <strong>definir palabras</strong>. Cada palabra nueva entra en el diccionario con el mismo rango que las de serie, y sirve para construir otras. Poco a poco, el lenguaje se va pareciendo a tu problema. Hoy nuestra calculadora aprende a sumar resistencias.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>: nombre … ;</code></td>
+<td>Definir una palabra</td>
+</tr>
+<tr class="even">
+<td><code>( antes -- después )</code></td>
+<td>Comentario de pila: qué recibe y qué deja</td>
+</tr>
+<tr class="odd">
+<td><code>\ texto</code></td>
+<td>Comentario hasta el final de la línea</td>
+</tr>
+<tr class="even">
+<td><code>see nombre</code></td>
+<td>Ver cómo está definida</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-estructura-de-una-definición" class="level2">
+<h2 class="anchored" data-anchor-id="la-estructura-de-una-definición">1. La estructura de una definición</h2>
+<pre class="forth"><code>: serie ( r1 r2 -- r )  + ;  ok
+100 220 serie . 320  ok</code></pre>
+<ul>
+<li><code>:</code> abre la definición y la siguiente palabra es el <strong>nombre</strong>.</li>
+<li><code>( r1 r2 -- r )</code> es el <strong>comentario de pila</strong>: recibe dos resistencias, deja una.</li>
+<li><code>+</code> es el <strong>cuerpo</strong>: lo que hace.</li>
+<li><code>;</code> cierra la definición.</li>
+</ul>
+<p>Dos resistencias de 100 Ω y 220 Ω en serie equivalen a una de 320 Ω.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>El comentario de pila es un contrato
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Forth no lo comprueba, pero te dice <strong>qué tiene que haber en la pila antes</strong> y <strong>qué quedará después</strong>. Escríbelo siempre, y antes que el cuerpo: si no sabes escribirlo, todavía no sabes qué hace la palabra.</p>
+</div>
+</div>
+</section>
+<section id="palabras-que-usan-palabras" class="level2">
+<h2 class="anchored" data-anchor-id="palabras-que-usan-palabras">2. Palabras que usan palabras</h2>
+<p>Una palabra nueva se usa igual que las de serie. Con dos palabras sencillas construimos una tercera:</p>
+<pre class="forth"><code>: tension ( i r -- v )  * ;  ok
+: potencia ( v i -- p )  * ;  ok
+: potencia-ir ( i r -- p )  over tension potencia ;  ok
+2 6 potencia-ir . 24  ok</code></pre>
+<p><code>potencia-ir</code> calcula la potencia a partir de la intensidad y la resistencia: <code>over</code> copia la intensidad (<code>2 6 2</code>), <code>tension</code> calcula V = I × R (<code>2 12</code>) y <code>potencia</code> multiplica V × I (<code>24</code>).</p>
+<p>Se lee casi como la fórmula. Esa es la idea: <strong>palabras cortas que se combinan</strong>.</p>
+</section>
+<section id="resistencias-en-paralelo" class="level2">
+<h2 class="anchored" data-anchor-id="resistencias-en-paralelo">3. Resistencias en paralelo</h2>
+<p>Dos resistencias en paralelo equivalen a R = (R1 × R2) / (R1 + R2). Necesitamos los dos valores dos veces (para multiplicar y para sumar), así que empezamos con <code>2dup</code>:</p>
+<pre class="forth"><code>: paralelo ( r1 r2 -- r )  2dup * rot rot + / ;  ok
+100 100 paralelo . 50  ok
+300 600 paralelo . 200  ok</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-definir-palabras/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la pila al calcular 300 600 paralelo: 2dup deja 300 600 300 600; asterisco deja 300 600 180000; rot rot deja 180000 300 600; más deja 180000 900; barra deja 200."></p>
+</figure>
+</div>
+</section>
+<section id="redefinir-una-palabra" class="level2">
+<h2 class="anchored" data-anchor-id="redefinir-una-palabra">4. Redefinir una palabra</h2>
+<p>Si defines otra vez una palabra que ya existe, gforth avisa con <code>redefined</code> y desde ese momento <strong>usa la nueva</strong>:</p>
+<pre class="forth"><code>: serie ( r1 r2 -- r )  + ;
+redefined serie  ok</code></pre>
+<p>Las palabras que ya usaban la antigua siguen usando la antigua. Por eso, cuando cambies algo en tu fichero, lo más sencillo es <strong>volver a cargarlo entero</strong> con <code>include</code>.</p>
+</section>
+<section id="comprobar-cada-palabra" class="level2">
+<h2 class="anchored" data-anchor-id="comprobar-cada-palabra">5. Comprobar cada palabra</h2>
+<p>Una palabra que deja de más o de menos en la pila estropea todas las que la usan. Pruébala nada más definirla, con <code>.s</code>:</p>
+<pre class="forth"><code>: mal ( a b -- c )  dup + ;  ok
+3 4 mal .s &lt;2&gt; 3 8  ok</code></pre>
+<p>Prometía dejar un número y deja dos: el comentario de pila y el cuerpo no coinciden.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Definir una palabra</td>
+<td><code>: nombre ( antes -- después )  … ;</code></td>
+</tr>
+<tr class="even">
+<td>Resistencias en serie</td>
+<td><code>: serie ( r1 r2 -- r )  + ;</code></td>
+</tr>
+<tr class="odd">
+<td>Resistencias en paralelo</td>
+<td><code>: paralelo ( r1 r2 -- r )  2dup * rot rot + / ;</code></td>
+</tr>
+<tr class="even">
+<td>Ver cómo está definida</td>
+<td><code>see nombre</code></td>
+</tr>
+<tr class="odd">
+<td>Comprobar lo que deja</td>
+<td><code>… .s</code></td>
+</tr>
+<tr class="even">
+<td>Recargar mis palabras</td>
+<td><code>include electronica.fs</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 1, sobre el diccionario y las definiciones: <a href="https://www.forth.com/starting-forth/1-forth-stacks-dictionary/">forth.com/starting-forth</a>.</li>
+<li><em>Thinking Forth</em>, sobre cómo dividir un problema en palabras pequeñas: <a href="https://thinking-forth.sourceforge.net/">thinking-forth.sourceforge.net</a>.</li>
+<li><strong>Siguiente píldora:</strong> que tus palabras tomen decisiones, con <a href="../forth-decisiones/">Decisiones con if</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-definir-palabras/</guid>
+  <pubDate>Sun, 29 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-definir-palabras/grafico.png" medium="image" type="image/png" height="55" width="144"/>
+</item>
+<item>
+  <title>Malabares con la pila</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-malabares-pila/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-malabares-pila/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En Forth no hay variables para cada dato: los números esperan en la <strong>pila</strong>. Pero muchas veces no están en el orden que necesitas, o necesitas uno dos veces. Para eso hay un puñado de palabras que <strong>mueven, copian o tiran</strong> números. Con cinco tienes casi todo.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dup</code></td>
+<td><code>( a -- a a )</code></td>
+<td>Duplica el de arriba</td>
+</tr>
+<tr class="even">
+<td><code>drop</code></td>
+<td><code>( a -- )</code></td>
+<td>Tira el de arriba</td>
+</tr>
+<tr class="odd">
+<td><code>swap</code></td>
+<td><code>( a b -- b a )</code></td>
+<td>Intercambia los dos de arriba</td>
+</tr>
+<tr class="even">
+<td><code>over</code></td>
+<td><code>( a b -- a b a )</code></td>
+<td>Copia el segundo encima</td>
+</tr>
+<tr class="odd">
+<td><code>rot</code></td>
+<td><code>( a b c -- b c a )</code></td>
+<td>Saca el tercero y lo pone arriba</td>
+</tr>
+<tr class="even">
+<td><code>2dup</code></td>
+<td><code>( a b -- a b a b )</code></td>
+<td>Duplica los dos de arriba</td>
+</tr>
+</tbody>
+</table>
+<p>En los comentarios de pila, <strong>lo de la derecha es lo de arriba</strong>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-malabares-pila/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de cinco palabras de pila: dup convierte 1 2 en 1 2 2; drop deja 1; swap deja 2 1; over deja 1 2 1; rot convierte 1 2 3 en 2 3 1."></p>
+</figure>
+</div>
+</section>
+<section id="dup-y-drop-copiar-y-tirar" class="level2">
+<h2 class="anchored" data-anchor-id="dup-y-drop-copiar-y-tirar">1. <code>dup</code> y <code>drop</code>: copiar y tirar</h2>
+<pre class="forth"><code>5 dup .s &lt;2&gt; 5 5  ok
+drop .s &lt;1&gt; 5  ok</code></pre>
+<p><code>dup</code> sirve cuando un número se usa <strong>dos veces</strong>. Por ejemplo, para elevar al cuadrado: <code>dup *</code>.</p>
+</section>
+<section id="swap-cambiar-el-orden" class="level2">
+<h2 class="anchored" data-anchor-id="swap-cambiar-el-orden">2. <code>swap</code>: cambiar el orden</h2>
+<pre class="forth"><code>1 2 swap .s &lt;2&gt; 2 1  ok</code></pre>
+<p>Importa en las operaciones donde el orden cuenta: la resta y la división. <code>10 2 /</code> da 5; <code>2 10 /</code> da 0 (la división es entera).</p>
+</section>
+<section id="over-copiar-el-de-abajo" class="level2">
+<h2 class="anchored" data-anchor-id="over-copiar-el-de-abajo">3. <code>over</code>: copiar el de abajo</h2>
+<pre class="forth"><code>1 2 over .s &lt;3&gt; 1 2 1  ok</code></pre>
+</section>
+<section id="rot-rotar-tres" class="level2">
+<h2 class="anchored" data-anchor-id="rot-rotar-tres">4. <code>rot</code>: rotar tres</h2>
+<pre class="forth"><code>1 2 3 rot .s &lt;3&gt; 2 3 1  ok</code></pre>
+<p><code>rot</code> saca el <strong>tercero</strong> y lo sube arriba. Dos <code>rot</code> seguidos hacen lo contrario: bajan el de arriba al tercer puesto (<code>1 2 3 rot rot</code> deja <code>3 1 2</code>).</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Sigue la pila en papel
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Cuando una línea no sale, escribe debajo de cada palabra cómo queda la pila. En Forth es la forma más rápida de encontrar el error. Y en el intérprete, <code>.s</code> después de cada paso.</p>
+</div>
+</div>
+</section>
+<section id="calcular-la-potencia-eléctrica" class="level2">
+<h2 class="anchored" data-anchor-id="calcular-la-potencia-eléctrica">5. Calcular la potencia eléctrica</h2>
+<p>La potencia (en vatios) se puede calcular de tres formas. Veamos cómo queda cada una con la pila:</p>
+<p><strong>P = V × I</strong> (12 V y 2 A): no hace falta mover nada.</p>
+<pre class="forth"><code>12 2 * . 24  ok</code></pre>
+<p><strong>P = V² / R</strong> (12 V y 6 Ω): la tensión se usa dos veces, así que <code>dup</code>.</p>
+<pre class="forth"><code>12 dup * 6 / . 24  ok</code></pre>
+<p><strong>P = I² × R</strong>, con la intensidad y la resistencia ya en la pila (<code>2 6</code>): hay que subir la intensidad, duplicarla y multiplicar.</p>
+<pre class="forth"><code>2 6 swap dup * * . 24  ok</code></pre>
+<p>Paso a paso: <code>2 6</code> → <code>swap</code> → <code>6 2</code> → <code>dup</code> → <code>6 2 2</code> → <code>*</code> → <code>6 4</code> → <code>*</code> → <code>24</code>.</p>
+</section>
+<section id="el-error-más-típico" class="level2">
+<h2 class="anchored" data-anchor-id="el-error-más-típico">6. El error más típico</h2>
+<p>Si una palabra necesita más números de los que hay, Forth protesta:</p>
+<pre class="forth"><code>.
+:14: Stack underflow
+&gt;&gt;&gt;.&lt;&lt;&lt;</code></pre>
+<p><em>Stack underflow</em> significa «la pila se ha quedado vacía». Mira con <code>.s</code> qué había antes.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Usar un número dos veces</td>
+<td><code>dup</code></td>
+</tr>
+<tr class="even">
+<td>Tirar el de arriba</td>
+<td><code>drop</code></td>
+</tr>
+<tr class="odd">
+<td>Cambiar el orden de los dos de arriba</td>
+<td><code>swap</code></td>
+</tr>
+<tr class="even">
+<td>Copiar el segundo encima</td>
+<td><code>over</code></td>
+</tr>
+<tr class="odd">
+<td>Subir el tercero</td>
+<td><code>rot</code></td>
+</tr>
+<tr class="even">
+<td>Bajar el de arriba al tercer puesto</td>
+<td><code>rot rot</code></td>
+</tr>
+<tr class="odd">
+<td>Copiar los dos de arriba</td>
+<td><code>2dup</code></td>
+</tr>
+<tr class="even">
+<td>Elevar al cuadrado</td>
+<td><code>dup *</code></td>
+</tr>
+<tr class="odd">
+<td>Vaciar la pila</td>
+<td><code>clearstack</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, capítulo 2, sobre las palabras de pila: <a href="https://www.forth.com/starting-forth/2-stack-manipulation-operators-arithmetic/">forth.com/starting-forth</a>.</li>
+<li><strong>Siguiente píldora:</strong> guardar estos cálculos como palabras propias, con <a href="../forth-definir-palabras/">Definir palabras</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-malabares-pila/</guid>
+  <pubDate>Sun, 29 Nov 2026 17:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-malabares-pila/grafico.png" medium="image" type="image/png" height="60" width="144"/>
+</item>
+<item>
+  <title>Instalar gforth y primera sesión</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-instalar-gforth/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-instalar-gforth/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En la <a href="../forth-primeros-pasos/">presentación de Forth</a> vimos qué lo hace especial. Ahora toca <strong>ponerlo en marcha</strong>. Usaremos <strong>gforth</strong>, la versión libre de Forth para PC: es gratuita, funciona en los tres sistemas y es la que se usa en casi todos los libros.</p>
+<p>A lo largo de esta serie construiremos una <strong>pequeña calculadora de electrónica</strong>: ley de Ohm, resistencias, divisores de tensión… Hoy, su primera palabra.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Palabra / orden</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gforth</code></td>
+<td>Arrancar el intérprete</td>
+</tr>
+<tr class="even">
+<td><code>ok</code></td>
+<td>La respuesta de Forth: «hecho, sigue»</td>
+</tr>
+<tr class="odd">
+<td><code>.</code></td>
+<td>Sacar el número de arriba de la pila e imprimirlo</td>
+</tr>
+<tr class="even">
+<td><code>.s</code></td>
+<td>Ver la pila sin tocarla</td>
+</tr>
+<tr class="odd">
+<td><code>include fichero.fs</code></td>
+<td>Cargar un fichero con tus palabras</td>
+</tr>
+<tr class="even">
+<td><code>see palabra</code></td>
+<td>Ver cómo está definida una palabra</td>
+</tr>
+<tr class="odd">
+<td><code>bye</code></td>
+<td>Salir</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="instalarlo-solo-una-vez" class="level2">
+<h2 class="anchored" data-anchor-id="instalarlo-solo-una-vez">1. Instalarlo (solo una vez)</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Sistema</th>
+<th>Cómo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Linux (Ubuntu/Debian)</strong></td>
+<td><code>sudo apt install gforth</code></td>
+</tr>
+<tr class="even">
+<td><strong>Mac</strong></td>
+<td><code>brew install gforth</code> (con <a href="https://brew.sh/">Homebrew</a>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Windows</strong></td>
+<td>Instalador en <a href="https://gforth.org/">gforth.org</a>, o <code>sudo apt install gforth</code> dentro de WSL</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="arrancarlo" class="level2">
+<h2 class="anchored" data-anchor-id="arrancarlo">2. Arrancarlo</h2>
+<p>Abre una terminal y escribe <code>gforth</code>:</p>
+<pre><code>$ gforth
+Gforth 0.7.3, Copyright (C) 1995-2008 Free Software Foundation, Inc.
+Gforth comes with ABSOLUTELY NO WARRANTY; for details type `license'
+Type `bye' to exit</code></pre>
+<p>Ya estás dentro del <strong>intérprete</strong>: escribes una línea, pulsas Intro y Forth la ejecuta al momento.</p>
+</section>
+<section id="el-ok-y-la-pila" class="level2">
+<h2 class="anchored" data-anchor-id="el-ok-y-la-pila">3. El «ok» y la pila</h2>
+<p>En los ejemplos, lo que escribes va primero y la respuesta de Forth después:</p>
+<pre class="forth"><code>2 3 +  ok</code></pre>
+<p>¡No sale el 5! Forth ha sumado, pero ha <strong>dejado el resultado en la pila</strong>. <code>ok</code> solo significa «hecho, puedes seguir». Para ver la pila sin tocarla, usa <code>.s</code>; para sacar el número de arriba e imprimirlo, <code>.</code>:</p>
+<pre class="forth"><code>.s &lt;1&gt; 5  ok
+. 5  ok
+.s &lt;0&gt;  ok</code></pre>
+<p><code>&lt;1&gt;</code> indica cuántos números hay en la pila. Después del <code>.</code> la pila queda vacía: <code>&lt;0&gt;</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span><code>.s</code> es tu mejor amigo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Mientras aprendes, escribe <code>.s</code> a menudo. Ver la pila es la forma más rápida de entender qué hace cada palabra y de encontrar errores.</p>
+</div>
+</div>
+</section>
+<section id="cuando-algo-sale-mal" class="level2">
+<h2 class="anchored" data-anchor-id="cuando-algo-sale-mal">4. Cuando algo sale mal</h2>
+<p>Si escribes una palabra que Forth no conoce, te lo dice y señala dónde:</p>
+<pre class="forth"><code>hola
+:5: Undefined word
+&gt;&gt;&gt;hola&lt;&lt;&lt;</code></pre>
+<p>No pasa nada: el intérprete sigue funcionando. Corrige y vuelve a escribir.</p>
+</section>
+<section id="tu-primera-palabra" class="level2">
+<h2 class="anchored" data-anchor-id="tu-primera-palabra">5. Tu primera palabra</h2>
+<p>Una definición empieza con <code>:</code>, sigue con el nombre y termina con <code>;</code>:</p>
+<pre class="forth"><code>: doble ( n -- 2n )  2 * ;  ok
+21 doble . 42  ok
+see doble
+: doble
+  2 * ; ok</code></pre>
+<p>Lo que va entre paréntesis es un <strong>comentario de pila</strong>: qué recibe la palabra y qué deja. Forth lo ignora, pero a ti te ahorra muchos errores. <code>see</code> muestra cómo está definida cualquier palabra, tuya o de serie.</p>
+</section>
+<section id="guardar-tus-palabras-en-un-fichero" class="level2">
+<h2 class="anchored" data-anchor-id="guardar-tus-palabras-en-un-fichero">6. Guardar tus palabras en un fichero</h2>
+<p>Lo que defines en el intérprete <strong>se pierde al salir</strong>. Para conservarlo, escríbelo en un fichero de texto con extensión <code>.fs</code>. Este es el comienzo de nuestra calculadora, <a href="electronica.fs">electronica.fs</a>:</p>
+<pre class="forth"><code>\ electronica.fs — mi calculadora de electrónica
+: tension ( i r -- v )  * ;   \ ley de Ohm: V = I × R</code></pre>
+<p>La barra invertida <code>\</code> empieza un comentario que llega hasta el final de la línea. Ahora, desde gforth arrancado <strong>en la misma carpeta</strong> que el fichero:</p>
+<pre class="forth"><code>include electronica.fs  ok
+2 6 tension . 12  ok</code></pre>
+<p>2 amperios por una resistencia de 6 ohmios: 12 voltios. También puedes cargarlo al arrancar: <code>gforth electronica.fs</code>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>El intérprete y el fichero
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>El <strong>intérprete</strong> es para probar: cada palabra, nada más escribirla. El <strong>fichero</strong> es para guardar lo que ya funciona. Se trabaja con los dos a la vez: editas el fichero, lo cargas con <code>include</code> y pruebas en el intérprete.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-instalar-gforth/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Captura de una sesión de gforth: arrancar, sumar 2 y 3, ver la pila, cargar electronica.fs, calcular 2 6 tension, que da 12, y salir con bye."></p>
+</figure>
+</div>
+</section>
+<section id="salir" class="level2">
+<h2 class="anchored" data-anchor-id="salir">7. Salir</h2>
+<pre class="forth"><code>bye</code></pre>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Instalar en Ubuntu</td>
+<td><code>sudo apt install gforth</code></td>
+</tr>
+<tr class="even">
+<td>Arrancar</td>
+<td><code>gforth</code></td>
+</tr>
+<tr class="odd">
+<td>Imprimir el número de arriba</td>
+<td><code>.</code></td>
+</tr>
+<tr class="even">
+<td>Ver la pila sin tocarla</td>
+<td><code>.s</code></td>
+</tr>
+<tr class="odd">
+<td>Vaciar la pila</td>
+<td><code>clearstack</code></td>
+</tr>
+<tr class="even">
+<td>Definir una palabra</td>
+<td><code>: nombre ( antes -- después )  … ;</code></td>
+</tr>
+<tr class="odd">
+<td>Comentario de línea</td>
+<td><code>\ texto</code></td>
+</tr>
+<tr class="even">
+<td>Ver una definición</td>
+<td><code>see nombre</code></td>
+</tr>
+<tr class="odd">
+<td>Cargar un fichero</td>
+<td><code>include fichero.fs</code></td>
+</tr>
+<tr class="even">
+<td>Arrancar cargando un fichero</td>
+<td><code>gforth fichero.fs</code></td>
+</tr>
+<tr class="odd">
+<td>Salir</td>
+<td><code>bye</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Starting Forth</em>, de Leo Brodie, capítulo 1, en línea: <a href="https://www.forth.com/starting-forth/1-forth-stacks-dictionary/">forth.com/starting-forth</a>.</li>
+<li>El manual de gforth: <a href="https://gforth.org/manual/">gforth.org/manual</a>.</li>
+<li><strong>Siguiente píldora:</strong> mover los números dentro de la pila, con <a href="../forth-malabares-pila/">Malabares con la pila</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-instalar-gforth/</guid>
+  <pubDate>Sun, 29 Nov 2026 16:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-instalar-gforth/grafico.png" medium="image" type="image/png" height="38" width="144"/>
+</item>
+<item>
+  <title>Forth: un lenguaje pequeño con mucha potencia</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-primeros-pasos/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-primeros-pasos/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p><strong>Forth</strong> es un lenguaje de programación creado por <strong>Charles H. Moore</strong> a finales de los años 60, y usado por primera vez en serio hacia 1970 para controlar un radiotelescopio. Más de cincuenta años después sigue vivo en un terreno muy concreto: allí donde hay <strong>poca memoria, poco hardware y mucha necesidad de control</strong>.</p>
+<p>Su idea es sencilla y radical: el lenguaje casi no trae nada de serie, y tú lo vas <strong>ampliando con tus propias palabras</strong> hasta que habla el idioma de tu problema.</p>
+<section id="por-qué-es-tan-potente" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-es-tan-potente">Por qué es tan potente</h2>
+<ul>
+<li><strong>Es diminuto.</strong> Un sistema Forth completo (intérprete, compilador y editor) cabe en unos pocos kilobytes. Funciona en microcontroladores donde otros lenguajes ni arrancan.</li>
+<li><strong>Es interactivo dentro de la propia máquina.</strong> Conectas un cable serie a la placa, escribes una orden y se ejecuta al momento. Sin compilar en el PC, sin grabar y reiniciar: pruebas cada pieza en cuanto la escribes.</li>
+<li><strong>Es extensible.</strong> Todo lo que defines pasa a formar parte del lenguaje, con el mismo rango que lo que venía de serie. Puedes crear incluso tus propias estructuras de control.</li>
+<li><strong>Es alto y bajo nivel a la vez.</strong> Con el mismo lenguaje bajas hasta un bit de un registro del microcontrolador y subes hasta órdenes que se leen casi como castellano.</li>
+<li><strong>Es rápido y transparente.</strong> No hay capas ocultas: puedes entender cómo funciona por dentro el sistema entero.</li>
+</ul>
+</section>
+<section id="dónde-se-usa" class="level2">
+<h2 class="anchored" data-anchor-id="dónde-se-usa">Dónde se usa</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Microcontroladores</strong></td>
+<td>Mecrisp-Stellaris convierte una placa STM32 de pocos euros en un ordenador interactivo programable por cable serie</td>
+</tr>
+<tr class="even">
+<td><strong>Arranque de ordenadores</strong></td>
+<td>Open Firmware, el sistema que arrancaba las estaciones Sun y los Mac PowerPC, estaba basado en Forth</td>
+</tr>
+<tr class="odd">
+<td><strong>Espacio</strong></td>
+<td>El procesador RTX2010, que ejecuta Forth directamente en el silicio, voló en el módulo Philae de la misión Rosetta</td>
+</tr>
+<tr class="even">
+<td><strong>Instrumentación y control</strong></td>
+<td>Telescopios, equipos de laboratorio, maquinaria industrial</td>
+</tr>
+<tr class="odd">
+<td><strong>Sistemas mínimos</strong></td>
+<td>Proyectos como Collapse OS, un sistema operativo pensado para funcionar con electrónica recuperada</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="los-conceptos-básicos" class="level2">
+<h2 class="anchored" data-anchor-id="los-conceptos-básicos">Los conceptos básicos</h2>
+<p>Los ejemplos que siguen son salidas reales de <strong>gforth</strong>, la versión libre de Forth para PC. Lo que escribes va antes del resultado; <code>ok</code> es la respuesta del intérprete.</p>
+<section id="la-pila" class="level3">
+<h3 class="anchored" data-anchor-id="la-pila">1. La pila</h3>
+<p>Forth guarda los números en una <strong>pila</strong>: cada número se pone encima del anterior. Las operaciones <strong>sacan</strong> sus datos de arriba y <strong>dejan</strong> el resultado. Por eso el operador va <strong>después</strong> de los números (notación polaca inversa, como las calculadoras HP):</p>
+<pre class="forth"><code>2 3 + 4 * .  20  ok</code></pre>
+<p>Se lee así: mete 2, mete 3, súmalos (queda 5), mete 4, multiplica (queda 20) y <code>.</code> imprime el resultado. Es (2 + 3) × 4, sin paréntesis:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-primeros-pasos/pila.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la pila paso a paso: 2; 3 sobre 2; + deja 5; 4 sobre 5; * deja 20."></p>
+</figure>
+</div>
+</section>
+<section id="las-palabras" class="level3">
+<h3 class="anchored" data-anchor-id="las-palabras">2. Las palabras</h3>
+<p>En Forth todo son <strong>palabras</strong> separadas por espacios: <code>+</code>, <code>.</code>, <code>dup</code>… Para ejecutar una basta con escribir su nombre, sin paréntesis ni comas. Todas se guardan en el <strong>diccionario</strong>.</p>
+</section>
+<section id="definir-palabras-nuevas-y" class="level3">
+<h3 class="anchored" data-anchor-id="definir-palabras-nuevas-y">3. Definir palabras nuevas: <code>:</code> y <code>;</code></h3>
+<p>Una definición empieza con <code>:</code>, sigue con el nombre y termina con <code>;</code>. El comentario entre paréntesis (comentario de pila) indica qué recibe y qué deja la palabra:</p>
+<pre class="forth"><code>: cuadrado ( n -- n*n )  dup * ;  ok
+12 cuadrado .  144  ok</code></pre>
+<p><code>dup</code> duplica el número de arriba y <code>*</code> los multiplica. Y una palabra nueva se usa igual que las de serie, también para construir otras:</p>
+<pre class="forth"><code>: cuarta ( n -- n^4 )  cuadrado cuadrado ;  ok
+3 cuarta .  81  ok</code></pre>
+</section>
+<section id="decisiones-y-bucles" class="level3">
+<h3 class="anchored" data-anchor-id="decisiones-y-bucles">4. Decisiones y bucles</h3>
+<p>Las decisiones van dentro de las definiciones con <code>if … else … then</code>. Una comparación deja en la pila verdadero o falso, y <code>if</code> lo consume:</p>
+<pre class="forth"><code>: caliente? ( grados -- )  30 &gt; if ." Hace calor" else ." Temperatura agradable" then ;  ok
+35 caliente?  Hace calor ok
+22 caliente?  Temperatura agradable ok</code></pre>
+<p>Para repetir, <code>do … loop</code>, donde <code>i</code> es el contador:</p>
+<pre class="forth"><code>: cuenta ( n -- )  1+ 1 do  i .  loop ;  ok
+5 cuenta  1 2 3 4 5  ok</code></pre>
+</section>
+<section id="crear-un-lenguaje-para-tu-problema" class="level3">
+<h3 class="anchored" data-anchor-id="crear-un-lenguaje-para-tu-problema">5. Crear un lenguaje para tu problema</h3>
+<p>Aquí está la verdadera potencia de Forth. Defines palabras pequeñas y las combinas en otras de más nivel, hasta que el programa <strong>se lee como la descripción del problema</strong>:</p>
+<pre class="forth"><code>: encender ( -- )  ." [LED encendido]" ;
+: apagar   ( -- )  ." [LED apagado]" ;
+: esperar  ( -- )  ."  ... " ;
+: parpadear ( n -- )  0 ?do  encender esperar apagar esperar  loop ;
+
+2 parpadear
+[LED encendido] ... [LED apagado] ... [LED encendido] ... [LED apagado] ...  ok</code></pre>
+<p>En el PC, <code>encender</code> y <code>apagar</code> solo escriben texto. En una placa STM32 se cambian por palabras que activan un pin de verdad, y <code>parpadear</code> <strong>no hay que tocarla</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>El consejo clásico
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>«No escribas tu programa en Forth. Escribe en Forth un lenguaje para tu problema, y después escribe tu programa en ese lenguaje.» Es la idea central de <em>Thinking Forth</em>, de Leo Brodie.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Palabra</th>
+<th>Pila</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td>
+<td><code>( a b -- c )</code></td>
+<td>Las cuatro operaciones (la división es entera)</td>
+</tr>
+<tr class="even">
+<td><code>.</code></td>
+<td><code>( n -- )</code></td>
+<td>Saca el número de arriba y lo imprime</td>
+</tr>
+<tr class="odd">
+<td><code>.s</code></td>
+<td><code>( -- )</code></td>
+<td>Muestra la pila sin tocarla</td>
+</tr>
+<tr class="even">
+<td><code>dup</code></td>
+<td><code>( a -- a a )</code></td>
+<td>Duplica el de arriba</td>
+</tr>
+<tr class="odd">
+<td><code>drop</code></td>
+<td><code>( a -- )</code></td>
+<td>Tira el de arriba</td>
+</tr>
+<tr class="even">
+<td><code>swap</code></td>
+<td><code>( a b -- b a )</code></td>
+<td>Intercambia los dos de arriba</td>
+</tr>
+<tr class="odd">
+<td><code>over</code></td>
+<td><code>( a b -- a b a )</code></td>
+<td>Copia el segundo encima</td>
+</tr>
+<tr class="even">
+<td><code>: nombre … ;</code></td>
+<td></td>
+<td>Define una palabra nueva</td>
+</tr>
+<tr class="odd">
+<td><code>if … else … then</code></td>
+<td><code>( bandera -- )</code></td>
+<td>Decide (solo dentro de una definición)</td>
+</tr>
+<tr class="even">
+<td><code>do … loop</code></td>
+<td><code>( límite inicio -- )</code></td>
+<td>Repite; <code>i</code> es el contador</td>
+</tr>
+<tr class="odd">
+<td><code>." texto"</code></td>
+<td></td>
+<td>Escribe un texto</td>
+</tr>
+<tr class="even">
+<td><code>see nombre</code></td>
+<td></td>
+<td>Muestra cómo está definida una palabra</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pruébalo" class="level2">
+<h2 class="anchored" data-anchor-id="pruébalo">Pruébalo</h2>
+<p>Instala <strong>gforth</strong> y escribe los ejemplos en su intérprete:</p>
+<ul>
+<li><strong>Mac:</strong> <code>brew install gforth</code></li>
+<li><strong>Linux (Ubuntu/Debian):</strong> <code>sudo apt install gforth</code></li>
+<li><strong>Windows:</strong> instalador en <a href="https://gforth.org/">gforth.org</a> o <code>sudo apt install gforth</code> dentro de WSL.</li>
+</ul>
+<p>Para seguir aprendiendo:</p>
+<ul>
+<li><em>Starting Forth</em>, de Leo Brodie, el clásico para empezar, en línea: <a href="https://www.forth.com/starting-forth/">forth.com/starting-forth</a>.</li>
+<li><em>Thinking Forth</em>, del mismo autor, sobre cómo diseñar programas, de descarga libre: <a href="https://thinking-forth.sourceforge.net/">thinking-forth.sourceforge.net</a>.</li>
+<li><strong>Siguiente píldora:</strong> ponerlo en marcha, con <a href="../forth-instalar-gforth/">Instalar gforth y primera sesión</a>.</li>
+<li>¿Dudas o ideas? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth», que sigue el temario de</em> Starting Forth <em>y adapta las ideas de</em> Thinking Forth <em>(Leo Brodie, licencia <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-primeros-pasos/</guid>
+  <pubDate>Sun, 29 Nov 2026 15:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-primeros-pasos/pila.png" medium="image" type="image/png" height="59" width="144"/>
+</item>
 <item>
   <title>Tablas para informes con gt</title>
   <dc:creator>José Ramón García</dc:creator>
@@ -3488,373 +6165,6 @@ font-style: inherit;">"Más peso, menos autonomía"</span>)</span></code></pre><
   <guid>https://jrgarcia.es/articulos/tidyverse-primeros-pasos/</guid>
   <pubDate>Sun, 29 Nov 2026 09:00:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/tidyverse-primeros-pasos/grafico.png" medium="image" type="image/png" height="93" width="144"/>
-</item>
-<item>
-  <title>Forth: un lenguaje pequeño con mucha potencia</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/forth-primeros-pasos/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-primeros-pasos/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p><strong>Forth</strong> es un lenguaje de programación creado por <strong>Charles H. Moore</strong> a finales de los años 60, y usado por primera vez en serio hacia 1970 para controlar un radiotelescopio. Más de cincuenta años después sigue vivo en un terreno muy concreto: allí donde hay <strong>poca memoria, poco hardware y mucha necesidad de control</strong>.</p>
-<p>Su idea es sencilla y radical: el lenguaje casi no trae nada de serie, y tú lo vas <strong>ampliando con tus propias palabras</strong> hasta que habla el idioma de tu problema.</p>
-<section id="por-qué-es-tan-potente" class="level2">
-<h2 class="anchored" data-anchor-id="por-qué-es-tan-potente">Por qué es tan potente</h2>
-<ul>
-<li><strong>Es diminuto.</strong> Un sistema Forth completo (intérprete, compilador y editor) cabe en unos pocos kilobytes. Funciona en microcontroladores donde otros lenguajes ni arrancan.</li>
-<li><strong>Es interactivo dentro de la propia máquina.</strong> Conectas un cable serie a la placa, escribes una orden y se ejecuta al momento. Sin compilar en el PC, sin grabar y reiniciar: pruebas cada pieza en cuanto la escribes.</li>
-<li><strong>Es extensible.</strong> Todo lo que defines pasa a formar parte del lenguaje, con el mismo rango que lo que venía de serie. Puedes crear incluso tus propias estructuras de control.</li>
-<li><strong>Es alto y bajo nivel a la vez.</strong> Con el mismo lenguaje bajas hasta un bit de un registro del microcontrolador y subes hasta órdenes que se leen casi como castellano.</li>
-<li><strong>Es rápido y transparente.</strong> No hay capas ocultas: puedes entender cómo funciona por dentro el sistema entero.</li>
-</ul>
-</section>
-<section id="dónde-se-usa" class="level2">
-<h2 class="anchored" data-anchor-id="dónde-se-usa">Dónde se usa</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Campo</th>
-<th>Ejemplo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Microcontroladores</strong></td>
-<td>Mecrisp-Stellaris convierte una placa STM32 de pocos euros en un ordenador interactivo programable por cable serie</td>
-</tr>
-<tr class="even">
-<td><strong>Arranque de ordenadores</strong></td>
-<td>Open Firmware, el sistema que arrancaba las estaciones Sun y los Mac PowerPC, estaba basado en Forth</td>
-</tr>
-<tr class="odd">
-<td><strong>Espacio</strong></td>
-<td>El procesador RTX2010, que ejecuta Forth directamente en el silicio, voló en el módulo Philae de la misión Rosetta</td>
-</tr>
-<tr class="even">
-<td><strong>Instrumentación y control</strong></td>
-<td>Telescopios, equipos de laboratorio, maquinaria industrial</td>
-</tr>
-<tr class="odd">
-<td><strong>Sistemas mínimos</strong></td>
-<td>Proyectos como Collapse OS, un sistema operativo pensado para funcionar con electrónica recuperada</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="los-conceptos-básicos" class="level2">
-<h2 class="anchored" data-anchor-id="los-conceptos-básicos">Los conceptos básicos</h2>
-<p>Los ejemplos que siguen son salidas reales de <strong>gforth</strong>, la versión libre de Forth para PC. Lo que escribes va antes del resultado; <code>ok</code> es la respuesta del intérprete.</p>
-<section id="la-pila" class="level3">
-<h3 class="anchored" data-anchor-id="la-pila">1. La pila</h3>
-<p>Forth guarda los números en una <strong>pila</strong>: cada número se pone encima del anterior. Las operaciones <strong>sacan</strong> sus datos de arriba y <strong>dejan</strong> el resultado. Por eso el operador va <strong>después</strong> de los números (notación polaca inversa, como las calculadoras HP):</p>
-<pre class="forth"><code>2 3 + 4 * .  20  ok</code></pre>
-<p>Se lee así: mete 2, mete 3, súmalos (queda 5), mete 4, multiplica (queda 20) y <code>.</code> imprime el resultado. Es (2 + 3) × 4, sin paréntesis:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/forth-primeros-pasos/pila.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema de la pila paso a paso: 2; 3 sobre 2; + deja 5; 4 sobre 5; * deja 20."></p>
-</figure>
-</div>
-</section>
-<section id="las-palabras" class="level3">
-<h3 class="anchored" data-anchor-id="las-palabras">2. Las palabras</h3>
-<p>En Forth todo son <strong>palabras</strong> separadas por espacios: <code>+</code>, <code>.</code>, <code>dup</code>… Para ejecutar una basta con escribir su nombre, sin paréntesis ni comas. Todas se guardan en el <strong>diccionario</strong>.</p>
-</section>
-<section id="definir-palabras-nuevas-y" class="level3">
-<h3 class="anchored" data-anchor-id="definir-palabras-nuevas-y">3. Definir palabras nuevas: <code>:</code> y <code>;</code></h3>
-<p>Una definición empieza con <code>:</code>, sigue con el nombre y termina con <code>;</code>. El comentario entre paréntesis (comentario de pila) indica qué recibe y qué deja la palabra:</p>
-<pre class="forth"><code>: cuadrado ( n -- n*n )  dup * ;  ok
-12 cuadrado .  144  ok</code></pre>
-<p><code>dup</code> duplica el número de arriba y <code>*</code> los multiplica. Y una palabra nueva se usa igual que las de serie, también para construir otras:</p>
-<pre class="forth"><code>: cuarta ( n -- n^4 )  cuadrado cuadrado ;  ok
-3 cuarta .  81  ok</code></pre>
-</section>
-<section id="decisiones-y-bucles" class="level3">
-<h3 class="anchored" data-anchor-id="decisiones-y-bucles">4. Decisiones y bucles</h3>
-<p>Las decisiones van dentro de las definiciones con <code>if … else … then</code>. Una comparación deja en la pila verdadero o falso, y <code>if</code> lo consume:</p>
-<pre class="forth"><code>: caliente? ( grados -- )  30 &gt; if ." Hace calor" else ." Temperatura agradable" then ;  ok
-35 caliente?  Hace calor ok
-22 caliente?  Temperatura agradable ok</code></pre>
-<p>Para repetir, <code>do … loop</code>, donde <code>i</code> es el contador:</p>
-<pre class="forth"><code>: cuenta ( n -- )  1+ 1 do  i .  loop ;  ok
-5 cuenta  1 2 3 4 5  ok</code></pre>
-</section>
-<section id="crear-un-lenguaje-para-tu-problema" class="level3">
-<h3 class="anchored" data-anchor-id="crear-un-lenguaje-para-tu-problema">5. Crear un lenguaje para tu problema</h3>
-<p>Aquí está la verdadera potencia de Forth. Defines palabras pequeñas y las combinas en otras de más nivel, hasta que el programa <strong>se lee como la descripción del problema</strong>:</p>
-<pre class="forth"><code>: encender ( -- )  ." [LED encendido]" ;
-: apagar   ( -- )  ." [LED apagado]" ;
-: esperar  ( -- )  ."  ... " ;
-: parpadear ( n -- )  0 ?do  encender esperar apagar esperar  loop ;
-
-2 parpadear
-[LED encendido] ... [LED apagado] ... [LED encendido] ... [LED apagado] ...  ok</code></pre>
-<p>En el PC, <code>encender</code> y <code>apagar</code> solo escriben texto. En una placa STM32 se cambian por palabras que activan un pin de verdad, y <code>parpadear</code> <strong>no hay que tocarla</strong>.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>El consejo clásico
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>«No escribas tu programa en Forth. Escribe en Forth un lenguaje para tu problema, y después escribe tu programa en ese lenguaje.» Es la idea central de <em>Thinking Forth</em>, de Leo Brodie.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Palabra</th>
-<th>Pila</th>
-<th>Qué hace</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>+</code> <code>-</code> <code>*</code> <code>/</code></td>
-<td><code>( a b -- c )</code></td>
-<td>Las cuatro operaciones (la división es entera)</td>
-</tr>
-<tr class="even">
-<td><code>.</code></td>
-<td><code>( n -- )</code></td>
-<td>Saca el número de arriba y lo imprime</td>
-</tr>
-<tr class="odd">
-<td><code>.s</code></td>
-<td><code>( -- )</code></td>
-<td>Muestra la pila sin tocarla</td>
-</tr>
-<tr class="even">
-<td><code>dup</code></td>
-<td><code>( a -- a a )</code></td>
-<td>Duplica el de arriba</td>
-</tr>
-<tr class="odd">
-<td><code>drop</code></td>
-<td><code>( a -- )</code></td>
-<td>Tira el de arriba</td>
-</tr>
-<tr class="even">
-<td><code>swap</code></td>
-<td><code>( a b -- b a )</code></td>
-<td>Intercambia los dos de arriba</td>
-</tr>
-<tr class="odd">
-<td><code>over</code></td>
-<td><code>( a b -- a b a )</code></td>
-<td>Copia el segundo encima</td>
-</tr>
-<tr class="even">
-<td><code>: nombre … ;</code></td>
-<td></td>
-<td>Define una palabra nueva</td>
-</tr>
-<tr class="odd">
-<td><code>if … else … then</code></td>
-<td><code>( bandera -- )</code></td>
-<td>Decide (solo dentro de una definición)</td>
-</tr>
-<tr class="even">
-<td><code>do … loop</code></td>
-<td><code>( límite inicio -- )</code></td>
-<td>Repite; <code>i</code> es el contador</td>
-</tr>
-<tr class="odd">
-<td><code>." texto"</code></td>
-<td></td>
-<td>Escribe un texto</td>
-</tr>
-<tr class="even">
-<td><code>see nombre</code></td>
-<td></td>
-<td>Muestra cómo está definida una palabra</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="pruébalo" class="level2">
-<h2 class="anchored" data-anchor-id="pruébalo">Pruébalo</h2>
-<p>Instala <strong>gforth</strong> y escribe los ejemplos en su intérprete:</p>
-<ul>
-<li><strong>Mac:</strong> <code>brew install gforth</code></li>
-<li><strong>Linux (Ubuntu/Debian):</strong> <code>sudo apt install gforth</code></li>
-<li><strong>Windows:</strong> instalador en <a href="https://gforth.org/">gforth.org</a> o <code>sudo apt install gforth</code> dentro de WSL.</li>
-</ul>
-<p>Para seguir aprendiendo:</p>
-<ul>
-<li><em>Starting Forth</em>, de Leo Brodie, el clásico para empezar, en línea: <a href="https://www.forth.com/starting-forth/">forth.com/starting-forth</a>.</li>
-<li><em>Thinking Forth</em>, del mismo autor, sobre cómo diseñar programas, de descarga libre: <a href="https://thinking-forth.sourceforge.net/">thinking-forth.sourceforge.net</a>.</li>
-<li>¿Dudas o ideas? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
-</ul>
-<p><em>Basado en mi curso «Forth con gforth», que sigue el temario de</em> Starting Forth <em>y adapta las ideas de</em> Thinking Forth <em>(Leo Brodie, licencia <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>).</em></p>
-
-
-</section>
-
- ]]></description>
-  <category>Forth</category>
-  <category>electrónica</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/forth-primeros-pasos/</guid>
-  <pubDate>Sat, 28 Nov 2026 23:00:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/forth-primeros-pasos/pila.png" medium="image" type="image/png" height="59" width="144"/>
 </item>
 <item>
   <title>Ley Antifraude</title>

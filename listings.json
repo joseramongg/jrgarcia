@@ -11,23 +11,37 @@
     ]
   },
   {
-    "listing": "/foro/forth.html",
-    "items": [
-      "/foro/forth/la-pila-y-un-reto.html"
-    ]
-  },
-  {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/forth-bits/index.html",
+      "/articulos/forth-memoria/index.html",
+      "/articulos/forth-bucles/index.html",
+      "/articulos/forth-decisiones/index.html",
+      "/articulos/forth-definir-palabras/index.html",
+      "/articulos/forth-malabares-pila/index.html",
+      "/articulos/forth-instalar-gforth/index.html",
+      "/articulos/forth-primeros-pasos/index.html",
       "/articulos/gt-primeros-pasos/index.html",
       "/articulos/ggplot2-un-paso-mas/index.html",
       "/articulos/duckdb-primeros-pasos/index.html",
       "/articulos/lubridate-primeros-pasos/index.html",
       "/articulos/readxl-primeros-pasos/index.html",
       "/articulos/tidyverse-primeros-pasos/index.html",
-      "/articulos/forth-primeros-pasos/index.html",
       "/articulos/ley-antifraude/index.html",
       "/articulos/neoerp/index.html"
+    ]
+  },
+  {
+    "listing": "/foro/forth.html",
+    "items": [
+      "/foro/forth/bits-registros.html",
+      "/foro/forth/variables-memoria.html",
+      "/foro/forth/bucles.html",
+      "/foro/forth/decisiones-if.html",
+      "/foro/forth/definir-palabras.html",
+      "/foro/forth/malabares-pila.html",
+      "/foro/forth/instalar-gforth.html",
+      "/foro/forth/la-pila-y-un-reto.html"
     ]
   }
 ]
