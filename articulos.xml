@@ -9,7 +9,7 @@
 <link>https://jrgarcia.es/articulos.html</link>
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Prospector laboral, docente de FP para el Empleo y gestión empresarial. Análisis de datos con R y SQL.</description>
-<generator>quarto-1.10.18</generator>
+<generator>quarto-1.8.25</generator>
 <lastBuildDate>Thu, 28 Dec 2023 23:00:00 GMT</lastBuildDate>
 <item>
   <title>Ley Antifraude</title>
