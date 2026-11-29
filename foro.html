@@ -90,10 +90,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-description','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-description','listing-path','listing-orden',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       page: 25,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-include-after-body","listing-title","listing-date","listing-author","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-project","listing-lang","listing-website","listing-format","listing-engines","listing-language","listing-include-after-body","listing-title","listing-date","listing-orden","listing-author","listing-description","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -531,7 +531,55 @@ window.Quarto = {
 <div id="listing-temas-foro" class="quarto-listing quarto-listing-container-custom">
 <div class="foro-datos" hidden="">
 
-<a class="foro-tema" href="./foro/spice/diodo-rectificador.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/funciones-propias.html" data-fecha="29/11/2026" data-orden="6">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit">Funciones propias: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué una función no muestra el resultado y un reto: una función de descuento que se protege de errores.</span>
+  </span>
+  <span class="foro-tema-fecha">29/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/condiciones-bucles.html" data-fecha="29/11/2026" data-orden="5">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit">Condiciones y bucles: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué if da error con un vector y un reto: clasificar las ventas en tres niveles.</span>
+  </span>
+  <span class="foro-tema-fecha">29/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/data-frames.html" data-fecha="29/11/2026" data-orden="4">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit">Data frames: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué un filtro sin coma devuelve columnas en lugar de filas y un reto con mtcars.</span>
+  </span>
+  <span class="foro-tema-fecha">29/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/elegir-elementos.html" data-fecha="29/11/2026" data-orden="3">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit">Elegir elementos en R: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué x[0] no devuelve el primer elemento y un reto: los días por debajo de la media.</span>
+  </span>
+  <span class="foro-tema-fecha">29/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/vectores-tipos.html" data-fecha="29/11/2026" data-orden="2">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit">Vectores y tipos de datos: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué mean() devuelve NA y un reto: las temperaturas de una semana.</span>
+  </span>
+  <span class="foro-tema-fecha">29/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/r/instalar-r-rstudio.html" data-fecha="29/11/2026" data-orden="1">
+  <span class="foro-tema-txt">
+    <span class="foro-tema-tit">Instalar R y RStudio: dudas y un pequeño reto</span>
+    <span class="foro-tema-desc">Por qué R dice «objeto no encontrado» y un reto: tu primer script con el total de un pedido.</span>
+  </span>
+  <span class="foro-tema-fecha">29/11/2026</span>
+</a>
+
+<a class="foro-tema" href="./foro/spice/diodo-rectificador.html" data-fecha="29/11/2026" data-orden="6">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">El diodo y el rectificador: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué la salida del rectificador no llega a 12 V y un reto: cómo cambia el rizado con el condensador.</span>
@@ -539,7 +587,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/spice/condensador-carga.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/spice/condensador-carga.html" data-fecha="29/11/2026" data-orden="5">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">El condensador en ngspice: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué el condensador ya empieza cargado y un reto: simular la descarga.</span>
@@ -547,7 +595,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/spice/led-resistencia.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/spice/led-resistencia.html" data-fecha="29/11/2026" data-orden="4">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">El LED y su resistencia: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué el LED no luce en la simulación y un reto: un LED azul con los 5 V de un USB.</span>
@@ -555,7 +603,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/spice/divisor-tension.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/spice/divisor-tension.html" data-fecha="29/11/2026" data-orden="3">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">El divisor de tensión: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué la tensión del divisor se hunde al conectar algo y un reto: 3,3 V para un microcontrolador.</span>
@@ -563,7 +611,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/spice/serie-paralelo.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/spice/serie-paralelo.html" data-fecha="29/11/2026" data-orden="2">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Serie y paralelo en ngspice: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Cómo medir la corriente de una rama y un reto: un circuito mixto serie-paralelo.</span>
@@ -571,7 +619,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/spice/primeros-pasos-ngspice.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/spice/primeros-pasos-ngspice.html" data-fecha="29/11/2026" data-orden="1">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Primeros pasos con ngspice: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué la corriente de la fuente sale negativa y un reto: la resistencia para 3 mA.</span>
@@ -579,7 +627,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/sql/subconsultas-cte-case.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/sql/subconsultas-cte-case.html" data-fecha="29/11/2026" data-orden="6">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Subconsultas, CTE y CASE: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué no se puede usar AVG en un WHERE y un reto: clasificar las ventas por tamaño con CASE.</span>
@@ -587,7 +635,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/sql/unir-tablas-join.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/sql/unir-tablas-join.html" data-fecha="29/11/2026" data-orden="5">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Unir tablas con JOIN: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Qué significa «Ambiguous reference» y un reto: los tres dependientes que más venden.</span>
@@ -595,7 +643,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/sql/agrupar-group-by.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/sql/agrupar-group-by.html" data-fecha="29/11/2026" data-orden="4">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">GROUP BY y HAVING: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">El error más típico de GROUP BY y un reto: las tiendas que superan los 10 000 € en 2026.</span>
@@ -603,7 +651,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/sql/null-dato-que-falta.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/sql/null-dato-que-falta.html" data-fecha="29/11/2026" data-orden="3">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">NULL en SQL: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué una condición con &lt;&gt; hace desaparecer filas y un reto: «En activo» en lugar de NULL.</span>
@@ -611,7 +659,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/sql/filtrar-ordenar.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/sql/filtrar-ordenar.html" data-fecha="29/11/2026" data-orden="2">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Filtrar y ordenar en SQL: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué las comillas dobles dan error en un WHERE y un reto: empleados de una tienda por salario.</span>
@@ -619,7 +667,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/sql/primeros-pasos-sql.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/sql/primeros-pasos-sql.html" data-fecha="29/11/2026" data-orden="1">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Primeros pasos con SQL y DuckDB: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué DuckDB no ejecuta la consulta y un reto: el precio con IVA de cada producto.</span>
@@ -627,7 +675,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/bits-registros.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/bits-registros.html" data-fecha="29/11/2026" data-orden="8">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Bits y registros en Forth: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué las cuentas salen mal después de hex y un reto: conmutar y consultar un bit.</span>
@@ -635,7 +683,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/variables-memoria.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/variables-memoria.html" data-fecha="29/11/2026" data-orden="7">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Variables y memoria en Forth: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué una variable imprime un número enorme y un reto: recorrer la tabla E12 con un bucle.</span>
@@ -643,7 +691,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/bucles.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/bucles.html" data-fecha="29/11/2026" data-orden="6">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Bucles en Forth: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué do … loop da una vuelta de menos y un reto: una tabla de la ley de Ohm.</span>
@@ -651,7 +699,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/decisiones-if.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/decisiones-if.html" data-fecha="29/11/2026" data-orden="5">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Decisiones con if en Forth: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué if da error en el intérprete y un reto: comprobar la tensión de una batería de litio.</span>
@@ -659,7 +707,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/definir-palabras.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/definir-palabras.html" data-fecha="29/11/2026" data-orden="4">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Definir palabras en Forth: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Cómo detectar una palabra que deja basura en la pila y un reto: la corriente en miliamperios.</span>
@@ -667,7 +715,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/malabares-pila.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/malabares-pila.html" data-fecha="29/11/2026" data-orden="3">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Malabares con la pila: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Qué significa Stack underflow y un reto: calcular P = V² / R moviendo la pila.</span>
@@ -675,7 +723,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/instalar-gforth.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/instalar-gforth.html" data-fecha="29/11/2026" data-orden="2">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Instalar gforth y primera sesión: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué 2 3 + no muestra el resultado y un reto: tu primera palabra en un fichero.</span>
@@ -683,7 +731,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/forth/la-pila-y-un-reto.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/forth/la-pila-y-un-reto.html" data-fecha="29/11/2026" data-orden="1">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">¿Por qué en Forth los números van primero? La pila y un pequeño reto</span>
     <span class="foro-tema-desc">La pila explicada en una línea y un reto: definir área y perímetro de un rectángulo.</span>
@@ -691,7 +739,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/r/tablas-gt.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/tablas-gt.html" data-fecha="29/11/2026" data-orden="15">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Tablas para informes con gt: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Cómo poner los euros a la española en gt y un reto: una tabla de ventas por producto lista para un informe.</span>
@@ -699,7 +747,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/r/graficos-ggplot2.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/graficos-ggplot2.html" data-fecha="29/11/2026" data-orden="13">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Gráficos con ggplot2: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">La diferencia entre geom_bar() y geom_col() y un reto: barras apiladas por tienda y producto.</span>
@@ -707,7 +755,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/r/sql-duckdb.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/sql-duckdb.html" data-fecha="29/11/2026" data-orden="20">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">SQL dentro de R con duckdb: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Qué hacer cuando la tabla ya existe en DuckDB y un reto en SQL: las tres ventas más altas de una tienda.</span>
@@ -715,7 +763,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/r/fechas-lubridate.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/fechas-lubridate.html" data-fecha="29/11/2026" data-orden="11">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Fechas con lubridate: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué ymd() devuelve NA con una fecha española y un reto: las ventas por trimestre.</span>
@@ -723,7 +771,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/r/leer-excel-readxl.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/leer-excel-readxl.html" data-fecha="29/11/2026" data-orden="8">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Leer ficheros Excel con readxl: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">Por qué los números de un Excel llegan como texto y un reto: el importe medio por producto.</span>
@@ -731,7 +779,7 @@ window.Quarto = {
   <span class="foro-tema-fecha">29/11/2026</span>
 </a>
 
-<a class="foro-tema" href="./foro/r/primeros-pasos-tidyverse.html" data-fecha="29/11/2026">
+<a class="foro-tema" href="./foro/r/primeros-pasos-tidyverse.html" data-fecha="29/11/2026" data-orden="7">
   <span class="foro-tema-txt">
     <span class="foro-tema-tit">Primeros pasos con tidyverse: dudas y un pequeño reto</span>
     <span class="foro-tema-desc">La duda más habitual al empezar (instalar frente a cargar) y un reto con dplyr.</span>
@@ -803,7 +851,7 @@ window.Quarto = {
         `<div class="foro-pie"><a href="${GH}/new?category=${encodeURIComponent(s.ghSlug)}">${ICO.general}Proponer un tema nuevo</a></div>`;
       const lista = sec.querySelector('.foro-lista');
       if (!suyos.length) lista.innerHTML = '<p class="foro-sin">Todavía no hay temas: ¡abre el primero!</p>';
-      quedan.slice().reverse().forEach((a) => lista.appendChild(a.cloneNode(true)));   // en el orden de la serie
+      quedan.slice().sort((x, y) => x.dataset.orden - y.dataset.orden).forEach((a) => lista.appendChild(a.cloneNode(true)));   // en el orden de la serie
       elCats.appendChild(sec);
     });
 

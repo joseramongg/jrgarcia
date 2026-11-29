@@ -203,58 +203,86 @@
     "text": "Respuestas"
   },
   {
-    "objectID": "foro/r/tablas-gt.html",
-    "href": "foro/r/tablas-gt.html",
-    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "objectID": "foro/r/vectores-tipos.html",
+    "href": "foro/r/vectores-tipos.html",
+    "title": "Vectores y tipos de datos: dudas y un pequeño reto",
     "section": "",
-    "text": "← Ciencia de datos con R\nÚltimo tema de la serie en Ciencia de datos con R: tablas presentables con gt. Lo básico está en la píldora formativa Tablas para informes con gt."
+    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: vectores y tipos de datos. Lo básico está en la píldora formativa Vectores y tipos de datos."
   },
   {
-    "objectID": "foro/r/tablas-gt.html#la-duda-más-habitual-al-empezar",
-    "href": "foro/r/tablas-gt.html#la-duda-más-habitual-al-empezar",
-    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "objectID": "foro/r/vectores-tipos.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/vectores-tipos.html#la-duda-más-habitual-al-empezar",
+    "title": "Vectores y tipos de datos: dudas y un pequeño reto",
     "section": "La duda más habitual al empezar",
-    "text": "La duda más habitual al empezar\n\n«Uso fmt_currency(importe) y me sale $1,234.50. ¿Cómo lo pongo en euros y con la coma decimal?»\n\nPor defecto gt usa dólares y el formato de EE. UU. Indica la moneda con currency y el idioma con locale; con placement = \"right\" el símbolo va detrás, como en España:\nfmt_currency(importe, currency = \"EUR\", locale = \"es\",\n             placement = \"right\", incl_space = TRUE)   # 1234,50 €"
+    "text": "La duda más habitual al empezar\n\n«Calculo mean(temperaturas) y me sale NA. ¡Pero si hay seis números!»\n\nBasta con un NA (dato que falta) para que el resultado sea NA: R no puede saber la media sin ese dato. Si quieres calcularla con los que hay, díselo con na.rm = TRUE:\ntemperaturas &lt;- c(18, 21, NA, 19)\nmean(temperaturas, na.rm = TRUE)\n#&gt; [1] 19.33333"
   },
   {
-    "objectID": "foro/r/tablas-gt.html#un-pequeño-reto-para-practicar",
-    "href": "foro/r/tablas-gt.html#un-pequeño-reto-para-practicar",
-    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "objectID": "foro/r/vectores-tipos.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/vectores-tipos.html#un-pequeño-reto-para-practicar",
+    "title": "Vectores y tipos de datos: dudas y un pequeño reto",
     "section": "Un pequeño reto para practicar",
-    "text": "Un pequeño reto para practicar\nCon los datos de la serie (ventas.xlsx), crea una tabla gt con las unidades y el importe de cada producto, ordenada de mayor a menor importe, con título, nombres de columna en castellano y el importe en euros.\nventas |&gt;\n  group_by(producto) |&gt;\n  summarise(...) |&gt;\n  arrange(...) |&gt;\n  gt() |&gt;\n  ...   # título, nombres y formato\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nTras el resumen, tres capas de gt: tab_header(title = ...), cols_label(producto = \"Producto\", ...) y fmt_currency() con lo que has visto en la duda de arriba. Para nota: data_color() en la columna del importe.\n\n\n\nComparte tu tabla en las respuestas (código o captura). ¿Para qué informe la usarías? 🙂"
+    "text": "Un pequeño reto para practicar\nLas temperaturas máximas de una semana (falta el miércoles) fueron c(14, 17, NA, 19, 21, 18, 15). Calcula: la media, cuántos días pasaron de 16 grados y las temperaturas en grados Fahrenheit (F = C × 9/5 + 32):\ntemp &lt;- c(14, 17, NA, 19, 21, 18, 15)\n...   # media: 17.33\n...   # días por encima de 16: 4\n...   # en Fahrenheit\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nPara la media, na.rm = TRUE. Para contar, recuerda que TRUE vale 1: suma la comparación temp &gt; 16 (también con na.rm = TRUE). Para Fahrenheit, una sola operación con el vector entero, sin bucles.\n\n\n\nDeja tu solución en las respuestas. ¿Qué pasa con el NA al pasarlo a Fahrenheit? 🙂"
   },
   {
-    "objectID": "foro/r/tablas-gt.html#respuestas",
-    "href": "foro/r/tablas-gt.html#respuestas",
-    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "objectID": "foro/r/vectores-tipos.html#respuestas",
+    "href": "foro/r/vectores-tipos.html#respuestas",
+    "title": "Vectores y tipos de datos: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },
   {
-    "objectID": "foro/r/primeros-pasos-tidyverse.html",
-    "href": "foro/r/primeros-pasos-tidyverse.html",
-    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "objectID": "foro/r/sql-duckdb.html",
+    "href": "foro/r/sql-duckdb.html",
+    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
     "section": "",
-    "text": "← Ciencia de datos con R\n¡Bienvenidos al primer tema del foro de Ciencia de datos con R! 👋\nPara estrenarlo propongo algo sencillo: dar los primeros pasos con tidyverse. Lo básico está en la píldora formativa Primeros pasos con tidyverse."
+    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: usar SQL sin salir de R, con DuckDB. Lo básico está en la píldora formativa SQL dentro de R con duckdb."
   },
   {
-    "objectID": "foro/r/primeros-pasos-tidyverse.html#la-duda-más-habitual-al-empezar",
-    "href": "foro/r/primeros-pasos-tidyverse.html#la-duda-más-habitual-al-empezar",
-    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "objectID": "foro/r/sql-duckdb.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/sql-duckdb.html#la-duda-más-habitual-al-empezar",
+    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
     "section": "La duda más habitual al empezar",
-    "text": "La duda más habitual al empezar\n\n«He ejecutado install.packages(\"tidyverse\"), pero al día siguiente R me dice no se pudo encontrar la función \"filter\". ¿Lo he instalado mal?»\n\nNo: está instalado, pero falta cargarlo. Instalar se hace una sola vez; cargar, en cada sesión:\ninstall.packages(\"tidyverse\")   # una vez por ordenador\nlibrary(tidyverse)              # cada vez que abres R"
+    "text": "La duda más habitual al empezar\n\n«Ejecuto mi script por segunda vez y dbWriteTable() me da el error Table ventas already exists. ¿Tengo que borrar la base?»\n\nNo hace falta. La tabla ya está guardada desde la primera vez. Si quieres sustituirla, añade overwrite = TRUE; si quieres añadir filas a las que ya hay, append = TRUE:\ndbWriteTable(con, \"ventas\", ventas, overwrite = TRUE)"
   },
   {
-    "objectID": "foro/r/primeros-pasos-tidyverse.html#un-pequeño-reto-para-practicar",
-    "href": "foro/r/primeros-pasos-tidyverse.html#un-pequeño-reto-para-practicar",
-    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "objectID": "foro/r/sql-duckdb.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/sql-duckdb.html#un-pequeño-reto-para-practicar",
+    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
     "section": "Un pequeño reto para practicar",
-    "text": "Un pequeño reto para practicar\nCon la tabla de ejemplo mtcars, ¿sabrías obtener los 3 coches más potentes (columna hp) mostrando solo su modelo, potencia y consumo (mpg)?\nlibrary(tidyverse)\ncoches &lt;- as_tibble(mtcars, rownames = \"modelo\")\n\ncoches |&gt;\n  ...   # ¿qué verbos de dplyr usarías aquí?\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nNecesitas tres verbos: uno para ordenar de mayor a menor, otro para elegir columnas y head(3) (o slice_head(n = 3)) para quedarte con las tres primeras filas.\n\n\n\nDeja tu solución en las respuestas, o comparte la primera duda que te surgió al empezar con tidyverse. ¡Todas las preguntas son bienvenidas! 🙂"
+    "text": "Un pequeño reto para practicar\nCon la tabla ventas de la píldora ya guardada en DuckDB, escribe una consulta SQL que devuelva las 3 ventas de mayor importe de la tienda de Santiago, con su fecha, producto e importe.\ndbGetQuery(con, \"\n  SELECT ...\n  FROM ventas\n  ...\n\")\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nNecesitas tres piezas de SQL: WHERE para quedarte con una tienda (el texto va entre comillas simples: 'Santiago'), ORDER BY ... DESC para ordenar de mayor a menor y LIMIT para quedarte con las primeras filas.\n\n\n\nDeja tu consulta en las respuestas. Si te atreves, escribe también la versión con dplyr y compara el SQL que genera show_query(). 🙂"
   },
   {
-    "objectID": "foro/r/primeros-pasos-tidyverse.html#respuestas",
-    "href": "foro/r/primeros-pasos-tidyverse.html#respuestas",
-    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "objectID": "foro/r/sql-duckdb.html#respuestas",
+    "href": "foro/r/sql-duckdb.html#respuestas",
+    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/r/leer-excel-readxl.html",
+    "href": "foro/r/leer-excel-readxl.html",
+    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Ciencia de datos con R\nSegundo tema del foro de Ciencia de datos con R: traer a R los datos de un Excel. Lo básico está en la píldora formativa Leer ficheros Excel con readxl."
+  },
+  {
+    "objectID": "foro/r/leer-excel-readxl.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/leer-excel-readxl.html#la-duda-más-habitual-al-empezar",
+    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«He leído mi Excel con read_excel() y la columna del importe aparece como &lt;chr&gt;. Si intento sumarla, R me dice 'type' (character) de argumento no válido. ¿Qué pasa?»\n\nBasta con una celda con texto en la columna (un guion, «n/d», un espacio…) para que readxl lea toda la columna como texto. Dile qué cuenta como celda vacía con na. Y si el Excel lleva un título encima de la tabla, sáltalo con skip:\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\")"
+  },
+  {
+    "objectID": "foro/r/leer-excel-readxl.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/leer-excel-readxl.html#un-pequeño-reto-para-practicar",
+    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon el fichero ventas.xlsx de la píldora, ¿sabrías obtener el importe medio de cada producto, ordenado de mayor a menor?\nlibrary(tidyverse)\nlibrary(readxl)\n\nventas &lt;- read_excel(...) |&gt;    # ¿qué argumentos necesitas?\n  janitor::clean_names()\n\nventas |&gt;\n  ...   # agrupa, resume y ordena\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nEl fichero tiene dos filas antes de la tabla y usa un guion para los importes que faltan. Después: group_by(producto), summarise() con mean(importe, na.rm = TRUE) y arrange(desc(...)). Si te sale NA, revisa el na.rm.\n\n\n\nDeja tu solución en las respuestas, o cuéntanos qué Excel rebelde te ha tocado domar. ¡Todas las preguntas son bienvenidas! 🙂"
+  },
+  {
+    "objectID": "foro/r/leer-excel-readxl.html#respuestas",
+    "href": "foro/r/leer-excel-readxl.html#respuestas",
+    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },
@@ -287,6 +315,62 @@
     "text": "Respuestas"
   },
   {
+    "objectID": "foro/r/fechas-lubridate.html",
+    "href": "foro/r/fechas-lubridate.html",
+    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: trabajar con fechas. Lo básico está en la píldora formativa Trabajar con fechas con lubridate."
+  },
+  {
+    "objectID": "foro/r/fechas-lubridate.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/fechas-lubridate.html#la-duda-más-habitual-al-empezar",
+    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Escribo ymd(\"29/11/2025\") y me devuelve NA con el aviso All formats failed to parse. No formats found. ¿La fecha está mal?»\n\nLa fecha está bien; la función no. El nombre de la función dice en qué orden vienen año (y), mes (m) y día (d). Una fecha española va día/mes/año, así que es dmy():\nymd(\"29/11/2025\")   # NA: busca año-mes-día\ndmy(\"29/11/2025\")   # \"2025-11-29\"  ✓"
+  },
+  {
+    "objectID": "foro/r/fechas-lubridate.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/fechas-lubridate.html#un-pequeño-reto-para-practicar",
+    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon el fichero ventas.xlsx de la serie, ¿sabrías calcular el importe vendido en cada trimestre de 2025? ¿Cuál fue el mejor?\nlibrary(tidyverse)\nlibrary(readxl)\n\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names()\n\nventas |&gt;\n  ...   # crea una columna con el trimestre y resume\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nlubridate tiene una función que devuelve el trimestre de una fecha (del 1 al 4) y se llama igual que en inglés: quarter(). Úsala dentro de mutate() y después group_by() + summarise(sum(importe, na.rm = TRUE)).\n\n\n\nDeja tu solución en las respuestas, o comparte el formato de fecha más raro que te hayas encontrado. 🙂"
+  },
+  {
+    "objectID": "foro/r/fechas-lubridate.html#respuestas",
+    "href": "foro/r/fechas-lubridate.html#respuestas",
+    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/r/data-frames.html",
+    "href": "foro/r/data-frames.html",
+    "title": "Data frames: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: data frames, las tablas de R. Lo básico está en la píldora formativa Data frames: tablas de datos."
+  },
+  {
+    "objectID": "foro/r/data-frames.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/data-frames.html#la-duda-más-habitual-al-empezar",
+    "title": "Data frames: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Quería las tiendas que venden más de 8000 € con tiendas[tiendas$ventas &gt; 8000] y me salen las tres tiendas… pero sin la columna de ventas. No da ningún error.»\n\nFalta la coma. Con un solo índice, R entiende que eliges columnas: la condición da TRUE TRUE FALSE y se queda con las dos primeras columnas. Lo peor es que no avisa. Para elegir filas, el índice va antes de la coma:\ntiendas[tiendas$ventas &gt; 8000, ]   # filas que cumplen, todas las columnas"
+  },
+  {
+    "objectID": "foro/r/data-frames.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/data-frames.html#un-pequeño-reto-para-practicar",
+    "title": "Data frames: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon la tabla mtcars, que viene con R, saca los coches que hacen más de 25 millas por galón (mpg), mostrando solo las columnas mpg y hp. Deberían salir seis:\nmtcars[..., ...]\n#&gt;                 mpg  hp\n#&gt; Fiat 128       32.4  66\n#&gt; ...\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nAntes de la coma, la condición sobre mtcars$mpg. Después de la coma, un vector con los nombres de las dos columnas: c(\"mpg\", \"hp\").\n\n\n\nDeja tu solución en las respuestas. ¿Cuál de los seis es el más potente? 🙂"
+  },
+  {
+    "objectID": "foro/r/data-frames.html#respuestas",
+    "href": "foro/r/data-frames.html#respuestas",
+    "title": "Data frames: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
     "objectID": "foro/r.html",
     "href": "foro/r.html",
     "title": "Ciencia de datos con R",
@@ -298,7 +382,7 @@
     "href": "foro/r.html#temas",
     "title": "Ciencia de datos con R",
     "section": "Temas",
-    "text": "Temas\n\n\n\n\n\n\nTema\n\n\n\nFecha\n\n\n\nDe qué va\n\n\n\n\n\n\n\n\nTablas para informes con gt: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nCómo poner los euros a la española en gt y un reto: una tabla de ventas por producto lista para un informe.\n\n\n\n\n\n\nGráficos con ggplot2: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nLa diferencia entre geom_bar() y geom_col() y un reto: barras apiladas por tienda y producto.\n\n\n\n\n\n\nSQL dentro de R con duckdb: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nQué hacer cuando la tabla ya existe en DuckDB y un reto en SQL: las tres ventas más altas de una tienda.\n\n\n\n\n\n\nFechas con lubridate: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué ymd() devuelve NA con una fecha española y un reto: las ventas por trimestre.\n\n\n\n\n\n\nLeer ficheros Excel con readxl: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué los números de un Excel llegan como texto y un reto: el importe medio por producto.\n\n\n\n\n\n\nPrimeros pasos con tidyverse: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nLa duda más habitual al empezar (instalar frente a cargar) y un reto con dplyr.\n\n\n\n\n\n\nNo hay resultados"
+    "text": "Temas\n\n\n\n\n\n\nTema\n\n\n\nFecha\n\n\n\nDe qué va\n\n\n\n\n\n\n\n\nFunciones propias: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué una función no muestra el resultado y un reto: una función de descuento que se protege de errores.\n\n\n\n\n\n\nCondiciones y bucles: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué if da error con un vector y un reto: clasificar las ventas en tres niveles.\n\n\n\n\n\n\nData frames: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué un filtro sin coma devuelve columnas en lugar de filas y un reto con mtcars.\n\n\n\n\n\n\nElegir elementos en R: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué x[0] no devuelve el primer elemento y un reto: los días por debajo de la media.\n\n\n\n\n\n\nVectores y tipos de datos: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué mean() devuelve NA y un reto: las temperaturas de una semana.\n\n\n\n\n\n\nInstalar R y RStudio: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué R dice «objeto no encontrado» y un reto: tu primer script con el total de un pedido.\n\n\n\n\n\n\nTablas para informes con gt: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nCómo poner los euros a la española en gt y un reto: una tabla de ventas por producto lista para un informe.\n\n\n\n\n\n\nGráficos con ggplot2: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nLa diferencia entre geom_bar() y geom_col() y un reto: barras apiladas por tienda y producto.\n\n\n\n\n\n\nSQL dentro de R con duckdb: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nQué hacer cuando la tabla ya existe en DuckDB y un reto en SQL: las tres ventas más altas de una tienda.\n\n\n\n\n\n\nFechas con lubridate: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué ymd() devuelve NA con una fecha española y un reto: las ventas por trimestre.\n\n\n\n\n\n\nLeer ficheros Excel con readxl: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué los números de un Excel llegan como texto y un reto: el importe medio por producto.\n\n\n\n\n\n\nPrimeros pasos con tidyverse: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nLa duda más habitual al empezar (instalar frente a cargar) y un reto con dplyr.\n\n\n\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "foro/r.html#conversación-abierta",
@@ -501,7 +585,7 @@
     "href": "articulos/tidyverse-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con tidyverse",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nBasado en el capítulo «tidyverse» de R Notas para profesionales, con los comandos actualizados a la versión 2.0 de tidyverse."
+    "text": "Para seguir aprendiendo\n\n¿Es tu primer contacto con R? Empieza por el nivel básico de la serie: Instalar R y RStudio.\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nBasado en el capítulo «tidyverse» de R Notas para profesionales, con los comandos actualizados a la versión 2.0 de tidyverse."
   },
   {
     "objectID": "articulos/sql-primeros-pasos/index.html",
@@ -838,6 +922,223 @@
     "title": "El condensador: carga y tiempo",
     "section": "Para seguir aprendiendo",
     "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «RC and L/R time constants»: allaboutcircuits.com.\nSiguiente píldora: de alterna a continua, con El diodo y el rectificador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html",
+    "href": "articulos/r-vectores/index.html",
+    "title": "Vectores y tipos de datos",
+    "section": "",
+    "text": "En R, hasta un solo número es un vector: una fila de valores del mismo tipo. Las ventas de una semana, los nombres de los clientes o las respuestas sí/no de una encuesta son vectores. Entenderlos bien es la base de todo lo que viene después."
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/r-vectores/index.html#lo-que-vamos-a-usar",
+    "title": "Vectores y tipos de datos",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nFunción\nPara qué sirve\n\n\n\n\nc()\nCrear un vector (combine)\n\n\nlength()\nCuántos valores tiene\n\n\nsum(), mean(), max(), min()\nResumir un vector\n\n\nclass()\nDe qué tipo es\n\n\n1:10, seq(), rep()\nCrear secuencias y repeticiones\n\n\nna.rm = TRUE\nIgnorar los datos que faltan (NA)"
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#crear-un-vector-con-c",
+    "href": "articulos/r-vectores/index.html#crear-un-vector-con-c",
+    "title": "Vectores y tipos de datos",
+    "section": "1. Crear un vector con c()",
+    "text": "1. Crear un vector con c()\nLas ventas de lunes a viernes:\nventas &lt;- c(120, 95, 140, 80, 160)\nventas\n#&gt; [1] 120  95 140  80 160\nlength(ventas)\n#&gt; [1] 5\nsum(ventas)\n#&gt; [1] 595\nmean(ventas)\n#&gt; [1] 119\nmax(ventas)\n#&gt; [1] 160"
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#operar-con-todo-el-vector-a-la-vez",
+    "href": "articulos/r-vectores/index.html#operar-con-todo-el-vector-a-la-vez",
+    "title": "Vectores y tipos de datos",
+    "section": "2. Operar con todo el vector a la vez",
+    "text": "2. Operar con todo el vector a la vez\nEsta es la gran ventaja de R: una operación se aplica a todos los valores sin escribir ningún bucle. Las ventas con IVA:\nventas * 1.21\n#&gt; [1] 145.20 114.95 169.40  96.80 193.60\nY una comparación también se hace valor a valor:\nventas &gt; 100\n#&gt; [1]  TRUE FALSE  TRUE FALSE  TRUE"
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#los-tres-tipos-básicos",
+    "href": "articulos/r-vectores/index.html#los-tres-tipos-básicos",
+    "title": "Vectores y tipos de datos",
+    "section": "3. Los tres tipos básicos",
+    "text": "3. Los tres tipos básicos\n\n\n\nTipo\nEjemplo\nclass()\n\n\n\n\nNúmero\n120, 3.5\n\"numeric\"\n\n\nTexto\n\"lunes\" (entre comillas)\n\"character\"\n\n\nLógico\nTRUE, FALSE\n\"logical\"\n\n\n\ndias &lt;- c(\"lunes\", \"martes\", \"miércoles\", \"jueves\", \"viernes\")\nclass(ventas)\n#&gt; [1] \"numeric\"\nclass(dias)\n#&gt; [1] \"character\"\nclass(ventas &gt; 100)\n#&gt; [1] \"logical\""
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#si-mezclas-tipos-r-los-convierte",
+    "href": "articulos/r-vectores/index.html#si-mezclas-tipos-r-los-convierte",
+    "title": "Vectores y tipos de datos",
+    "section": "4. Si mezclas tipos, R los convierte",
+    "text": "4. Si mezclas tipos, R los convierte\nUn vector solo admite un tipo. Si los mezclas, R convierte todo al tipo «más general» (lógico → número → texto), sin avisar:\nc(1, \"dos\", TRUE)\n#&gt; [1] \"1\"    \"dos\"  \"TRUE\"\nc(1, TRUE, FALSE)\n#&gt; [1] 1 1 0\nEn el segundo caso, TRUE vale 1 y FALSE vale 0. Es muy útil: sum(ventas &gt; 100) cuenta cuántos días se vendió más de 100."
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#secuencias-y-repeticiones",
+    "href": "articulos/r-vectores/index.html#secuencias-y-repeticiones",
+    "title": "Vectores y tipos de datos",
+    "section": "5. Secuencias y repeticiones",
+    "text": "5. Secuencias y repeticiones\n1:10\n#&gt;  [1]  1  2  3  4  5  6  7  8  9 10\nseq(0, 100, by = 25)\n#&gt; [1]   0  25  50  75 100\nrep(\"a\", 3)\n#&gt; [1] \"a\" \"a\" \"a\""
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#los-datos-que-faltan-na",
+    "href": "articulos/r-vectores/index.html#los-datos-que-faltan-na",
+    "title": "Vectores y tipos de datos",
+    "section": "6. Los datos que faltan: NA",
+    "text": "6. Los datos que faltan: NA\nNA significa «no disponible». Cualquier cálculo con él da NA, porque R no puede saber el resultado. Para ignorarlos, na.rm = TRUE (NA remove):\ntemperaturas &lt;- c(18, 21, NA, 19)\nmean(temperaturas)\n#&gt; [1] NA\nmean(temperaturas, na.rm = TRUE)\n#&gt; [1] 19.33333\n\n\n\n\n\n\nTipLos decimales no son exactos\n\n\n\nEl ordenador guarda los decimales en binario, y algunos no se pueden representar exactos:\n0.1 + 0.2 == 0.3\n#&gt; [1] FALSE\nNo es un fallo de R: pasa en todos los lenguajes. Para comparar decimales, usa all.equal(0.1 + 0.2, 0.3) o redondea antes con round()."
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#chuleta",
+    "href": "articulos/r-vectores/index.html#chuleta",
+    "title": "Vectores y tipos de datos",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear un vector\nx &lt;- c(120, 95, 140)\n\n\nCuántos valores\nlength(x)\n\n\nTotal, media, máximo\nsum(x), mean(x), max(x)\n\n\nOperar con todos\nx * 1.21\n\n\nComparar con todos\nx &gt; 100\n\n\nContar los que cumplen\nsum(x &gt; 100)\n\n\nVer el tipo\nclass(x)\n\n\nDel 1 al 10\n1:10\n\n\nDe 25 en 25\nseq(0, 100, by = 25)\n\n\nIgnorar los NA\nmean(x, na.rm = TRUE)"
+  },
+  {
+    "objectID": "articulos/r-vectores/index.html#para-seguir-aprendiendo",
+    "href": "articulos/r-vectores/index.html#para-seguir-aprendiendo",
+    "title": "Vectores y tipos de datos",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nHands-On Programming with R, de Garrett Grolemund, gratis en línea: rstudio-education.github.io/hopr.\nSiguiente píldora: sacar valores concretos de un vector, con Elegir elementos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html",
+    "href": "articulos/r-funciones/index.html",
+    "title": "Funciones propias",
+    "section": "",
+    "text": "Ya has usado muchas funciones de R: mean(), round(), sum()… Cuando te encuentres copiando y pegando el mismo cálculo una y otra vez, es el momento de crear tu propia función: le pones nombre una vez y la usas siempre que quieras."
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/r-funciones/index.html#lo-que-vamos-a-usar",
+    "title": "Funciones propias",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nEscritura\nPara qué sirve\n\n\n\n\nfunction(argumentos) { … }\nCrear una función\n\n\nnombre &lt;- function(…)\nGuardarla con un nombre\n\n\nargumento = valor\nValor por defecto\n\n\nstop(\"mensaje\")\nParar con un error explicado\n\n\nif … else if … else\nDevolver resultados distintos según el caso"
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#la-primera-función",
+    "href": "articulos/r-funciones/index.html#la-primera-función",
+    "title": "Funciones propias",
+    "section": "1. La primera función",
+    "text": "1. La primera función\nUna función recibe datos (sus argumentos), hace un cálculo y devuelve el resultado de la última línea:\ncon_iva &lt;- function(precio) {\n  precio * 1.21\n}\ncon_iva(100)\n#&gt; [1] 121\nY como dentro se usan operaciones de vectores, funciona también con un vector entero:\ncon_iva(c(10, 20, 50))\n#&gt; [1] 12.1 24.2 60.5"
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#valores-por-defecto",
+    "href": "articulos/r-funciones/index.html#valores-por-defecto",
+    "title": "Funciones propias",
+    "section": "2. Valores por defecto",
+    "text": "2. Valores por defecto\nUn argumento puede tener un valor por defecto, que se usa si no dices otra cosa:\ncon_iva &lt;- function(precio, iva = 21) {\n  precio * (1 + iva / 100)\n}\ncon_iva(100)\n#&gt; [1] 121\ncon_iva(100, iva = 10)\n#&gt; [1] 110\nAsí la función sirve para el caso normal y para los especiales."
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#dos-argumentos-y-una-comprobación",
+    "href": "articulos/r-funciones/index.html#dos-argumentos-y-una-comprobación",
+    "title": "Funciones propias",
+    "section": "3. Dos argumentos y una comprobación",
+    "text": "3. Dos argumentos y una comprobación\nEl índice de masa corporal es el peso entre la altura al cuadrado. Pero ¿y si alguien escribe la altura en centímetros? Mejor que la función avise que dé un resultado absurdo:\nimc &lt;- function(peso, altura) {\n  if (altura &gt; 3) stop(\"La altura va en metros, no en centímetros\")\n  round(peso / altura^2, 1)\n}\nimc(70, 1.75)\n#&gt; [1] 22.9\nimc(70, 175)\n#&gt; Error en imc(70, 175): La altura va en metros, no en centímetros\n\n\n\n\n\n\n\n\n\n\n\nTipUn buen mensaje de error ahorra horas\n\n\n\nstop() para la función y muestra tu mensaje. Escríbelo pensando en quien la usa (tú dentro de un mes): que diga qué ha ido mal y cómo arreglarlo."
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#funciones-que-usan-funciones",
+    "href": "articulos/r-funciones/index.html#funciones-que-usan-funciones",
+    "title": "Funciones propias",
+    "section": "4. Funciones que usan funciones",
+    "text": "4. Funciones que usan funciones\nLas funciones pequeñas se combinan. Una que clasifica el resultado de imc():\nclasificar &lt;- function(valor) {\n  if (valor &lt; 18.5) {\n    \"bajo peso\"\n  } else if (valor &lt; 25) {\n    \"normal\"\n  } else {\n    \"sobrepeso\"\n  }\n}\nclasificar(imc(70, 1.75))\n#&gt; [1] \"normal\"\nclasificar(imc(90, 1.75))\n#&gt; [1] \"sobrepeso\""
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#devolver-varios-valores",
+    "href": "articulos/r-funciones/index.html#devolver-varios-valores",
+    "title": "Funciones propias",
+    "section": "5. Devolver varios valores",
+    "text": "5. Devolver varios valores\nUna función devuelve un objeto, pero ese objeto puede ser un vector con nombres:\nresumen &lt;- function(x) {\n  c(media = mean(x), minimo = min(x), maximo = max(x))\n}\nresumen(c(120, 95, 140, 80, 160))\n#&gt;  media minimo maximo\n#&gt;    119     80    160"
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#consejos-para-escribir-funciones",
+    "href": "articulos/r-funciones/index.html#consejos-para-escribir-funciones",
+    "title": "Funciones propias",
+    "section": "6. Consejos para escribir funciones",
+    "text": "6. Consejos para escribir funciones\n\nUn nombre que diga lo que hace, mejor un verbo: calcular_iva(), limpiar_texto().\nUna sola tarea por función. Si hace tres cosas, son tres funciones.\nPruébala nada más escribirla con un caso cuyo resultado conozcas.\nGuárdalas en un script aparte (funciones.R) y cárgalo con source(\"funciones.R\")."
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#chuleta",
+    "href": "articulos/r-funciones/index.html#chuleta",
+    "title": "Funciones propias",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear una función\nf &lt;- function(x) { x * 2 }\n\n\nCon varios argumentos\nfunction(peso, altura) { … }\n\n\nValor por defecto\nfunction(precio, iva = 21) { … }\n\n\nLlamarla\nf(10) · con_iva(100, iva = 10)\n\n\nAvisar de un error\nif (…) stop(\"mensaje\")\n\n\nDevolver varios valores\nc(media = …, maximo = …)\n\n\nCargar mis funciones\nsource(\"funciones.R\")"
+  },
+  {
+    "objectID": "articulos/r-funciones/index.html#para-seguir-aprendiendo",
+    "href": "articulos/r-funciones/index.html#para-seguir-aprendiendo",
+    "title": "Funciones propias",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Functions»: r4ds.hadley.nz/functions.\nSiguiente píldora: con lo básico de R dominado, toca el conjunto de paquetes más usado para analizar datos, en Primeros pasos con tidyverse.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html",
+    "href": "articulos/r-data-frames/index.html",
+    "title": "Data frames: tablas de datos",
+    "section": "",
+    "text": "Los datos reales casi siempre llegan como una tabla: cada fila es una cosa (un cliente, una venta, una tienda) y cada columna, un dato sobre ella. En R esa tabla es el data frame. Por dentro es muy sencillo: una lista de vectores de la misma longitud, uno por columna."
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/r-data-frames/index.html#lo-que-vamos-a-usar",
+    "title": "Data frames: tablas de datos",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nFunción / escritura\nPara qué sirve\n\n\n\n\ndata.frame()\nCrear una tabla\n\n\nstr()\nVer su estructura: columnas y tipos\n\n\nnrow(), ncol()\nNúmero de filas y de columnas\n\n\ntabla$columna\nSacar una columna (es un vector)\n\n\ntabla[filas, columnas]\nElegir filas y columnas\n\n\nhead()\nVer las primeras filas\n\n\nsummary()\nResumen estadístico"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#crear-un-data-frame",
+    "href": "articulos/r-data-frames/index.html#crear-un-data-frame",
+    "title": "Data frames: tablas de datos",
+    "section": "1. Crear un data frame",
+    "text": "1. Crear un data frame\nCada argumento es una columna, con su nombre:\ntiendas &lt;- data.frame(\n  nombre = c(\"Santiago\", \"A Coruña\", \"Vigo\"),\n  metros = c(120, 95, 80),\n  ventas = c(10997, 8930, 6757)\n)\ntiendas\n#&gt;     nombre metros ventas\n#&gt; 1 Santiago    120  10997\n#&gt; 2 A Coruña     95   8930\n#&gt; 3     Vigo     80   6757"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#ver-cómo-es",
+    "href": "articulos/r-data-frames/index.html#ver-cómo-es",
+    "title": "Data frames: tablas de datos",
+    "section": "2. Ver cómo es",
+    "text": "2. Ver cómo es\nstr() (de structure) es lo primero que conviene mirar en cualquier tabla nueva:\nstr(tiendas)\n#&gt; 'data.frame':    3 obs. of  3 variables:\n#&gt;  $ nombre: chr  \"Santiago\" \"A Coruña\" \"Vigo\"\n#&gt;  $ metros: num  120 95 80\n#&gt;  $ ventas: num  10997 8930 6757\n3 observaciones (filas) y 3 variables (columnas): una de texto (chr) y dos numéricas (num). También nrow(tiendas) y ncol(tiendas) dan 3."
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#una-columna-con",
+    "href": "articulos/r-data-frames/index.html#una-columna-con",
+    "title": "Data frames: tablas de datos",
+    "section": "3. Una columna con $",
+    "text": "3. Una columna con $\nCada columna es un vector, así que todo lo que sabes de vectores vale aquí:\ntiendas$ventas\n#&gt; [1] 10997  8930  6757\nmean(tiendas$ventas)\n#&gt; [1] 8894.667"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#filas-y-columnas-con-filas-columnas",
+    "href": "articulos/r-data-frames/index.html#filas-y-columnas-con-filas-columnas",
+    "title": "Data frames: tablas de datos",
+    "section": "4. Filas y columnas con [filas, columnas]",
+    "text": "4. Filas y columnas con [filas, columnas]\nDentro de los corchetes van dos cosas separadas por una coma: primero las filas, después las columnas. Si dejas un hueco vacío, significa «todas»:\ntiendas[2, ]            # la fila 2, todas las columnas\n#&gt;     nombre metros ventas\n#&gt; 2 A Coruña     95   8930\ntiendas[, \"metros\"]     # todas las filas, la columna metros\n#&gt; [1] 120  95  80"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#filtrar-filas-con-una-condición",
+    "href": "articulos/r-data-frames/index.html#filtrar-filas-con-una-condición",
+    "title": "Data frames: tablas de datos",
+    "section": "5. Filtrar filas con una condición",
+    "text": "5. Filtrar filas con una condición\nIgual que con los vectores, una comparación en el hueco de las filas:\ntiendas[tiendas$ventas &gt; 8000, ]\n#&gt;     nombre metros ventas\n#&gt; 1 Santiago    120  10997\n#&gt; 2 A Coruña     95   8930\n\n\n\n\n\n\nTipNo olvides la coma\n\n\n\ntiendas[tiendas$ventas &gt; 8000, ] lleva una coma antes del ]: «estas filas, todas las columnas». Sin ella, R lo interpreta como columnas y da un error o un resultado extraño. Es el despiste más típico con los data frames."
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#añadir-una-columna",
+    "href": "articulos/r-data-frames/index.html#añadir-una-columna",
+    "title": "Data frames: tablas de datos",
+    "section": "6. Añadir una columna",
+    "text": "6. Añadir una columna\nBasta con asignar a un nombre nuevo después de $. Las ventas por metro cuadrado:\ntiendas$venta_m2 &lt;- round(tiendas$ventas / tiendas$metros, 1)\ntiendas\n#&gt;     nombre metros ventas venta_m2\n#&gt; 1 Santiago    120  10997     91.6\n#&gt; 2 A Coruña     95   8930     94.0\n#&gt; 3     Vigo     80   6757     84.5\nA Coruña vende menos en total, pero más por metro cuadrado."
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#tablas-que-vienen-con-r",
+    "href": "articulos/r-data-frames/index.html#tablas-que-vienen-con-r",
+    "title": "Data frames: tablas de datos",
+    "section": "7. Tablas que vienen con R",
+    "text": "7. Tablas que vienen con R\nR trae tablas de ejemplo para practicar. head() muestra las primeras filas y summary(), un resumen:\nhead(mtcars, 3)\n#&gt;                mpg cyl disp  hp drat    wt  qsec vs am gear carb\n#&gt; Mazda RX4     21.0   6  160 110 3.90 2.620 16.46  0  1    4    4\n#&gt; Mazda RX4 Wag 21.0   6  160 110 3.90 2.875 17.02  0  1    4    4\n#&gt; Datsun 710    22.8   4  108  93 3.85 2.320 18.61  1  1    4    1\nsummary(tiendas$ventas)\n#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max.\n#&gt;    6757    7844    8930    8895    9964   10997"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#chuleta",
+    "href": "articulos/r-data-frames/index.html#chuleta",
+    "title": "Data frames: tablas de datos",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear una tabla\ndata.frame(a = c(…), b = c(…))\n\n\nVer su estructura\nstr(tabla)\n\n\nFilas y columnas\nnrow(tabla), ncol(tabla)\n\n\nUna columna\ntabla$columna\n\n\nUna fila\ntabla[2, ]\n\n\nFiltrar filas\ntabla[tabla$ventas &gt; 8000, ]\n\n\nAñadir una columna\ntabla$nueva &lt;- cálculo\n\n\nPrimeras filas\nhead(tabla)\n\n\nResumen\nsummary(tabla$columna)"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#para-seguir-aprendiendo",
+    "href": "articulos/r-data-frames/index.html#para-seguir-aprendiendo",
+    "title": "Data frames: tablas de datos",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Data transformation»: r4ds.hadley.nz/data-transform.\nSiguiente píldora: que tu código tome decisiones y repita tareas, con Condiciones y bucles.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/neoerp/index.html",
@@ -1201,7 +1502,7 @@
     "href": "articulos.html",
     "title": "Artículos",
     "section": "",
-    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n  \n    \n      \n      Buscar artículos\n      \n    \n    \n      Por series\n      Más recientes\n    \n  \n  \n  Ningún artículo coincide con la búsqueda.\n  \n  \n\n\n\n\n\n  Empieza aquí\n  El diodo y el rectificador\n  Un diodo deja pasar la corriente en un solo sentido. Con él y un condensador convertimos alterna en continua, y lo vemos con una fuente senoidal en ngspice.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El condensador: carga y tiempo\n  Qué es un condensador, la constante de tiempo RC y cómo simular su carga en el tiempo con un análisis transitorio y medidas automáticas.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El LED y su resistencia\n  Por qué un LED necesita una resistencia, cómo se calcula, cómo se describe un LED en SPICE con un modelo y qué cambia con cada color.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El divisor de tensión\n  Dos resistencias para obtener una tensión menor: la fórmula, la simulación, por qué la carga lo estropea y cómo varía la salida con una resistencia variable.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Resistencias en serie y en paralelo\n  En serie se reparten la tensión; en paralelo, la corriente. Lo comprobamos con ngspice y aprendemos el truco del amperímetro de 0 V.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Primeros pasos con ngspice\n  Qué es SPICE, cómo se instala ngspice, cómo se describe un circuito en un netlist y cómo se simula para comprobar la ley de Ohm.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Subconsultas, CTE y CASE\n  Usar el resultado de una consulta dentro de otra, ordenar las consultas largas por pasos con WITH y clasificar filas con CASE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Unir tablas con JOIN\n  Claves primarias y ajenas, INNER JOIN para combinar tablas, LEFT JOIN para no perder filas, uniones de tres tablas y una tabla unida consigo misma.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Resumir datos con GROUP BY y HAVING\n  Contar, sumar y hacer medias con las funciones de agregado, resumir por grupos con GROUP BY y filtrar los grupos con HAVING.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  NULL: el dato que falta\n  Qué es NULL, por qué = NULL no funciona, cómo buscarlo con IS NULL, qué pasa al operar con él y cómo sustituirlo con COALESCE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Filtrar y ordenar con WHERE y ORDER BY\n  Quedarse con las filas que interesan (comparaciones, texto, fechas, AND, OR, IN, BETWEEN y LIKE) y ordenarlas con ORDER BY.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Primeros pasos con SQL y DuckDB\n  Instalar DuckDB, crear la base de datos de una panadería y escribir las primeras consultas: SELECT, columnas calculadas, alias, LIMIT y DISTINCT.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Bits y registros en Forth\n  Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.\n  Forthgforthelectrónica\n\n\n\n  Empieza aquí\n  Variables, constantes y memoria en Forth\n  Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Bucles en Forth\n  Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Decisiones con if en Forth\n  Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Definir palabras en Forth\n  Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Malabares con la pila\n  Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Instalar gforth y primera sesión\n  Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Forth: un lenguaje pequeño con mucha potencia\n  Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n  Forthelectrónica\n\n\n\n  Empieza aquí\n  Tablas para informes con gt\n  De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n  Rgt\n\n\n\n  Empieza aquí\n  Gráficos con ggplot2: un paso más\n  La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n  Rggplot2\n\n\n\n  Empieza aquí\n  SQL dentro de R con duckdb\n  Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n  RduckdbSQL\n\n\n\n  Empieza aquí\n  Trabajar con fechas con lubridate\n  Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n  Rlubridate\n\n\n\n  Empieza aquí\n  Leer ficheros Excel con readxl\n  Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n  Rreadxl\n\n\n\n  Empieza aquí\n  Primeros pasos con tidyverse\n  Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n  Rtidyverse\n\n\n\n  Empieza aquí\n  Ley Antifraude\n  La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n  tecnología\n\n\n\n  Empieza aquí\n  neoERP\n  Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n  tecnología\n\n\n\nNo hay resultados"
+    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n  \n    \n      \n      Buscar artículos\n      \n    \n    \n      Por series\n      Más recientes\n    \n  \n  \n  Ningún artículo coincide con la búsqueda.\n  \n  \n\n\n\n\n\n  Empieza aquí\n  Funciones propias\n  Crear tus propias funciones: argumentos, valores por defecto, qué devuelven, cómo avisar de un error con stop() y cómo combinar funciones pequeñas.\n  Rfunciones\n\n\n\n  Empieza aquí\n  Condiciones y bucles\n  Tomar decisiones con if y else, clasificar un vector entero con ifelse(), repetir con for y while, y por qué en R muchas veces no hace falta ningún bucle.\n  Rprogramación\n\n\n\n  Empieza aquí\n  Data frames: tablas de datos\n  La tabla de datos de R: crearla, ver su estructura, sacar columnas con $, elegir filas y columnas con corchetes, filtrar y añadir una columna calculada.\n  Rdata frames\n\n\n\n  Empieza aquí\n  Elegir elementos: [, [[ y $\n  Sacar valores de un vector por posición, por nombre o con una condición, cambiar un valor, y la diferencia entre [ y [[ en las listas.\n  Rvectoreslistas\n\n\n\n  Empieza aquí\n  Vectores y tipos de datos\n  El vector, el ladrillo de R: crearlo con c(), operar con él de una vez, los tipos de datos (número, texto y lógico), por qué R los convierte solos y qué hacer con los NA.\n  Rvectores\n\n\n\n  Empieza aquí\n  Instalar R y RStudio: tu primer script\n  Qué son R y RStudio, cómo se instalan, los cuatro paneles de RStudio, R como calculadora, guardar resultados en objetos y escribir tu primer script.\n  RRStudio\n\n\n\n  Empieza aquí\n  El diodo y el rectificador\n  Un diodo deja pasar la corriente en un solo sentido. Con él y un condensador convertimos alterna en continua, y lo vemos con una fuente senoidal en ngspice.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El condensador: carga y tiempo\n  Qué es un condensador, la constante de tiempo RC y cómo simular su carga en el tiempo con un análisis transitorio y medidas automáticas.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El LED y su resistencia\n  Por qué un LED necesita una resistencia, cómo se calcula, cómo se describe un LED en SPICE con un modelo y qué cambia con cada color.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  El divisor de tensión\n  Dos resistencias para obtener una tensión menor: la fórmula, la simulación, por qué la carga lo estropea y cómo varía la salida con una resistencia variable.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Resistencias en serie y en paralelo\n  En serie se reparten la tensión; en paralelo, la corriente. Lo comprobamos con ngspice y aprendemos el truco del amperímetro de 0 V.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Primeros pasos con ngspice\n  Qué es SPICE, cómo se instala ngspice, cómo se describe un circuito en un netlist y cómo se simula para comprobar la ley de Ohm.\n  SPICEngspiceelectrónica\n\n\n\n  Empieza aquí\n  Subconsultas, CTE y CASE\n  Usar el resultado de una consulta dentro de otra, ordenar las consultas largas por pasos con WITH y clasificar filas con CASE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Unir tablas con JOIN\n  Claves primarias y ajenas, INNER JOIN para combinar tablas, LEFT JOIN para no perder filas, uniones de tres tablas y una tabla unida consigo misma.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Resumir datos con GROUP BY y HAVING\n  Contar, sumar y hacer medias con las funciones de agregado, resumir por grupos con GROUP BY y filtrar los grupos con HAVING.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  NULL: el dato que falta\n  Qué es NULL, por qué = NULL no funciona, cómo buscarlo con IS NULL, qué pasa al operar con él y cómo sustituirlo con COALESCE.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Filtrar y ordenar con WHERE y ORDER BY\n  Quedarse con las filas que interesan (comparaciones, texto, fechas, AND, OR, IN, BETWEEN y LIKE) y ordenarlas con ORDER BY.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Primeros pasos con SQL y DuckDB\n  Instalar DuckDB, crear la base de datos de una panadería y escribir las primeras consultas: SELECT, columnas calculadas, alias, LIMIT y DISTINCT.\n  SQLDuckDB\n\n\n\n  Empieza aquí\n  Bits y registros en Forth\n  Hexadecimal y binario, las operaciones and, or, xor, invert y lshift, y un registro simulado para encender y apagar bits como en un microcontrolador.\n  Forthgforthelectrónica\n\n\n\n  Empieza aquí\n  Variables, constantes y memoria en Forth\n  Cuándo usar constant, variable o value, cómo leer y escribir en memoria con @ y !, y cómo crear tablas con create: la serie E12 de resistencias.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Bucles en Forth\n  Repetir con do … loop y el contador i, avanzar de diez en diez con +loop, evitar sorpresas con ?do y repetir hasta que se cumpla algo con begin … until.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Decisiones con if en Forth\n  Comparaciones y banderas (verdadero es -1), if … then, if … else … then, decisiones anidadas y cómo combinar condiciones con and y or.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Definir palabras en Forth\n  Cómo se definen palabras nuevas, para qué sirve el comentario de pila y cómo se construyen palabras con otras palabras: resistencias en serie, en paralelo y potencia.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Malabares con la pila\n  Las cinco palabras para mover números en la pila (dup, drop, swap, over y rot) y cómo usarlas para calcular la potencia eléctrica.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Instalar gforth y primera sesión\n  Instalar gforth en Linux, Mac y Windows, entender el «ok» del intérprete, mirar la pila con .s y guardar tus palabras en un fichero para cargarlas con include.\n  Forthgforth\n\n\n\n  Empieza aquí\n  Forth: un lenguaje pequeño con mucha potencia\n  Un lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n  Forthelectrónica\n\n\n\n  Empieza aquí\n  Tablas para informes con gt\n  De una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n  Rgt\n\n\n\n  Empieza aquí\n  Gráficos con ggplot2: un paso más\n  La gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n  Rggplot2\n\n\n\n  Empieza aquí\n  SQL dentro de R con duckdb\n  Una base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n  RduckdbSQL\n\n\n\n  Empieza aquí\n  Trabajar con fechas con lubridate\n  Convertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n  Rlubridate\n\n\n\n  Empieza aquí\n  Leer ficheros Excel con readxl\n  Cómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n  Rreadxl\n\n\n\n  Empieza aquí\n  Primeros pasos con tidyverse\n  Qué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n  Rtidyverse\n\n\n\n  Empieza aquí\n  Ley Antifraude\n  La Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n  tecnología\n\n\n\n  Empieza aquí\n  neoERP\n  Si el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n  tecnología\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "articulos/duckdb-primeros-pasos/index.html",
@@ -1278,7 +1579,7 @@
     "href": "articulos/duckdb-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "SQL dentro de R con duckdb",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa documentación oficial para R: duckdb.org/docs/stable/clients/r.\nEl capítulo «Databases» de R for Data Science (2.ª ed.): r4ds.hadley.nz/databases.\nSiguiente píldora: gráficos más completos, con ggplot2.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nLa documentación oficial para R: duckdb.org/docs/stable/clients/r.\nEl capítulo «Databases» de R for Data Science (2.ª ed.): r4ds.hadley.nz/databases.\nAntes de esta píldora conviene dominar el nivel intermedio de la serie, desde tidyverse hasta gt.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/forth-bucles/index.html",
@@ -1579,7 +1880,7 @@
     "href": "articulos/gt-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Tablas para informes con gt",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa web oficial, con muchos ejemplos: gt.rstudio.com.\nCon esta píldora se cierra la primera serie de paquetes. Vuelve al principio con tidyverse o repasa readxl, lubridate, duckdb y ggplot2.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nLa web oficial, con muchos ejemplos: gt.rstudio.com.\nSiguiente píldora (nivel avanzado): trabajar con muchos datos y SQL sin salir de R, con duckdb.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/lubridate-primeros-pasos/index.html",
@@ -1656,7 +1957,203 @@
     "href": "articulos/lubridate-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Trabajar con fechas con lubridate",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa web oficial: lubridate.tidyverse.org.\nEl capítulo «Dates and times» de R for Data Science (2.ª ed.): r4ds.hadley.nz/datetimes.\nSiguiente píldora: consultar estos datos con SQL sin salir de R, con duckdb.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nLa web oficial: lubridate.tidyverse.org.\nEl capítulo «Dates and times» de R for Data Science (2.ª ed.): r4ds.hadley.nz/datetimes.\nSiguiente píldora: gráficos más completos, con ggplot2.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html",
+    "href": "articulos/r-condiciones-bucles/index.html",
+    "title": "Condiciones y bucles",
+    "section": "",
+    "text": "Hasta ahora R ejecutaba cada línea una vez, de arriba abajo. Con las condiciones, tu código decide qué hacer según los datos; con los bucles, repite una tarea las veces que haga falta. Son las dos herramientas básicas de cualquier lenguaje de programación."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/r-condiciones-bucles/index.html#lo-que-vamos-a-usar",
+    "title": "Condiciones y bucles",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nEscritura\nPara qué sirve\n\n\n\n\nif (condición) { … } else { … }\nHacer una cosa u otra\n\n\nifelse(condición, sí, no)\nDecidir para cada valor de un vector\n\n\nfor (x in vector) { … }\nRepetir para cada valor\n\n\nseq_along(x)\nLas posiciones 1, 2, 3… de un vector\n\n\nwhile (condición) { … }\nRepetir mientras se cumpla algo"
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#if-y-else",
+    "href": "articulos/r-condiciones-bucles/index.html#if-y-else",
+    "title": "Condiciones y bucles",
+    "section": "1. if y else",
+    "text": "1. if y else\nLa condición va entre paréntesis y lo que se hace, entre llaves:\nventa &lt;- 140\nif (venta &gt; 100) {\n  print(\"Buen día\")\n} else {\n  print(\"Día flojo\")\n}\n#&gt; [1] \"Buen día\"\nif mira un solo valor (TRUE o FALSE). Para varios casos se encadena else if (…)."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#ifelse-una-decisión-para-cada-valor",
+    "href": "articulos/r-condiciones-bucles/index.html#ifelse-una-decisión-para-cada-valor",
+    "title": "Condiciones y bucles",
+    "section": "2. ifelse(): una decisión para cada valor",
+    "text": "2. ifelse(): una decisión para cada valor\nSi tienes un vector entero, ifelse() decide valor a valor y devuelve otro vector:\nventas &lt;- c(120, 95, 140, 80, 160)\nifelse(ventas &gt; 100, \"bueno\", \"flojo\")\n#&gt; [1] \"bueno\" \"flojo\" \"bueno\" \"flojo\" \"bueno\"\nEs perfecto para crear una columna nueva en una tabla: tiendas$tipo &lt;- ifelse(tiendas$ventas &gt; 8000, \"grande\", \"pequeña\")."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#for-repetir-para-cada-valor",
+    "href": "articulos/r-condiciones-bucles/index.html#for-repetir-para-cada-valor",
+    "title": "Condiciones y bucles",
+    "section": "3. for: repetir para cada valor",
+    "text": "3. for: repetir para cada valor\nfor recorre un vector y, en cada vuelta, el nombre que elijas (v) toma el siguiente valor:\nfor (v in ventas) {\n  print(v * 1.21)\n}\n#&gt; [1] 145.2\n#&gt; [1] 114.95\n#&gt; [1] 169.4\n#&gt; [1] 96.8\n#&gt; [1] 193.6\nSi necesitas la posición (por ejemplo, para mirar otro vector a la vez), recorre seq_along():\ndias &lt;- c(\"lunes\", \"martes\", \"miércoles\")\nfor (i in seq_along(dias)) {\n  cat(i, \"-\", dias[i], \"\\n\")\n}\n#&gt; 1 - lunes\n#&gt; 2 - martes\n#&gt; 3 - miércoles\ncat() escribe varias cosas seguidas, y \"\\n\" salta de línea."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#while-repetir-mientras",
+    "href": "articulos/r-condiciones-bucles/index.html#while-repetir-mientras",
+    "title": "Condiciones y bucles",
+    "section": "4. while: repetir mientras…",
+    "text": "4. while: repetir mientras…\nCuando no sabes cuántas vueltas hacen falta, while repite mientras la condición sea cierta. ¿Cuántos años tarda en duplicarse un capital de 1000 € al 7 % anual?\ncapital &lt;- 1000\nanios &lt;- 0\nwhile (capital &lt; 2000) {\n  capital &lt;- capital * 1.07\n  anios &lt;- anios + 1\n}\nanios\n#&gt; [1] 11\nround(capital, 2)\n#&gt; [1] 2104.85\n\n\n\n\n\n\n\n\n\n\n\nAdvertenciaCuidado con el bucle infinito\n\n\n\nSi la condición nunca deja de cumplirse (por ejemplo, olvidas actualizar capital dentro del bucle), R se queda dando vueltas para siempre. Para pararlo, pulsa Esc en la consola de RStudio."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#en-r-muchas-veces-no-hace-falta-un-bucle",
+    "href": "articulos/r-condiciones-bucles/index.html#en-r-muchas-veces-no-hace-falta-un-bucle",
+    "title": "Condiciones y bucles",
+    "section": "5. En R, muchas veces no hace falta un bucle",
+    "text": "5. En R, muchas veces no hace falta un bucle\nEl bucle del apartado 3 se puede escribir en una sola línea, porque las operaciones de R ya se aplican a todo el vector:\nventas * 1.21\n#&gt; [1] 145.20 114.95 169.40  96.80 193.60\nEs más corto, más claro y más rápido. Regla práctica: antes de escribir un for, piensa si una operación con el vector entero (o ifelse()) hace lo mismo. Más adelante, el paquete purrr dará una tercera vía."
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#chuleta",
+    "href": "articulos/r-condiciones-bucles/index.html#chuleta",
+    "title": "Condiciones y bucles",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nHacer una cosa u otra\nif (x &gt; 100) { … } else { … }\n\n\nVarios casos\nif (…) { … } else if (…) { … } else { … }\n\n\nDecidir para cada valor\nifelse(x &gt; 100, \"sí\", \"no\")\n\n\nRecorrer los valores\nfor (v in x) { … }\n\n\nRecorrer las posiciones\nfor (i in seq_along(x)) { … }\n\n\nRepetir mientras…\nwhile (condición) { … }\n\n\nEscribir en la consola\nprint(x) · cat(\"texto\", x, \"\\n\")\n\n\nParar un bucle infinito\nEsc"
+  },
+  {
+    "objectID": "articulos/r-condiciones-bucles/index.html#para-seguir-aprendiendo",
+    "href": "articulos/r-condiciones-bucles/index.html#para-seguir-aprendiendo",
+    "title": "Condiciones y bucles",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nHands-On Programming with R, capítulo «Loops»: rstudio-education.github.io/hopr/loops.html.\nSiguiente píldora: crear tus propias funciones, con Funciones propias.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html",
+    "href": "articulos/r-elegir-elementos/index.html",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "",
+    "text": "Ya sabes crear vectores. Ahora toca sacar de ellos lo que te interesa: el valor del lunes, los tres primeros días o solo los días buenos. En R se hace con corchetes, y es una de las cosas que más vas a usar."
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/r-elegir-elementos/index.html#lo-que-vamos-a-usar",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nEscribo\nPara qué sirve\n\n\n\n\nx[2]\nEl elemento en la posición 2\n\n\nx[c(1, 3)]\nVarios elementos\n\n\nx[-1]\nTodos menos el primero\n\n\nx[\"nombre\"]\nPor nombre\n\n\nx[x &gt; 100]\nLos que cumplen una condición\n\n\nlista[[1]], lista$nombre\nUn elemento de una lista"
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#por-posición",
+    "href": "articulos/r-elegir-elementos/index.html#por-posición",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "1. Por posición",
+    "text": "1. Por posición\nEn R las posiciones empiezan en 1. Esta vez damos un nombre a cada valor:\nventas &lt;- c(lunes = 120, martes = 95, miércoles = 140, jueves = 80, viernes = 160)\nventas[1]\n#&gt; lunes\n#&gt;   120\nventas[c(1, 3)]\n#&gt;     lunes miércoles\n#&gt;       120       140\nventas[2:4]\n#&gt;    martes miércoles    jueves\n#&gt;        95       140        80\n\n\n\n\n\nUn número negativo quita ese elemento:\nventas[-1]\n#&gt;    martes miércoles    jueves   viernes\n#&gt;        95       140        80       160"
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#por-nombre",
+    "href": "articulos/r-elegir-elementos/index.html#por-nombre",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "2. Por nombre",
+    "text": "2. Por nombre\nventas[\"viernes\"]\n#&gt; viernes\n#&gt;     160"
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#con-una-condición",
+    "href": "articulos/r-elegir-elementos/index.html#con-una-condición",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "3. Con una condición",
+    "text": "3. Con una condición\nAquí está la magia: dentro de los corchetes puedes poner una comparación. R se queda con los valores en los que da TRUE:\nventas[ventas &gt; 100]\n#&gt;     lunes miércoles   viernes\n#&gt;       120       140       160\nwhich(ventas &gt; 100)\n#&gt;     lunes miércoles   viernes\n#&gt;         1         3         5\nwhich() dice en qué posiciones se cumple la condición.\n\n\n\n\n\n\nTipLéelo en voz alta\n\n\n\nventas[ventas &gt; 100] se lee: «de las ventas, quédate con las que son mayores que 100». Es la misma idea que filter() de dplyr, que verás más adelante."
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#cambiar-un-valor",
+    "href": "articulos/r-elegir-elementos/index.html#cambiar-un-valor",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "4. Cambiar un valor",
+    "text": "4. Cambiar un valor\nLos corchetes también sirven para sustituir: el martes en realidad se vendieron 100.\nventas[2] &lt;- 100\nventas\n#&gt;     lunes    martes miércoles    jueves   viernes\n#&gt;       120       100       140        80       160"
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#listas-y",
+    "href": "articulos/r-elegir-elementos/index.html#listas-y",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "5. Listas: [, [[ y $",
+    "text": "5. Listas: [, [[ y $\nUna lista es como un vector, pero cada elemento puede ser de un tipo distinto (e incluso otro vector). Sirve para agrupar datos relacionados:\ntienda &lt;- list(nombre = \"Santiago\", metros = 120, empleados = c(\"Ana\", \"Luis\"))\nAquí aparece la diferencia más confusa de R al empezar:\ntienda[1]       # un trozo de la lista: sigue siendo una lista\n#&gt; $nombre\n#&gt; [1] \"Santiago\"\ntienda[[1]]     # el elemento de dentro\n#&gt; [1] \"Santiago\"\ntienda$empleados\n#&gt; [1] \"Ana\"  \"Luis\"\ntienda$empleados[2]\n#&gt; [1] \"Luis\"\nPiensa en un tren: tienda[1] es el vagón (con su carga dentro); tienda[[1]] es la carga. $ hace lo mismo que [[ ]], pero por nombre y sin comillas."
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#chuleta",
+    "href": "articulos/r-elegir-elementos/index.html#chuleta",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn elemento\nx[2]\n\n\nVarios\nx[c(1, 3)] · x[2:4]\n\n\nTodos menos uno\nx[-1]\n\n\nPor nombre\nx[\"viernes\"]\n\n\nLos que cumplen\nx[x &gt; 100]\n\n\nEn qué posiciones\nwhich(x &gt; 100)\n\n\nCambiar un valor\nx[2] &lt;- 100\n\n\nElemento de una lista\nlista[[1]] · lista$nombre\n\n\nTrozo de una lista\nlista[1]"
+  },
+  {
+    "objectID": "articulos/r-elegir-elementos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/r-elegir-elementos/index.html#para-seguir-aprendiendo",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nAdvanced R (2.ª ed.), capítulo «Subsetting», de Hadley Wickham: adv-r.hadley.nz/subsetting.html.\nSiguiente píldora: tablas de datos, con Data frames y listas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html",
+    "href": "articulos/r-instalar-rstudio/index.html",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "",
+    "text": "R es un lenguaje de programación pensado para analizar datos: hacer cálculos, resumir tablas, dibujar gráficos y preparar informes. Es gratuito, funciona en Windows, Mac y Linux, y lo usan desde estudiantes hasta grandes empresas y organismos de estadística.\nRStudio es el programa con el que se escribe R cómodamente: un editor con todo a mano. R hace los cálculos; RStudio es tu mesa de trabajo."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/r-instalar-rstudio/index.html#lo-que-vamos-a-usar",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nElemento\nPara qué sirve\n\n\n\n\nConsola\nEscribir una orden y ver el resultado al momento\n\n\n&lt;-\nGuardar un resultado con un nombre (crear un objeto)\n\n\nScript (.R)\nFichero donde guardas tu código para repetirlo\n\n\n#\nComentario: texto que R no ejecuta\n\n\n?función\nAbrir la ayuda de una función"
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#instalarlos-solo-una-vez",
+    "href": "articulos/r-instalar-rstudio/index.html#instalarlos-solo-una-vez",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "1. Instalarlos (solo una vez)",
+    "text": "1. Instalarlos (solo una vez)\nSe instalan los dos, y en este orden:\n\nR, desde cran.r-project.org: elige tu sistema (Windows, macOS o Linux) y sigue el instalador.\nRStudio Desktop, desde posit.co/download/rstudio-desktop.\n\nDespués solo abrirás RStudio: él se encarga de arrancar R por dentro."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#los-cuatro-paneles",
+    "href": "articulos/r-instalar-rstudio/index.html#los-cuatro-paneles",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "2. Los cuatro paneles",
+    "text": "2. Los cuatro paneles\n\n\n\n\n\nSi al abrir RStudio solo ves tres paneles, es porque aún no hay ningún script abierto: el editor aparece al crear uno (menú File → New File → R Script)."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#r-como-calculadora",
+    "href": "articulos/r-instalar-rstudio/index.html#r-como-calculadora",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "3. R como calculadora",
+    "text": "3. R como calculadora\nEscribe en la consola y pulsa Intro. R responde debajo; el [1] indica que es el primer (y único) valor del resultado:\n2 + 3\n#&gt; [1] 5\n10 / 4\n#&gt; [1] 2.5\n2^10\n#&gt; [1] 1024\nsqrt(81)\n#&gt; [1] 9\n(25 - 5) * 3\n#&gt; [1] 60\nsqrt() es una función: un nombre seguido de paréntesis con los datos dentro. R trae cientos de ellas: round(), sum(), mean()…"
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#guardar-resultados-en-objetos",
+    "href": "articulos/r-instalar-rstudio/index.html#guardar-resultados-en-objetos",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "4. Guardar resultados en objetos",
+    "text": "4. Guardar resultados en objetos\nCon &lt;- («recibe») le das un nombre a un valor para usarlo después:\nprecio &lt;- 12.5\nunidades &lt;- 4\nprecio * unidades\n#&gt; [1] 50\ntotal &lt;- precio * unidades\ntotal\n#&gt; [1] 50\nAl crear un objeto, R no muestra nada; para ver su valor, escribe su nombre. Todos los objetos que creas aparecen en el panel Entorno.\n\n\n\n\n\n\nTipR distingue mayúsculas\n\n\n\nprecio y Precio son dos nombres distintos. Si te equivocas, R avisa:\nPrecio\n#&gt; Error: objeto 'Precio' no encontrado\nEs el error más habitual al empezar. Usa nombres en minúsculas, sin espacios ni tildes: precio_total, ventas_2025."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#tu-primer-script",
+    "href": "articulos/r-instalar-rstudio/index.html#tu-primer-script",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "5. Tu primer script",
+    "text": "5. Tu primer script\nLa consola es para probar; lo que quieras conservar va en un script. Crea uno (File → New File → R Script), escribe y guárdalo como primer-script.R:\n# Mi primer script: el total de un pedido\nprecio &lt;- 12.5     # euros por unidad\nunidades &lt;- 4\ntotal &lt;- precio * unidades\nround(total * 1.21, 2)   # con IVA\n\nPara ejecutar una línea, pon el cursor en ella y pulsa Ctrl + Intro (Cmd + Intro en Mac). El resultado aparece en la consola.\nPara ejecutar todo el script, Ctrl + Mayús + Intro.\nLo que va detrás de # es un comentario: R lo ignora, pero a ti te explica qué hace cada línea dentro de un mes."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#pedir-ayuda",
+    "href": "articulos/r-instalar-rstudio/index.html#pedir-ayuda",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "6. Pedir ayuda",
+    "text": "6. Pedir ayuda\nDelante de cualquier función, una interrogación abre su ayuda en el panel de abajo a la derecha:\n?round\nAl final de cada página de ayuda hay ejemplos que puedes copiar y probar."
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#chuleta",
+    "href": "articulos/r-instalar-rstudio/index.html#chuleta",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nSumar, restar, multiplicar, dividir\n+, -, *, /\n\n\nPotencia y raíz\n2^10, sqrt(81)\n\n\nRedondear\nround(17.6789, 2)\n\n\nGuardar un valor\nprecio &lt;- 12.5\n\n\nVer un objeto\nprecio\n\n\nComentario\n# texto\n\n\nEjecutar la línea\nCtrl + Intro\n\n\nEjecutar el script\nCtrl + Mayús + Intro\n\n\nAyuda\n?round"
+  },
+  {
+    "objectID": "articulos/r-instalar-rstudio/index.html#para-seguir-aprendiendo",
+    "href": "articulos/r-instalar-rstudio/index.html#para-seguir-aprendiendo",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), gratis en línea: r4ds.hadley.nz.\nSiguiente píldora: los ladrillos de R, con Vectores y tipos de datos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/readxl-primeros-pasos/index.html",
@@ -2240,86 +2737,170 @@
     "text": "Respuestas"
   },
   {
-    "objectID": "foro/r/fechas-lubridate.html",
-    "href": "foro/r/fechas-lubridate.html",
-    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "objectID": "foro/r/condiciones-bucles.html",
+    "href": "foro/r/condiciones-bucles.html",
+    "title": "Condiciones y bucles: dudas y un pequeño reto",
     "section": "",
-    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: trabajar con fechas. Lo básico está en la píldora formativa Trabajar con fechas con lubridate."
+    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: condiciones y bucles. Lo básico está en la píldora formativa Condiciones y bucles."
   },
   {
-    "objectID": "foro/r/fechas-lubridate.html#la-duda-más-habitual-al-empezar",
-    "href": "foro/r/fechas-lubridate.html#la-duda-más-habitual-al-empezar",
-    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "objectID": "foro/r/condiciones-bucles.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/condiciones-bucles.html#la-duda-más-habitual-al-empezar",
+    "title": "Condiciones y bucles: dudas y un pequeño reto",
     "section": "La duda más habitual al empezar",
-    "text": "La duda más habitual al empezar\n\n«Escribo ymd(\"29/11/2025\") y me devuelve NA con el aviso All formats failed to parse. No formats found. ¿La fecha está mal?»\n\nLa fecha está bien; la función no. El nombre de la función dice en qué orden vienen año (y), mes (m) y día (d). Una fecha española va día/mes/año, así que es dmy():\nymd(\"29/11/2025\")   # NA: busca año-mes-día\ndmy(\"29/11/2025\")   # \"2025-11-29\"  ✓"
+    "text": "La duda más habitual al empezar\n\n«Escribo if (ventas &gt; 100) print(\"bueno\") y R responde the condition has length &gt; 1.»\n\nif decide sobre un solo valor, y ventas &gt; 100 da cinco (TRUE FALSE TRUE…). Para decidir valor a valor en un vector, la herramienta es ifelse():\nifelse(ventas &gt; 100, \"bueno\", \"flojo\")\n#&gt; [1] \"bueno\" \"flojo\" \"bueno\" \"flojo\" \"bueno\""
   },
   {
-    "objectID": "foro/r/fechas-lubridate.html#un-pequeño-reto-para-practicar",
-    "href": "foro/r/fechas-lubridate.html#un-pequeño-reto-para-practicar",
-    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "objectID": "foro/r/condiciones-bucles.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/condiciones-bucles.html#un-pequeño-reto-para-practicar",
+    "title": "Condiciones y bucles: dudas y un pequeño reto",
     "section": "Un pequeño reto para practicar",
-    "text": "Un pequeño reto para practicar\nCon el fichero ventas.xlsx de la serie, ¿sabrías calcular el importe vendido en cada trimestre de 2025? ¿Cuál fue el mejor?\nlibrary(tidyverse)\nlibrary(readxl)\n\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names()\n\nventas |&gt;\n  ...   # crea una columna con el trimestre y resume\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nlubridate tiene una función que devuelve el trimestre de una fecha (del 1 al 4) y se llama igual que en inglés: quarter(). Úsala dentro de mutate() y después group_by() + summarise(sum(importe, na.rm = TRUE)).\n\n\n\nDeja tu solución en las respuestas, o comparte el formato de fecha más raro que te hayas encontrado. 🙂"
+    "text": "Un pequeño reto para practicar\nClasifica las ventas c(120, 95, 140, 80, 160) en tres niveles: «bajo» (menos de 100), «medio» (de 100 a 140) y «alto» (más de 140), en una sola línea y sin bucles:\nventas &lt;- c(120, 95, 140, 80, 160)\n...\n#&gt; [1] \"medio\" \"bajo\"  \"medio\" \"bajo\"  \"alto\" \n\n\n\n\n\n\nTipPista\n\n\n\n\n\nUn ifelse() dentro de otro: el primero separa lo «bajo»; en el caso contrario, un segundo ifelse() decide entre «medio» y «alto». Cuidado con el 140: según el enunciado es «medio» (&lt;=).\n\n\n\nDeja tu solución en las respuestas. ¿Te atreves a hacerlo también con un for? 🙂"
   },
   {
-    "objectID": "foro/r/fechas-lubridate.html#respuestas",
-    "href": "foro/r/fechas-lubridate.html#respuestas",
-    "title": "Fechas con lubridate: dudas y un pequeño reto",
+    "objectID": "foro/r/condiciones-bucles.html#respuestas",
+    "href": "foro/r/condiciones-bucles.html#respuestas",
+    "title": "Condiciones y bucles: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },
   {
-    "objectID": "foro/r/leer-excel-readxl.html",
-    "href": "foro/r/leer-excel-readxl.html",
-    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "objectID": "foro/r/elegir-elementos.html",
+    "href": "foro/r/elegir-elementos.html",
+    "title": "Elegir elementos en R: dudas y un pequeño reto",
     "section": "",
-    "text": "← Ciencia de datos con R\nSegundo tema del foro de Ciencia de datos con R: traer a R los datos de un Excel. Lo básico está en la píldora formativa Leer ficheros Excel con readxl."
+    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: elegir elementos con corchetes. Lo básico está en la píldora formativa [Elegir elementos: [, [y $."
   },
   {
-    "objectID": "foro/r/leer-excel-readxl.html#la-duda-más-habitual-al-empezar",
-    "href": "foro/r/leer-excel-readxl.html#la-duda-más-habitual-al-empezar",
-    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "objectID": "foro/r/elegir-elementos.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/elegir-elementos.html#la-duda-más-habitual-al-empezar",
+    "title": "Elegir elementos en R: dudas y un pequeño reto",
     "section": "La duda más habitual al empezar",
-    "text": "La duda más habitual al empezar\n\n«He leído mi Excel con read_excel() y la columna del importe aparece como &lt;chr&gt;. Si intento sumarla, R me dice 'type' (character) de argumento no válido. ¿Qué pasa?»\n\nBasta con una celda con texto en la columna (un guion, «n/d», un espacio…) para que readxl lea toda la columna como texto. Dile qué cuenta como celda vacía con na. Y si el Excel lleva un título encima de la tabla, sáltalo con skip:\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\")"
+    "text": "La duda más habitual al empezar\n\n«Pido el primer elemento con ventas[0] y me devuelve named numeric(0). ¿Qué es eso?»\n\nEn R las posiciones empiezan en 1, no en 0 como en otros lenguajes. ventas[0] no da error: devuelve un vector vacío (de longitud 0). El primero es ventas[1]:\nventas[1]\n#&gt; lunes\n#&gt;   120"
   },
   {
-    "objectID": "foro/r/leer-excel-readxl.html#un-pequeño-reto-para-practicar",
-    "href": "foro/r/leer-excel-readxl.html#un-pequeño-reto-para-practicar",
-    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "objectID": "foro/r/elegir-elementos.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/elegir-elementos.html#un-pequeño-reto-para-practicar",
+    "title": "Elegir elementos en R: dudas y un pequeño reto",
     "section": "Un pequeño reto para practicar",
-    "text": "Un pequeño reto para practicar\nCon el fichero ventas.xlsx de la píldora, ¿sabrías obtener el importe medio de cada producto, ordenado de mayor a menor?\nlibrary(tidyverse)\nlibrary(readxl)\n\nventas &lt;- read_excel(...) |&gt;    # ¿qué argumentos necesitas?\n  janitor::clean_names()\n\nventas |&gt;\n  ...   # agrupa, resume y ordena\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nEl fichero tiene dos filas antes de la tabla y usa un guion para los importes que faltan. Después: group_by(producto), summarise() con mean(importe, na.rm = TRUE) y arrange(desc(...)). Si te sale NA, revisa el na.rm.\n\n\n\nDeja tu solución en las respuestas, o cuéntanos qué Excel rebelde te ha tocado domar. ¡Todas las preguntas son bienvenidas! 🙂"
+    "text": "Un pequeño reto para practicar\nCon las ventas de la semana de la píldora, saca los días en que se vendió menos que la media, en una sola línea:\nventas &lt;- c(lunes = 120, martes = 95, miércoles = 140, jueves = 80, viernes = 160)\nventas[...]\n#&gt; martes jueves\n#&gt;     95     80 \n\n\n\n\n\n\nTipPista\n\n\n\n\n\nDentro de los corchetes va una comparación: cada venta frente a mean(ventas). R se queda con los valores en los que da TRUE.\n\n\n\nDeja tu solución en las respuestas. Para nota: ¿cuántos días fueron? (pista: length() o sum()). 🙂"
   },
   {
-    "objectID": "foro/r/leer-excel-readxl.html#respuestas",
-    "href": "foro/r/leer-excel-readxl.html#respuestas",
-    "title": "Leer ficheros Excel con readxl: dudas y un pequeño reto",
+    "objectID": "foro/r/elegir-elementos.html#respuestas",
+    "href": "foro/r/elegir-elementos.html#respuestas",
+    "title": "Elegir elementos en R: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },
   {
-    "objectID": "foro/r/sql-duckdb.html",
-    "href": "foro/r/sql-duckdb.html",
-    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
+    "objectID": "foro/r/funciones-propias.html",
+    "href": "foro/r/funciones-propias.html",
+    "title": "Funciones propias: dudas y un pequeño reto",
     "section": "",
-    "text": "← Ciencia de datos con R\nNuevo tema en Ciencia de datos con R: usar SQL sin salir de R, con DuckDB. Lo básico está en la píldora formativa SQL dentro de R con duckdb."
+    "text": "← Ciencia de datos con R\nÚltimo tema del nivel básico de R en Ciencia de datos con R: funciones propias. Lo básico está en la píldora formativa Funciones propias."
   },
   {
-    "objectID": "foro/r/sql-duckdb.html#la-duda-más-habitual-al-empezar",
-    "href": "foro/r/sql-duckdb.html#la-duda-más-habitual-al-empezar",
-    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
+    "objectID": "foro/r/funciones-propias.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/funciones-propias.html#la-duda-más-habitual-al-empezar",
+    "title": "Funciones propias: dudas y un pequeño reto",
     "section": "La duda más habitual al empezar",
-    "text": "La duda más habitual al empezar\n\n«Ejecuto mi script por segunda vez y dbWriteTable() me da el error Table ventas already exists. ¿Tengo que borrar la base?»\n\nNo hace falta. La tabla ya está guardada desde la primera vez. Si quieres sustituirla, añade overwrite = TRUE; si quieres añadir filas a las que ya hay, append = TRUE:\ndbWriteTable(con, \"ventas\", ventas, overwrite = TRUE)"
+    "text": "La duda más habitual al empezar\n\n«He creado doble &lt;- function(x) { y &lt;- x * 2 }, pero al escribir doble(3) no sale nada.»\n\nUna función devuelve el valor de su última línea, y esa línea es una asignación (y &lt;- …), que no se muestra. El resultado existe pero no se ve. Termina la función con el valor que quieres devolver:\ndoble &lt;- function(x) {\n  y &lt;- x * 2\n  y\n}\ndoble(3)\n#&gt; [1] 6"
   },
   {
-    "objectID": "foro/r/sql-duckdb.html#un-pequeño-reto-para-practicar",
-    "href": "foro/r/sql-duckdb.html#un-pequeño-reto-para-practicar",
-    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
+    "objectID": "foro/r/funciones-propias.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/funciones-propias.html#un-pequeño-reto-para-practicar",
+    "title": "Funciones propias: dudas y un pequeño reto",
     "section": "Un pequeño reto para practicar",
-    "text": "Un pequeño reto para practicar\nCon la tabla ventas de la píldora ya guardada en DuckDB, escribe una consulta SQL que devuelva las 3 ventas de mayor importe de la tienda de Santiago, con su fecha, producto e importe.\ndbGetQuery(con, \"\n  SELECT ...\n  FROM ventas\n  ...\n\")\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nNecesitas tres piezas de SQL: WHERE para quedarte con una tienda (el texto va entre comillas simples: 'Santiago'), ORDER BY ... DESC para ordenar de mayor a menor y LIMIT para quedarte con las primeras filas.\n\n\n\nDeja tu consulta en las respuestas. Si te atreves, escribe también la versión con dplyr y compara el SQL que genera show_query(). 🙂"
+    "text": "Un pequeño reto para practicar\nCrea una función descuento(precio, porcentaje) que aplique un descuento, con un 10 % por defecto, y que pare con un error claro si el porcentaje no está entre 0 y 100:\ndescuento &lt;- function(precio, porcentaje = 10) {\n  ...\n}\ndescuento(50)        #&gt; [1] 45\ndescuento(50, 20)    #&gt; [1] 40\ndescuento(50, 150)   #&gt; Error: el porcentaje debe estar entre 0 y 100\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nPrimero la comprobación: if (porcentaje &lt; 0 || porcentaje &gt; 100) stop(\"…\"). Después, el cálculo: precio * (1 - porcentaje / 100). || significa «o».\n\n\n\nDeja tu función en las respuestas. Con esto ya tienes el nivel básico de R: el siguiente paso es tidyverse. 🙂"
   },
   {
-    "objectID": "foro/r/sql-duckdb.html#respuestas",
-    "href": "foro/r/sql-duckdb.html#respuestas",
-    "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
+    "objectID": "foro/r/funciones-propias.html#respuestas",
+    "href": "foro/r/funciones-propias.html#respuestas",
+    "title": "Funciones propias: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/r/instalar-r-rstudio.html",
+    "href": "foro/r/instalar-r-rstudio.html",
+    "title": "Instalar R y RStudio: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Ciencia de datos con R\nEmpezamos la serie de R desde cero en Ciencia de datos con R: instalar R y RStudio y escribir el primer script. Lo básico está en la píldora formativa Instalar R y RStudio: tu primer script."
+  },
+  {
+    "objectID": "foro/r/instalar-r-rstudio.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/instalar-r-rstudio.html#la-duda-más-habitual-al-empezar",
+    "title": "Instalar R y RStudio: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«He escrito total en la consola y R me responde Error: objeto 'total' no encontrado, pero lo tengo en mi script.»\n\nEscribirlo en el script no basta: hay que ejecutar esa línea (Ctrl + Intro) para que el objeto exista. Mira el panel Entorno: si total no aparece, no se ha creado. Y revisa las mayúsculas: Total y total son dos objetos distintos.\ntotal &lt;- 12.5 * 4   # ejecuta esta línea primero (Ctrl + Intro)\ntotal\n#&gt; [1] 50"
+  },
+  {
+    "objectID": "foro/r/instalar-r-rstudio.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/instalar-r-rstudio.html#un-pequeño-reto-para-practicar",
+    "title": "Instalar R y RStudio: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nEscribe un script que calcule lo que cuesta un desayuno de 3 cafés a 1,30 € y 2 croissants a 1,40 €, con un 10 % de IVA, redondeado a dos decimales. Usa un objeto para cada precio y comentarios que expliquen cada línea:\n# Desayuno con IVA\ncafe &lt;- ...\ncroissant &lt;- ...\n...\n#&gt; [1] 7.37\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nPrimero el total sin IVA: 3 * cafe + 2 * croissant. Después multiplica por 1.10 y redondea con round(…, 2). Recuerda que en R el decimal es un punto: 1.30, no 1,30.\n\n\n\nDeja tu script en las respuestas, o cuéntanos qué tal fue la instalación en tu sistema. 🙂"
+  },
+  {
+    "objectID": "foro/r/instalar-r-rstudio.html#respuestas",
+    "href": "foro/r/instalar-r-rstudio.html#respuestas",
+    "title": "Instalar R y RStudio: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/r/primeros-pasos-tidyverse.html",
+    "href": "foro/r/primeros-pasos-tidyverse.html",
+    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Ciencia de datos con R\n¡Bienvenidos al primer tema del foro de Ciencia de datos con R! 👋\nPara estrenarlo propongo algo sencillo: dar los primeros pasos con tidyverse. Lo básico está en la píldora formativa Primeros pasos con tidyverse."
+  },
+  {
+    "objectID": "foro/r/primeros-pasos-tidyverse.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/primeros-pasos-tidyverse.html#la-duda-más-habitual-al-empezar",
+    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«He ejecutado install.packages(\"tidyverse\"), pero al día siguiente R me dice no se pudo encontrar la función \"filter\". ¿Lo he instalado mal?»\n\nNo: está instalado, pero falta cargarlo. Instalar se hace una sola vez; cargar, en cada sesión:\ninstall.packages(\"tidyverse\")   # una vez por ordenador\nlibrary(tidyverse)              # cada vez que abres R"
+  },
+  {
+    "objectID": "foro/r/primeros-pasos-tidyverse.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/primeros-pasos-tidyverse.html#un-pequeño-reto-para-practicar",
+    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon la tabla de ejemplo mtcars, ¿sabrías obtener los 3 coches más potentes (columna hp) mostrando solo su modelo, potencia y consumo (mpg)?\nlibrary(tidyverse)\ncoches &lt;- as_tibble(mtcars, rownames = \"modelo\")\n\ncoches |&gt;\n  ...   # ¿qué verbos de dplyr usarías aquí?\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nNecesitas tres verbos: uno para ordenar de mayor a menor, otro para elegir columnas y head(3) (o slice_head(n = 3)) para quedarte con las tres primeras filas.\n\n\n\nDeja tu solución en las respuestas, o comparte la primera duda que te surgió al empezar con tidyverse. ¡Todas las preguntas son bienvenidas! 🙂"
+  },
+  {
+    "objectID": "foro/r/primeros-pasos-tidyverse.html#respuestas",
+    "href": "foro/r/primeros-pasos-tidyverse.html#respuestas",
+    "title": "Primeros pasos con tidyverse: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/r/tablas-gt.html",
+    "href": "foro/r/tablas-gt.html",
+    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Ciencia de datos con R\nÚltimo tema de la serie en Ciencia de datos con R: tablas presentables con gt. Lo básico está en la píldora formativa Tablas para informes con gt."
+  },
+  {
+    "objectID": "foro/r/tablas-gt.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/r/tablas-gt.html#la-duda-más-habitual-al-empezar",
+    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Uso fmt_currency(importe) y me sale $1,234.50. ¿Cómo lo pongo en euros y con la coma decimal?»\n\nPor defecto gt usa dólares y el formato de EE. UU. Indica la moneda con currency y el idioma con locale; con placement = \"right\" el símbolo va detrás, como en España:\nfmt_currency(importe, currency = \"EUR\", locale = \"es\",\n             placement = \"right\", incl_space = TRUE)   # 1234,50 €"
+  },
+  {
+    "objectID": "foro/r/tablas-gt.html#un-pequeño-reto-para-practicar",
+    "href": "foro/r/tablas-gt.html#un-pequeño-reto-para-practicar",
+    "title": "Tablas para informes con gt: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon los datos de la serie (ventas.xlsx), crea una tabla gt con las unidades y el importe de cada producto, ordenada de mayor a menor importe, con título, nombres de columna en castellano y el importe en euros.\nventas |&gt;\n  group_by(producto) |&gt;\n  summarise(...) |&gt;\n  arrange(...) |&gt;\n  gt() |&gt;\n  ...   # título, nombres y formato\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nTras el resumen, tres capas de gt: tab_header(title = ...), cols_label(producto = \"Producto\", ...) y fmt_currency() con lo que has visto en la duda de arriba. Para nota: data_color() en la columna del importe.\n\n\n\nComparte tu tabla en las respuestas (código o captura). ¿Para qué informe la usarías? 🙂"
+  },
+  {
+    "objectID": "foro/r/tablas-gt.html#respuestas",
+    "href": "foro/r/tablas-gt.html#respuestas",
+    "title": "Tablas para informes con gt: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },

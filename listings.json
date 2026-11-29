@@ -13,6 +13,12 @@
   {
     "listing": "/foro/r.html",
     "items": [
+      "/foro/r/funciones-propias.html",
+      "/foro/r/condiciones-bucles.html",
+      "/foro/r/data-frames.html",
+      "/foro/r/elegir-elementos.html",
+      "/foro/r/vectores-tipos.html",
+      "/foro/r/instalar-r-rstudio.html",
       "/foro/r/tablas-gt.html",
       "/foro/r/graficos-ggplot2.html",
       "/foro/r/sql-duckdb.html",
@@ -24,6 +30,12 @@
   {
     "listing": "/foro.html",
     "items": [
+      "/foro/r/funciones-propias.html",
+      "/foro/r/condiciones-bucles.html",
+      "/foro/r/data-frames.html",
+      "/foro/r/elegir-elementos.html",
+      "/foro/r/vectores-tipos.html",
+      "/foro/r/instalar-r-rstudio.html",
       "/foro/spice/diodo-rectificador.html",
       "/foro/spice/condensador-carga.html",
       "/foro/spice/led-resistencia.html",
@@ -55,6 +67,12 @@
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/r-funciones/index.html",
+      "/articulos/r-condiciones-bucles/index.html",
+      "/articulos/r-data-frames/index.html",
+      "/articulos/r-elegir-elementos/index.html",
+      "/articulos/r-vectores/index.html",
+      "/articulos/r-instalar-rstudio/index.html",
       "/articulos/spice-rectificador/index.html",
       "/articulos/spice-condensador/index.html",
       "/articulos/spice-led/index.html",

@@ -13,7 +13,7 @@
   };
   window.JR_SERIES = [
     { id: 'r', nombre: 'Ciencia de datos con R', corto: 'R',
-      desc: 'Serie «Paquetes y librerías»: un paquete útil en cada píldora, con el mismo Excel de ventas de ejemplo.',
+      desc: 'De cero a avanzado: primero el lenguaje, después los paquetes para analizar datos y, al final, proyectos completos.',
       foro: 'foro/r.html', foroTxt: 'Foro de R', carpetaForo: 'r', ghSlug: 'ciencia-de-datos-con-r',
       foroDesc: 'Análisis y visualización de datos con R: dudas, trucos y ejemplos.' },
     { id: 'sql', nombre: 'SQL con DuckDB', corto: 'SQL',
