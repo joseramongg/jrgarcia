@@ -2,62 +2,82 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://jrgarcia.es/index.html</loc>
-    <lastmod>2026-11-28T10:00:40.537Z</lastmod>
+    <lastmod>2026-11-28T10:00:40.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r/primeros-pasos-tidyverse.html</loc>
-    <lastmod>2026-11-29T08:10:05.715Z</lastmod>
+    <lastmod>2026-11-29T08:10:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth/la-pila-y-un-reto.html</loc>
-    <lastmod>2026-11-29T08:10:05.717Z</lastmod>
+    <lastmod>2026-11-29T08:10:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro.html</loc>
-    <lastmod>2026-11-29T08:10:20.824Z</lastmod>
+    <lastmod>2026-11-29T08:10:20.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/experiencia.html</loc>
-    <lastmod>2026-11-28T09:02:46.987Z</lastmod>
+    <lastmod>2026-11-28T09:02:46.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/tidyverse-primeros-pasos/index.html</loc>
-    <lastmod>2026-11-29T08:10:50.879Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/ley-antifraude/index.html</loc>
-    <lastmod>2026-11-28T09:49:40.969Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos.html</loc>
-    <lastmod>2026-11-28T09:03:56.641Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-primeros-pasos/index.html</loc>
-    <lastmod>2026-11-29T08:10:50.862Z</lastmod>
+    <lastmod>2026-11-29T10:07:02.192Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/neoerp/index.html</loc>
-    <lastmod>2026-11-28T09:49:40.968Z</lastmod>
+    <lastmod>2026-11-28T09:49:40.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/ley-antifraude/index.html</loc>
+    <lastmod>2026-11-28T09:49:40.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/ggplot2-un-paso-mas/index.html</loc>
+    <lastmod>2026-11-29T10:07:02.233Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/duckdb-primeros-pasos/index.html</loc>
+    <lastmod>2026-11-29T10:07:02.223Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos.html</loc>
+    <lastmod>2026-11-28T09:03:56.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-primeros-pasos/index.html</loc>
+    <lastmod>2026-11-29T08:10:50.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/gt-primeros-pasos/index.html</loc>
+    <lastmod>2026-11-29T10:07:02.243Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/lubridate-primeros-pasos/index.html</loc>
+    <lastmod>2026-11-29T10:07:02.213Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/readxl-primeros-pasos/index.html</loc>
+    <lastmod>2026-11-29T10:07:02.202Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/docencia.html</loc>
-    <lastmod>2026-11-28T09:03:31.172Z</lastmod>
+    <lastmod>2026-11-28T09:03:31.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/formacion.html</loc>
-    <lastmod>2026-11-29T08:05:51.629Z</lastmod>
+    <lastmod>2026-11-29T08:05:51.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth.html</loc>
-    <lastmod>2026-11-29T08:10:05.703Z</lastmod>
+    <lastmod>2026-11-29T08:10:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/r.html</loc>
-    <lastmod>2026-11-29T08:10:05.703Z</lastmod>
+    <lastmod>2026-11-29T08:10:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/velneo.html</loc>
-    <lastmod>2026-11-29T08:09:46.802Z</lastmod>
+    <lastmod>2026-11-29T08:09:46.000Z</lastmod>
   </url>
 </urlset>

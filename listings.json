@@ -2,8 +2,13 @@
   {
     "listing": "/articulos.html",
     "items": [
-      "/articulos/forth-primeros-pasos/index.html",
+      "/articulos/gt-primeros-pasos/index.html",
+      "/articulos/ggplot2-un-paso-mas/index.html",
+      "/articulos/duckdb-primeros-pasos/index.html",
+      "/articulos/lubridate-primeros-pasos/index.html",
+      "/articulos/readxl-primeros-pasos/index.html",
       "/articulos/tidyverse-primeros-pasos/index.html",
+      "/articulos/forth-primeros-pasos/index.html",
       "/articulos/ley-antifraude/index.html",
       "/articulos/neoerp/index.html"
     ]

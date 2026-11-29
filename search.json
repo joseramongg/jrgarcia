@@ -158,7 +158,14 @@
     "href": "articulos/tidyverse-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con tidyverse",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nBasado en el capítulo «tidyverse» de R Notas para profesionales, con los comandos actualizados a la versión 2.0 de tidyverse."
+    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nBasado en el capítulo «tidyverse» de R Notas para profesionales, con los comandos actualizados a la versión 2.0 de tidyverse."
+  },
+  {
+    "objectID": "articulos/neoerp/index.html",
+    "href": "articulos/neoerp/index.html",
+    "title": "neoERP",
+    "section": "",
+    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto y cada vez se adapta menos al crecimiento de su empresa, ha llegado el momento de pasar a una solución a medida con un programa que le ayude a crecer, adaptado a la Nueva Ley Antifraude, y le ayude a reducir el tiempo de los procesos para aumentar la rentabilidad, aportando facilidad de uso y potencia unidas en una herramienta.\n\n\n\n\n\nEstamos especializados en segmentos de negocio relacionados con la producción, la logística, el inventario, la facturación y la contabilidad. Ofrecemos soluciones de gestión empresarial integrales y estamos a su disposición para presentarle nuestro producto sin ningún tipo de compromiso.\nAcceda a nuestra web y descubra nuestros productos:\n\nNeoERP: nuestro programa de gestión empresarial integrado con el módulo de contabilidad.\nVelfix: potente solución para el retail que permite controlar su tienda física con tienda online y los marketplaces.\nNeoPROJECT: programa especializado en el sector de almacenes de distribución y gestión de proyectos de obras y reformas.\nNeoGERO: especializado en el segmento de residencias de mayores, con todos los módulos necesarios para la gestión del negocio.\nErpCRETO: programa de gestión empresarial especializado en el segmento de prefabricados de hormigón.\nNeoCONTA: solución que complementa nuestro sistema integral NeoERP y que supone un ahorro en costes fundamental para el funcionamiento estratégico de la empresa.\n\nHaga clic aquí para solicitar una demo y nos pondremos en contacto para programar una sesión online o presencial sin ningún tipo de compromiso."
   },
   {
     "objectID": "articulos/ley-antifraude/index.html",
@@ -189,11 +196,165 @@
     "text": "Razones para adelantarse a la ley\n\n\nPrevención\nEn Meigasoft hemos trabajado desde la salida de la ley en el cumplimiento de los requisitos. Nuestros clientes disfrutarán de total garantía.\n\n\nActualización\nNuestros sistemas estarán continuamente actualizados ante los futuros cambios de la Ley 11/2021, de forma transparente para nuestros clientes.\n\n\nCompetitividad\nEl ahorro de tiempo en gestiones revertirá en una ventaja competitiva de nuestros clientes respecto a su competencia."
   },
   {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html",
+    "href": "articulos/ggplot2-un-paso-mas/index.html",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "",
+    "text": "En la píldora de tidyverse hicimos un primer gráfico de puntos. Ahora damos un paso más: entender cómo se construye un gráfico con ggplot2, para poder hacer cualquiera.\nLa idea es sencilla: un gráfico se monta por capas, como un sándwich, y cada capa se añade con +."
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#las-piezas-de-un-gráfico",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#las-piezas-de-un-gráfico",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "Las piezas de un gráfico",
+    "text": "Las piezas de un gráfico\n\n\n\n\n\n\n\n\nPieza\nQué hace\nEjemplo\n\n\n\n\nDatos\nLa tabla que se dibuja\nggplot(ventas)\n\n\nEstética aes()\nQué columna va en cada sitio: eje x, eje y, color…\naes(x = producto, y = importe)\n\n\nGeometría geom_\nCómo se dibuja: barras, líneas, puntos…\ngeom_col(), geom_line()\n\n\nFacetas facet_\nUn minigráfico por grupo\nfacet_wrap(~ tienda)\n\n\nRetoques\nTítulos, escalas, tema\nlabs(), theme_minimal()\n\n\n\nggplot2 viene con tidyverse: basta con library(tidyverse)."
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#los-datos",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#los-datos",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "Los datos",
+    "text": "Los datos\nSeguimos con el Excel de la píldora de readxl (ventas.xlsx):\nlibrary(tidyverse)\nlibrary(readxl)\n\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names() |&gt;\n  mutate(fecha = as_date(fecha_venta))"
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#lo-mínimo-datos-estética-y-una-geometría",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#lo-mínimo-datos-estética-y-una-geometría",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "1. Lo mínimo: datos, estética y una geometría",
+    "text": "1. Lo mínimo: datos, estética y una geometría\n¿Cuántas ventas hay de cada producto? geom_bar() cuenta las filas por ti:\nggplot(ventas, aes(x = producto)) +\n  geom_bar()"
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#añadir-color-otra-columna-en-aes",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#añadir-color-otra-columna-en-aes",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "2. Añadir color: otra columna en aes()",
+    "text": "2. Añadir color: otra columna en aes()\nPara repartir cada barra por tiendas, añadimos fill = tienda (fill es el relleno). position = \"dodge\" pone las barras una al lado de otra en lugar de apiladas:\nggplot(ventas, aes(x = producto, fill = tienda)) +\n  geom_bar(position = \"dodge\")\n\n\n\n\n\n\n\n\n\n\n\nTipDentro o fuera de aes()\n\n\n\nDentro de aes() va lo que depende de una columna: aes(fill = tienda) da un color por tienda. Fuera va lo que es fijo para todo: geom_bar(fill = \"steelblue\") pinta todas las barras de azul."
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#cambiar-de-geometría",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#cambiar-de-geometría",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "3. Cambiar de geometría",
+    "text": "3. Cambiar de geometría\nCon los mismos datos, otra geometría cuenta otra historia. Un diagrama de caja (geom_boxplot()) muestra cómo se reparten los importes; encima, geom_jitter() dibuja cada venta como un punto:\nggplot(ventas, aes(x = producto, y = importe)) +\n  geom_boxplot() +\n  geom_jitter(width = 0.2, alpha = 0.3)    # alpha = transparencia\n\n\n\n\n\nLas geometrías más usadas:\n\n\n\nGeometría\nPara\n\n\n\n\ngeom_col() / geom_bar()\nBarras (con valor / contando filas)\n\n\ngeom_line()\nEvolución en el tiempo\n\n\ngeom_point()\nRelación entre dos números\n\n\ngeom_boxplot()\nReparto de valores por grupo\n\n\ngeom_histogram()\nReparto de un solo número"
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#facetas-un-gráfico-por-grupo",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#facetas-un-gráfico-por-grupo",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "4. Facetas: un gráfico por grupo",
+    "text": "4. Facetas: un gráfico por grupo\nPreparamos las unidades vendidas por mes y producto (floor_date() es de la píldora de lubridate):\npor_mes &lt;- ventas |&gt;\n  mutate(mes = floor_date(fecha, \"month\")) |&gt;\n  group_by(mes, producto) |&gt;\n  summarise(unidades = sum(unidades), .groups = \"drop\")\nfacet_wrap(~ producto) dibuja un minigráfico por producto, todos con la misma escala para poder compararlos:\nggplot(por_mes, aes(x = mes, y = unidades)) +\n  geom_line() +\n  facet_wrap(~ producto)"
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#los-retoques-finales",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#los-retoques-finales",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "5. Los retoques finales",
+    "text": "5. Los retoques finales\nAhora juntamos todo en un solo gráfico, con un color por producto, y lo dejamos listo para un informe:\nggplot(por_mes, aes(x = mes, y = unidades, colour = producto)) +\n  geom_line(linewidth = 1) +\n  scale_x_date(date_labels = \"%b\", date_breaks = \"2 months\") +\n  labs(title    = \"Botas en invierno, sandalias en verano\",\n       subtitle = \"Unidades vendidas por mes en 2025\",\n       x = NULL, y = \"Unidades\", colour = \"Producto\",\n       caption  = \"Datos ficticios: Zapatería El Paso\") +\n  theme_minimal() +\n  theme(legend.position = \"bottom\")\n\n\n\n\n\n\nlabs() pone los textos. Un título que cuenta la conclusión se entiende mejor que uno que solo describe.\ntheme_minimal() quita el fondo gris. Prueba también theme_bw() o theme_classic().\ntheme(legend.position = \"bottom\") lleva la leyenda abajo."
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#guardar-el-gráfico",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#guardar-el-gráfico",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "6. Guardar el gráfico",
+    "text": "6. Guardar el gráfico\nggsave(\"ventas-por-mes.png\", width = 8, height = 5, dpi = 300)\nggsave() guarda el último gráfico que hayas dibujado. Con dpi = 300 sale nítido para imprimir o pegar en un documento."
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#chuleta",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#chuleta",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\nQuiero…\nComando\n\n\n\n\nEmpezar un gráfico\nggplot(datos, aes(x = col1, y = col2))\n\n\nBarras contando filas\n+ geom_bar()\n\n\nBarras con un valor\n+ geom_col()\n\n\nBarras una al lado de otra\n+ geom_bar(position = \"dodge\")\n\n\nLíneas / puntos\n+ geom_line() / + geom_point()\n\n\nDiagrama de caja\n+ geom_boxplot()\n\n\nColor por grupo\naes(colour = grupo) o aes(fill = grupo)\n\n\nUn gráfico por grupo\n+ facet_wrap(~ grupo)\n\n\nTítulos y ejes\n+ labs(title = \"…\", x = \"…\", y = \"…\")\n\n\nFondo limpio\n+ theme_minimal()\n\n\nLeyenda abajo\n+ theme(legend.position = \"bottom\")\n\n\nGuardar\nggsave(\"grafico.png\", width = 8, height = 5, dpi = 300)"
+  },
+  {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#para-seguir-aprendiendo",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#para-seguir-aprendiendo",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLa web oficial, con todas las geometrías: ggplot2.tidyverse.org.\nEl capítulo «Data visualization» de R for Data Science (2.ª ed.): r4ds.hadley.nz/data-visualize.\nggplot2: Elegant Graphics for Data Analysis (3.ª ed.), gratis en línea: ggplot2-book.org.\nSiguiente píldora: tablas listas para un informe, con gt.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html",
+    "href": "articulos/duckdb-primeros-pasos/index.html",
+    "title": "SQL dentro de R con duckdb",
+    "section": "",
+    "text": "DuckDB es una base de datos pensada para analizar datos. Lo bueno es que no hay que instalar ningún servidor ni configurar nada: se instala como cualquier paquete de R y funciona dentro de tu sesión. Con ella puedes usar SQL, el lenguaje de las bases de datos, sin salir de R.\nY además es muy rápida: maneja sin problemas tablas de millones de filas."
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/duckdb-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "title": "SQL dentro de R con duckdb",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nFunción\nPaquete\nPara qué sirve\n\n\n\n\ndbConnect()\nDBI\nAbrir la base de datos\n\n\ndbWriteTable()\nDBI\nGuardar una tabla de R en la base\n\n\ndbGetQuery()\nDBI\nLanzar una consulta SQL\n\n\ntbl()\ndplyr\nUsar una tabla de la base con verbos de dplyr\n\n\nshow_query()\ndplyr\nVer el SQL que escribe dplyr por ti\n\n\ncollect()\ndplyr\nTraer el resultado a R\n\n\ndbDisconnect()\nDBI\nCerrar la base\n\n\n\nDBI es el paquete «enchufe» común para hablar con cualquier base de datos desde R; duckdb es la base de datos."
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "href": "articulos/duckdb-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "title": "SQL dentro de R con duckdb",
+    "section": "1. Instalarlo y cargarlo",
+    "text": "1. Instalarlo y cargarlo\ninstall.packages(\"duckdb\")   # una vez; instala también DBI\n\nlibrary(tidyverse)\nlibrary(DBI)\nlibrary(duckdb)"
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#abrir-la-base-y-guardar-una-tabla",
+    "href": "articulos/duckdb-primeros-pasos/index.html#abrir-la-base-y-guardar-una-tabla",
+    "title": "SQL dentro de R con duckdb",
+    "section": "2. Abrir la base y guardar una tabla",
+    "text": "2. Abrir la base y guardar una tabla\nSeguimos con el Excel de la píldora de readxl (ventas.xlsx):\nlibrary(readxl)\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names() |&gt;\n  mutate(fecha = as_date(fecha_venta), .keep = \"unused\", .before = 1)\n\ncon &lt;- dbConnect(duckdb())        # base de datos en memoria\ndbWriteTable(con, \"ventas\", ventas)\ndbListTables(con)\n[1] \"ventas\"\ncon es la conexión: la usarás en cada consulta. La primera vez quizá veas un aviso informativo sobre la carpeta ~/.duckdb; no es un error."
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#consultar-con-sql",
+    "href": "articulos/duckdb-primeros-pasos/index.html#consultar-con-sql",
+    "title": "SQL dentro de R con duckdb",
+    "section": "3. Consultar con SQL",
+    "text": "3. Consultar con SQL\ndbGetQuery() recibe la conexión y la consulta SQL como texto, y devuelve un data frame:\ndbGetQuery(con, \"SELECT * FROM ventas LIMIT 3\")\n       fecha   tienda   producto unidades importe\n1 2025-01-02     Vigo      Botas        3  241.12\n2 2025-01-04     Vigo      Botas        1   82.68\n3 2025-01-05 Santiago Deportivas        2  121.12\nUna consulta más completa, en varias líneas para que se lea bien:\ndbGetQuery(con, \"\n  SELECT producto,\n         SUM(unidades)          AS unidades,\n         ROUND(SUM(importe), 0) AS importe\n  FROM ventas\n  GROUP BY producto\n  ORDER BY importe DESC\n\")\n    producto unidades importe\n1      Botas      120    9823\n2    Zapatos      110    7480\n3 Deportivas      118    7076\n4  Sandalias       72    2304\n\n\n\n\n\n\nTipSQL y dplyr dicen lo mismo\n\n\n\nSELECT ≈ select() · WHERE ≈ filter() · GROUP BY ≈ group_by() · SUM(), AVG() ≈ summarise() · ORDER BY ≈ arrange(). Si sabes uno, ya tienes medio camino hecho con el otro."
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#valores-variables-con-params",
+    "href": "articulos/duckdb-primeros-pasos/index.html#valores-variables-con-params",
+    "title": "SQL dentro de R con duckdb",
+    "section": "4. Valores variables con params",
+    "text": "4. Valores variables con params\nSi un valor de la consulta cambia, no lo pegues dentro del texto: usa ? y pásalo aparte. Es más limpio y más seguro:\ndbGetQuery(con,\n  \"SELECT tienda, COUNT(*) AS tickets\n   FROM ventas\n   WHERE importe &gt; ?\n   GROUP BY tienda\n   ORDER BY tickets DESC\",\n  params = list(200))\n    tienda tickets\n1 Santiago      12\n2 A Coruña      10\n3     Vigo       7"
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#prefieres-dplyr-también-vale",
+    "href": "articulos/duckdb-primeros-pasos/index.html#prefieres-dplyr-también-vale",
+    "title": "SQL dentro de R con duckdb",
+    "section": "5. ¿Prefieres dplyr? También vale",
+    "text": "5. ¿Prefieres dplyr? También vale\ntbl() conecta con la tabla de la base y puedes usar los verbos de siempre. dplyr traduce a SQL por ti:\nresumen &lt;- tbl(con, \"ventas\") |&gt;\n  group_by(producto) |&gt;\n  summarise(unidades = sum(unidades, na.rm = TRUE),\n            importe  = round(sum(importe, na.rm = TRUE))) |&gt;\n  arrange(desc(importe))\n\nshow_query(resumen)    # ¿qué SQL ha escrito?\n&lt;SQL&gt;\nSELECT\n  producto,\n  SUM(unidades) AS unidades,\n  ROUND_EVEN(SUM(importe), CAST(ROUND(0.0, 0) AS INTEGER)) AS importe\nFROM ventas\nGROUP BY producto\nORDER BY importe DESC\nLa consulta se ejecuta dentro de DuckDB. Para traer el resultado a R como tibble:\ncollect(resumen)\n# A tibble: 4 × 3\n  producto   unidades importe\n  &lt;chr&gt;         &lt;dbl&gt;   &lt;dbl&gt;\n1 Botas           120    9823\n2 Zapatos         110    7480\n3 Deportivas      118    7076\n4 Sandalias        72    2304"
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#consultar-un-csv-sin-cargarlo",
+    "href": "articulos/duckdb-primeros-pasos/index.html#consultar-un-csv-sin-cargarlo",
+    "title": "SQL dentro de R con duckdb",
+    "section": "6. Consultar un CSV sin cargarlo",
+    "text": "6. Consultar un CSV sin cargarlo\nDuckDB puede leer un fichero CSV directamente desde SQL, sin pasarlo antes a R. Basta con poner su nombre entre comillas simples en el FROM. Primero creamos el CSV:\nwrite_csv(ventas, \"ventas.csv\", na = \"\")   # na = \"\": las celdas sin dato, vacías\n\ndbGetQuery(con, \"\n  SELECT tienda, ROUND(AVG(importe), 2) AS ticket_medio\n  FROM 'ventas.csv'\n  GROUP BY tienda\n  ORDER BY tienda\n\")\n    tienda ticket_medio\n1 A Coruña       110.24\n2 Santiago       114.55\n3     Vigo       112.62\nCon ficheros enormes que no caben en memoria, esto marca la diferencia."
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#cerrar-o-guardar-en-un-fichero",
+    "href": "articulos/duckdb-primeros-pasos/index.html#cerrar-o-guardar-en-un-fichero",
+    "title": "SQL dentro de R con duckdb",
+    "section": "7. Cerrar, o guardar en un fichero",
+    "text": "7. Cerrar, o guardar en un fichero\ndbDisconnect(con)\nUna base en memoria desaparece al cerrarla. Si quieres conservarla, ábrela con un fichero; la próxima vez tus tablas seguirán ahí:\ncon &lt;- dbConnect(duckdb(), dbdir = \"tienda.duckdb\")"
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#chuleta",
+    "href": "articulos/duckdb-primeros-pasos/index.html#chuleta",
+    "title": "SQL dentro de R con duckdb",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nInstalar (una vez)\ninstall.packages(\"duckdb\")\n\n\nAbrir en memoria\ncon &lt;- dbConnect(duckdb())\n\n\nAbrir un fichero\ncon &lt;- dbConnect(duckdb(), dbdir = \"base.duckdb\")\n\n\nGuardar una tabla\ndbWriteTable(con, \"nombre\", datos)\n\n\nVer las tablas\ndbListTables(con)\n\n\nConsultar con SQL\ndbGetQuery(con, \"SELECT …\")\n\n\nValor variable\ndbGetQuery(con, \"… WHERE x &gt; ?\", params = list(10))\n\n\nUsar dplyr\ntbl(con, \"nombre\")\n\n\nVer el SQL de dplyr\nshow_query(consulta)\n\n\nTraer a R\ncollect(consulta)\n\n\nLeer un CSV con SQL\ndbGetQuery(con, \"SELECT * FROM 'fichero.csv'\")\n\n\nCerrar\ndbDisconnect(con)"
+  },
+  {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/duckdb-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "SQL dentro de R con duckdb",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLa documentación oficial para R: duckdb.org/docs/stable/clients/r.\nEl capítulo «Databases» de R for Data Science (2.ª ed.): r4ds.hadley.nz/databases.\nSiguiente píldora: gráficos más completos, con ggplot2.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
     "objectID": "articulos.html",
     "href": "articulos.html",
     "title": "Artículos",
     "section": "",
-    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nForth: un lenguaje pequeño con mucha potencia\n\n\nPíldora formativa: qué es Forth, para qué sirve y cómo se programa\n\n\n\nForth\n\nelectrónica\n\npíldoras formativas\n\n\n\nUn lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nPrimeros pasos con tidyverse\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\ntidyverse\n\npíldoras formativas\n\n\n\nQué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nLey Antifraude\n\n\nDe obligado cumplimiento a partir de julio de 2025.\n\n\n\ntecnología\n\n\n\nLa Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n\n\n\n\n\n29 de diciembre de 2023\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nneoERP\n\n\nFacilidad de uso y potencia unidas en una herramienta.\n\n\n\ntecnología\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n\n\n\n\n\n18 de diciembre de 2023\n\n\nJosé Ramón García\n\n\n\n\n\nNo hay resultados"
+    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTablas para informes con gt\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\ngt\n\npíldoras formativas\n\n\n\nDe una tibble a una tabla presentable: título, nombres de columna, euros, porcentajes y colores, lista para un informe o una web.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nGráficos con ggplot2: un paso más\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nggplot2\n\npíldoras formativas\n\n\n\nLa gramática de los gráficos en cinco ideas: capas, estética, geometrías, facetas y retoques finales, con un ejemplo de ventas de principio a fin.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nSQL dentro de R con duckdb\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nduckdb\n\nSQL\n\npíldoras formativas\n\n\n\nUna base de datos que se instala como cualquier paquete: guardar tablas, consultarlas con SQL, traducir dplyr a SQL y leer un CSV sin cargarlo.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nTrabajar con fechas con lubridate\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nlubridate\n\npíldoras formativas\n\n\n\nConvertir texto en fechas, sacar el año, el mes o el día de la semana, sumar plazos y agrupar las ventas por meses.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nLeer ficheros Excel con readxl\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\nreadxl\n\npíldoras formativas\n\n\n\nCómo llevar a R los datos de una hoja de cálculo: elegir la hoja, saltar filas de título, marcar celdas vacías y dejar los nombres de columna limpios.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nPrimeros pasos con tidyverse\n\n\nPíldora formativa de R: paquetes y librerías\n\n\n\nR\n\ntidyverse\n\npíldoras formativas\n\n\n\nQué es tidyverse, cómo se instala y se carga, y los seis comandos básicos para empezar a trabajar con datos en R.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nForth: un lenguaje pequeño con mucha potencia\n\n\nPíldora formativa: qué es Forth, para qué sirve y cómo se programa\n\n\n\nForth\n\nelectrónica\n\npíldoras formativas\n\n\n\nUn lenguaje que cabe en unos pocos kilobytes, se programa de forma interactiva dentro de la propia máquina y se amplía con tus propias palabras. Qué lo hace especial, dónde se usa y sus conceptos básicos.\n\n\n\n\n\n29 de noviembre de 2026\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nLey Antifraude\n\n\nDe obligado cumplimiento a partir de julio de 2025.\n\n\n\ntecnología\n\n\n\nLa Ley Antifraude 11/2021 obligará a las empresas a generar un registro inalterable y trazable por cada factura expedida con su software de gestión.\n\n\n\n\n\n29 de diciembre de 2023\n\n\nJosé Ramón García\n\n\n\n\n\n\n\n\n\n\n\n\nneoERP\n\n\nFacilidad de uso y potencia unidas en una herramienta.\n\n\n\ntecnología\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto, ha llegado el momento de pasar a una solución a medida, adaptada a la Nueva Ley Antifraude.\n\n\n\n\n\n18 de diciembre de 2023\n\n\nJosé Ramón García\n\n\n\n\n\nNo hay resultados"
   },
   {
     "objectID": "articulos/forth-primeros-pasos/index.html",
@@ -238,11 +399,228 @@
     "text": "Pruébalo\nInstala gforth y escribe los ejemplos en su intérprete:\n\nMac: brew install gforth\nLinux (Ubuntu/Debian): sudo apt install gforth\nWindows: instalador en gforth.org o sudo apt install gforth dentro de WSL.\n\nPara seguir aprendiendo:\n\nStarting Forth, de Leo Brodie, el clásico para empezar, en línea: forth.com/starting-forth.\nThinking Forth, del mismo autor, sobre cómo diseñar programas, de descarga libre: thinking-forth.sourceforge.net.\n¿Dudas o ideas? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth», que sigue el temario de Starting Forth y adapta las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
   },
   {
-    "objectID": "articulos/neoerp/index.html",
-    "href": "articulos/neoerp/index.html",
-    "title": "neoERP",
+    "objectID": "articulos/gt-primeros-pasos/index.html",
+    "href": "articulos/gt-primeros-pasos/index.html",
+    "title": "Tablas para informes con gt",
     "section": "",
-    "text": "☰\n\n\n\n  \n    \n  \n  \n    ACCEDER es un servicio de intermediación laboral dirigido a empresas y a personas, con la finalidad de poner en contacto ofertas y demandas de empleo.\n  \n  \n    Inicio\n    Experiencia\n    Formación\n    Docencia\n    Artículos\n    Foro\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto y cada vez se adapta menos al crecimiento de su empresa, ha llegado el momento de pasar a una solución a medida con un programa que le ayude a crecer, adaptado a la Nueva Ley Antifraude, y le ayude a reducir el tiempo de los procesos para aumentar la rentabilidad, aportando facilidad de uso y potencia unidas en una herramienta.\n\n\n\n\n\nEstamos especializados en segmentos de negocio relacionados con la producción, la logística, el inventario, la facturación y la contabilidad. Ofrecemos soluciones de gestión empresarial integrales y estamos a su disposición para presentarle nuestro producto sin ningún tipo de compromiso.\nAcceda a nuestra web y descubra nuestros productos:\n\nNeoERP: nuestro programa de gestión empresarial integrado con el módulo de contabilidad.\nVelfix: potente solución para el retail que permite controlar su tienda física con tienda online y los marketplaces.\nNeoPROJECT: programa especializado en el sector de almacenes de distribución y gestión de proyectos de obras y reformas.\nNeoGERO: especializado en el segmento de residencias de mayores, con todos los módulos necesarios para la gestión del negocio.\nErpCRETO: programa de gestión empresarial especializado en el segmento de prefabricados de hormigón.\nNeoCONTA: solución que complementa nuestro sistema integral NeoERP y que supone un ahorro en costes fundamental para el funcionamiento estratégico de la empresa.\n\nHaga clic aquí para solicitar una demo y nos pondremos en contacto para programar una sesión online o presencial sin ningún tipo de compromiso."
+    "text": "Una tibble es estupenda para trabajar, pero no para enseñar: nombres en minúsculas, números sin formato, sin título… gt (grammar of tables) convierte cualquier tabla en una tabla presentable, lista para un informe de Quarto, una web o un documento.\nFunciona igual que ggplot2: se parte de una tabla básica y se le van añadiendo capas, esta vez con la tubería |&gt;."
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/gt-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "title": "Tablas para informes con gt",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nFunción\nPara qué sirve\n\n\n\n\ngt()\nConvertir una tabla en tabla gt\n\n\ntab_header()\nTítulo y subtítulo\n\n\ncols_label()\nNombres de columna para mostrar\n\n\nfmt_currency()\nFormato de moneda (€)\n\n\nfmt_percent()\nFormato de porcentaje\n\n\ndata_color()\nColorear celdas según su valor\n\n\ntab_source_note()\nNota al pie\n\n\ngtsave()\nGuardar la tabla"
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "href": "articulos/gt-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "title": "Tablas para informes con gt",
+    "section": "1. Instalarlo y cargarlo",
+    "text": "1. Instalarlo y cargarlo\ninstall.packages(\"gt\")   # solo una vez\n\nlibrary(tidyverse)\nlibrary(gt)"
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#la-tabla-de-partida",
+    "href": "articulos/gt-primeros-pasos/index.html#la-tabla-de-partida",
+    "title": "Tablas para informes con gt",
+    "section": "2. La tabla de partida",
+    "text": "2. La tabla de partida\nResumimos las ventas por tienda del Excel de la píldora de readxl (ventas.xlsx):\nlibrary(readxl)\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names()\n\nresumen &lt;- ventas |&gt;\n  group_by(tienda) |&gt;\n  summarise(tickets  = n(),\n            unidades = sum(unidades),\n            importe  = sum(importe, na.rm = TRUE)) |&gt;\n  mutate(cuota = importe / sum(importe)) |&gt;\n  arrange(desc(importe))\nresumen\n# A tibble: 3 × 5\n  tienda   tickets unidades importe cuota\n  &lt;chr&gt;      &lt;int&gt;    &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;\n1 Santiago      96      175  10997. 0.412\n2 A Coruña      83      142   8930. 0.335\n3 Vigo          61      103   6757. 0.253"
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#una-tabla-gt-en-una-línea",
+    "href": "articulos/gt-primeros-pasos/index.html#una-tabla-gt-en-una-línea",
+    "title": "Tablas para informes con gt",
+    "section": "3. Una tabla gt en una línea",
+    "text": "3. Una tabla gt en una línea\nresumen |&gt; gt()\n\n  \n  \n\n\n\ntienda\ntickets\nunidades\nimporte\ncuota\n\n\n\n\nSantiago\n96\n175\n10996.84\n0.4121180\n\n\nA Coruña\n83\n142\n8929.67\n0.3346486\n\n\nVigo\n61\n103\n6757.21\n0.2532334\n\n\n\n\n\nYa es una tabla de verdad, pero los números siguen sin formato y los nombres son los de las columnas."
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#título-nombres-y-formatos",
+    "href": "articulos/gt-primeros-pasos/index.html#título-nombres-y-formatos",
+    "title": "Tablas para informes con gt",
+    "section": "4. Título, nombres y formatos",
+    "text": "4. Título, nombres y formatos\nAñadimos capas, una por cada cosa que queremos cambiar:\nresumen |&gt;\n  gt() |&gt;\n  tab_header(title    = \"Ventas por tienda\",\n             subtitle = \"Zapatería El Paso · año 2025\") |&gt;\n  cols_label(tienda = \"Tienda\", tickets = \"Tickets\", unidades = \"Unidades\",\n             importe = \"Importe\", cuota = \"Cuota\") |&gt;\n  fmt_currency(importe, currency = \"EUR\", locale = \"es\",\n               placement = \"right\", incl_space = TRUE) |&gt;\n  fmt_percent(cuota, decimals = 1, locale = \"es\") |&gt;\n  data_color(columns = importe, palette = \"Blues\") |&gt;\n  tab_source_note(\"Datos ficticios.\")\n\n  \n  \n\n\n\nVentas por tienda\n\n\nZapatería El Paso · año 2025\n\n\nTienda\nTickets\nUnidades\nImporte\nCuota\n\n\n\n\nSantiago\n96\n175\n10.996,84 €\n41,2%\n\n\nA Coruña\n83\n142\n8929,67 €\n33,5%\n\n\nVigo\n61\n103\n6757,21 €\n25,3%\n\n\n\nDatos ficticios.\n\n\n\n\n\n\nQué hace cada capa:\n\ntab_header(): título y subtítulo.\ncols_label(): cambia solo lo que se ve; las columnas siguen llamándose igual por dentro.\nfmt_currency(): euros con coma decimal (locale = \"es\") y el símbolo detrás, con un espacio, como se escribe en España.\nfmt_percent(): 0.412 pasa a 41,2%.\ndata_color(): cuanto más alto el importe, más oscuro el azul.\ntab_source_note(): nota al pie, para la fuente de los datos.\n\n\n\n\n\n\n\nTipEl dato no cambia, solo cómo se ve\n\n\n\nLas funciones fmt_ no redondean ni modifican los datos: solo cambian cómo se muestran. Puedes seguir calculando con la tabla original sin perder decimales."
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#guardar-la-tabla",
+    "href": "articulos/gt-primeros-pasos/index.html#guardar-la-tabla",
+    "title": "Tablas para informes con gt",
+    "section": "5. Guardar la tabla",
+    "text": "5. Guardar la tabla\ntabla &lt;- resumen |&gt; gt() |&gt; tab_header(title = \"Ventas por tienda\")\n\ngtsave(tabla, \"ventas.html\")   # página web\ngtsave(tabla, \"ventas.docx\")   # Word\nY en un documento Quarto no hace falta guardar nada: basta con que el bloque de código termine en la tabla gt para que aparezca en el informe."
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#chuleta",
+    "href": "articulos/gt-primeros-pasos/index.html#chuleta",
+    "title": "Tablas para informes con gt",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nInstalar (una vez)\ninstall.packages(\"gt\")\n\n\nCrear la tabla\ndatos |&gt; gt()\n\n\nTítulo y subtítulo\ntab_header(title = \"…\", subtitle = \"…\")\n\n\nRenombrar columnas\ncols_label(col = \"Nombre bonito\")\n\n\nEuros\nfmt_currency(col, currency = \"EUR\", locale = \"es\")\n\n\nPorcentaje\nfmt_percent(col, decimals = 1, locale = \"es\")\n\n\nNúmeros con separador\nfmt_number(col, decimals = 0, locale = \"es\")\n\n\nFechas\nfmt_date(col, date_style = \"day_m_year\")\n\n\nColorear por valor\ndata_color(columns = col, palette = \"Blues\")\n\n\nNota al pie\ntab_source_note(\"Fuente: …\")\n\n\nGuardar\ngtsave(tabla, \"tabla.html\")"
+  },
+  {
+    "objectID": "articulos/gt-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/gt-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "Tablas para informes con gt",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLa web oficial, con muchos ejemplos: gt.rstudio.com.\nCon esta píldora se cierra la primera serie de paquetes. Vuelve al principio con tidyverse o repasa readxl, lubridate, duckdb y ggplot2.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html",
+    "href": "articulos/lubridate-primeros-pasos/index.html",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "",
+    "text": "Las fechas parecen sencillas hasta que hay que trabajar con ellas: ¿03/04/2025 es el 3 de abril o el 4 de marzo? ¿Cuántos días faltan para una entrega? ¿Cuánto vendí cada mes? lubridate resuelve todo eso con funciones de nombre fácil de recordar."
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/lubridate-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nFunción\nPara qué sirve\n\n\n\n\nymd(), dmy(), mdy()\nConvertir texto en fecha\n\n\nyear(), month(), day()\nSacar partes de una fecha\n\n\nwday()\nDía de la semana\n\n\ndays(), months()\nSumar o restar plazos\n\n\nfloor_date()\nRedondear al mes, a la semana…\n\n\nas_date()\nQuitar la hora a una fecha"
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "href": "articulos/lubridate-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "1. Instalarlo y cargarlo",
+    "text": "1. Instalarlo y cargarlo\nlubridate es uno de los paquetes principales de tidyverse, así que ya está instalado y se carga con:\nlibrary(tidyverse)"
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#de-texto-a-fecha-el-nombre-dice-el-orden",
+    "href": "articulos/lubridate-primeros-pasos/index.html#de-texto-a-fecha-el-nombre-dice-el-orden",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "2. De texto a fecha: el nombre dice el orden",
+    "text": "2. De texto a fecha: el nombre dice el orden\nEl nombre de la función indica en qué orden vienen el año (y), el mes (m) y el día (d). Da igual el separador:\nymd(\"2025-11-29\")    # año-mes-día\ndmy(\"29/11/2025\")    # día/mes/año, como escribimos en España\nmdy(\"11/29/2025\")    # mes/día/año, como en EE. UU.\n[1] \"2025-11-29\"\n[1] \"2025-11-29\"\n[1] \"2025-11-29\"\nLas tres dan la misma fecha. R siempre la muestra como año-mes-día, el formato internacional.\nSi además hay hora, se añade _hm (horas y minutos) o _hms (y segundos):\ndmy_hm(\"29/11/2025 18:30\")\n[1] \"2025-11-29 18:30:00 UTC\"\n\n\n\n\n\n\nTipUna fecha no es un texto\n\n\n\n\"29/11/2025\" es solo un texto: R no sabe que es una fecha. dmy(\"29/11/2025\") sí lo es, y con ella se puede calcular: restar, ordenar, agrupar por meses…"
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#sacar-partes-de-una-fecha",
+    "href": "articulos/lubridate-primeros-pasos/index.html#sacar-partes-de-una-fecha",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "3. Sacar partes de una fecha",
+    "text": "3. Sacar partes de una fecha\nf &lt;- dmy(\"29/11/2025\")\n\nyear(f)\nmonth(f)\nmonth(f, label = TRUE, abbr = FALSE)\nwday(f, label = TRUE, abbr = FALSE, week_start = 1)\n[1] 2025\n[1] 11\n[1] noviembre\n[1] sábado\nlabel = TRUE da el nombre en lugar del número, y abbr = FALSE lo da completo. week_start = 1 hace que la semana empiece el lunes, como en España. Los nombres salen en el idioma de tu ordenador."
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#hacer-cuentas-con-fechas",
+    "href": "articulos/lubridate-primeros-pasos/index.html#hacer-cuentas-con-fechas",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "4. Hacer cuentas con fechas",
+    "text": "4. Hacer cuentas con fechas\nf + days(30)                 # dentro de 30 días\nf + months(1)                # dentro de un mes\ndmy(\"17/03/2027\") - f        # días que faltan para el 17 de marzo de 2027\n[1] \"2025-12-29\"\n[1] \"2025-12-29\"\nTime difference of 473 days\ntoday() devuelve la fecha de hoy, muy útil para calcular plazos o antigüedades."
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#redondear-el-mes-o-la-semana-de-una-fecha",
+    "href": "articulos/lubridate-primeros-pasos/index.html#redondear-el-mes-o-la-semana-de-una-fecha",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "5. Redondear: el mes o la semana de una fecha",
+    "text": "5. Redondear: el mes o la semana de una fecha\nfloor_date() lleva cada fecha al principio de su mes, semana o año. Es la clave para agrupar:\nfloor_date(f, \"month\")\nfloor_date(f, \"week\", week_start = 1)\n[1] \"2025-11-01\"\n[1] \"2025-11-24\""
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#un-caso-real-ventas-por-mes",
+    "href": "articulos/lubridate-primeros-pasos/index.html#un-caso-real-ventas-por-mes",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "6. Un caso real: ventas por mes",
+    "text": "6. Un caso real: ventas por mes\nUsamos el Excel de la píldora de readxl (ventas.xlsx). readxl lee las fechas con hora (&lt;dttm&gt;); as_date() se queda solo con la fecha:\nlibrary(readxl)\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names() |&gt;\n  mutate(fecha = as_date(fecha_venta))\nAhora, una columna con el mes y a resumir:\npor_mes &lt;- ventas |&gt;\n  mutate(mes = floor_date(fecha, \"month\")) |&gt;\n  group_by(mes) |&gt;\n  summarise(importe = sum(importe, na.rm = TRUE))\npor_mes\n# A tibble: 12 × 2\n  mes        importe\n  &lt;date&gt;       &lt;dbl&gt;\n1 2025-01-01   2578.\n2 2025-02-01   2409.\n3 2025-03-01   1892.\n4 2025-04-01   2377.\n# ℹ 8 more rows\n¿Y qué día de la semana se vende más?\nventas |&gt;\n  mutate(dia = wday(fecha, label = TRUE, abbr = FALSE, week_start = 1)) |&gt;\n  count(dia)\n  dia           n\n1 lunes        30\n2 martes       32\n3 miércoles    29\n4 jueves       40\n5 viernes      35\n6 sábado       37\n7 domingo      37"
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#el-gráfico",
+    "href": "articulos/lubridate-primeros-pasos/index.html#el-gráfico",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "7. El gráfico",
+    "text": "7. El gráfico\nggplot(por_mes, aes(x = mes, y = importe)) +\n  geom_line(colour = \"steelblue\", linewidth = 1) +\n  geom_point(colour = \"steelblue\", size = 3) +\n  scale_x_date(date_labels = \"%b\", date_breaks = \"1 month\") +\n  labs(x = NULL, y = \"Importe (€)\", title = \"Ventas por mes en 2025\")\nscale_x_date(date_labels = \"%b\") escribe en el eje el nombre corto del mes."
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#chuleta",
+    "href": "articulos/lubridate-primeros-pasos/index.html#chuleta",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nTexto día/mes/año a fecha\ndmy(\"29/11/2025\")\n\n\nTexto año-mes-día a fecha\nymd(\"2025-11-29\")\n\n\nCon hora\ndmy_hm(\"29/11/2025 18:30\")\n\n\nAño, mes, día\nyear(f), month(f), day(f)\n\n\nNombre del mes\nmonth(f, label = TRUE, abbr = FALSE)\n\n\nDía de la semana (lunes = 1)\nwday(f, label = TRUE, week_start = 1)\n\n\nSumar plazos\nf + days(30), f + months(1)\n\n\nDías entre dos fechas\nf2 - f1\n\n\nFecha de hoy\ntoday()\n\n\nPrincipio de mes\nfloor_date(f, \"month\")\n\n\nQuitar la hora\nas_date(fecha_hora)"
+  },
+  {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/lubridate-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLa web oficial: lubridate.tidyverse.org.\nEl capítulo «Dates and times» de R for Data Science (2.ª ed.): r4ds.hadley.nz/datetimes.\nSiguiente píldora: consultar estos datos con SQL sin salir de R, con duckdb.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html",
+    "href": "articulos/readxl-primeros-pasos/index.html",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "",
+    "text": "En la píldora de tidyverse trabajamos con mtcars, una tabla que viene con R. Pero en la vida real los datos suelen llegar en un Excel. readxl sirve justo para eso: lee ficheros .xlsx y .xls y los convierte en una tibble lista para usar con dplyr y ggplot2.\nNo necesita tener Excel instalado y funciona igual en Windows, Mac y Linux."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "href": "articulos/readxl-primeros-pasos/index.html#lo-que-vamos-a-usar",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "Lo que vamos a usar",
+    "text": "Lo que vamos a usar\n\n\n\nFunción / argumento\nPara qué sirve\n\n\n\n\nexcel_sheets()\nVer qué hojas tiene el fichero\n\n\nread_excel()\nLeer una hoja\n\n\nsheet =\nElegir la hoja\n\n\nskip =\nSaltar filas del principio (títulos, logotipos…)\n\n\nna =\nDecir qué cuenta como celda vacía\n\n\nrange =\nLeer solo un rango de celdas\n\n\njanitor::clean_names()\nDejar los nombres de columna limpios\n\n\n\nPara seguir los ejemplos, descarga ventas.xlsx: las ventas de 2025 de una zapatería inventada con tres tiendas. Guárdalo en la carpeta de tu proyecto."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "href": "articulos/readxl-primeros-pasos/index.html#instalarlo-y-cargarlo",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "1. Instalarlo y cargarlo",
+    "text": "1. Instalarlo y cargarlo\nSi ya instalaste tidyverse, readxl ya está instalado. Solo falta cargarlo:\nlibrary(tidyverse)\nlibrary(readxl)\n\n\n\n\n\n\nTipInstalado sí, cargado no\n\n\n\nreadxl llega con install.packages(\"tidyverse\"), pero library(tidyverse) no lo carga: solo carga los nueve paquetes principales. Por eso hay que añadir library(readxl). Si no tienes tidyverse: install.packages(\"readxl\")."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#qué-hojas-tiene-el-fichero",
+    "href": "articulos/readxl-primeros-pasos/index.html#qué-hojas-tiene-el-fichero",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "2. ¿Qué hojas tiene el fichero?",
+    "text": "2. ¿Qué hojas tiene el fichero?\nexcel_sheets(\"ventas.xlsx\")\n[1] \"Ventas\"  \"Tiendas\""
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#primer-intento-leer-sin-más",
+    "href": "articulos/readxl-primeros-pasos/index.html#primer-intento-leer-sin-más",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "3. Primer intento: leer sin más",
+    "text": "3. Primer intento: leer sin más\nread_excel(\"ventas.xlsx\")\n# A tibble: 242 × 5\n  `Zapatería El Paso · Ventas 2025` ...2   ...3     ...4     ...5\n  &lt;chr&gt;                             &lt;chr&gt;  &lt;chr&gt;    &lt;chr&gt;    &lt;chr&gt;\n1 &lt;NA&gt;                              &lt;NA&gt;   &lt;NA&gt;     &lt;NA&gt;     &lt;NA&gt;\n2 Fecha venta                       Tienda Producto Unidades Importe (€)\n3 45659                             Vigo   Botas    3        241.12\nAlgo ha salido mal: el Excel tiene un título y una fila en blanco antes de la tabla. R ha tomado el título como nombre de columna y, al mezclar texto y números, ha leído todo como texto (&lt;chr&gt;). Las fechas aparecen como números (45659): así las guarda Excel por dentro."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#saltar-filas-con-skip",
+    "href": "articulos/readxl-primeros-pasos/index.html#saltar-filas-con-skip",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "4. Saltar filas con skip",
+    "text": "4. Saltar filas con skip\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2)\nventas\n# A tibble: 240 × 5\n  `Fecha venta`       Tienda   Producto   Unidades `Importe (€)`\n  &lt;dttm&gt;              &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt; &lt;chr&gt;\n1 2025-01-02 00:00:00 Vigo     Botas             3 241.12\n2 2025-01-04 00:00:00 Vigo     Botas             1 82.68\n3 2025-01-05 00:00:00 Santiago Deportivas        2 121.12\nMucho mejor: las fechas ya son fechas (&lt;dttm&gt;). Pero Importe (€) sigue siendo texto. ¿Por qué? Porque en algunas celdas alguien escribió un guion (-) en lugar de dejarlas vacías."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#celdas-vacías-con-na",
+    "href": "articulos/readxl-primeros-pasos/index.html#celdas-vacías-con-na",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "5. Celdas vacías con na",
+    "text": "5. Celdas vacías con na\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\")\nventas\n# A tibble: 240 × 5\n  `Fecha venta`       Tienda   Producto   Unidades `Importe (€)`\n  &lt;dttm&gt;              &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;         &lt;dbl&gt;\n1 2025-01-02 00:00:00 Vigo     Botas             3         241.\n2 2025-01-04 00:00:00 Vigo     Botas             1          82.7\n3 2025-01-05 00:00:00 Santiago Deportivas        2         121.\nAhora el importe es un número (&lt;dbl&gt;) y los guiones se han convertido en NA (dato que falta)."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#otra-hoja-o-solo-un-trozo",
+    "href": "articulos/readxl-primeros-pasos/index.html#otra-hoja-o-solo-un-trozo",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "6. Otra hoja, o solo un trozo",
+    "text": "6. Otra hoja, o solo un trozo\nCon sheet eliges la hoja, por nombre o por número:\nread_excel(\"ventas.xlsx\", sheet = \"Tiendas\")\n# A tibble: 3 × 3\n  Tienda   Apertura            `Metros cuadrados`\n  &lt;chr&gt;    &lt;dttm&gt;                           &lt;dbl&gt;\n1 Santiago 2012-03-15 00:00:00                120\n2 A Coruña 2018-09-01 00:00:00                 95\n3 Vigo     2023-05-20 00:00:00                 80\nCon range lees solo un rango, igual que lo escribirías en Excel:\nread_excel(\"ventas.xlsx\", range = \"Ventas!A3:C6\")\n# A tibble: 3 × 3\n  `Fecha venta`       Tienda   Producto\n  &lt;dttm&gt;              &lt;chr&gt;    &lt;chr&gt;\n1 2025-01-02 00:00:00 Vigo     Botas\n2 2025-01-04 00:00:00 Vigo     Botas\n3 2025-01-05 00:00:00 Santiago Deportivas"
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#nombres-limpios-con-janitor",
+    "href": "articulos/readxl-primeros-pasos/index.html#nombres-limpios-con-janitor",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "7. Nombres limpios con janitor",
+    "text": "7. Nombres limpios con janitor\nNombres como `Importe (€)` son incómodos: llevan espacios, mayúsculas y símbolos, y hay que escribirlos entre comillas invertidas. La función clean_names() del paquete janitor los arregla todos de una vez:\ninstall.packages(\"janitor\")   # solo una vez\n\nventas &lt;- read_excel(\"ventas.xlsx\", skip = 2, na = \"-\") |&gt;\n  janitor::clean_names()\nventas\n# A tibble: 240 × 5\n  fecha_venta         tienda   producto   unidades importe\n  &lt;dttm&gt;              &lt;chr&gt;    &lt;chr&gt;         &lt;dbl&gt;   &lt;dbl&gt;\n1 2025-01-02 00:00:00 Vigo     Botas             3   241.\n2 2025-01-04 00:00:00 Vigo     Botas             1    82.7\n3 2025-01-05 00:00:00 Santiago Deportivas        2   121.\nTodo en minúsculas, sin espacios ni símbolos. janitor:: delante de la función permite usarla sin cargar el paquete con library()."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#y-ahora-lo-que-ya-sabes",
+    "href": "articulos/readxl-primeros-pasos/index.html#y-ahora-lo-que-ya-sabes",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "8. Y ahora, lo que ya sabes",
+    "text": "8. Y ahora, lo que ya sabes\nCon los datos dentro de R, se trabaja como en la píldora de tidyverse:\nventas |&gt;\n  group_by(tienda) |&gt;\n  summarise(importe = sum(importe, na.rm = TRUE)) |&gt;\n  arrange(desc(importe))\n# A tibble: 3 × 2\n  tienda   importe\n  &lt;chr&gt;      &lt;dbl&gt;\n1 Santiago  10997.\n2 A Coruña   8930.\n3 Vigo       6757.\nna.rm = TRUE le dice a sum() que ignore los NA; sin él, el resultado sería NA."
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#chuleta",
+    "href": "articulos/readxl-primeros-pasos/index.html#chuleta",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "Chuleta",
+    "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nCargar readxl (cada sesión)\nlibrary(readxl)\n\n\nVer las hojas\nexcel_sheets(\"fichero.xlsx\")\n\n\nLeer la primera hoja\nread_excel(\"fichero.xlsx\")\n\n\nLeer otra hoja\nread_excel(\"fichero.xlsx\", sheet = \"Hoja\")\n\n\nSaltar filas de título\nread_excel(\"fichero.xlsx\", skip = 2)\n\n\nConvertir guiones en NA\nread_excel(\"fichero.xlsx\", na = \"-\")\n\n\nLeer un rango\nread_excel(\"fichero.xlsx\", range = \"Hoja!A1:D20\")\n\n\nLimpiar los nombres\ndatos |&gt; janitor::clean_names()"
+  },
+  {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/readxl-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nLa web oficial: readxl.tidyverse.org.\nEl capítulo «Spreadsheets» de R for Data Science (2.ª ed.): r4ds.hadley.nz/spreadsheets.\nSiguiente píldora: las fechas de este Excel, con lubridate.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "docencia.html",
