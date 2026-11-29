@@ -363,7 +363,7 @@
 <ul>
 <li><em>Starting Forth</em>, de Leo Brodie, el clásico para empezar, en línea: <a href="https://www.forth.com/starting-forth/">forth.com/starting-forth</a>.</li>
 <li><em>Thinking Forth</em>, del mismo autor, sobre cómo diseñar programas, de descarga libre: <a href="https://thinking-forth.sourceforge.net/">thinking-forth.sourceforge.net</a>.</li>
-<li>¿Dudas o ideas? Pregunta en el <a href="../../foro.html">foro</a>, en la categoría <a href="https://github.com/joseramongg/foro/discussions/categories/programaci%C3%B3n-en-forth">Programación en Forth</a>.</li>
+<li>¿Dudas o ideas? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Forth con gforth», que sigue el temario de</em> Starting Forth <em>y adapta las ideas de</em> Thinking Forth <em>(Leo Brodie, licencia <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/">CC BY-NC-SA 2.0</a>).</em></p>
 
@@ -885,7 +885,7 @@ font-style: inherit;">"Más peso, menos autonomía"</span>)</span></code></pre><
 <ul>
 <li><em>R for Data Science</em> (2.ª ed.), de los autores de tidyverse, gratis en línea: <a href="https://r4ds.hadley.nz/">r4ds.hadley.nz</a>.</li>
 <li>La web oficial: <a href="https://www.tidyverse.org/">tidyverse.org</a>.</li>
-<li>¿Dudas con este artículo? Pregunta en el <a href="../../foro.html">foro</a>, en la categoría <a href="https://github.com/joseramongg/foro/discussions/categories/ciencia-de-datos-con-r">Ciencia de datos con R</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 <p><em>Basado en el capítulo «tidyverse» de</em> R Notas para profesionales<em>, con los comandos actualizados a la versión 2.0 de tidyverse.</em></p>
 

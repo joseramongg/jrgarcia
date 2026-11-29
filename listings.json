@@ -7,5 +7,17 @@
       "/articulos/ley-antifraude/index.html",
       "/articulos/neoerp/index.html"
     ]
+  },
+  {
+    "listing": "/foro/forth.html",
+    "items": [
+      "/foro/forth/la-pila-y-un-reto.html"
+    ]
+  },
+  {
+    "listing": "/foro/r.html",
+    "items": [
+      "/foro/r/primeros-pasos-tidyverse.html"
+    ]
   }
 ]
