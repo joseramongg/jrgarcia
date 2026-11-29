@@ -10,7 +10,1577 @@
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Prospector laboral, docente de FP para el Empleo y gestión empresarial. Análisis de datos con R y SQL.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 30 Nov 2026 16:04:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 16:09:00 GMT</lastBuildDate>
+<item>
+  <title>Amplificador con transistor</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/spice-amplificador/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-amplificador/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En la <a href="../spice-transistor/">píldora anterior</a> el transistor estaba <strong>todo o nada</strong>. Entre el corte y la saturación hay una zona en la que la corriente de colector <strong>sigue fielmente</strong> a la de base, multiplicada: la <strong>zona activa</strong>. Si mantenemos el transistor ahí, una señal pequeña (la de un micrófono, unos milivoltios) sale <strong>amplificada</strong>. Es el montaje clásico: el <strong>emisor común</strong>.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R1 y R2 (divisor)</td>
+<td>Polarizar: dejar la base a una tensión fija</td>
+</tr>
+<tr class="even">
+<td>Re y Ce</td>
+<td>Estabilizar el punto de trabajo sin perder ganancia</td>
+</tr>
+<tr class="odd">
+<td>Cin y Cout</td>
+<td>Dejar pasar la señal y bloquear la continua</td>
+</tr>
+<tr class="even">
+<td><code>op</code> · <code>@q1[ic]</code></td>
+<td>El punto de trabajo: tensiones y corriente de colector</td>
+</tr>
+<tr class="odd">
+<td><code>ac</code> · <code>vm(5)</code> · <code>vdb(5)</code></td>
+<td>La ganancia</td>
+</tr>
+<tr class="even">
+<td><code>tran</code></td>
+<td>Ver la señal amplificada</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="el-circuito" class="level2">
+<h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
+<pre class="spice"><code>amplificador en emisor comun
+vcc 1 0 dc 12
+vin 10 0 ac 1 sin(0 0.01 1k)
+cin 10 2 10u
+r1 1 2 47k
+r2 2 0 10k
+rc 1 3 4.7k
+re 4 0 1k
+ce 4 0 100u
+cout 3 5 10u
+rl 5 0 100k
+q1 3 2 4 q2n2222
+.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 xtb=1.5 br=6.092 cjc=7.306p cje=22.01p tr=46.91n tf=411.1p itf=0.6 vtf=1.7 xtf=3 rb=10 rc=1)
+.control
+op
+print v(2) v(3) v(4) @q1[ic]
+ac dec 20 10 1meg
+meas ac ganancia find vm(5) at=1k
+meas ac gdb find vdb(5) at=1k
+tran 10u 3m
+meas tran vsal_max max v(5) from=1m to=3m
+meas tran vsal_min min v(5) from=1m to=3m
+.endc
+.end</code></pre>
+<p>La entrada es una senoide de <strong>10 mV</strong> de pico a 1 kHz.</p>
+</section>
+<section id="el-punto-de-trabajo" class="level2">
+<h2 class="anchored" data-anchor-id="el-punto-de-trabajo">2. El punto de trabajo</h2>
+<p>Primero, sin señal, ¿dónde está el transistor?</p>
+<pre><code>v(2) = 2.061807e+00
+v(3) = 5.406149e+00
+v(4) = 1.408217e+00
+@q1[ic] = 1.403265e-03</code></pre>
+<ul>
+<li>El divisor 47 k / 10 k deja la <strong>base a 2,06 V</strong>.</li>
+<li>El <strong>emisor</strong>, 0,65 V más abajo: 1,41 V. Con Re = 1 kΩ, pasan <strong>1,4 mA</strong>.</li>
+<li>El <strong>colector</strong> queda a 12 − 1,4 mA × 4,7 kΩ = <strong>5,4 V</strong>, cerca de la mitad de la alimentación: hay sitio para que la señal suba y baje sin chocar con 0 ni con 12 V.</li>
+</ul>
+<p>Este diseño casi no depende de la β del transistor: la corriente la fijan el divisor y Re.</p>
+</section>
+<section id="la-ganancia" class="level2">
+<h2 class="anchored" data-anchor-id="la-ganancia">3. La ganancia</h2>
+<pre><code>ganancia            =  2.228081e+02
+gdb                 =  4.695862e+01</code></pre>
+<p>La señal sale <strong>223 veces</strong> mayor (47 dB). La teoría da una ganancia de unos Rc / (25 mV / Ic) ≈ 4700 / 18 ≈ 260: el orden de magnitud cuadra.</p>
+<pre><code>vsal_max            =  2.025455e+00 at=  1.732800e-03
+vsal_min            =  -2.374860e+00 at=  2.232800e-03</code></pre>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-amplificador/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Entrada multiplicada por cien y salida del amplificador: la salida es una senoide de unos 2,2 voltios de pico, en oposición de fase con la entrada."></p>
+</figure>
+</div>
+<p>Dos detalles de la gráfica:</p>
+<ol type="1">
+<li>La salida está <strong>invertida</strong>: cuando la entrada sube, la salida baja. Es propio del emisor común.</li>
+<li>No es del todo simétrica (+2,03 V y −2,37 V): el transistor <strong>no es perfectamente lineal</strong> y deforma un poco. Con señales mayores, la deformación crece; se mide con la <a href="../spice-fourier/">THD de Fourier</a>.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>El papel de Ce
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Sin el condensador Ce, la ganancia baja a <strong>4,4</strong> (ngspice) o Rc / Re ≈ 4,7 (teoría): mucho menos, pero muy estable y lineal. Ce «cortocircuita» Re para la señal y la deja para la continua. Prueba a quitarlo.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo / calculo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Punto de trabajo</td>
+<td><code>op</code> y <code>print v(2) v(3) v(4) @q1[ic]</code></td>
+</tr>
+<tr class="even">
+<td>Tensión de base</td>
+<td>Vcc × R2 / (R1 + R2)</td>
+</tr>
+<tr class="odd">
+<td>Corriente de colector</td>
+<td>(Vb − 0,65) / Re</td>
+</tr>
+<tr class="even">
+<td>Colector a media alimentación</td>
+<td>Vc ≈ Vcc / 2</td>
+</tr>
+<tr class="odd">
+<td>Ganancia</td>
+<td><code>meas ac g find vm(5) at=1k</code></td>
+</tr>
+<tr class="even">
+<td>Ganancia teórica con Ce</td>
+<td>≈ Rc × Ic / 25 mV</td>
+</tr>
+<tr class="odd">
+<td>Ganancia teórica sin Ce</td>
+<td>≈ Rc / Re</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Lessons in Electric Circuits</em>, vol.&nbsp;III, «Common-emitter amplifier»: <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/common-emitter-amplifier/">allaboutcircuits.com</a>.</li>
+<li><strong>Siguiente píldora:</strong> el otro gran transistor, con <a href="../spice-mosfet/">MOSFET</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 11).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>SPICE</category>
+  <category>ngspice</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/spice-amplificador/</guid>
+  <pubDate>Mon, 30 Nov 2026 16:09:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/spice-amplificador/grafico.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
+<item>
+  <title>El transistor como interruptor</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/spice-transistor/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-transistor/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Empezamos el nivel avanzado con el componente que está detrás de toda la electrónica moderna: el <strong>transistor</strong>. Su uso más sencillo es como <strong>interruptor controlado</strong>: una corriente pequeña (la que puede dar la pata de un microcontrolador) enciende o apaga otra mucho mayor (un LED potente, un relé, un motor). Es lo que haría el pin PA1 de la <a href="../forth-mecrisp/">Blue Pill</a> si tuviera que mover algo más que un LED pequeño.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>q1 4 2 0 q2n2222</code></td>
+<td>Un transistor NPN: colector, base y emisor</td>
+</tr>
+<tr class="even">
+<td><code>.model q2n2222 npn(…)</code></td>
+<td>El modelo del 2N2222, uno de los más comunes</td>
+</tr>
+<tr class="odd">
+<td>Corte</td>
+<td>Sin corriente de base, no conduce: interruptor abierto</td>
+</tr>
+<tr class="even">
+<td>Saturación</td>
+<td>Con suficiente corriente de base, conduce del todo: interruptor cerrado</td>
+</tr>
+<tr class="odd">
+<td><code>dc vin 0 3.3 0.05</code></td>
+<td>Barrer la tensión de entrada de 0 a 3,3 V</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="el-circuito" class="level2">
+<h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
+<p>Una entrada de 3,3 V (la de un microcontrolador) llega a la <strong>base</strong> por una resistencia de 1 kΩ. El LED y su resistencia van entre 9 V y el <strong>colector</strong>; el <strong>emisor</strong>, a masa:</p>
+<pre class="spice"><code>transistor como interruptor de un led
+vcc 3 0 dc 9
+vin 1 0 dc 3.3
+rb 1 2 1k
+q1 4 2 0 q2n2222
+rc 3 5 680
+d1 5 4 ledrojo
+.model ledrojo d(is=1e-19 n=1.7 rs=5)
+.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 xtb=1.5 br=6.092 cjc=7.306p cje=22.01p tr=46.91n tf=411.1p itf=0.6 vtf=1.7 xtf=3 rb=10 rc=1)
+.control
+op
+print v(2) v(4)
+let ib = -i(vin)*1000
+let ic = -i(vcc)*1000
+print ib ic
+.endc
+.end</code></pre>
+<pre><code>v(2) = 7.584427e-01
+v(4) = 2.813676e-02
+ib = 2.541557e+00
+ic = 1.058131e+01</code></pre>
+<ul>
+<li>La base está a <strong>0,76 V</strong>: como un diodo conduciendo.</li>
+<li>El colector está a <strong>0,03 V</strong>: el transistor es casi un cable. Está <strong>saturado</strong>.</li>
+<li><strong>2,5 mA</strong> en la base encienden <strong>10,6 mA</strong> en el LED (los mismos que con el LED conectado directamente a la pila).</li>
+</ul>
+</section>
+<section id="barrer-la-entrada" class="level2">
+<h2 class="anchored" data-anchor-id="barrer-la-entrada">2. Barrer la entrada</h2>
+<p>Con <code>dc</code> se ve qué pasa con cada tensión de entrada:</p>
+<pre class="spice"><code>dc vin 0 3.3 0.05
+meas dc vumbral when vcc#branch=-1m</code></pre>
+<pre><code>vumbral             =  6.452276e-01</code></pre>
+<p>Por debajo de unos 0,6 V, el transistor está <strong>cortado</strong>: el LED, apagado. A 0,65 V ya pasa 1 mA, y hacia 0,8 V conduce del todo. Con 3,3 V (o 0 V), sobra margen: es un interruptor digital.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-transistor/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Corriente del LED frente a la tensión de entrada: cero hasta unos 0,6 voltios, una subida brusca y, a partir de unos 0,8 voltios, plana en 10,6 miliamperios."></p>
+</figure>
+</div>
+</section>
+<section id="calcular-la-resistencia-de-base" class="level2">
+<h2 class="anchored" data-anchor-id="calcular-la-resistencia-de-base">3. Calcular la resistencia de base</h2>
+<p>El transistor amplifica la corriente de base unas <strong>β</strong> veces (<code>bf=255.9</code> en el modelo; en la práctica, entre 100 y 300). Para asegurar la saturación, se da <strong>bastante más</strong> corriente de la justa:</p>
+<ol type="1">
+<li>Corriente del LED: Ic ≈ 10 mA.</li>
+<li>Corriente de base mínima: Ic / β = 10 / 100 = 0,1 mA.</li>
+<li>Por seguridad, de 5 a 10 veces más: ~1 mA.</li>
+<li>Rb = (3,3 V − 0,7 V) / 1 mA ≈ 2,6 kΩ → <strong>2,2 kΩ</strong>.</li>
+</ol>
+<p>Con 1 kΩ, como en el ejemplo, también funciona: 2,5 mA (un microcontrolador da hasta unos 20 mA por pata).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Con relés y motores, el diodo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si en lugar de un LED el transistor mueve un <strong>relé</strong> o un <strong>motor</strong>, al cortar la corriente la bobina genera un pico de tensión que puede destruir el transistor. Hace falta el diodo en paralelo de la <a href="../spice-bobinas/">píldora de bobinas</a>.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo / calculo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Un NPN</td>
+<td><code>q1 colector base emisor q2n2222</code></td>
+</tr>
+<tr class="even">
+<td>Corriente de base</td>
+<td><code>let ib = -i(vin)*1000</code> (mA)</td>
+</tr>
+<tr class="odd">
+<td>¿Está saturado?</td>
+<td>V(colector) cerca de 0 V (menos de 0,2 V)</td>
+</tr>
+<tr class="even">
+<td>Barrer la entrada</td>
+<td><code>dc vin 0 3.3 0.05</code></td>
+</tr>
+<tr class="odd">
+<td>Umbral de conducción</td>
+<td><code>meas dc u when vcc#branch=-1m</code></td>
+</tr>
+<tr class="even">
+<td>Resistencia de base</td>
+<td>Rb = (Ventrada − 0,7) / (5 a 10 × Ic / β)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Lessons in Electric Circuits</em>, vol.&nbsp;III, «The transistor as a switch»: <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-4/transistor-switch-bjt/">allaboutcircuits.com</a>.</li>
+<li><strong>Siguiente píldora:</strong> el mismo transistor, ahora amplificando, con <a href="../spice-amplificador/">Amplificador con transistor</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 11).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>SPICE</category>
+  <category>ngspice</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/spice-transistor/</guid>
+  <pubDate>Mon, 30 Nov 2026 16:08:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/spice-transistor/grafico.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
+<item>
+  <title>Fourier: señales y armónicos</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/spice-fourier/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-fourier/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Hasta ahora, la alterna era siempre una senoide perfecta. Pero las señales reales (una onda cuadrada de un microcontrolador, la voz, una corriente que se deforma) no lo son. El descubrimiento de Fourier es que <strong>cualquier señal que se repite es una suma de senoides</strong>: una de la frecuencia básica y otras de frecuencias 2, 3, 4… veces mayores, los <strong>armónicos</strong>.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pulse(-1 1 0 1u 1u 0.5m 1m)</code></td>
+<td>Una onda cuadrada de ±1 V y 1 kHz</td>
+</tr>
+<tr class="even">
+<td>Fundamental</td>
+<td>La senoide de la frecuencia básica (aquí, 1 kHz)</td>
+</tr>
+<tr class="odd">
+<td>Armónicos</td>
+<td>Senoides de 2, 3, 4… veces esa frecuencia</td>
+</tr>
+<tr class="even">
+<td><code>.four 1k v(1)</code> · <code>fourier 1k v(1)</code></td>
+<td>Descomponer <code>v(1)</code> en armónicos de 1 kHz</td>
+</tr>
+<tr class="odd">
+<td>THD</td>
+<td>Distorsión armónica total: cuánto se aleja de una senoide</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="una-onda-cuadrada" class="level2">
+<h2 class="anchored" data-anchor-id="una-onda-cuadrada">1. Una onda cuadrada</h2>
+<p>La fuente <code>pulse</code> sube y baja entre −1 y 1 V: tarda 1 µs en cambiar, está 0,5 ms arriba y se repite cada 1 ms (1 kHz):</p>
+<pre class="spice"><code>onda cuadrada de 1 khz
+v1 1 0 pulse(-1 1 0 1u 1u 0.5m 1m)
+r1 1 0 1k
+.tran 1u 5m
+.control
+run
+fourier 1k v(1)
+.endc
+.end</code></pre>
+<p><code>fourier</code> analiza el <strong>último periodo</strong> del transitorio y lo descompone en los 10 primeros armónicos. (La línea <code>.four 1k v(1)</code> fuera de <code>.control</code> hace lo mismo.)</p>
+</section>
+<section id="el-resultado" class="level2">
+<h2 class="anchored" data-anchor-id="el-resultado">2. El resultado</h2>
+<pre><code>Fourier analysis for v(1):
+  No. Harmonics: 10, THD: 42.9161 %, Gridsize: 200, Interpolation Degree: 1
+
+Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
+-------- ---------   ---------   -----       ---------   -----------
+ 0       0           0           0           0           0
+ 1       1000        1.27329     -0.9        1           0
+ 2       2000        1.54099e-16 70.7002     1.21024e-16 71.6002
+ 3       3000        0.42457     -2.7        0.333443    -1.8
+ 4       4000        2.89902e-16 -117.79     2.27679e-16 -116.89
+ 5       5000        0.25491     -4.5        0.200198    -3.6
+ 6       6000        2.30836e-16 24.1304     1.81291e-16 25.0304
+ 7       7000        0.182258    -6.3        0.14314     -5.4
+ 8       8000        2.21534e-16 22.3879     1.73985e-16 23.2879
+ 9       9000        0.141943    -8.1        0.111478    -7.2</code></pre>
+<ul>
+<li>El armónico <strong>0</strong> (la continua) vale 0: la onda está tanto arriba como abajo.</li>
+<li>La <strong>fundamental</strong>, a 1 kHz, tiene 1,273 V: más que la propia onda (4/π ≈ 1,273).</li>
+<li>Los armónicos <strong>pares</strong> son cero (1e-16 es el ruido numérico): solo hay <strong>impares</strong>.</li>
+<li>El 3.º vale un tercio de la fundamental (0,333); el 5.º, un quinto (0,200); el 7.º, un séptimo…</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-fourier/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras de los armónicos de una onda cuadrada de 1 kilohercio: 1,273 voltios a 1000 hercios, 0,425 a 3000, 0,255 a 5000, 0,182 a 7000 y 0,142 a 9000; los pares son cero."></p>
+</figure>
+</div>
+</section>
+<section id="para-qué-sirve" class="level2">
+<h2 class="anchored" data-anchor-id="para-qué-sirve">3. Para qué sirve</h2>
+<p>La <strong>THD</strong> (<em>total harmonic distortion</em>) compara todos los armónicos con la fundamental: 43 % en una cuadrada; 0 % en una senoide pura. En audio, un amplificador con un 0,1 % de THD apenas deforma; uno con un 10 %, suena mal.</p>
+<p>Y explica muchas cosas prácticas: si una cuadrada pasa por un <a href="../spice-filtros/">filtro paso bajo</a> que quita los armónicos altos, sale redondeada, casi una senoide; las esquinas de la cuadrada <strong>son</strong> los armónicos altos.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Fourier y los datos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La misma idea está en el análisis de datos: descomponer una serie temporal en ciclos (diario, semanal, anual). En R, <code>fft()</code> hace la descomposición de Fourier de un vector.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Una onda cuadrada</td>
+<td><code>pulse(-1 1 0 1u 1u 0.5m 1m)</code> (bajo, alto, retardo, subida, bajada, ancho, periodo)</td>
+</tr>
+<tr class="even">
+<td>Descomponerla</td>
+<td><code>fourier 1k v(1)</code> tras <code>run</code>, o <code>.four 1k v(1)</code></td>
+</tr>
+<tr class="odd">
+<td>Más armónicos</td>
+<td><code>set nfreqs=20</code> antes de <code>fourier</code></td>
+</tr>
+<tr class="even">
+<td>La distorsión</td>
+<td>El valor THD de la cabecera</td>
+</tr>
+<tr class="odd">
+<td>Fundamental de una cuadrada</td>
+<td>4/π × amplitud</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Lessons in Electric Circuits</em>, vol.&nbsp;II, «Mixed-frequency AC signals»: <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-7/mixed-frequency-ac-signals/">allaboutcircuits.com</a>.</li>
+<li><strong>Siguiente píldora</strong> (nivel avanzado): el componente que cambió el mundo, con <a href="../spice-transistor/">El transistor como interruptor</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 9).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>SPICE</category>
+  <category>ngspice</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/spice-fourier/</guid>
+  <pubDate>Mon, 30 Nov 2026 16:07:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/spice-fourier/grafico.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
+<item>
+  <title>Resonancia RLC</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/spice-resonancia/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-resonancia/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>El condensador frena las frecuencias bajas; la bobina, las altas. Si se ponen <strong>juntos</strong>, hay una frecuencia en la que sus efectos <strong>se anulan</strong>: la <strong>frecuencia de resonancia</strong>. Allí el circuito responde con una fuerza sorprendente. Es como empujar un columpio en el momento justo: con poco esfuerzo, mucho movimiento. Así sintoniza una radio su emisora.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>f₀ = 1 / (2π √(L C))</td>
+<td>Frecuencia de resonancia</td>
+</tr>
+<tr class="even">
+<td>Q = (1 / R) √(L / C)</td>
+<td>Factor de calidad: lo «afilado» del pico</td>
+</tr>
+<tr class="odd">
+<td><code>ac dec 200 100 10k</code></td>
+<td>Barrido fino, con 200 puntos por década</td>
+</tr>
+<tr class="even">
+<td><code>meas ac vmax max vm(3)</code></td>
+<td>El valor máximo y a qué frecuencia ocurre</td>
+</tr>
+<tr class="odd">
+<td><code>alter r1 50</code></td>
+<td>Repetir con otra resistencia</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-frecuencia-de-resonancia" class="level2">
+<h2 class="anchored" data-anchor-id="la-frecuencia-de-resonancia">1. La frecuencia de resonancia</h2>
+<p>Con una bobina de 10 mH y un condensador de 1 µF:</p>
+<p><img src="https://latex.codecogs.com/png.latex?f_0%20=%20%5Cfrac%7B1%7D%7B2%5Cpi%5Csqrt%7B0%7B,%7D01%20%5Ctimes%200%7B,%7D000001%7D%7D%20%5Capprox%201591%20%5Ctext%7B%20Hz%7D"></p>
+</section>
+<section id="simularlo" class="level2">
+<h2 class="anchored" data-anchor-id="simularlo">2. Simularlo</h2>
+<p>Un circuito <strong>RLC serie</strong>: resistencia de 10 Ω, bobina y condensador, y miramos la tensión del condensador (nudo 3):</p>
+<pre class="spice"><code>rlc serie
+v1 1 0 ac 1
+r1 1 2 10
+l1 2 3 10m
+c1 3 0 1u
+.control
+ac dec 200 100 10k
+meas ac vmax max vm(3)
+let f0 = 1/(2*3.14159265*sqrt(10m*1u))
+print f0
+alter r1 50
+ac dec 200 100 10k
+meas ac vmax50 max vm(3)
+.endc
+.end</code></pre>
+<pre><code>vmax                =  1.000691e+01 at=  1.584893e+03
+f0 = 1.591549e+03
+vmax50              =  2.065249e+00 at=  1.496236e+03</code></pre>
+<p>Con 10 Ω, en la resonancia, la tensión en el condensador llega a <strong>10 V</strong>… con una fuente de <strong>1 V</strong>. No se crea energía: la bobina y el condensador se la pasan del uno al otro y, en cada ciclo, la fuente solo repone lo que pierde la resistencia. Con 50 Ω, las pérdidas son mayores y el pico se queda en 2 V.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-resonancia/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tensión en el condensador frente a la frecuencia: con 10 ohmios hay un pico estrecho de 10 voltios en 1591 hercios; con 50 ohmios, un pico bajo y ancho de unos 2 voltios."></p>
+</figure>
+</div>
+</section>
+<section id="el-factor-de-calidad-q" class="level2">
+<h2 class="anchored" data-anchor-id="el-factor-de-calidad-q">3. El factor de calidad Q</h2>
+<p>El pico mide <strong>cuántas veces</strong> se multiplica la tensión; es el <strong>factor de calidad</strong>:</p>
+<p><img src="https://latex.codecogs.com/png.latex?Q%20=%20%5Cfrac%7B1%7D%7BR%7D%5Csqrt%7B%5Cfrac%7BL%7D%7BC%7D%7D%20=%20%5Cfrac%7B1%7D%7B10%7D%5Csqrt%7B%5Cfrac%7B0%7B,%7D01%7D%7B0%7B,%7D000001%7D%7D%20=%2010"></p>
+<p>Con R = 50 Ω, Q = 2. Un Q alto da un pico <strong>alto y estrecho</strong>: selecciona muy bien una frecuencia (una emisora, y no la de al lado).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>La resonancia también es un peligro
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Esa tensión multiplicada es real. En circuitos de potencia, una resonancia no prevista puede superar la tensión que aguantan los componentes. Por eso conviene simular antes de montar.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo / calculo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Frecuencia de resonancia</td>
+<td>f₀ = 1 / (2π √(L C))</td>
+</tr>
+<tr class="even">
+<td>Calcularla en ngspice</td>
+<td><code>let f0 = 1/(2*3.14159265*sqrt(10m*1u))</code></td>
+</tr>
+<tr class="odd">
+<td>Factor de calidad</td>
+<td>Q = (1 / R) √(L / C)</td>
+</tr>
+<tr class="even">
+<td>Barrido fino</td>
+<td><code>ac dec 200 100 10k</code></td>
+</tr>
+<tr class="odd">
+<td>Máximo y su frecuencia</td>
+<td><code>meas ac vmax max vm(3)</code></td>
+</tr>
+<tr class="even">
+<td>Repetir con otro valor</td>
+<td><code>alter r1 50</code> y otra vez <code>ac</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Lessons in Electric Circuits</em>, vol.&nbsp;II, «Resonance»: <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-6/simple-series-resonance/">allaboutcircuits.com</a>.</li>
+<li><strong>Siguiente píldora:</strong> las ondas que no son senoides, con <a href="../spice-fourier/">Fourier: señales y armónicos</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 7).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>SPICE</category>
+  <category>ngspice</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/spice-resonancia/</guid>
+  <pubDate>Mon, 30 Nov 2026 16:06:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/spice-resonancia/grafico.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
+<item>
+  <title>Filtros RC y diagrama de Bode</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/spice-filtros/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #E9F2FC;            /* fondo del panel */
+    --ml-texto: #343A40;            /* texto y enlaces */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.18);
+    --ml-hover: rgba(39,128,227,.10);
+    --ml-activo: rgba(39,128,227,.18);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-filtros/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En la <a href="../spice-alterna/">píldora anterior</a> analizamos el filtro RC frecuencia a frecuencia: 1 kHz, 100 Hz, 10 kHz. Lo útil es verlas <strong>todas a la vez</strong>, en una gráfica que se llama <strong>diagrama de Bode</strong>. Es la «ficha técnica» de cualquier filtro, amplificador o altavoz.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ac dec 10 10 100k</code></td>
+<td>Barrer de 10 Hz a 100 kHz, con 10 puntos por década</td>
+</tr>
+<tr class="even">
+<td>Decibelios (dB)</td>
+<td>Ganancia en escala logarítmica: 20 × log₁₀(salida / entrada)</td>
+</tr>
+<tr class="odd">
+<td><code>vdb(2)</code></td>
+<td>La tensión del nudo 2 en dB</td>
+</tr>
+<tr class="even">
+<td><code>meas ac fc when vdb(2)=-3</code></td>
+<td>La frecuencia a la que la ganancia cae 3 dB</td>
+</tr>
+<tr class="odd">
+<td><code>meas ac … find vdb(2) at=…</code></td>
+<td>La ganancia a una frecuencia concreta</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="los-decibelios" class="level2">
+<h2 class="anchored" data-anchor-id="los-decibelios">1. Los decibelios</h2>
+<p>Entre 10 Hz y 100 kHz las ganancias van de casi 1 a 0,01: en una escala normal no se vería nada. Los <strong>decibelios</strong> lo resuelven:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Salida / entrada</th>
+<th>dB</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>0 dB</td>
+</tr>
+<tr class="even">
+<td>0,707</td>
+<td>−3 dB</td>
+</tr>
+<tr class="odd">
+<td>0,1</td>
+<td>−20 dB</td>
+</tr>
+<tr class="even">
+<td>0,01</td>
+<td>−40 dB</td>
+</tr>
+</tbody>
+</table>
+<p>Cada <strong>−20 dB</strong> es dividir la señal entre 10.</p>
+</section>
+<section id="el-barrido" class="level2">
+<h2 class="anchored" data-anchor-id="el-barrido">2. El barrido</h2>
+<p>El mismo filtro (1,59 kΩ y 100 nF), ahora con <code>ac dec</code>, que reparte los puntos en escala logarítmica: <strong>10 por década</strong> (de 10 a 100 Hz, de 100 a 1000…):</p>
+<pre class="spice"><code>filtro paso bajo rc
+v1 1 0 ac 1
+r1 1 2 1.59k
+c1 2 0 100n
+.control
+ac dec 10 10 100k
+meas ac fc when vdb(2)=-3
+meas ac g100 find vdb(2) at=100
+meas ac g10k find vdb(2) at=10k
+meas ac g100k find vdb(2) at=100k
+wrdata bode.txt vdb(2) vp(2)
+.endc
+.end</code></pre>
+<pre><code>fc                  =  9.985888e+02
+g100                =  -4.313005e-02
+g10k                =  -2.003484e+01
+g100k               =  -3.999197e+01</code></pre>
+<ul>
+<li>La <strong>frecuencia de corte</strong> sale en 999 Hz: la que calculamos con f = 1 / (2π R C).</li>
+<li>A 100 Hz, la ganancia es prácticamente 0 dB: pasa todo.</li>
+<li>A 10 kHz, −20 dB; a 100 kHz, −40 dB.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-filtros/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagrama de Bode: la ganancia es plana en 0 decibelios hasta 1 kilohercio, pasa por -3 decibelios en la frecuencia de corte y después baja en línea recta hasta -40 decibelios a 100 kilohercios."></p>
+</figure>
+</div>
+</section>
+<section id="leer-el-diagrama" class="level2">
+<h2 class="anchored" data-anchor-id="leer-el-diagrama">3. Leer el diagrama</h2>
+<p>Con el eje de frecuencias logarítmico, un filtro RC se dibuja casi con <strong>dos rectas</strong>:</p>
+<ol type="1">
+<li><strong>Plana</strong> (0 dB) hasta la frecuencia de corte: la banda que pasa.</li>
+<li><strong>Bajando 20 dB por década</strong> después: cada vez que la frecuencia se multiplica por 10, la salida se divide entre 10.</li>
+</ol>
+<p>Este filtro tiene <strong>un</strong> condensador: es de <strong>primer orden</strong>. Con dos etapas RC seguidas, la caída sería de 40 dB por década: filtra con más fuerza.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Paso bajo y paso alto
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Si se intercambian la resistencia y el condensador (el condensador en serie y la resistencia a masa), el filtro se invierte: <strong>paso alto</strong>. Deja pasar los agudos y frena los graves, con la misma frecuencia de corte. Es el que se pone delante de un altavoz de agudos.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Barrer en escala logarítmica</td>
+<td><code>ac dec 10 10 100k</code></td>
+</tr>
+<tr class="even">
+<td>Ganancia en dB</td>
+<td><code>vdb(2)</code></td>
+</tr>
+<tr class="odd">
+<td>Fase en grados</td>
+<td><code>vp(2)*180/pi</code></td>
+</tr>
+<tr class="even">
+<td>Frecuencia de corte</td>
+<td><code>meas ac fc when vdb(2)=-3</code></td>
+</tr>
+<tr class="odd">
+<td>Ganancia a una frecuencia</td>
+<td><code>meas ac g find vdb(2) at=10k</code></td>
+</tr>
+<tr class="even">
+<td>Guardar el Bode</td>
+<td><code>wrdata bode.txt vdb(2) vp(2)</code></td>
+</tr>
+<tr class="odd">
+<td>dB desde una relación</td>
+<td>20 × log₁₀(salida / entrada)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><em>Lessons in Electric Circuits</em>, vol.&nbsp;II, «Filters»: <a href="https://www.allaboutcircuits.com/textbook/alternating-current/chpt-8/what-is-a-filter/">allaboutcircuits.com</a>.</li>
+<li><strong>Siguiente píldora:</strong> cuando un circuito «se dispara» a una frecuencia, con <a href="../spice-resonancia/">Resonancia RLC</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
+</ul>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 7).</em></p>
+
+
+</section>
+
+ ]]></description>
+  <category>SPICE</category>
+  <category>ngspice</category>
+  <category>electrónica</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/spice-filtros/</guid>
+  <pubDate>Mon, 30 Nov 2026 16:05:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/spice-filtros/grafico.png" medium="image" type="image/png" height="87" width="144"/>
+</item>
 <item>
   <title>Corriente alterna con .ac</title>
   <dc:creator>José Ramón García</dc:creator>
@@ -305,7 +1875,7 @@ vm(2) = 9.959972e-02</code></pre>
 <li><strong>Siguiente píldora:</strong> todas las frecuencias a la vez, con <a href="../spice-filtros/">Filtros RC y diagrama de Bode</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
-<p><em>Basado en mi curso «Electrónica con ngspice» (módulo 5).</em></p>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 5).</em></p>
 
 
 </section>
@@ -623,7 +2193,7 @@ i_5tau              =  -9.932623e-02</code></pre>
 <li><strong>Siguiente píldora:</strong> cuando la tensión cambia todo el rato, con <a href="../spice-alterna/">Corriente alterna con .ac</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
-<p><em>Basado en mi curso «Electrónica con ngspice» (módulo 4).</em></p>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 4).</em></p>
 
 
 </section>
@@ -934,7 +2504,7 @@ v(11) = 3.692302e+00</code></pre>
 <li><strong>Siguiente píldora:</strong> el componente que se opone a los cambios de corriente, con <a href="../spice-bobinas/">Bobinas y transitorios RL</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
-<p><em>Basado en mi curso «Electrónica con ngspice» (módulo 3).</em></p>
+<p><em>Basado en mi curso «Electrónica con ngspice» (capítulo 3).</em></p>
 
 
 </section>
@@ -4818,2058 +6388,6 @@ temporal
   <guid>https://jrgarcia.es/articulos/forth-diccionario/</guid>
   <pubDate>Mon, 30 Nov 2026 13:03:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/forth-diccionario/grafico.png" medium="image" type="image/png" height="36" width="144"/>
-</item>
-<item>
-  <title>Textos y cadenas en Forth</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/forth-textos/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-textos/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Hasta ahora, los textos solo aparecían con <code>."</code>, que escribe una frase fija. Para trabajar de verdad con texto (guardarlo, compararlo, convertirlo en número) hay que entender cómo lo ve Forth: un texto es <strong>un trozo de memoria</strong> y se maneja con <strong>dos números en la pila</strong>: dónde empieza y cuántos caracteres tiene.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Palabra</th>
-<th>Pila</th>
-<th>Qué hace</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>char A</code></td>
-<td><code>( -- c )</code></td>
-<td>El código de un carácter (en el intérprete)</td>
-</tr>
-<tr class="even">
-<td><code>[char] A</code></td>
-<td><code>( -- c )</code></td>
-<td>Lo mismo, dentro de una definición</td>
-</tr>
-<tr class="odd">
-<td><code>emit</code></td>
-<td><code>( c -- )</code></td>
-<td>Escribir un carácter</td>
-</tr>
-<tr class="even">
-<td><code>s" texto"</code></td>
-<td><code>( -- dir long )</code></td>
-<td>Una cadena: dirección y longitud</td>
-</tr>
-<tr class="odd">
-<td><code>type</code></td>
-<td><code>( dir long -- )</code></td>
-<td>Escribir una cadena</td>
-</tr>
-<tr class="even">
-<td><code>compare</code></td>
-<td><code>( d1 l1 d2 l2 -- n )</code></td>
-<td>Comparar: 0 si son iguales</td>
-</tr>
-<tr class="odd">
-<td><code>s&gt;number?</code></td>
-<td><code>( dir long -- d bandera )</code></td>
-<td>Convertir un texto en número</td>
-</tr>
-<tr class="even">
-<td><code>move</code></td>
-<td><code>( origen destino long -- )</code></td>
-<td>Copiar bytes en memoria</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="caracteres" class="level2">
-<h2 class="anchored" data-anchor-id="caracteres">1. Caracteres</h2>
-<p>Cada carácter es un número (su código). <code>char</code> da el código; <code>emit</code> lo escribe:</p>
-<pre class="forth"><code>char A . 65  ok
-65 emit A ok</code></pre>
-<p>Dentro de una definición se usa <code>[char]</code>:</p>
-<pre class="forth"><code>: estrella ( -- )  [char] * emit ;  ok
-estrella estrella estrella *** ok</code></pre>
-</section>
-<section id="cadenas-dirección-y-longitud" class="level2">
-<h2 class="anchored" data-anchor-id="cadenas-dirección-y-longitud">2. Cadenas: dirección y longitud</h2>
-<p><code>s"</code> deja en la pila <strong>dos</strong> números: la dirección donde está el texto y su longitud.</p>
-<pre class="forth"><code>s" resistencia" .s &lt;2&gt; 100975610349392 11  ok
-type resistencia ok</code></pre>
-<p>El primero es una dirección de memoria (su valor da igual); el segundo, 11 caracteres. <code>type</code> consume los dos y escribe el texto. ¿Solo la longitud? Tira la dirección con <code>nip</code>:</p>
-<pre class="forth"><code>s" resistencia" nip . 11  ok</code></pre>
-<p>Dentro de una palabra:</p>
-<pre class="forth"><code>: saludo ( -- )  s" Calculadora de electrónica" type ;  ok
-saludo Calculadora de electrónica ok</code></pre>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/forth-textos/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sesión de gforth: s comillas resistencia deja dos números en la pila, la dirección y la longitud 11; type escribe resistencia; char A da 65; 65 emit escribe A; compare de dos textos iguales da 0."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Una cadena son dos números
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Casi todas las palabras de texto esperan o devuelven el par <code>dirección longitud</code>. Si una palabra de texto se comporta raro, mira la pila con <code>.s</code>: suele faltar o sobrar uno de los dos.</p>
-</div>
-</div>
-</section>
-<section id="comparar-textos" class="level2">
-<h2 class="anchored" data-anchor-id="comparar-textos">3. Comparar textos</h2>
-<p><code>compare</code> toma <strong>dos cadenas</strong> (cuatro números) y devuelve 0 si son iguales, −1 si la primera va antes en orden alfabético y 1 si va después:</p>
-<pre class="forth"><code>s" ohm" s" ohm" compare . 0  ok
-s" abc" s" abd" compare . -1  ok</code></pre>
-<p>Para usarlo en un <code>if</code>, recuerda que 0 significa «iguales»: <code>compare 0= if … then</code>.</p>
-</section>
-<section id="de-texto-a-número" class="level2">
-<h2 class="anchored" data-anchor-id="de-texto-a-número">4. De texto a número</h2>
-<p>Un número escrito por el usuario llega como texto. <code>s&gt;number?</code> lo convierte en un número <strong>doble</strong> y añade una bandera (−1 si ha podido):</p>
-<pre class="forth"><code>s" 220" s&gt;number? .s &lt;3&gt; 220 0 -1  ok</code></pre>
-<p><code>220 0</code> es el número doble y <code>-1</code>, que todo ha ido bien. <code>drop</code> de la parte alta deja un número normal.</p>
-</section>
-<section id="guardar-un-texto-en-memoria" class="level2">
-<h2 class="anchored" data-anchor-id="guardar-un-texto-en-memoria">5. Guardar un texto en memoria</h2>
-<p>Las cadenas de <code>s"</code> en el intérprete son temporales. Para conservar un texto, se reserva espacio con <code>create … allot</code> (como en la <a href="../forth-memoria/">píldora de memoria</a>) y se copia con <code>move</code>:</p>
-<pre class="forth"><code>create nombre 20 allot  ok
-s" LED rojo" nombre swap move  ok
-nombre 8 type LED rojo ok</code></pre>
-<p><code>move</code> espera <code>origen destino longitud</code>; el <code>swap</code> coloca la dirección de <code>nombre</code> en medio.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Código de un carácter</td>
-<td><code>char A</code> · <code>[char] A</code> (en una definición)</td>
-</tr>
-<tr class="even">
-<td>Escribir un carácter</td>
-<td><code>65 emit</code></td>
-</tr>
-<tr class="odd">
-<td>Una cadena</td>
-<td><code>s" texto"</code> (deja dirección y longitud)</td>
-</tr>
-<tr class="even">
-<td>Escribirla</td>
-<td><code>type</code></td>
-</tr>
-<tr class="odd">
-<td>Su longitud</td>
-<td><code>s" texto" nip</code></td>
-</tr>
-<tr class="even">
-<td>Frase fija en una definición</td>
-<td><code>." texto"</code></td>
-</tr>
-<tr class="odd">
-<td>¿Son iguales?</td>
-<td><code>compare 0=</code></td>
-</tr>
-<tr class="even">
-<td>Texto a número</td>
-<td><code>s&gt;number?</code> (doble + bandera)</td>
-</tr>
-<tr class="odd">
-<td>Guardar un texto</td>
-<td><code>create t 20 allot</code> · <code>s" …" t swap move</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>Starting Forth</em>, capítulo 10, sobre entrada y salida de texto: <a href="https://www.forth.com/starting-forth/10-input-output-operators/">forth.com/starting-forth</a>.</li>
-<li><strong>Siguiente píldora:</strong> las palabras como datos, con <a href="../forth-diccionario/">El diccionario, ’ y execute</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Forth</category>
-  <category>gforth</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/forth-textos/</guid>
-  <pubDate>Mon, 30 Nov 2026 13:02:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/forth-textos/grafico.png" medium="image" type="image/png" height="28" width="144"/>
-</item>
-<item>
-  <title>Números dobles y salida con formato</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/forth-dobles-formato/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-dobles-formato/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>En la <a href="../forth-coma-fija/">píldora anterior</a> guardamos los precios en céntimos y las tensiones en milivoltios. Falta <strong>presentarlos</strong>: nadie quiere leer «1210», sino «12,10 €». Forth tiene un pequeño lenguaje para construir la salida cifra a cifra, la <strong>salida con imagen</strong> (<em>pictured output</em>), que funciona con <strong>números dobles</strong>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Palabra</th>
-<th>Pila</th>
-<th>Qué hace</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>123.</code> (con punto)</td>
-<td><code>( -- d )</code></td>
-<td>Escribir un número doble</td>
-</tr>
-<tr class="even">
-<td><code>s&gt;d</code></td>
-<td><code>( n -- d )</code></td>
-<td>Convertir un número simple en doble</td>
-</tr>
-<tr class="odd">
-<td><code>d.</code></td>
-<td><code>( d -- )</code></td>
-<td>Imprimir un doble</td>
-</tr>
-<tr class="even">
-<td><code>&lt;#</code> … <code>#&gt;</code></td>
-<td><code>( d -- dir long )</code></td>
-<td>Empezar y terminar la imagen</td>
-</tr>
-<tr class="odd">
-<td><code>#</code></td>
-<td></td>
-<td>Añadir una cifra</td>
-</tr>
-<tr class="even">
-<td><code>#s</code></td>
-<td></td>
-<td>Añadir todas las cifras que queden</td>
-</tr>
-<tr class="odd">
-<td><code>hold</code></td>
-<td><code>( car -- )</code></td>
-<td>Insertar un carácter (una coma, un signo)</td>
-</tr>
-<tr class="even">
-<td><code>sign</code></td>
-<td><code>( n -- )</code></td>
-<td>Añadir el signo menos si <code>n</code> es negativo</td>
-</tr>
-<tr class="odd">
-<td><code>type</code></td>
-<td><code>( dir long -- )</code></td>
-<td>Escribir el texto resultante</td>
-</tr>
-<tr class="even">
-<td><code>n ancho .r</code></td>
-<td></td>
-<td>Escribir alineado a la derecha</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="números-dobles" class="level2">
-<h2 class="anchored" data-anchor-id="números-dobles">1. Números dobles</h2>
-<p>Un número <strong>doble</strong> ocupa <strong>dos celdas</strong> de la pila. En gforth se escribe con un punto al final (¡el punto no es decimal!) y se imprime con <code>d.</code>:</p>
-<pre class="forth"><code>1234567. d. 1234567  ok
-1234567. .s &lt;2&gt; 1234567 0  ok</code></pre>
-<p>Para convertir un número normal en doble, <code>s&gt;d</code>:</p>
-<pre class="forth"><code>12 s&gt;d .s &lt;2&gt; 12 0  ok</code></pre>
-<p>En un PC de 64 bits casi nunca hacen falta para guardar números, pero la salida con imagen trabaja con ellos.</p>
-</section>
-<section id="la-salida-con-imagen" class="level2">
-<h2 class="anchored" data-anchor-id="la-salida-con-imagen">2. La salida con imagen</h2>
-<p><code>&lt;#</code> empieza; cada <code>#</code> saca <strong>una cifra</strong> (empezando por la derecha, las unidades); <code>#s</code> saca <strong>todas las que quedan</strong>; <code>hold</code> inserta un carácter; <code>#&gt;</code> termina y deja el texto listo para <code>type</code>. Céntimos como euros:</p>
-<pre class="forth"><code>: .euros ( cent -- )  s&gt;d &lt;# # # [char] , hold #s #&gt; type ."  €" ;  ok
-1210 .euros 12,10 € ok
-5 .euros 0,05 € ok
-125099 .euros 1250,99 € ok</code></pre>
-<p>Se lee al revés, de las unidades hacia la izquierda: dos cifras (los céntimos), una coma, y el resto de cifras (los euros). Fíjate en <code>5 .euros</code>: <code>#</code> pone ceros si hace falta, así que sale <code>0,05</code>.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/forth-dobles-formato/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sesión de gforth con la definición de .euros y tres ejemplos: 1210 sale 12,10 euros, 5 sale 0,05 euros y 125099 sale 1250,99 euros."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La imagen se construye de derecha a izquierda
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Piensa en cómo escribirías el número empezando por la última cifra. Por eso <code># #</code> va <strong>antes</strong> de la coma: primero las dos cifras de los céntimos, luego la coma, luego los euros.</p>
-</div>
-</div>
-</section>
-<section id="más-formatos-con-la-misma-idea" class="level2">
-<h2 class="anchored" data-anchor-id="más-formatos-con-la-misma-idea">3. Más formatos con la misma idea</h2>
-<p>Milivoltios como voltios, con tres decimales:</p>
-<pre class="forth"><code>: .mv ( mv -- )  s&gt;d &lt;# # # # [char] , hold #s #&gt; type ."  V" ;  ok
-8000 .mv 8,000 V ok
-9600 .mv 9,600 V ok</code></pre>
-<p>Un número con <strong>ceros a la izquierda</strong> (horas, minutos, días):</p>
-<pre class="forth"><code>: .2 ( n -- )  s&gt;d &lt;# # # #&gt; type ;  ok
-7 .2 07 ok</code></pre>
-<p>Y para columnas alineadas, <code>.r</code>, que ya viste en la <a href="../forth-bucles/">píldora de bucles</a>:</p>
-<pre class="forth"><code>42 5 .r 7 5 .r    42    7 ok</code></pre>
-</section>
-<section id="números-negativos" class="level2">
-<h2 class="anchored" data-anchor-id="números-negativos">4. Números negativos</h2>
-<p><code>&lt;#</code> trabaja con números sin signo. Para los negativos, se guarda el signo, se trabaja con el valor absoluto (<code>dabs</code>) y se añade el signo al final con <code>sign</code>:</p>
-<pre class="forth"><code>-35 s&gt;d tuck dabs &lt;# #s rot sign #&gt; type -35 ok</code></pre>
-<p><code>tuck</code> deja una copia de la parte alta (que lleva el signo) debajo, para <code>sign</code>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Un número doble</td>
-<td><code>1234567.</code> (con punto)</td>
-</tr>
-<tr class="even">
-<td>Simple a doble</td>
-<td><code>s&gt;d</code></td>
-</tr>
-<tr class="odd">
-<td>Imprimir un doble</td>
-<td><code>d.</code></td>
-</tr>
-<tr class="even">
-<td>Céntimos como euros</td>
-<td><code>s&gt;d &lt;# # # [char] , hold #s #&gt; type</code></td>
-</tr>
-<tr class="odd">
-<td>Ceros a la izquierda (2 cifras)</td>
-<td><code>s&gt;d &lt;# # # #&gt; type</code></td>
-</tr>
-<tr class="even">
-<td>Insertar un carácter</td>
-<td><code>[char] , hold</code></td>
-</tr>
-<tr class="odd">
-<td>Con signo</td>
-<td><code>s&gt;d tuck dabs &lt;# #s rot sign #&gt; type</code></td>
-</tr>
-<tr class="even">
-<td>Alineado a la derecha</td>
-<td><code>n ancho .r</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>Starting Forth</em>, capítulo 7, sobre números con signo, dobles y formato: <a href="https://www.forth.com/starting-forth/7-signed-double-length-numbers/">forth.com/starting-forth</a>.</li>
-<li><strong>Siguiente píldora:</strong> trabajar con palabras y frases, con <a href="../forth-textos/">Textos y cadenas</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Forth</category>
-  <category>gforth</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/forth-dobles-formato/</guid>
-  <pubDate>Mon, 30 Nov 2026 13:01:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/forth-dobles-formato/grafico.png" medium="image" type="image/png" height="28" width="144"/>
-</item>
-<item>
-  <title>Coma fija y la pila de retorno</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/forth-coma-fija/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-coma-fija/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>En Forth, como viste en la <a href="../forth-malabares-pila/">primera píldora</a>, la división es <strong>entera</strong>: <code>7 2 /</code> da 3. Muchos sistemas Forth, sobre todo en microcontroladores, ni siquiera tienen números con decimales. ¿Cómo se calcula entonces una tensión de 3,3 V o un precio con IVA? Con <strong>coma fija</strong>: se trabaja con <strong>unidades más pequeñas</strong> (milivoltios, céntimos) y enteros. Es rápido, exacto y no necesita hardware especial.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Palabra</th>
-<th>Pila</th>
-<th>Qué hace</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>/</code> · <code>mod</code></td>
-<td><code>( a b -- c )</code></td>
-<td>Cociente entero y resto</td>
-</tr>
-<tr class="even">
-<td><code>*/</code></td>
-<td><code>( a b c -- a*b/c )</code></td>
-<td>Multiplica y divide con un resultado intermedio doble</td>
-</tr>
-<tr class="odd">
-<td><code>&gt;r</code></td>
-<td><code>( a -- )</code></td>
-<td>Aparta un número a la pila de retorno</td>
-</tr>
-<tr class="even">
-<td><code>r&gt;</code></td>
-<td><code>( -- a )</code></td>
-<td>Lo recupera</td>
-</tr>
-<tr class="odd">
-<td><code>r@</code></td>
-<td><code>( -- a )</code></td>
-<td>Copia el de arriba de la pila de retorno sin quitarlo</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="coma-fija-cambiar-de-unidad" class="level2">
-<h2 class="anchored" data-anchor-id="coma-fija-cambiar-de-unidad">1. Coma fija: cambiar de unidad</h2>
-<p>En lugar de 12,5 V se escribe <strong>12500 mV</strong>; en lugar de 12,10 €, <strong>1210 céntimos</strong>. Todo son enteros y no se pierde precisión. La división entera solo pierde lo que está por debajo de la unidad elegida:</p>
-<pre class="forth"><code>7 2 / . 3  ok
-7 2 mod . 1  ok</code></pre>
-<p>Con unidades pequeñas, ese resto es despreciable: 7000 mV / 2 = 3500 mV, exacto.</p>
-</section>
-<section id="multiplicar-y-dividir-sin-desbordar" class="level2">
-<h2 class="anchored" data-anchor-id="multiplicar-y-dividir-sin-desbordar">2. <code>*/</code>: multiplicar y dividir sin desbordar</h2>
-<p>Muchas fórmulas son «multiplica y después divide»: una regla de tres, un porcentaje, un divisor de tensión. Si multiplicas primero, el resultado intermedio puede <strong>no caber</strong> en una celda (64 bits en un PC; 16 o 32 en un microcontrolador) y el resultado sale absurdo:</p>
-<pre class="forth"><code>5000000000000000000 3 * 4 / . -861686018427387904  ok
-5000000000000000000 3 4 */ . 3750000000000000000  ok</code></pre>
-<p><code>*/</code> guarda el producto intermedio en un número <strong>de doble tamaño</strong> y divide después: el resultado es correcto. En un PC de 64 bits hace falta un número enorme para verlo, pero en un microcontrolador de 16 bits (donde el máximo es 32767) pasa enseguida: por eso <code>*/</code> es una de las palabras más usadas en Forth.</p>
-<pre class="forth"><code>: % ( n pct -- n% )  100 */ ;  ok
-250 21 % . 52  ok
-: con-iva ( cent -- cent )  dup 21 % + ;  ok
-1000 con-iva . 1210  ok</code></pre>
-<p>10,00 € con un 21 % de IVA: 1210 céntimos, es decir, 12,10 €.</p>
-</section>
-<section id="la-pila-de-retorno-un-bolsillo-para-un-número" class="level2">
-<h2 class="anchored" data-anchor-id="la-pila-de-retorno-un-bolsillo-para-un-número">3. La pila de retorno: un bolsillo para un número</h2>
-<p>A veces un número estorba en la pila mientras haces otra cosa, y los malabares con <code>swap</code> y <code>rot</code> se complican. Forth tiene una <strong>segunda pila</strong>, la <strong>pila de retorno</strong>, donde puedes apartar un número un momento:</p>
-<pre class="forth"><code>1 2 3 &gt;r .s r&gt; .s &lt;2&gt; 1 2 &lt;3&gt; 1 2 3  ok</code></pre>
-<p><code>&gt;r</code> guarda el 3 aparte (la pila queda <code>1 2</code>) y <code>r&gt;</code> lo devuelve. Con ella, el divisor de tensión de la <a href="../forth-bucles/">píldora de bucles</a> se escribe con tres datos de entrada: Vout = Vin × R2 / (R1 + R2).</p>
-<pre class="forth"><code>: divisor ( vin r1 r2 -- vout )  dup &gt;r + r&gt; swap */ ;  ok
-12000 1000 2000 divisor . 8000  ok</code></pre>
-<p>Paso a paso: <code>dup &gt;r</code> aparta una copia de R2; <code>+</code> suma R1 + R2; <code>r&gt;</code> recupera R2; <code>swap</code> deja <code>vin r2 suma</code>, y <code>*/</code> hace Vin × R2 / suma. 12 V con 1 kΩ y 2 kΩ: 8 V (8000 mV).</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/forth-coma-fija/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Sesión de gforth: con * y / el resultado desborda y sale negativo; con */ sale correcto; después la palabra % para porcentajes y el divisor de tensión con la pila de retorno, que da 8000."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>La pila de retorno es prestada
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Forth la usa para saber <strong>adónde volver</strong> al terminar cada palabra. Dentro de una definición, todo lo que guardes con <code>&gt;r</code> tienes que recuperarlo con <code>r&gt;</code> <strong>antes del <code>;</code></strong>. Si no, la palabra vuelve a una dirección equivocada:</p>
-<pre class="forth"><code>: mal ( a -- )  &gt;r ;  ok
-5 mal
-:5: Invalid memory address</code></pre>
-</div>
-</div>
-<p><code>r@</code> copia el número apartado sin sacarlo, útil si lo necesitas varias veces: <code>: ver ( a -- a ) &gt;r r@ . r&gt; ;</code>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Decimales sin coma flotante</td>
-<td>Unidades pequeñas: mV, céntimos, décimas de grado</td>
-</tr>
-<tr class="even">
-<td>Cociente y resto</td>
-<td><code>a b /</code> · <code>a b mod</code></td>
-</tr>
-<tr class="odd">
-<td>Multiplicar y dividir sin desbordar</td>
-<td><code>a b c */</code> (a × b / c)</td>
-</tr>
-<tr class="even">
-<td>Un porcentaje</td>
-<td><code>n pct 100 */</code></td>
-</tr>
-<tr class="odd">
-<td>Apartar un número</td>
-<td><code>&gt;r</code> … <code>r&gt;</code> (dentro de la misma definición)</td>
-</tr>
-<tr class="even">
-<td>Usarlo sin sacarlo</td>
-<td><code>r@</code></td>
-</tr>
-<tr class="odd">
-<td>Tamaño de una celda</td>
-<td><code>1 cells .</code> (8 bytes en un PC de 64 bits)</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>Starting Forth</em>, capítulo 5, sobre aritmética de coma fija: <a href="https://www.forth.com/starting-forth/5-fixed-point-arithmetic/">forth.com/starting-forth</a>.</li>
-<li><strong>Siguiente píldora:</strong> escribir los números como quieras (euros, voltios), con <a href="../forth-dobles-formato/">Números dobles y salida con formato</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Forth</category>
-  <category>gforth</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/forth-coma-fija/</guid>
-  <pubDate>Mon, 30 Nov 2026 13:00:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/forth-coma-fija/grafico.png" medium="image" type="image/png" height="31" width="144"/>
-</item>
-<item>
-  <title>Proyecto final: un análisis de principio a fin</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/r-proyecto-final/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/r-proyecto-final/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Llegamos al final de la serie. Ya conoces todas las piezas; en un análisis real se usan <strong>juntas y en orden</strong>. Esta píldora recorre un proyecto completo con el Excel de ventas que nos ha acompañado desde la <a href="../readxl-primeros-pasos/">píldora de readxl</a>, y en cada paso enlaza la píldora donde se explica a fondo. Úsala como <strong>plantilla</strong> para tus propios análisis.</p>
-<section id="el-recorrido" class="level2">
-<h2 class="anchored" data-anchor-id="el-recorrido">El recorrido</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Paso</th>
-<th>Herramientas</th>
-<th>Píldora</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1. Proyecto y pregunta</td>
-<td>RStudio, git, renv</td>
-<td><a href="../r-git-renv/">git y renv</a></td>
-</tr>
-<tr class="even">
-<td>2. Importar</td>
-<td>readxl, janitor</td>
-<td><a href="../readxl-primeros-pasos/">readxl</a></td>
-</tr>
-<tr class="odd">
-<td>3. Limpiar y preparar</td>
-<td>dplyr, lubridate</td>
-<td><a href="../r-dplyr-a-fondo/">dplyr</a>, <a href="../lubridate-primeros-pasos/">lubridate</a></td>
-</tr>
-<tr class="even">
-<td>4. Explorar</td>
-<td>dplyr, tidyr, ggplot2</td>
-<td><a href="../r-tidyr/">tidyr</a>, <a href="../ggplot2-un-paso-mas/">ggplot2</a></td>
-</tr>
-<tr class="odd">
-<td>5. Modelar</td>
-<td>lm, broom</td>
-<td><a href="../r-modelos/">modelos</a></td>
-</tr>
-<tr class="even">
-<td>6. Comunicar</td>
-<td>Quarto, gt</td>
-<td><a href="../r-quarto/">Quarto</a>, <a href="../gt-primeros-pasos/">gt</a></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="el-proyecto-y-la-pregunta" class="level2">
-<h2 class="anchored" data-anchor-id="el-proyecto-y-la-pregunta">1. El proyecto y la pregunta</h2>
-<p>Un proyecto de RStudio nuevo, con <code>git init</code> y <code>renv::init()</code>. Y, antes de escribir código, <strong>la pregunta</strong> por escrito en el <code>README</code>:</p>
-<blockquote class="blockquote">
-<p>¿Cambian las ventas de cada producto con la temporada? ¿Qué explica el importe de una venta?</p>
-</blockquote>
-<p>Una buena pregunta decide qué datos necesitas y cuándo has terminado.</p>
-</section>
-<section id="y-3.-importar-y-preparar" class="level2">
-<h2 class="anchored" data-anchor-id="y-3.-importar-y-preparar">2 y 3. Importar y preparar</h2>
-<p>Un solo paso encadenado: leer, limpiar nombres, convertir la fecha y crear las columnas que la pregunta necesita.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(readxl)</span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(broom)</span>
-<span id="cb1-4"></span>
-<span id="cb1-5">ventas <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">read_excel</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"ventas.xlsx"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">skip =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">na =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"-"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-6">  janitor<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">clean_names</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fecha =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as_date</span>(fecha_venta),</span>
-<span id="cb1-8">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">mes =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">floor_date</span>(fecha, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"month"</span>),</span>
-<span id="cb1-9">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">temporada =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">case_when</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">month</span>(fecha) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">%in%</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">12</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"invierno"</span>,</span>
-<span id="cb1-10">                               <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">month</span>(fecha) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">%in%</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">6</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"verano"</span>,</span>
-<span id="cb1-11">                               <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.default =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"entretiempo"</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-12">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span>fecha_venta)</span>
-<span id="cb1-13"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">glimpse</span>(ventas)</span>
-<span id="cb1-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Rows: 240</span></span>
-<span id="cb1-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Columns: 7</span></span>
-<span id="cb1-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ tienda    &lt;chr&gt; "Vigo", "Vigo", "Santiago", "Santiago", "Vigo", "Santiago", …</span></span>
-<span id="cb1-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ producto  &lt;chr&gt; "Botas", "Botas", "Deportivas", "Botas", "Botas", "Deportivas", …</span></span>
-<span id="cb1-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ unidades  &lt;dbl&gt; 3, 1, 2, 2, 3, 2, 2, 2, 2, 1, 1, 1, 2, 2, 1, 2, 2, 2, 1, 1, …</span></span>
-<span id="cb1-19"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ importe   &lt;dbl&gt; 241.12, 82.68, 121.12, 163.21, 230.45, 123.44, 127.57, …</span></span>
-<span id="cb1-20"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ fecha     &lt;date&gt; 2025-01-02, 2025-01-04, 2025-01-05, 2025-01-05, 2025-01-06, …</span></span>
-<span id="cb1-21"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ mes       &lt;date&gt; 2025-01-01, 2025-01-01, 2025-01-01, 2025-01-01, 2025-01-01, …</span></span>
-<span id="cb1-22"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; $ temporada &lt;chr&gt; "invierno", "invierno", "invierno", "invierno", "invierno", …</span></span></code></pre></div></div>
-<p><strong>Comprobar los datos que faltan</strong> antes de seguir (con <code>across()</code> para todas las columnas):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">ventas <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb2-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">across</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">everything</span>(), \(x) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sum</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">is.na</span>(x)))) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb2-3">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">where</span>(\(x) x <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>))</span>
-<span id="cb2-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 1 × 1</span></span>
-<span id="cb2-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   importe</span></span>
-<span id="cb2-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;     &lt;int&gt;</span></span>
-<span id="cb2-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1       3</span></span></code></pre></div></div>
-<p>Tres ventas sin importe. Son pocas y no podemos recuperarlas: las quitamos y <strong>lo anotamos en el informe</strong>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">ventas <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> ventas <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">drop_na</span>(importe)</span></code></pre></div></div>
-</section>
-<section id="explorar" class="level2">
-<h2 class="anchored" data-anchor-id="explorar">4. Explorar</h2>
-<p>Unidades por producto y temporada, en una tabla ancha que se lee de un vistazo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">ventas <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb4-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summarise</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">unidades =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sum</span>(unidades), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">.by =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(temporada, producto)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb4-3">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pivot_wider</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">names_from =</span> temporada, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">values_from =</span> unidades)</span>
-<span id="cb4-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 4 × 4</span></span>
-<span id="cb4-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   producto   invierno entretiempo verano</span></span>
-<span id="cb4-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;         &lt;dbl&gt;       &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span id="cb4-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Botas            54          61      5</span></span>
-<span id="cb4-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Deportivas       22          55     41</span></span>
-<span id="cb4-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 Zapatos          21          70     16</span></span>
-<span id="cb4-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 4 Sandalias         5          15     51</span></span></code></pre></div></div>
-<p>Y el gráfico que lo cuenta (el código es el de la <a href="../ggplot2-un-paso-mas/">píldora de ggplot2</a> con <code>geom_col(position = "dodge")</code>):</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/r-proyecto-final/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras agrupadas con las unidades de cada producto por temporada: las botas se venden en invierno y entretiempo y casi nada en verano; las sandalias, sobre todo en verano."></p>
-</figure>
-</div>
-<p><strong>Primera respuesta:</strong> sí, la temporada importa mucho. Las botas casi desaparecen en verano y las sandalias se concentran en él. (El entretiempo son seis meses: compara con cuidado.)</p>
-</section>
-<section id="modelar" class="level2">
-<h2 class="anchored" data-anchor-id="modelar">5. Modelar</h2>
-<p>¿Qué explica el importe de una venta? Probamos con el producto y las unidades:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">ajuste <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">lm</span>(importe <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> producto <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> unidades, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> ventas)</span>
-<span id="cb5-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tidy</span>(ajuste) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">across</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">where</span>(is.numeric), \(x) <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(x, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>)))</span>
-<span id="cb5-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 5 × 5</span></span>
-<span id="cb5-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   term               estimate std.error statistic p.value</span></span>
-<span id="cb5-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;                 &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;</span></span>
-<span id="cb5-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 (Intercept)            32.1      3.02     10.6        0</span></span>
-<span id="cb5-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 productoDeportivas    -40.9      2.8     -14.6        0</span></span>
-<span id="cb5-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3 productoSandalias     -87.6      3.21    -27.3        0</span></span>
-<span id="cb5-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 4 productoZapatos       -24.1      2.88     -8.36       0</span></span>
-<span id="cb5-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 5 unidades               65.3      1.16     56.4        0</span></span>
-<span id="cb5-11"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">glance</span>(ajuste) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">select</span>(r.squared, sigma)</span>
-<span id="cb5-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 1 × 2</span></span>
-<span id="cb5-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   r.squared sigma</span></span>
-<span id="cb5-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;       &lt;dbl&gt; &lt;dbl&gt;</span></span>
-<span id="cb5-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1     0.949  16.0</span></span></code></pre></div></div>
-<p>Con una variable de texto, R toma la primera categoría (Botas) como referencia: unas sandalias cuestan, a igualdad de unidades, 87,6 € menos que unas botas, y cada unidad más suma unos 65 €. El modelo explica el 95 % del importe: tiene sentido, porque el importe es casi precio × unidades.</p>
-</section>
-<section id="comunicar" class="level2">
-<h2 class="anchored" data-anchor-id="comunicar">6. Comunicar</h2>
-<p>Todo lo anterior va en un <strong>informe de Quarto</strong> (como el de la <a href="../r-quarto/">píldora de Quarto</a>): la pregunta, los datos y sus limitaciones (las tres ventas sin importe), la tabla, el gráfico, el modelo explicado en palabras y <strong>la conclusión primero</strong>. Los números del texto, con <code>`r …`</code>, para que se actualicen solos.</p>
-<p>Para terminar: <code>renv::snapshot()</code> y un último <code>git commit -m "Informe final"</code>. El proyecto se puede repetir en cualquier ordenador, hoy o dentro de un año.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La lista de un buen análisis
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li>La pregunta, escrita antes de empezar.</li>
-<li>Los datos leídos <strong>siempre</strong> desde el fichero original, nunca modificados a mano.</li>
-<li>Cada decisión de limpieza, justificada y anotada.</li>
-<li>Gráficos con un título que dice la conclusión.</li>
-<li>Un informe que se regenera con un clic.</li>
-<li>git y renv, para que otro (o tú mismo) pueda repetirlo.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>R for Data Science</em> (2.ª ed.), el libro completo: <a href="https://r4ds.hadley.nz/">r4ds.hadley.nz</a>.</li>
-<li><em>Advanced R</em>, para ir más allá: <a href="https://adv-r.hadley.nz/">adv-r.hadley.nz</a>.</li>
-<li>Con esta píldora se cierra la serie de R, de cero a avanzado. Vuelve al principio con <a href="../r-instalar-rstudio/">Instalar R y RStudio</a>, o practica con tus propios datos y comparte el resultado en el foro.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>proyecto</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/r-proyecto-final/</guid>
-  <pubDate>Mon, 30 Nov 2026 12:03:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/r-proyecto-final/grafico.png" medium="image" type="image/png" height="87" width="144"/>
-</item>
-<item>
-  <title>Rendimiento: por qué una consulta es lenta</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/sql-rendimiento/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #E9F2FC;            /* fondo del panel */
-    --ml-texto: #343A40;            /* texto y enlaces */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.18);
-    --ml-hover: rgba(39,128,227,.10);
-    --ml-activo: rgba(39,128,227,.18);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/sql-rendimiento/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Gestión de personas, asesoría tecnológica y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Con 5000 filas, todas las consultas son instantáneas. Con millones, una consulta mal escrita puede tardar segundos o minutos, y eso, en una aplicación con muchos usuarios, es un problema. En esta última píldora de la serie aprendemos a <strong>diagnosticar</strong> una consulta lenta con <code>EXPLAIN ANALYZE</code> y a arreglarla. Usamos PostgreSQL, donde este trabajo es más habitual (ver la <a href="../sql-postgresql/">píldora anterior</a>).</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Elemento</th>
-<th>Qué significa</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>EXPLAIN ANALYZE consulta</code></td>
-<td>Ejecuta la consulta y muestra el plan con tiempos reales</td>
-</tr>
-<tr class="even">
-<td><code>Seq Scan</code></td>
-<td>Recorre <strong>toda</strong> la tabla</td>
-</tr>
-<tr class="odd">
-<td><code>Index Scan</code> / <code>Bitmap Index Scan</code></td>
-<td>Usa un índice para ir directo a las filas</td>
-</tr>
-<tr class="even">
-<td><code>Rows Removed by Filter</code></td>
-<td>Filas leídas para nada</td>
-</tr>
-<tr class="odd">
-<td><code>Execution Time</code></td>
-<td>Lo que ha tardado de verdad</td>
-</tr>
-<tr class="even">
-<td><code>ANALYZE tabla</code></td>
-<td>Actualiza las estadísticas que usa el planificador</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="una-tabla-grande" class="level2">
-<h2 class="anchored" data-anchor-id="una-tabla-grande">1. Una tabla grande</h2>
-<p>Un millón de tickets, generados con <code>generate_series</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> tickets <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span></span>
-<span id="cb1-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> g <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> id_ticket,</span>
-<span id="cb1-3">       <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">DATE</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2020-01-01'</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> (g % <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2400</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> fecha,</span>
-<span id="cb1-4">       <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> g % <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> id_tienda,</span>
-<span id="cb1-5">       <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>((<span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">random</span>() <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">50</span>):<span class="ch" style="color: #20794D;
-background-color: null;
-font-style: inherit;">:numeric</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> importe</span>
-<span id="cb1-6"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> generate_series(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1000000</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AS</span> g;</span>
-<span id="cb1-7"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ANALYZE</span> tickets;</span></code></pre></div></div>
-</section>
-<section id="leer-el-plan-recorrer-toda-la-tabla" class="level2">
-<h2 class="anchored" data-anchor-id="leer-el-plan-recorrer-toda-la-tabla">2. Leer el plan: recorrer toda la tabla</h2>
-<p>¿Cuánto se vendió un día concreto?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">EXPLAIN</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ANALYZE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>), <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">SUM</span>(importe) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> tickets <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2024-03-15'</span>;</span></code></pre></div></div>
-<pre><code> Finalize Aggregate  (cost=12609.42..12609.43 rows=1 width=40) (actual time=36.508..39.209 rows=1 loops=1)
-   -&gt;  Gather  (…)
-         Workers Planned: 2
-         -&gt;  Partial Aggregate  (…)
-               -&gt;  Parallel Seq Scan on tickets  (…) (actual time=0.119..33.450 rows=139 loops=3)
-                     Filter: (fecha = '2024-03-15'::date)
-                     Rows Removed by Filter: 333194
- Planning Time: 0.369 ms
- Execution Time: 39.302 ms</code></pre>
-<p>El plan se lee <strong>de dentro afuera</strong> (de abajo arriba). Lo importante:</p>
-<ul>
-<li><strong><code>Parallel Seq Scan on tickets</code>:</strong> ha recorrido toda la tabla, repartida entre 3 procesos.</li>
-<li><strong><code>Rows Removed by Filter: 333194</code></strong> por proceso: casi un millón de filas leídas para quedarse con 417.</li>
-<li><strong><code>Execution Time: 39.302 ms</code>.</strong></li>
-</ul>
-</section>
-<section id="un-índice" class="level2">
-<h2 class="anchored" data-anchor-id="un-índice">3. Un índice</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INDEX</span> idx_tickets_fecha <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ON</span> tickets(fecha);</span>
-<span id="cb4-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ANALYZE</span> tickets;</span>
-<span id="cb4-3"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">EXPLAIN</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ANALYZE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>), <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">SUM</span>(importe) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> tickets <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2024-03-15'</span>;</span></code></pre></div></div>
-<pre><code> Aggregate  (cost=1320.65..1320.66 rows=1 width=40) (actual time=2.339..2.340 rows=1 loops=1)
-   -&gt;  Bitmap Heap Scan on tickets  (…) (actual time=0.181..2.257 rows=417 loops=1)
-         Recheck Cond: (fecha = '2024-03-15'::date)
-         -&gt;  Bitmap Index Scan on idx_tickets_fecha  (…) (actual time=0.108..0.108 rows=417 loops=1)
-               Index Cond: (fecha = '2024-03-15'::date)
- Planning Time: 0.957 ms
- Execution Time: 2.457 ms</code></pre>
-<p>Ahora aparece <strong><code>Bitmap Index Scan on idx_tickets_fecha</code></strong>: va directo a las 417 filas. De 39 a 2,5 milisegundos, <strong>16 veces más rápido</strong>.</p>
-</section>
-<section id="la-trampa-un-filtro-que-impide-usar-el-índice" class="level2">
-<h2 class="anchored" data-anchor-id="la-trampa-un-filtro-que-impide-usar-el-índice">4. La trampa: un filtro que impide usar el índice</h2>
-<p>Todos los tickets de 2024, escrito de la forma «natural»:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">EXPLAIN</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ANALYZE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> tickets <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">EXTRACT</span>(<span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">YEAR</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> fecha) <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2024</span>;</span></code></pre></div></div>
-<pre><code>               -&gt;  Parallel Seq Scan on tickets  (…)
-                     Filter: (EXTRACT(year FROM fecha) = '2024'::numeric)
-                     Rows Removed by Filter: 282535
- Execution Time: 63.151 ms</code></pre>
-<p>¡Vuelve a recorrer toda la tabla, aunque haya índice! El índice está ordenado por <code>fecha</code>, no por <code>EXTRACT(YEAR FROM fecha)</code>: al aplicar una función a la columna, el índice no sirve. La misma pregunta escrita como un <strong>rango</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">EXPLAIN</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">ANALYZE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">COUNT</span>(<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span>) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> tickets</span>
-<span id="cb8-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2024-01-01'</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">AND</span> fecha <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'2025-01-01'</span>;</span></code></pre></div></div>
-<pre><code>               -&gt;  Parallel Bitmap Heap Scan on tickets  (…)
-                     -&gt;  Bitmap Index Scan on idx_tickets_fecha  (…)
-                           Index Cond: ((fecha &gt;= '2024-01-01'::date) AND (fecha &lt; '2025-01-01'::date))
- Execution Time: 16.020 ms</code></pre>
-<p>Mismo resultado, cuatro veces más rápido.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/sql-rendimiento/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras con los tiempos de ejecución: un día sin índice 39,3 ms, con índice 2,5 ms; un año con EXTRACT 63,2 ms y un año con rango de fechas 16,0 ms."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La regla: deja la columna sola en el WHERE
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Escribe <code>columna operador valor</code> (<code>fecha &gt;= '2024-01-01'</code>), no <code>función(columna) = valor</code> (<code>EXTRACT(YEAR FROM fecha) = 2024</code>, <code>upper(nombre) = 'ANA'</code>). Así el índice puede trabajar.</p>
-</div>
-</div>
-</section>
-<section id="lista-de-comprobación-ante-una-consulta-lenta" class="level2">
-<h2 class="anchored" data-anchor-id="lista-de-comprobación-ante-una-consulta-lenta">5. Lista de comprobación ante una consulta lenta</h2>
-<ol type="1">
-<li><strong><code>EXPLAIN ANALYZE</code></strong>: ¿dónde se va el tiempo? ¿Hay un <code>Seq Scan</code> sobre una tabla grande con muchas <code>Rows Removed by Filter</code>?</li>
-<li><strong>¿Hay índice</strong> en las columnas del <code>WHERE</code> y de los <code>JOIN</code>?</li>
-<li><strong>¿El filtro deja la columna sola</strong> o le aplica una función?</li>
-<li><strong>¿Pides solo lo que necesitas?</strong> <code>SELECT *</code> y traer millones de filas a R para resumirlas después cuesta mucho más que resumir en la base.</li>
-<li><strong>Estadísticas al día:</strong> tras cargar muchos datos, <code>ANALYZE tabla</code>.</li>
-</ol>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Ver el plan y el tiempo real</td>
-<td><code>EXPLAIN ANALYZE SELECT …;</code></td>
-</tr>
-<tr class="even">
-<td>Crear un índice</td>
-<td><code>CREATE INDEX idx ON tabla(col);</code></td>
-</tr>
-<tr class="odd">
-<td>Índice para varias columnas</td>
-<td><code>CREATE INDEX idx ON tabla(col1, col2);</code></td>
-</tr>
-<tr class="even">
-<td>Actualizar estadísticas</td>
-<td><code>ANALYZE tabla;</code></td>
-</tr>
-<tr class="odd">
-<td>Filtrar un año con índice</td>
-<td><code>WHERE fecha &gt;= '2024-01-01' AND fecha &lt; '2025-01-01'</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><em>Using EXPLAIN</em>, en la documentación de PostgreSQL: <a href="https://www.postgresql.org/docs/current/using-explain.html">postgresql.org/docs/current/using-explain.html</a>.</li>
-<li><em>Use The Index, Luke</em>, guía gratuita sobre índices: <a href="https://use-the-index-luke.com/es">use-the-index-luke.com/es</a>.</li>
-<li>Con esta píldora se cierra la serie de SQL, de cero a avanzado. Vuelve al principio con <a href="../sql-primeros-pasos/">Primeros pasos con SQL y DuckDB</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SQL</category>
-  <category>PostgreSQL</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/sql-rendimiento/</guid>
-  <pubDate>Mon, 30 Nov 2026 12:02:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/sql-rendimiento/grafico.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
