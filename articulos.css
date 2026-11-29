@@ -105,3 +105,7 @@ body.quarto-dark .art-empieza { color: #111; }
 body.quarto-dark .art-especial { background: #2dd4bf; color: #111; }
 .art-especial-estadistica { background: #4f46e5; }
 body.quarto-dark .art-especial-estadistica { background: #a5b4fc; color: #111; }
+
+/* Enlace a las rutas de aprendizaje */
+.art-rutas { margin: 0 0 1rem; font-size: 1rem; }
+.art-rutas a { font-weight: 600; }

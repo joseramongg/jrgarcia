@@ -1,0 +1,7 @@
+/* rutas.css — página de rutas de aprendizaje (usa las pestañas de inicio.css) */
+.pil-sql { --c: #0e7c32; --tinta: #0a5724; --suave: #c4f3d3; --linea: #9eebb7; }
+body.quarto-dark .pil-sql { --c: #2bb559; --tinta: #8de0a9; --suave: #102c19; --linea: #1d4b2c; }
+.pil-panel h4 { color: var(--tinta); margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.pil-panel ol { margin-bottom: .4rem; }
+.pil-panel li { margin: .15rem 0; }
+.ruta-pendiente { color: var(--bs-secondary-color); }

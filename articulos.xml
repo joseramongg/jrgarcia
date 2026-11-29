@@ -10,7 +10,1303 @@
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Prospector laboral, docente de FP para el Empleo y gestión empresarial. Análisis de datos con R y SQL.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Mon, 30 Nov 2026 17:27:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 17:29:00 GMT</lastBuildDate>
+<item>
+  <title>Gráficos interactivos con plotly</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/r-plotly/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/r-plotly/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Un gráfico estático muestra lo que el autor decidió. Un gráfico <strong>interactivo</strong> deja que el lector explore: pasar el ratón por un punto para ver qué coche es, ampliar una zona, ocultar un grupo. Con el paquete <strong>plotly</strong> se hace en R con muy poco código, y el resultado es una página web que funciona en cualquier navegador, en un informe de <a href="../r-quarto/">Quarto</a> o en un panel.</p>
+<p>Prueba este gráfico: pasa el ratón por los puntos, arrastra para ampliar y pulsa en la leyenda para ocultar un grupo.</p>
+<iframe src="coches.html" title="Gráfico interactivo del consumo frente al peso de 32 coches" style="width:100%; height:480px; border:1px solid #e5e7eb; border-radius:8px;" loading="lazy"></iframe>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot_ly()</code></td>
+<td>Crear un gráfico interactivo</td>
+</tr>
+<tr class="even">
+<td><code>type</code>, <code>mode</code></td>
+<td>Tipo de gráfico: dispersión, líneas, barras…</td>
+</tr>
+<tr class="odd">
+<td><code>~variable</code></td>
+<td>Indicar qué columna va en cada eje (con la tilde)</td>
+</tr>
+<tr class="even">
+<td><code>hovertemplate</code></td>
+<td>Qué se muestra al pasar el ratón</td>
+</tr>
+<tr class="odd">
+<td><code>layout()</code></td>
+<td>Títulos de los ejes, formato y deslizadores</td>
+</tr>
+<tr class="even">
+<td><code>ggplotly()</code></td>
+<td>Convertir un gráfico de ggplot2 en interactivo</td>
+</tr>
+<tr class="odd">
+<td><code>htmlwidgets::saveWidget()</code></td>
+<td>Guardar el gráfico como página web</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">install.packages</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"plotly"</span>)</span></code></pre></div></div>
+</section>
+<section id="un-gráfico-de-dispersión" class="level2">
+<h2 class="anchored" data-anchor-id="un-gráfico-de-dispersión">1. Un gráfico de dispersión</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(plotly)</span>
+<span id="cb2-2">coches <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> mtcars</span>
+<span id="cb2-3">coches<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>modelo <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">rownames</span>(mtcars)</span>
+<span id="cb2-4">coches<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cambio <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(coches<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>am <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Manual"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Automático"</span>)</span>
+<span id="cb2-5">p <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot_ly</span>(coches, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>wt, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>mpg, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>cambio, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colors =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#b45309"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#1f6fb2"</span>),</span>
+<span id="cb2-6">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">type =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"scatter"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mode =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"markers"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">marker =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>),</span>
+<span id="cb2-7">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">text =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>modelo, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">hovertemplate =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"&lt;b&gt;%{text}&lt;/b&gt;&lt;br&gt;Peso: %{x}&lt;br&gt;Millas/galón: %{y}&lt;extra&gt;&lt;/extra&gt;"</span>)</span>
+<span id="cb2-8">p <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">layout</span>(p, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xaxis =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Peso (miles de libras)"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yaxis =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Millas por galón"</span>),</span>
+<span id="cb2-9">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">separators =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">",."</span>)</span>
+<span id="cb2-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">class</span>(p)</span>
+<span id="cb2-11"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "plotly"     "htmlwidget"</span></span></code></pre></div></div>
+<ul>
+<li>Las columnas se indican con <strong>tilde</strong> (<code>~wt</code>): es la forma de plotly de decir «la columna <code>wt</code>».</li>
+<li><code>color = ~cambio</code> colorea por grupos y crea la leyenda, en la que se puede pulsar para ocultarlos.</li>
+<li><code>hovertemplate</code> decide qué aparece al pasar el ratón: <code>%{text}</code> es el nombre del coche, <code>%{x}</code> y <code>%{y}</code> sus valores. <code>&lt;extra&gt;&lt;/extra&gt;</code> quita la etiqueta del grupo.</li>
+<li><code>separators = ",."</code> pone la <strong>coma decimal</strong> en los ejes.</li>
+</ul>
+<p>En RStudio, el gráfico aparece en el panel <em>Viewer</em>. Es un <code>htmlwidget</code>: un trozo de página web.</p>
+</section>
+<section id="guardarlo-como-página-web" class="level2">
+<h2 class="anchored" data-anchor-id="guardarlo-como-página-web">2. Guardarlo como página web</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">htmlwidgets<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">saveWidget</span>(p, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coches.html"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">selfcontained =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Consumo y peso"</span>)</span>
+<span id="cb3-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">file.exists</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coches.html"</span>)</span>
+<span id="cb3-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] TRUE</span></span></code></pre></div></div>
+<p>Con <code>selfcontained = TRUE</code>, todo el gráfico (datos y código) va dentro de un único fichero HTML, que se puede enviar por correo o subir a una web. Es el que está insertado al principio de este artículo.</p>
+</section>
+<section id="de-ggplot2-a-interactivo-en-una-línea" class="level2">
+<h2 class="anchored" data-anchor-id="de-ggplot2-a-interactivo-en-una-línea">3. De ggplot2 a interactivo en una línea</h2>
+<p>Si ya tienes un gráfico de <a href="../ggplot2-un-paso-mas/">ggplot2</a>, <code>ggplotly()</code> lo convierte:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb4-2">g <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(airquality, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(Temp, Ozone, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(Month))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_point</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb4-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Temperatura (°F)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Ozono"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Mes"</span>)</span>
+<span id="cb4-5">pg <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplotly</span>(g)</span></code></pre></div></div>
+<p>Es la forma más rápida de empezar: haces el gráfico como siempre y le añades interactividad al final. Para controlar los detalles (las etiquetas al pasar el ratón, por ejemplo), <code>plot_ly()</code> da más juego.</p>
+</section>
+<section id="series-temporales-con-zoom" class="level2">
+<h2 class="anchored" data-anchor-id="series-temporales-con-zoom">4. Series temporales con zoom</h2>
+<p>Para una serie larga, un <strong>deslizador</strong> bajo el gráfico permite elegir el periodo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">aire <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> airquality</span>
+<span id="cb5-2">aire<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>fecha <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">as.Date</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1973</span>, aire<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Month, aire<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Day, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">sep =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"-"</span>))</span>
+<span id="cb5-3">pl <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot_ly</span>(aire, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>fecha, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span>Temp, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">type =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"scatter"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mode =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"lines"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">line =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">color =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#be185d"</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|&gt;</span></span>
+<span id="cb5-4">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">layout</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xaxis =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">""</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">rangeslider =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">visible =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">yaxis =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">list</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Temperatura (°F)"</span>))</span></code></pre></div></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/r-plotly/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Imagen fija del gráfico interactivo: puntos naranjas (cambio automático) y azules (manual) del consumo frente al peso de 32 coches, con la barra de herramientas de plotly arriba a la derecha y la leyenda."></p>
+</figure>
+</div>
+</section>
+<section id="cuándo-usar-gráficos-interactivos" class="level2">
+<h2 class="anchored" data-anchor-id="cuándo-usar-gráficos-interactivos">5. ¿Cuándo usar gráficos interactivos?</h2>
+<ul>
+<li><strong>Sí:</strong> para <strong>explorar</strong> datos con muchos puntos, para informes y paneles que se leen en pantalla, y cuando el lector quiere identificar casos concretos.</li>
+<li><strong>No:</strong> en artículos y pósteres impresos, en PDF, o cuando el mensaje debe verse de un vistazo sin tocar nada. Ahí, un buen gráfico estático.</li>
+</ul>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>plot_ly()</code> con columnas indicadas con <code>~</code>, <code>layout()</code> para los ejes y <code>saveWidget()</code> para guardar. Y si ya tienes el ggplot, <code>ggplotly()</code> lo convierte en interactivo en una línea.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Error frecuente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Mandar datos sensibles dentro del HTML.</strong> Un gráfico autocontenido lleva <strong>todos los datos</strong> dentro del fichero, aunque solo se vean resumidos: cualquiera puede extraerlos. Con datos de pacientes o de personas, agrega o anonimiza antes de compartirlo.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dispersión</td>
+<td><code>plot_ly(d, x = ~a, y = ~b, type = "scatter", mode = "markers")</code></td>
+</tr>
+<tr class="even">
+<td>Líneas</td>
+<td><code>mode = "lines"</code></td>
+</tr>
+<tr class="odd">
+<td>Barras</td>
+<td><code>type = "bar"</code></td>
+</tr>
+<tr class="even">
+<td>Color por grupos</td>
+<td><code>color = ~grupo, colors = c(…)</code></td>
+</tr>
+<tr class="odd">
+<td>Texto al pasar el ratón</td>
+<td><code>text = ~etiqueta, hovertemplate = "…"</code></td>
+</tr>
+<tr class="even">
+<td>Títulos de los ejes</td>
+<td><code>layout(p, xaxis = list(title = "…"))</code></td>
+</tr>
+<tr class="odd">
+<td>Coma decimal</td>
+<td><code>layout(p, separators = ",.")</code></td>
+</tr>
+<tr class="even">
+<td>Deslizador de fechas</td>
+<td><code>layout(p, xaxis = list(rangeslider = list(visible = TRUE)))</code></td>
+</tr>
+<tr class="odd">
+<td>Desde ggplot2</td>
+<td><code>ggplotly(g)</code></td>
+</tr>
+<tr class="even">
+<td>Guardar</td>
+<td><code>htmlwidgets::saveWidget(p, "f.html", selfcontained = TRUE)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li><strong>R:</strong> R Core Team (2026). <em>R: A Language and Environment for Statistical Computing</em>, versión 4.6.2. <a href="https://www.r-project.org/">r-project.org</a>. Ayuda: <code>?plotly::plot_ly</code>, <code>?plotly::layout</code>, <code>?plotly::ggplotly</code> y <code>?htmlwidgets::saveWidget</code>. Usado con plotly 4.12.1: las versiones anteriores a la 4.11 no funcionan bien con ggplot2 4.0.</li>
+<li>Sievert C. <em>Interactive Web-Based Data Visualization with R, plotly, and shiny</em>. Chapman &amp; Hall, 2020: <a href="https://plotly-r.com/">plotly-r.com</a>.</li>
+<li><strong>Epi R Handbook</strong> (Batra, Neale, et al.&nbsp;<em>Manual de R para Epidemiología</em>, 2021; licencia CC BY-NC-SA 4.0): <a href="https://epirhandbook.com/es/new_pages/interactive_plots.es.html">Gráficos interactivos</a>.</li>
+</ul>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li>Para combinar estos gráficos con texto en un informe, <a href="../r-quarto/">Informes con Quarto</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>gráficos</category>
+  <category>visualización</category>
+  <category>plotly</category>
+  <guid>https://jrgarcia.es/articulos/r-plotly/</guid>
+  <pubDate>Mon, 30 Nov 2026 17:29:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/r-plotly/grafico.png" medium="image" type="image/png" height="90" width="144"/>
+</item>
+<item>
+  <title>Gráficos con R base</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/r-graficos-base/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/r-graficos-base/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Antes de ggplot2, R ya dibujaba, y sigue haciéndolo muy bien. Los <strong>gráficos de R base</strong> no necesitan ningún paquete, se escriben en una línea y son ideales para mirar los datos rápidamente mientras se analizan. Además aparecen en casi todos los manuales, cursos y respuestas de internet, así que conviene saber leerlos y escribirlos.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Función</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>plot(x, y)</code></td>
+<td>Gráfico de dispersión (o de líneas con <code>type = "l"</code>)</td>
+</tr>
+<tr class="even">
+<td><code>barplot()</code></td>
+<td>Gráfico de barras</td>
+</tr>
+<tr class="odd">
+<td><code>hist()</code></td>
+<td>Histograma</td>
+</tr>
+<tr class="even">
+<td><code>boxplot()</code></td>
+<td>Diagrama de caja</td>
+</tr>
+<tr class="odd">
+<td><code>abline()</code>, <code>points()</code>, <code>lines()</code>, <code>text()</code></td>
+<td>Añadir elementos a un gráfico ya dibujado</td>
+</tr>
+<tr class="even">
+<td><code>legend()</code></td>
+<td>Añadir una leyenda</td>
+</tr>
+<tr class="odd">
+<td><code>par(mfrow = c(f, c))</code></td>
+<td>Varios gráficos en una misma figura</td>
+</tr>
+<tr class="even">
+<td><code>png()</code> … <code>dev.off()</code></td>
+<td>Guardar el gráfico en un fichero</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="la-idea-dibujar-y-después-añadir" class="level2">
+<h2 class="anchored" data-anchor-id="la-idea-dibujar-y-después-añadir">1. La idea: dibujar y después añadir</h2>
+<p>Los gráficos de R base funcionan como un lienzo: una función <strong>dibuja</strong> el gráfico (<code>plot()</code>, <code>barplot()</code>…) y otras <strong>añaden</strong> cosas encima (<code>abline()</code>, <code>points()</code>, <code>legend()</code>). Lo que se añade no se puede quitar: si algo sale mal, se vuelve a dibujar desde el principio.</p>
+</section>
+<section id="dispersión-con-recta-y-leyenda" class="level2">
+<h2 class="anchored" data-anchor-id="dispersión-con-recta-y-leyenda">2. Dispersión, con recta y leyenda</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot</span>(mtcars<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>wt, mtcars<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>mpg, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pch =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">19</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ifelse</span>(mtcars<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>am <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#1f6fb2"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#b45309"</span>),</span>
+<span id="cb1-2">     <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Peso (miles de libras)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Millas por galón"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Consumo y peso"</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">abline</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">lm</span>(mpg <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> wt, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> mtcars), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">lty =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)</span>
+<span id="cb1-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">legend</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"topright"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Manual"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Automático"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pch =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">19</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#1f6fb2"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#b45309"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">bty =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"n"</span>)</span></code></pre></div></div>
+<ul>
+<li><code>pch = 19</code> usa puntos rellenos; <code>col</code> les da color según el tipo de cambio.</li>
+<li><code>xlab</code>, <code>ylab</code> y <code>main</code> ponen los títulos de los ejes y del gráfico.</li>
+<li><code>abline()</code> añade la <strong>recta de regresión</strong> directamente desde un modelo (<code>lty = 2</code>: discontinua).</li>
+<li><code>legend()</code> explica los colores; <code>bty = "n"</code> quita el recuadro.</li>
+</ul>
+</section>
+<section id="líneas" class="level2">
+<h2 class="anchored" data-anchor-id="líneas">3. Líneas</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">julio <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">subset</span>(airquality, Month <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7</span>)</span>
+<span id="cb2-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">plot</span>(julio<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Day, julio<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Temp, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">type =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"l"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">lwd =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#be185d"</span>,</span>
+<span id="cb2-3">     <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Día de julio de 1973"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Temperatura (°F)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Temperatura diaria"</span>)</span>
+<span id="cb2-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">points</span>(julio<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Day, julio<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>Temp, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pch =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">19</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">cex =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.7</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#be185d"</span>)</span></code></pre></div></div>
+<p><code>type = "l"</code> une los puntos con líneas (<code>"b"</code> dibuja puntos y líneas; <code>"p"</code>, solo puntos). <code>lwd</code> es el grosor y <code>cex</code>, el tamaño de los puntos.</p>
+</section>
+<section id="barras-y-cajas" class="level2">
+<h2 class="anchored" data-anchor-id="barras-y-cajas">4. Barras y cajas</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">barplot</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">table</span>(mtcars<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cyl), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#c7d2fe"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">border =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NA</span>,</span>
+<span id="cb3-2">        <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Cilindros"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Coches"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Coches por cilindrada"</span>)</span>
+<span id="cb3-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">boxplot</span>(len <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">~</span> supp, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">data =</span> ToothGrowth, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">col =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#fde68a"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"#bbf7d0"</span>),</span>
+<span id="cb3-4">        <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">names =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Zumo de naranja"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Ácido ascórbico"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">xlab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Suplemento"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Longitud"</span>,</span>
+<span id="cb3-5">        <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">main =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Vitamina C y dientes"</span>)</span></code></pre></div></div>
+<p><code>barplot()</code> necesita los <strong>recuentos</strong>, por eso recibe <code>table()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">table</span>(mtcars<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>cyl)</span>
+<span id="cb4-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;</span></span>
+<span id="cb4-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt;  4  6  8</span></span>
+<span id="cb4-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; 11  7 14</span></span></code></pre></div></div>
+<p><code>boxplot()</code> admite una <strong>fórmula</strong> (<code>len ~ supp</code>: la longitud según el suplemento), igual que los modelos. El histograma (<code>hist()</code>) y el diagrama de caja se explican con detalle en <a href="../est-frecuencias-graficos/">Tablas de frecuencias, histogramas y diagramas de caja</a>.</p>
+</section>
+<section id="varios-gráficos-en-una-figura" class="level2">
+<h2 class="anchored" data-anchor-id="varios-gráficos-en-una-figura">5. Varios gráficos en una figura</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">par</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mfrow =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mar =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.5</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4.5</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb5-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># … aquí, los cuatro gráficos anteriores …</span></span></code></pre></div></div>
+<p><code>par(mfrow = c(2, 2))</code> divide la ventana en una rejilla de 2 × 2, que se rellena por filas; <code>mar</code> ajusta los márgenes (abajo, izquierda, arriba, derecha). Para volver a un solo gráfico: <code>par(mfrow = c(1, 1))</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/r-graficos-base/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Cuatro gráficos de R base en una rejilla de 2 por 2: dispersión del consumo frente al peso con puntos azules y naranjas según el cambio y una recta discontinua; línea de la temperatura diaria de julio en magenta; barras con el número de coches de 4, 6 y 8 cilindros; y dos diagramas de caja de la longitud dental con zumo de naranja y con ácido ascórbico."></p>
+</figure>
+</div>
+</section>
+<section id="guardar-el-gráfico" class="level2">
+<h2 class="anchored" data-anchor-id="guardar-el-gráfico">6. Guardar el gráfico</h2>
+<p>En RStudio se puede exportar desde el panel <em>Plots</em>, pero en un script es mejor hacerlo con código, para que se repita igual cada vez:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">png</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"graficos.png"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">height =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">7.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">units =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"in"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">res =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">130</span>)</span>
+<span id="cb6-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">par</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">mfrow =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span>
+<span id="cb6-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># … los gráficos …</span></span>
+<span id="cb6-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">dev.off</span>()</span></code></pre></div></div>
+<p><code>png()</code> abre el fichero, los gráficos se dibujan <strong>dentro</strong> de él y <code>dev.off()</code> lo cierra. Para un PDF, <code>pdf("graficos.pdf", width = 10, height = 7.5)</code>; es vectorial, ideal para imprimir.</p>
+</section>
+<section id="colores" class="level2">
+<h2 class="anchored" data-anchor-id="colores">7. Colores</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">head</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">colors</span>(), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>)</span>
+<span id="cb7-2"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "white"         "aliceblue"     "antiquewhite"  "antiquewhite1"</span></span>
+<span id="cb7-3"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [5] "antiquewhite2" "antiquewhite3" "antiquewhite4" "aquamarine"</span></span>
+<span id="cb7-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">palette.pals</span>()[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>]</span>
+<span id="cb7-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">#&gt; [1] "R3"        "R4"        "ggplot2"   "Okabe-Ito" "Accent"    "Dark 2"</span></span></code></pre></div></div>
+<p>Se puede usar cualquiera de los 657 nombres de <code>colors()</code> o un código hexadecimal como <code>"#1f6fb2"</code>. Para paletas pensadas para daltónicos, <code>palette.colors(palette = "Okabe-Ito")</code>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una función <strong>dibuja</strong> (<code>plot</code>, <code>barplot</code>, <code>hist</code>, <code>boxplot</code>) y otras <strong>añaden</strong> (<code>abline</code>, <code>points</code>, <code>lines</code>, <code>text</code>, <code>legend</code>). Con <code>par(mfrow)</code> se combinan varios, y entre <code>png()</code> y <code>dev.off()</code> se guardan.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Error frecuente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Olvidar <code>dev.off()</code>.</strong> Si no se cierra el dispositivo, el fichero queda vacío o a medias, y los gráficos siguientes no aparecen en RStudio porque siguen yendo al fichero. Si pasa, ejecuta <code>dev.off()</code> hasta que vuelva el panel <em>Plots</em>.</p>
+</div>
+</div>
+</section>
+<section id="r-base-o-ggplot2" class="level2">
+<h2 class="anchored" data-anchor-id="r-base-o-ggplot2">¿R base o ggplot2?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>R base</th>
+<th>ggplot2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Para mirar datos rápido</td>
+<td>Muy cómodo</td>
+<td>Algo más largo</td>
+</tr>
+<tr class="even">
+<td>Gráficos por grupos y facetas</td>
+<td>Laborioso</td>
+<td>Natural (<code>colour =</code>, <code>facet_wrap()</code>)</td>
+</tr>
+<tr class="odd">
+<td>Leyendas</td>
+<td>A mano</td>
+<td>Automáticas</td>
+</tr>
+<tr class="even">
+<td>Gráficos para publicar</td>
+<td>Posible, con trabajo</td>
+<td>Más fácil y coherente</td>
+</tr>
+</tbody>
+</table>
+<p>Lo habitual es usar los dos: R base para explorar y <a href="../ggplot2-un-paso-mas/">ggplot2</a> para los gráficos definitivos.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quiero…</th>
+<th>Escribo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dispersión</td>
+<td><code>plot(x, y, pch = 19)</code></td>
+</tr>
+<tr class="even">
+<td>Líneas</td>
+<td><code>plot(x, y, type = "l")</code></td>
+</tr>
+<tr class="odd">
+<td>Barras</td>
+<td><code>barplot(table(x))</code></td>
+</tr>
+<tr class="even">
+<td>Histograma</td>
+<td><code>hist(x, breaks = 20)</code></td>
+</tr>
+<tr class="odd">
+<td>Cajas por grupos</td>
+<td><code>boxplot(y ~ grupo, data = d)</code></td>
+</tr>
+<tr class="even">
+<td>Recta de regresión</td>
+<td><code>abline(lm(y ~ x))</code></td>
+</tr>
+<tr class="odd">
+<td>Recta horizontal / vertical</td>
+<td><code>abline(h = 0)</code> / <code>abline(v = 10)</code></td>
+</tr>
+<tr class="even">
+<td>Leyenda</td>
+<td><code>legend("topright", legend = …, col = …, pch = …)</code></td>
+</tr>
+<tr class="odd">
+<td>Rejilla de gráficos</td>
+<td><code>par(mfrow = c(2, 2))</code></td>
+</tr>
+<tr class="even">
+<td>Guardar en PNG</td>
+<td><code>png("f.png", …)</code> … <code>dev.off()</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li><strong>R:</strong> R Core Team (2026). <em>R: A Language and Environment for Statistical Computing</em>, versión 4.6.2. <a href="https://www.r-project.org/">r-project.org</a>. Ayuda: <code>?plot</code>, <code>?par</code>, <code>?barplot</code>, <code>?boxplot</code>, <code>?abline</code>, <code>?legend</code>, <code>?png</code>, <code>?colors</code> y <code>?palette.colors</code>.</li>
+<li><em>An Introduction to R</em> (manual oficial), capítulo 12 (gráficos): <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">cran.r-project.org/doc/manuals/r-release/R-intro.html</a>.</li>
+</ul>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><strong>Siguiente píldora:</strong> gráficos que se mueven y responden al ratón, en <a href="../r-plotly/">Gráficos interactivos con plotly</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>gráficos</category>
+  <category>visualización</category>
+  <category>R base</category>
+  <guid>https://jrgarcia.es/articulos/r-graficos-base/</guid>
+  <pubDate>Mon, 30 Nov 2026 17:28:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/r-graficos-base/grafico.png" medium="image" type="image/png" height="108" width="144"/>
+</item>
 <item>
   <title>Clases y métodos S3 y S4</title>
   <dc:creator>José Ramón García</dc:creator>
@@ -12674,1243 +13970,6 @@ font-style: inherit;">#&gt;  I^2 = 49.6% [0.0%; 80.0%]; H = 1.41 [1.00; 2.24]</s
   <guid>https://jrgarcia.es/articulos/med-metaanalisis/</guid>
   <pubDate>Mon, 30 Nov 2026 17:10:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/med-metaanalisis/grafico.png" medium="image" type="image/png" height="85" width="144"/>
-</item>
-<item>
-  <title>Regresión de Cox y hazard ratio</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/med-cox/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.30);
-    --ml-hover: rgba(39,128,227,.16);
-    --ml-activo: rgba(39,128,227,.28);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/med-cox/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      // Experiencia, Formación y Docencia cuelgan de Trayectoria
-      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>En el <a href="../med-kaplan-meier/">artículo anterior</a> las mujeres con cáncer de pulmón avanzado vivían más que los hombres. Pero ¿y si llegaban en mejor <strong>estado funcional</strong>? Kaplan-Meier compara grupos; para <strong>ajustar por varias variables a la vez</strong> hace falta el <strong>modelo de riesgos proporcionales de Cox</strong>, el análisis multivariable más usado en la literatura clínica.</p>
-<p>Seguimos con los 228 pacientes del NCCTG (<code>lung</code>), ahora con su edad y su <strong>ECOG</strong>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Función</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>coxph(Surv(t, e) ~ x1 + x2)</code></td>
-<td>El modelo de Cox</td>
-</tr>
-<tr class="even">
-<td><code>tidy(…, exponentiate = TRUE)</code></td>
-<td>Los <em>hazard ratios</em> con su IC</td>
-</tr>
-<tr class="odd">
-<td><code>tbl_regression()</code></td>
-<td>La tabla para publicar</td>
-</tr>
-<tr class="even">
-<td><code>cox.zph()</code></td>
-<td>Comprobar la hipótesis de riesgos proporcionales</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="los-datos" class="level2">
-<h2 class="anchored" data-anchor-id="los-datos">1. Los datos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(gtsummary)</span>
-<span id="cb1-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(broom)</span>
-<span id="cb1-5"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">theme_gtsummary_language</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"es"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">decimal.mark =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">","</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">big.mark =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"."</span>)</span>
-<span id="cb1-6">pulmon <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> lung <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">filter</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">!</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">is.na</span>(ph.ecog)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">sexo   =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(sex, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">levels =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Hombre"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Mujer"</span>)),</span>
-<span id="cb1-9">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ecog   =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pmin</span>(ph.ecog, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">levels =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"0"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"1"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"2-3"</span>)),</span>
-<span id="cb1-10">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">muerte =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as.integer</span>(status <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>),</span>
-<span id="cb1-11">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">meses  =</span> time <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">30.44</span>)</span>
-<span id="cb1-12"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">count</span>(pulmon, ecog)</span>
-<span id="cb1-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   ecog   n</span></span>
-<span id="cb1-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1    0  63</span></span>
-<span id="cb1-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2    1 113</span></span>
-<span id="cb1-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3  2-3  51</span></span></code></pre></div></div>
-<p>Agrupamos ECOG 2 y 3 porque solo hay un paciente con ECOG 3: una categoría tan pequeña daría un HR imposible de estimar.</p>
-</section>
-<section id="un-modelo-con-una-variable" class="level2">
-<h2 class="anchored" data-anchor-id="un-modelo-con-una-variable">2. Un modelo con una variable</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1">cox1 <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coxph</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(meses, muerte) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> pulmon)</span>
-<span id="cb2-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tidy</span>(cox1, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">exponentiate =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">conf.int =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>)</span>
-<span id="cb2-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; # A tibble: 1 × 7</span></span>
-<span id="cb2-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   term      estimate std.error statistic p.value conf.low conf.high</span></span>
-<span id="cb2-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;   &lt;chr&gt;        &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;</span></span>
-<span id="cb2-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 sexoMujer    0.592     0.167     -3.13 0.00176    0.427     0.822</span></span></code></pre></div></div>
-<p><strong>HR = 0,59:</strong> en cualquier momento del seguimiento, el riesgo instantáneo de morir de una mujer es el 59 % del de un hombre; un 41 % menor.</p>
-</section>
-<section id="el-modelo-ajustado" class="level2">
-<h2 class="anchored" data-anchor-id="el-modelo-ajustado">3. El modelo ajustado</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">cox2 <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coxph</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(meses, muerte) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> age <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> ecog, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> pulmon)</span>
-<span id="cb3-2">cox2 <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb3-3">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tbl_regression</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">exponentiate =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">TRUE</span>,</span>
-<span id="cb3-4">                 <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">list</span>(sexo <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Sexo"</span>, age <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Edad (por año)"</span>, ecog <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"ECOG"</span>))</span></code></pre></div></div>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Característica</th>
-<th style="text-align: center;">HR</th>
-<th style="text-align: center;">IC 95 %</th>
-<th style="text-align: center;">p-valor</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;"><strong>Sexo</strong></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Hombre</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Mujer</td>
-<td style="text-align: center;">0,58</td>
-<td style="text-align: center;">0,41 – 0,80</td>
-<td style="text-align: center;">0,001</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Edad (por año)</td>
-<td style="text-align: center;">1,01</td>
-<td style="text-align: center;">0,99 – 1,03</td>
-<td style="text-align: center;">0,2</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;"><strong>ECOG</strong></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">0</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">1</td>
-<td style="text-align: center;">1,51</td>
-<td style="text-align: center;">1,02 – 2,23</td>
-<td style="text-align: center;">0,040</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2-3</td>
-<td style="text-align: center;">2,50</td>
-<td style="text-align: center;">1,60 – 3,90</td>
-<td style="text-align: center;">&lt;0,001</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li><strong>Sexo:</strong> el efecto <strong>se mantiene</strong> al ajustar (HR 0,58). La ventaja de las mujeres no se explica por la edad ni por el estado funcional.</li>
-<li><strong>ECOG:</strong> el factor pronóstico más fuerte. Con ECOG 2-3, el riesgo de muerte es <strong>2,5 veces</strong> el de un paciente con ECOG 0.</li>
-<li><strong>Edad:</strong> sin efecto significativo en esta población (HR 1,01 por año).</li>
-</ul>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/med-cox/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Forest plot de los hazard ratios del modelo de Cox en escala logarítmica: mujer 0,58 (0,41 a 0,80), a la izquierda de 1; edad 1,01 (0,99 a 1,03), sobre el 1; ECOG 1, 1,51 (1,02 a 2,23); ECOG 2-3, 2,50 (1,60 a 3,90), a la derecha de 1."></p>
-</figure>
-</div>
-</section>
-<section id="se-cumplen-los-riesgos-proporcionales" class="level2">
-<h2 class="anchored" data-anchor-id="se-cumplen-los-riesgos-proporcionales">4. ¿Se cumplen los riesgos proporcionales?</h2>
-<p>El modelo de Cox supone que el HR es <strong>constante en el tiempo</strong>: si las mujeres tienen un 42 % menos de riesgo, lo tienen al mes, al año y a los dos años. <code>cox.zph()</code> lo comprueba con los residuos de Schoenfeld:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cox.zph</span>(cox2)</span>
-<span id="cb4-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;        chisq df    p</span></span>
-<span id="cb4-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; sexo    2.54  1 0.11</span></span>
-<span id="cb4-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; age     0.20  1 0.65</span></span>
-<span id="cb4-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; ecog    3.04  2 0.22</span></span>
-<span id="cb4-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; GLOBAL  5.24  4 0.26</span></span></code></pre></div></div>
-<p>Ninguna p es significativa: <strong>no hay pruebas</strong> de que se incumpla la hipótesis. Con <code>plot(cox.zph(cox2))</code> se ven los residuos a lo largo del tiempo; una línea plana es buena señal. Si una variable la incumpliera, las opciones son estratificar por ella (<code>strata()</code>) o modelizar su efecto cambiante en el tiempo.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Cómo se escribe en el artículo
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>«En el modelo de Cox ajustado por edad y estado funcional, el sexo femenino se asoció a una menor mortalidad (HR 0,58; IC 95 %: 0,41-0,80; p = 0,001). Un ECOG de 2-3 se asoció a un riesgo de muerte 2,5 veces mayor que un ECOG de 0 (HR 2,50; IC 95 %: 1,60-3,90). No se detectaron desviaciones de la hipótesis de riesgos proporcionales (prueba global de Schoenfeld, p = 0,26).»</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Trampa de examen
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li><strong>HR no es RR.</strong> El HR compara el riesgo <strong>instantáneo</strong> a lo largo del tiempo; el RR, la proporción de eventos al final. Un HR de 0,58 no significa «un 42 % menos de muertos al final del estudio».</li>
-<li><strong>HR &lt; 1: protector; HR &gt; 1: de riesgo.</strong> Si el IC 95 % incluye el 1, no es significativo.</li>
-<li><strong>Regla de los 10 eventos por variable.</strong> Con pocos eventos, el modelo se vuelve inestable. Aquí hay unos 164 eventos para 4 coeficientes: holgado.</li>
-<li><strong>La edad «no significativa» no es irrelevante.</strong> Solo quiere decir que, en esta muestra y ajustando por ECOG, no se ha podido demostrar su efecto.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Modelo de Cox</td>
-<td><code>coxph(Surv(t, e) ~ x1 + x2, data = d)</code></td>
-</tr>
-<tr class="even">
-<td>HR con IC</td>
-<td><code>tidy(m, exponentiate = TRUE, conf.int = TRUE)</code></td>
-</tr>
-<tr class="odd">
-<td>Tabla de HR</td>
-<td><code>tbl_regression(m, exponentiate = TRUE)</code></td>
-</tr>
-<tr class="even">
-<td>Riesgos proporcionales</td>
-<td><code>cox.zph(m)</code> y <code>plot(cox.zph(m))</code></td>
-</tr>
-<tr class="odd">
-<td>Estratificar por una variable</td>
-<td><code>coxph(Surv(t, e) ~ x1 + strata(centro), …)</code></td>
-</tr>
-<tr class="even">
-<td>Agrupar categorías pequeñas</td>
-<td><code>pmin(x, 2)</code> o <code>fct_lump_min()</code></td>
-</tr>
-<tr class="odd">
-<td>Forest plot de los HR</td>
-<td><code>tidy()</code> + <code>ggplot()</code> con <code>geom_errorbar()</code> y <code>scale_x_log10()</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fuentes" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
-<ul>
-<li><strong>Epi R Handbook</strong> (Batra, Neale, et al.&nbsp;<em>Manual de R para Epidemiología</em>, 2021; licencia CC BY-NC-SA 4.0): <a href="https://epirhandbook.com/es/new_pages/survival_analysis.es.html">Análisis de supervivencia</a>, apartado sobre la regresión de Cox.</li>
-<li>Cox DR. Regression models and life-tables. <em>J R Stat Soc B</em>. 1972;34:187-220.</li>
-<li>Loprinzi CL, <em>et al.</em> Prospective evaluation of prognostic variables from patient-completed questionnaires. <em>J Clin Oncol</em>. 1994;12:601-7. Datos: <code>lung</code>, paquete <strong>survival</strong>.</li>
-<li>Therneau TM, Grambsch PM. <em>Modeling Survival Data: Extending the Cox Model</em>. Springer, 2000.</li>
-</ul>
-<p><em>Contenido formativo: no sustituye al asesoramiento de un bioestadístico ni al juicio clínico.</em></p>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><strong>Siguiente artículo:</strong> combinar los resultados de varios ensayos, en <a href="../med-metaanalisis/">Metaanálisis y forest plot</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>bioestadística</category>
-  <category>supervivencia</category>
-  <category>regresión de Cox</category>
-  <category>gtsummary</category>
-  <guid>https://jrgarcia.es/articulos/med-cox/</guid>
-  <pubDate>Mon, 30 Nov 2026 17:09:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/med-cox/grafico.png" medium="image" type="image/png" height="65" width="144"/>
-</item>
-<item>
-  <title>Supervivencia: Kaplan-Meier y log-rank</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/med-kaplan-meier/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.30);
-    --ml-hover: rgba(39,128,227,.16);
-    --ml-activo: rgba(39,128,227,.28);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/med-kaplan-meier/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      // Experiencia, Formación y Docencia cuelgan de Trayectoria
-      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>En el <a href="../med-ensayo-clinico/">primer artículo de la serie</a> dibujamos una curva de supervivencia de un tirón. Ahora vamos despacio: <strong>qué es la censura</strong>, por qué no basta con contar muertos y qué significan la <strong>mediana de supervivencia</strong> y la prueba de <strong>log-rank</strong>.</p>
-<p>Usaremos los datos del North Central Cancer Treatment Group: <strong>228 pacientes con cáncer de pulmón avanzado</strong> seguidos hasta su muerte o hasta el final del estudio (<code>lung</code>, paquete <strong>survival</strong>). La pregunta: ¿viven más las mujeres que los hombres?</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Función</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>Surv(tiempo, evento)</code></td>
-<td>El objeto de supervivencia: tiempo y si hubo evento o censura</td>
-</tr>
-<tr class="even">
-<td><code>survfit()</code></td>
-<td>Las curvas de Kaplan-Meier y la mediana de supervivencia</td>
-</tr>
-<tr class="odd">
-<td><code>summary(km, times = …)</code></td>
-<td>La supervivencia en un momento concreto</td>
-</tr>
-<tr class="even">
-<td><code>survdiff()</code></td>
-<td>La prueba de log-rank</td>
-</tr>
-<tr class="odd">
-<td><code>ggsurvfit()</code> + <code>add_*()</code></td>
-<td>El gráfico con censuras, mediana y tabla de pacientes en riesgo</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="los-datos-y-la-censura" class="level2">
-<h2 class="anchored" data-anchor-id="los-datos-y-la-censura">1. Los datos y la censura</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(tidyverse)</span>
-<span id="cb1-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(survival)</span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ggsurvfit)</span>
-<span id="cb1-4">pulmon <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> lung <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb1-5">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mutate</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">sexo   =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(sex, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">levels =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">labels =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Hombre"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Mujer"</span>)),</span>
-<span id="cb1-6">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">muerte =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as.integer</span>(status <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">==</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>),</span>
-<span id="cb1-7">         <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">meses  =</span> time <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">30.44</span>)</span>
-<span id="cb1-8"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">count</span>(pulmon, sexo, muerte)</span>
-<span id="cb1-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;     sexo muerte   n</span></span>
-<span id="cb1-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 1 Hombre      0  26</span></span>
-<span id="cb1-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 2 Hombre      1 112</span></span>
-<span id="cb1-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 3  Mujer      0  37</span></span>
-<span id="cb1-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; 4  Mujer      1  53</span></span></code></pre></div></div>
-<p>63 pacientes (<code>muerte = 0</code>) estaban <strong>vivos</strong> cuando terminó su seguimiento. No sabemos cuánto vivieron, solo que fue <strong>más</strong> que su tiempo observado: son datos <strong>censurados</strong>. Si los descartáramos, o si los contáramos como si hubieran muerto, sesgaríamos el resultado.</p>
-<p><code>Surv()</code> junta las dos piezas. Las censuras aparecen con un <code>+</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">head</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(pulmon<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>meses, pulmon<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>muerte), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">8</span>)</span>
-<span id="cb2-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; [1] 10.052562  14.947438  33.180026+  6.898817  29.007884  33.574244+ 10.183968</span></span>
-<span id="cb2-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; [8] 11.859396</span></span></code></pre></div></div>
-</section>
-<section id="la-curva-de-kaplan-meier" class="level2">
-<h2 class="anchored" data-anchor-id="la-curva-de-kaplan-meier">2. La curva de Kaplan-Meier</h2>
-<p>El método de Kaplan-Meier calcula, en cada momento en que muere alguien, la proporción de supervivientes <strong>entre los que seguían en observación</strong>. Así aprovecha la información de los censurados mientras están en el estudio.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">km <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">survfit</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(meses, muerte) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> pulmon)</span>
-<span id="cb3-2">km</span>
-<span id="cb3-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Call: survfit(formula = Surv(meses, muerte) ~ sexo, data = pulmon)</span></span>
-<span id="cb3-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;</span></span>
-<span id="cb3-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;               n events median 0.95LCL 0.95UCL</span></span>
-<span id="cb3-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; sexo=Hombre 138    112   8.87    6.96    10.2</span></span>
-<span id="cb3-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; sexo=Mujer   90     53  13.99   11.43    18.1</span></span></code></pre></div></div>
-<p>La <strong>mediana de supervivencia</strong> es el tiempo en el que la curva cruza el 50 %: <strong>8,9 meses</strong> en los hombres (IC 95 %: 7,0 a 10,2) y <strong>14,0 meses</strong> en las mujeres (IC 95 %: 11,4 a 18,1).</p>
-</section>
-<section id="la-supervivencia-a-un-año" class="level2">
-<h2 class="anchored" data-anchor-id="la-supervivencia-a-un-año">3. La supervivencia a un año</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">summary</span>(km, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">times =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">12</span>)</span>
-<span id="cb4-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Call: survfit(formula = Surv(meses, muerte) ~ sexo, data = pulmon)</span></span>
-<span id="cb4-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;</span></span>
-<span id="cb4-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;                 sexo=Hombre</span></span>
-<span id="cb4-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;         time       n.risk      n.event     survival      std.err lower 95% CI</span></span>
-<span id="cb4-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;      12.0000      35.0000      85.0000       0.3361       0.0434       0.2609</span></span>
-<span id="cb4-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; upper 95% CI</span></span>
-<span id="cb4-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;       0.4329</span></span>
-<span id="cb4-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;</span></span>
-<span id="cb4-10"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;                 sexo=Mujer</span></span>
-<span id="cb4-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;         time       n.risk      n.event     survival      std.err lower 95% CI</span></span>
-<span id="cb4-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;      12.0000      30.0000      36.0000       0.5265       0.0597       0.4215</span></span>
-<span id="cb4-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; upper 95% CI</span></span>
-<span id="cb4-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;       0.6576</span></span></code></pre></div></div>
-<p>Al año vive el <strong>34 %</strong> de los hombres y el <strong>53 %</strong> de las mujeres.</p>
-</section>
-<section id="la-prueba-de-log-rank" class="level2">
-<h2 class="anchored" data-anchor-id="la-prueba-de-log-rank">4. La prueba de log-rank</h2>
-<p>¿Es esa diferencia mayor de lo que cabría esperar por azar? La prueba de <strong>log-rank</strong> compara, a lo largo de todo el seguimiento, las muertes <strong>observadas</strong> en cada grupo con las <strong>esperadas</strong> si las dos curvas fueran iguales:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">survdiff</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(meses, muerte) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> pulmon)</span>
-<span id="cb5-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Call:</span></span>
-<span id="cb5-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; survdiff(formula = Surv(meses, muerte) ~ sexo, data = pulmon)</span></span>
-<span id="cb5-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;</span></span>
-<span id="cb5-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;               N Observed Expected (O-E)^2/E (O-E)^2/V</span></span>
-<span id="cb5-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; sexo=Hombre 138      112     91.6      4.55      10.3</span></span>
-<span id="cb5-7"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; sexo=Mujer   90       53     73.4      5.68      10.3</span></span>
-<span id="cb5-8"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;</span></span>
-<span id="cb5-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;  Chisq= 10.3  on 1 degrees of freedom, p= 0.001</span></span></code></pre></div></div>
-<p>En los hombres hubo <strong>112 muertes</strong> cuando se esperaban 91,6; en las mujeres, 53 cuando se esperaban 73,4. La diferencia es significativa (<strong>p = 0,001</strong>).</p>
-</section>
-<section id="el-gráfico-completo" class="level2">
-<h2 class="anchored" data-anchor-id="el-gráfico-completo">5. El gráfico completo</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">survfit2</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Surv</span>(meses, muerte) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> sexo, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">data =</span> pulmon) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">|&gt;</span></span>
-<span id="cb6-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggsurvfit</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-3">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">add_censor_mark</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2.5</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-4">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">add_confidence_interval</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-5">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">add_quantile</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y_value =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"dotted"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"grey40"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-6">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">add_risktable</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">risktable_stats =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"n.risk"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">stats_label =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">list</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n.risk =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"En riesgo"</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">add_pvalue</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">caption =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Log-rank {p.value}"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_x_continuous</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">breaks =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">seq</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">36</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">6</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">labels =</span> scales<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">::</span><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">label_percent</span>()) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-10">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Meses desde la inclusión"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Supervivencia global"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb6-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"top"</span>)</span></code></pre></div></div>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/med-kaplan-meier/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Curvas de Kaplan-Meier de 228 pacientes con cáncer de pulmón avanzado: la de las mujeres queda por encima de la de los hombres durante casi todo el seguimiento. Líneas punteadas marcan las medianas, 8,9 meses en hombres y 14 en mujeres. Pequeñas cruces señalan las censuras. Log-rank p = 0,001. Debajo, la tabla de pacientes en riesgo."></p>
-</figure>
-</div>
-<p>Cada elemento tiene su función: las <strong>cruces</strong> son las censuras, las <strong>bandas</strong> son los intervalos de confianza, las <strong>líneas punteadas</strong> marcan las medianas y la <strong>tabla inferior</strong> recuerda cuántos pacientes sostienen cada tramo de la curva. A partir de los 24 meses quedan menos de 10 por grupo: la cola de la curva es muy imprecisa.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Cómo se escribe en el artículo
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>«La mediana de supervivencia fue de 8,9 meses (IC 95 %: 7,0-10,2) en los hombres y de 14,0 meses (IC 95 %: 11,4-18,1) en las mujeres. La supervivencia al año fue del 34 % y del 53 %, respectivamente (log-rank, p = 0,001).»</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Trampa de examen
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<ul>
-<li><strong>La censura no es un evento.</strong> Un paciente censurado sale del denominador sin contar como muerto. El método supone que la censura es <strong>no informativa</strong>: que quien se pierde no tiene peor ni mejor pronóstico que quien sigue.</li>
-<li><strong>Mediana no es media.</strong> Con censuras, la media de supervivencia no se puede calcular bien; por eso se da la mediana.</li>
-<li><strong>El log-rank compara curvas enteras, no un punto.</strong> Si las curvas se cruzan, puede no detectar diferencias que sí existen en algún tramo.</li>
-<li><strong>Sexo no es un tratamiento aleatorizado.</strong> Esta diferencia puede deberse a otras variables (estado funcional, edad): para ajustar por ellas está el <a href="../med-cox/">modelo de Cox</a>.</li>
-</ul>
-</div>
-</div>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Objeto de supervivencia</td>
-<td><code>Surv(tiempo, evento)</code> (evento = 1, censura = 0)</td>
-</tr>
-<tr class="even">
-<td>Curvas y medianas</td>
-<td><code>survfit(Surv(t, e) ~ grupo, data = d)</code></td>
-</tr>
-<tr class="odd">
-<td>Supervivencia a un tiempo</td>
-<td><code>summary(km, times = 12)</code></td>
-</tr>
-<tr class="even">
-<td>Log-rank</td>
-<td><code>survdiff(Surv(t, e) ~ grupo, data = d)</code></td>
-</tr>
-<tr class="odd">
-<td>Gráfico</td>
-<td><code>survfit2(…) |&gt; ggsurvfit()</code></td>
-</tr>
-<tr class="even">
-<td>Marcas de censura</td>
-<td><code>+ add_censor_mark()</code></td>
-</tr>
-<tr class="odd">
-<td>Línea de la mediana</td>
-<td><code>+ add_quantile(y_value = 0.5)</code></td>
-</tr>
-<tr class="even">
-<td>Tabla de pacientes en riesgo</td>
-<td><code>+ add_risktable()</code></td>
-</tr>
-<tr class="odd">
-<td>Tabla para publicar</td>
-<td><code>tbl_survfit(km, times = 12)</code> o <code>tbl_survfit(km, probs = 0.5)</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fuentes" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
-<ul>
-<li><strong>Epi R Handbook</strong> (Batra, Neale, et al.&nbsp;<em>Manual de R para Epidemiología</em>, 2021; licencia CC BY-NC-SA 4.0): <a href="https://epirhandbook.com/es/new_pages/survival_analysis.es.html">Análisis de supervivencia</a>.</li>
-<li>Loprinzi CL, <em>et al.</em> Prospective evaluation of prognostic variables from patient-completed questionnaires. <em>J Clin Oncol</em>. 1994;12:601-7. Datos: <code>lung</code>, paquete <strong>survival</strong>.</li>
-<li>Kaplan EL, Meier P. Nonparametric estimation from incomplete observations. <em>J Am Stat Assoc</em>. 1958;53:457-81.</li>
-<li>Documentación de ggsurvfit: <a href="https://www.danieldsjoberg.com/ggsurvfit/">danieldsjoberg.com/ggsurvfit</a>.</li>
-</ul>
-<p><em>Contenido formativo: no sustituye al asesoramiento de un bioestadístico ni al juicio clínico.</em></p>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><strong>Siguiente artículo:</strong> ajustar la supervivencia por varias variables, en <a href="../med-cox/">Regresión de Cox y <em>hazard ratio</em></a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>bioestadística</category>
-  <category>supervivencia</category>
-  <category>Kaplan-Meier</category>
-  <category>ggsurvfit</category>
-  <guid>https://jrgarcia.es/articulos/med-kaplan-meier/</guid>
-  <pubDate>Mon, 30 Nov 2026 17:08:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/med-kaplan-meier/grafico.png" medium="image" type="image/png" height="100" width="144"/>
 </item>
 </channel>
 </rss>
