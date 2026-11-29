@@ -1,5 +1,16 @@
 [
   {
+    "listing": "/foro/sql.html",
+    "items": [
+      "/foro/sql/subconsultas-cte-case.html",
+      "/foro/sql/unir-tablas-join.html",
+      "/foro/sql/agrupar-group-by.html",
+      "/foro/sql/null-dato-que-falta.html",
+      "/foro/sql/filtrar-ordenar.html",
+      "/foro/sql/primeros-pasos-sql.html"
+    ]
+  },
+  {
     "listing": "/foro/r.html",
     "items": [
       "/foro/r/tablas-gt.html",
@@ -54,6 +65,17 @@
       "/foro/forth/malabares-pila.html",
       "/foro/forth/instalar-gforth.html",
       "/foro/forth/la-pila-y-un-reto.html"
+    ]
+  },
+  {
+    "listing": "/foro/spice.html",
+    "items": [
+      "/foro/spice/diodo-rectificador.html",
+      "/foro/spice/condensador-carga.html",
+      "/foro/spice/led-resistencia.html",
+      "/foro/spice/divisor-tension.html",
+      "/foro/spice/serie-paralelo.html",
+      "/foro/spice/primeros-pasos-ngspice.html"
     ]
   }
 ]

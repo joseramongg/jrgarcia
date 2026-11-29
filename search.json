@@ -14,6 +14,195 @@
     "text": "Programa ACCEDER\nAcceder es el Programa de Empleo de la Fundación Secretariado Gitano, centrado en:\n\n\nIntermediación\n\nServicio público de intermediación laboral dirigido a empresas y desempleados/as.\nPuesta en contacto de ofertas y demandas de empleo.\nConvenios con empresas para formación y prácticas.\n\n\n\nOrientación y selección\n\nOrientación y formación en búsqueda activa de empleo.\nSelección de perfiles profesionales.\nAnálisis de la empleabilidad mediante la gestión por competencias.\n\n\n\nEmpresas\n\nPlanes individualizados y acciones formativas a la carta.\nServicios gratuitos, flexibles y eficaces."
   },
   {
+    "objectID": "foro/sql/unir-tablas-join.html",
+    "href": "foro/sql/unir-tablas-join.html",
+    "title": "Unir tablas con JOIN: dudas y un pequeño reto",
+    "section": "",
+    "text": "← SQL con DuckDB\nNuevo tema en SQL con DuckDB: unir tablas con JOIN. Lo básico está en la píldora formativa Unir tablas con JOIN."
+  },
+  {
+    "objectID": "foro/sql/unir-tablas-join.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/sql/unir-tablas-join.html#la-duda-más-habitual-al-empezar",
+    "title": "Unir tablas con JOIN: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Al unir ventas con productos y tiendas, DuckDB me dice Ambiguous reference to column name \"nombre\" (use: 'p.nombre' or 't.nombre').»\n\nLas dos tablas tienen una columna nombre, y DuckDB no sabe cuál quieres. Ponle delante el alias de la tabla (y, ya puestos, un alias a la columna):\nSELECT p.nombre AS producto, t.nombre AS tienda, v.unidades\nFROM ventas v\nJOIN productos p ON v.id_producto = p.id_producto\nJOIN tiendas   t ON v.id_tienda   = t.id_tienda;"
+  },
+  {
+    "objectID": "foro/sql/unir-tablas-join.html#un-pequeño-reto-para-practicar",
+    "href": "foro/sql/unir-tablas-join.html#un-pequeño-reto-para-practicar",
+    "title": "Unir tablas con JOIN: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\n¿Quiénes son los tres empleados que más han vendido (en euros)? Muestra su nombre y su importe total:\nSELECT e.nombre AS empleado, ... AS importe\nFROM ventas v\nJOIN ...\nGROUP BY ...\nORDER BY ...\nLIMIT 3;\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nCada venta tiene un id_empleado: une ventas con empleados por esa columna. Después, agrupa por el nombre, suma v.unidades * v.precio_unitario y ordena de mayor a menor.\n\n\n\nDeja tu consulta en las respuestas. Para nota: añade la tienda de cada empleado (una tabla más). 🙂"
+  },
+  {
+    "objectID": "foro/sql/unir-tablas-join.html#respuestas",
+    "href": "foro/sql/unir-tablas-join.html#respuestas",
+    "title": "Unir tablas con JOIN: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/sql/primeros-pasos-sql.html",
+    "href": "foro/sql/primeros-pasos-sql.html",
+    "title": "Primeros pasos con SQL y DuckDB: dudas y un pequeño reto",
+    "section": "",
+    "text": "← SQL con DuckDB\n¡Bienvenidos a la categoría de SQL con DuckDB! 👋 Para estrenarla, lo primero: instalar DuckDB y escribir las primeras consultas. Lo básico está en la píldora formativa Primeros pasos con SQL y DuckDB."
+  },
+  {
+    "objectID": "foro/sql/primeros-pasos-sql.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/sql/primeros-pasos-sql.html#la-duda-más-habitual-al-empezar",
+    "title": "Primeros pasos con SQL y DuckDB: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Escribo SELECT * FROM productos y pulso Intro, pero no pasa nada: solo aparece otra línea esperando.»\n\nFalta el punto y coma. DuckDB no ejecuta la consulta hasta que lo encuentra; así puedes escribir una consulta larga en varias líneas. Escribe ; y pulsa Intro:\nSELECT * FROM productos\n;"
+  },
+  {
+    "objectID": "foro/sql/primeros-pasos-sql.html#un-pequeño-reto-para-practicar",
+    "href": "foro/sql/primeros-pasos-sql.html#un-pequeño-reto-para-practicar",
+    "title": "Primeros pasos con SQL y DuckDB: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon la base de datos de la panadería (panaderia.sql), saca el nombre, el precio y el precio con un 10 % de IVA de los cinco primeros productos, con dos decimales y una columna llamada precio_iva:\nSELECT nombre, precio, ...\nFROM productos\nLIMIT 5;\n-- Barra gallega  1.10  1.21\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nUna columna calculada: el precio multiplicado por 1.10. Para los dos decimales, ROUND(…, 2), y para el nombre de la columna, AS precio_iva.\n\n\n\nDeja tu consulta en las respuestas, o cuéntanos para qué te gustaría usar SQL. 🙂"
+  },
+  {
+    "objectID": "foro/sql/primeros-pasos-sql.html#respuestas",
+    "href": "foro/sql/primeros-pasos-sql.html#respuestas",
+    "title": "Primeros pasos con SQL y DuckDB: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/sql/filtrar-ordenar.html",
+    "href": "foro/sql/filtrar-ordenar.html",
+    "title": "Filtrar y ordenar en SQL: dudas y un pequeño reto",
+    "section": "",
+    "text": "← SQL con DuckDB\nNuevo tema en SQL con DuckDB: quedarse con las filas que interesan y ordenarlas. Lo básico está en la píldora formativa Filtrar y ordenar con WHERE y ORDER BY."
+  },
+  {
+    "objectID": "foro/sql/filtrar-ordenar.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/sql/filtrar-ordenar.html#la-duda-más-habitual-al-empezar",
+    "title": "Filtrar y ordenar en SQL: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Escribo WHERE categoria = \"Pan\" y DuckDB responde Referenced column \"Pan\" not found in FROM clause!. ¡Pero si existe!»\n\nEn SQL, las comillas dobles son para nombres de columnas y tablas. Para un texto (un dato) se usan comillas simples. Con dobles, DuckDB busca una columna llamada «Pan»:\nSELECT nombre FROM productos WHERE categoria = 'Pan';"
+  },
+  {
+    "objectID": "foro/sql/filtrar-ordenar.html#un-pequeño-reto-para-practicar",
+    "href": "foro/sql/filtrar-ordenar.html#un-pequeño-reto-para-practicar",
+    "title": "Filtrar y ordenar en SQL: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nSaca el nombre, el salario y la fecha de alta de los empleados de la tienda 1 contratados desde 2015, del salario más alto al más bajo. Deberían salir tres personas:\nSELECT nombre, salario, fecha_alta\nFROM empleados\nWHERE ...\nORDER BY ...;\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nDos condiciones unidas con AND: el número de tienda y la fecha de alta mayor o igual que '2015-01-01' (la fecha, entre comillas simples). Para ordenar de mayor a menor, DESC.\n\n\n\nDeja tu consulta en las respuestas. ¿Te atreves a sacar solo la persona con el salario más alto? 🙂"
+  },
+  {
+    "objectID": "foro/sql/filtrar-ordenar.html#respuestas",
+    "href": "foro/sql/filtrar-ordenar.html#respuestas",
+    "title": "Filtrar y ordenar en SQL: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/sql.html",
+    "href": "foro/sql.html",
+    "title": "SQL con DuckDB",
+    "section": "",
+    "text": "← Volver al foro"
+  },
+  {
+    "objectID": "foro/sql.html#temas",
+    "href": "foro/sql.html#temas",
+    "title": "SQL con DuckDB",
+    "section": "Temas",
+    "text": "Temas\n\n\n\n\n\n\nTema\n\n\n\nFecha\n\n\n\nDe qué va\n\n\n\n\n\n\n\n\nSubconsultas, CTE y CASE: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué no se puede usar AVG en un WHERE y un reto: clasificar las ventas por tamaño con CASE.\n\n\n\n\n\n\nUnir tablas con JOIN: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nQué significa «Ambiguous reference» y un reto: los tres dependientes que más venden.\n\n\n\n\n\n\nGROUP BY y HAVING: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nEl error más típico de GROUP BY y un reto: las tiendas que superan los 10 000 € en 2026.\n\n\n\n\n\n\nNULL en SQL: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué una condición con &lt;&gt; hace desaparecer filas y un reto: «En activo» en lugar de NULL.\n\n\n\n\n\n\nFiltrar y ordenar en SQL: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué las comillas dobles dan error en un WHERE y un reto: empleados de una tienda por salario.\n\n\n\n\n\n\nPrimeros pasos con SQL y DuckDB: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué DuckDB no ejecuta la consulta y un reto: el precio con IVA de cada producto.\n\n\n\n\n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "foro/sql.html#conversación-abierta",
+    "href": "foro/sql.html#conversación-abierta",
+    "title": "SQL con DuckDB",
+    "section": "Conversación abierta",
+    "text": "Conversación abierta\n¿Una duda que no encaja en ningún tema? Escríbela aquí."
+  },
+  {
+    "objectID": "foro/spice/primeros-pasos-ngspice.html",
+    "href": "foro/spice/primeros-pasos-ngspice.html",
+    "title": "Primeros pasos con ngspice: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Electrónica con SPICE\n¡Bienvenidos a la categoría de Electrónica con SPICE! 👋 Para estrenarla, lo primero: instalar ngspice y simular el primer circuito. Lo básico está en la píldora formativa Primeros pasos con ngspice."
+  },
+  {
+    "objectID": "foro/spice/primeros-pasos-ngspice.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/spice/primeros-pasos-ngspice.html#la-duda-más-habitual-al-empezar",
+    "title": "Primeros pasos con ngspice: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Simulo una pila de 9 V con una resistencia de 1 kΩ y me sale i(v1) = -9.00000e-03. ¿Corriente negativa? ¿He conectado algo al revés?»\n\nNo. SPICE mide la corriente de una fuente entrando por su borne +. Como la pila la empuja hacia fuera por el +, sale con signo menos. El valor es correcto: 9 mA. Si te molesta el signo, multiplícalo por −1 al imprimir:\nprint v(1) -i(v1)"
+  },
+  {
+    "objectID": "foro/spice/primeros-pasos-ngspice.html#un-pequeño-reto-para-practicar",
+    "href": "foro/spice/primeros-pasos-ngspice.html#un-pequeño-reto-para-practicar",
+    "title": "Primeros pasos con ngspice: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\n¿Qué resistencia hay que poner con una pila de 9 V para que pasen 3 mA? Calcúlala con la ley de Ohm y compruébala con ngspice:\nreto 3 mA\nv1 1 0 dc 9\nr1 1 0 ...\n.control\nop\nprint i(v1)\n.endc\n.end\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nR = V / I. Con voltios y miliamperios, el resultado sale directamente en kiloohmios. En el netlist, escribe el valor con su letra: k para kilo (y nunca M, que es mili).\n\n\n\nDeja tu netlist y el resultado en las respuestas, o cuéntanos qué circuito te gustaría simular. 🙂"
+  },
+  {
+    "objectID": "foro/spice/primeros-pasos-ngspice.html#respuestas",
+    "href": "foro/spice/primeros-pasos-ngspice.html#respuestas",
+    "title": "Primeros pasos con ngspice: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/spice/divisor-tension.html",
+    "href": "foro/spice/divisor-tension.html",
+    "title": "El divisor de tensión: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Electrónica con SPICE\nNuevo tema en Electrónica con SPICE: el divisor de tensión. Lo básico está en la píldora formativa El divisor de tensión."
+  },
+  {
+    "objectID": "foro/spice/divisor-tension.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/spice/divisor-tension.html#la-duda-más-habitual-al-empezar",
+    "title": "El divisor de tensión: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«He calculado un divisor que da 4,5 V, pero al conectarle un LED con su resistencia la tensión se hunde. ¿Están mal las resistencias?»\n\nEstán bien: lo que conectas queda en paralelo con R2 y cambia el divisor. Un divisor solo sirve para alimentar cosas que casi no consumen (una entrada de un microcontrolador, por ejemplo). Simúlalo añadiendo la carga y lo verás:\nrcarga 2 0 1k"
+  },
+  {
+    "objectID": "foro/spice/divisor-tension.html#un-pequeño-reto-para-practicar",
+    "href": "foro/spice/divisor-tension.html#un-pequeño-reto-para-practicar",
+    "title": "El divisor de tensión: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nDiseña un divisor que baje 9 V a unos 3,3 V (la tensión de un microcontrolador STM32) usando valores normalizados E12 (10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 y sus múltiplos). Compruébalo con ngspice:\ndivisor 3,3 V\nv1 1 0 dc 9\nr1 1 2 ...\nr2 2 0 ...\n.control\nop\nprint v(2)\n.endc\n.end\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa salida debe ser algo más de la tercera parte: R2 / (R1 + R2) ≈ 0,37, es decir, R1 algo menos del doble de R2. Prueba parejas E12 como 12 kΩ y 6,8 kΩ, o 10 kΩ y 5,6 kΩ, y mira cuál se acerca más.\n\n\n\nDeja tu pareja de resistencias y el resultado en las respuestas. ¿Quién se acerca más a 3,30 V? 🙂"
+  },
+  {
+    "objectID": "foro/spice/divisor-tension.html#respuestas",
+    "href": "foro/spice/divisor-tension.html#respuestas",
+    "title": "El divisor de tensión: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/spice/condensador-carga.html",
+    "href": "foro/spice/condensador-carga.html",
+    "title": "El condensador en ngspice: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Electrónica con SPICE\nNuevo tema en Electrónica con SPICE: el condensador y el análisis transitorio. Lo básico está en la píldora formativa El condensador: carga y tiempo."
+  },
+  {
+    "objectID": "foro/spice/condensador-carga.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/spice/condensador-carga.html#la-duda-más-habitual-al-empezar",
+    "title": "El condensador en ngspice: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Simulo la carga del condensador con .tran 10m 5, pero la gráfica es una línea plana en 9 V desde el primer instante.»\n\nSin uic, ngspice calcula primero el punto de trabajo, como si la pila llevara conectada mucho tiempo: el condensador ya está cargado. Para empezar vacío, indica la condición inicial y que se use:\nc1 2 0 100u ic=0\n.tran 10m 5 uic"
+  },
+  {
+    "objectID": "foro/spice/condensador-carga.html#un-pequeño-reto-para-practicar",
+    "href": "foro/spice/condensador-carga.html#un-pequeño-reto-para-practicar",
+    "title": "El condensador en ngspice: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nAhora al revés: un condensador de 100 µF cargado a 9 V se descarga a través de una resistencia de 10 kΩ (sin pila). ¿Qué tensión le queda al cabo de 1 s? Calcúlalo y simúlalo:\ndescarga\nr1 2 0 10k\nc1 2 0 100u ic=...\n.tran 10m 5 uic\n.control\nrun\nmeas tran v1s find v(2) at=1\n.endc\n.end\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nτ = R × C = 1 s. En la descarga, al cabo de 1 τ queda el 37 % de la tensión inicial (el 63 % se ha ido). La condición inicial es ic=9.\n\n\n\nDeja tu resultado en las respuestas. ¿Cuánto queda a los 5 s? 🙂"
+  },
+  {
+    "objectID": "foro/spice/condensador-carga.html#respuestas",
+    "href": "foro/spice/condensador-carga.html#respuestas",
+    "title": "El condensador en ngspice: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
     "objectID": "foro/r/tablas-gt.html",
     "href": "foro/r/tablas-gt.html",
     "title": "Tablas para informes con gt: dudas y un pequeño reto",
@@ -389,7 +578,7 @@
     "href": "articulos/sql-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con SQL y DuckDB",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa documentación de DuckDB: duckdb.org/docs.\nSiguiente píldora: quedarse con las filas que interesan y ordenarlas, con Filtrar y ordenar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+    "text": "Para seguir aprendiendo\n\nLa documentación de DuckDB: duckdb.org/docs.\nSiguiente píldora: quedarse con las filas que interesan y ordenarlas, con Filtrar y ordenar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-join/index.html",
@@ -452,7 +641,7 @@
     "href": "articulos/sql-join/index.html#para-seguir-aprendiendo",
     "title": "Unir tablas con JOIN",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nJOIN en DuckDB: duckdb.org/docs/sql/query_syntax/from.\nSiguiente píldora: consultas dentro de consultas, con Subconsultas, CTE y CASE.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+    "text": "Para seguir aprendiendo\n\nJOIN en DuckDB: duckdb.org/docs/sql/query_syntax/from.\nSiguiente píldora: consultas dentro de consultas, con Subconsultas, CTE y CASE.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-agrupar/index.html",
@@ -508,7 +697,7 @@
     "href": "articulos/sql-agrupar/index.html#para-seguir-aprendiendo",
     "title": "Resumir datos con GROUP BY y HAVING",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nGROUP BY en DuckDB: duckdb.org/docs/sql/query_syntax/groupby.\nSiguiente píldora: combinar tablas, con Unir tablas con JOIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+    "text": "Para seguir aprendiendo\n\nGROUP BY en DuckDB: duckdb.org/docs/sql/query_syntax/groupby.\nSiguiente píldora: combinar tablas, con Unir tablas con JOIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/spice-rectificador/index.html",
@@ -550,7 +739,7 @@
     "href": "articulos/spice-rectificador/index.html#para-seguir-aprendiendo",
     "title": "El diodo y el rectificador",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Rectifier circuits»: allaboutcircuits.com.\nCon esta píldora se cierra la primera serie de SPICE. Vuelve al principio con Primeros pasos con ngspice.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de diodo son los del curso."
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Rectifier circuits»: allaboutcircuits.com.\nCon esta píldora se cierra la primera serie de SPICE. Vuelve al principio con Primeros pasos con ngspice.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de diodo son los del curso."
   },
   {
     "objectID": "articulos/spice-led/index.html",
@@ -606,7 +795,7 @@
     "href": "articulos/spice-led/index.html#para-seguir-aprendiendo",
     "title": "El LED y su resistencia",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, sobre diodos y LED: allaboutcircuits.com.\nSiguiente píldora: guardar carga y medir el tiempo, con El condensador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de LED son los del curso."
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, sobre diodos y LED: allaboutcircuits.com.\nSiguiente píldora: guardar carga y medir el tiempo, con El condensador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de LED son los del curso."
   },
   {
     "objectID": "articulos/spice-condensador/index.html",
@@ -655,7 +844,7 @@
     "href": "articulos/spice-condensador/index.html#para-seguir-aprendiendo",
     "title": "El condensador: carga y tiempo",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «RC and L/R time constants»: allaboutcircuits.com.\nSiguiente píldora: de alterna a continua, con El diodo y el rectificador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «RC and L/R time constants»: allaboutcircuits.com.\nSiguiente píldora: de alterna a continua, con El diodo y el rectificador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
   },
   {
     "objectID": "articulos/neoerp/index.html",
@@ -1614,7 +1803,7 @@
     "href": "articulos/spice-divisor/index.html#para-seguir-aprendiendo",
     "title": "El divisor de tensión",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Voltage divider circuits»: allaboutcircuits.com.\nSiguiente píldora: encender un LED sin quemarlo, con El LED y su resistencia.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Voltage divider circuits»: allaboutcircuits.com.\nSiguiente píldora: encender un LED sin quemarlo, con El LED y su resistencia.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
   },
   {
     "objectID": "articulos/spice-primeros-pasos/index.html",
@@ -1684,7 +1873,7 @@
     "href": "articulos/spice-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con ngspice",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nEl manual de ngspice: ngspice.sourceforge.io/docs.html.\nLessons in Electric Circuits, de Tony Kuphaldt, libre y con ejemplos de SPICE: allaboutcircuits.com/textbook.\nSiguiente píldora: varias resistencias, con Serie y paralelo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nEl manual de ngspice: ngspice.sourceforge.io/docs.html.\nLessons in Electric Circuits, de Tony Kuphaldt, libre y con ejemplos de SPICE: allaboutcircuits.com/textbook.\nSiguiente píldora: varias resistencias, con Serie y paralelo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
   },
   {
     "objectID": "articulos/spice-serie-paralelo/index.html",
@@ -1726,7 +1915,7 @@
     "href": "articulos/spice-serie-paralelo/index.html#para-seguir-aprendiendo",
     "title": "Resistencias en serie y en paralelo",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, capítulos de circuitos serie y paralelo: allaboutcircuits.com/textbook.\nSiguiente píldora: sacar una tensión menor de una pila, con El divisor de tensión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, capítulos de circuitos serie y paralelo: allaboutcircuits.com/textbook.\nSiguiente píldora: sacar una tensión menor de una pila, con El divisor de tensión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
   },
   {
     "objectID": "articulos/sql-filtrar-ordenar/index.html",
@@ -1789,7 +1978,7 @@
     "href": "articulos/sql-filtrar-ordenar/index.html#para-seguir-aprendiendo",
     "title": "Filtrar y ordenar con WHERE y ORDER BY",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de WHERE en DuckDB: duckdb.org/docs/sql/query_syntax/where.\nSiguiente píldora: el dato que falta, con NULL en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+    "text": "Para seguir aprendiendo\n\nDocumentación de WHERE en DuckDB: duckdb.org/docs/sql/query_syntax/where.\nSiguiente píldora: el dato que falta, con NULL en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-null/index.html",
@@ -1845,7 +2034,7 @@
     "href": "articulos/sql-null/index.html#para-seguir-aprendiendo",
     "title": "NULL: el dato que falta",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nNULL en DuckDB: duckdb.org/docs/sql/data_types/nulls.\nSiguiente píldora: resumir miles de filas en unas pocas, con Agrupar con GROUP BY.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+    "text": "Para seguir aprendiendo\n\nNULL en DuckDB: duckdb.org/docs/sql/data_types/nulls.\nSiguiente píldora: resumir miles de filas en unas pocas, con Agrupar con GROUP BY.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-subconsultas-cte/index.html",
@@ -1908,7 +2097,7 @@
     "href": "articulos/sql-subconsultas-cte/index.html#para-seguir-aprendiendo",
     "title": "Subconsultas, CTE y CASE",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCTE en DuckDB: duckdb.org/docs/sql/query_syntax/with.\nCASE en DuckDB: duckdb.org/docs/sql/expressions/case.\nCon esta píldora se cierra la primera serie de SQL. Vuelve al principio con Primeros pasos con SQL y DuckDB.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro."
+    "text": "Para seguir aprendiendo\n\nCTE en DuckDB: duckdb.org/docs/sql/query_syntax/with.\nCASE en DuckDB: duckdb.org/docs/sql/expressions/case.\nCon esta píldora se cierra la primera serie de SQL. Vuelve al principio con Primeros pasos con SQL y DuckDB.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "docencia.html",
@@ -2138,6 +2327,195 @@
     "objectID": "foro/r/sql-duckdb.html#respuestas",
     "href": "foro/r/sql-duckdb.html#respuestas",
     "title": "SQL dentro de R con duckdb: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/spice.html",
+    "href": "foro/spice.html",
+    "title": "Electrónica con SPICE",
+    "section": "",
+    "text": "← Volver al foro"
+  },
+  {
+    "objectID": "foro/spice.html#temas",
+    "href": "foro/spice.html#temas",
+    "title": "Electrónica con SPICE",
+    "section": "Temas",
+    "text": "Temas\n\n\n\n\n\n\nTema\n\n\n\nFecha\n\n\n\nDe qué va\n\n\n\n\n\n\n\n\nEl diodo y el rectificador: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué la salida del rectificador no llega a 12 V y un reto: cómo cambia el rizado con el condensador.\n\n\n\n\n\n\nEl condensador en ngspice: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué el condensador ya empieza cargado y un reto: simular la descarga.\n\n\n\n\n\n\nEl LED y su resistencia: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué el LED no luce en la simulación y un reto: un LED azul con los 5 V de un USB.\n\n\n\n\n\n\nEl divisor de tensión: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué la tensión del divisor se hunde al conectar algo y un reto: 3,3 V para un microcontrolador.\n\n\n\n\n\n\nSerie y paralelo en ngspice: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nCómo medir la corriente de una rama y un reto: un circuito mixto serie-paralelo.\n\n\n\n\n\n\nPrimeros pasos con ngspice: dudas y un pequeño reto\n\n\n29/11/2026\n\n\nPor qué la corriente de la fuente sale negativa y un reto: la resistencia para 3 mA.\n\n\n\n\n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "foro/spice.html#conversación-abierta",
+    "href": "foro/spice.html#conversación-abierta",
+    "title": "Electrónica con SPICE",
+    "section": "Conversación abierta",
+    "text": "Conversación abierta\n¿Una duda que no encaja en ningún tema? Escríbela aquí."
+  },
+  {
+    "objectID": "foro/spice/diodo-rectificador.html",
+    "href": "foro/spice/diodo-rectificador.html",
+    "title": "El diodo y el rectificador: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Electrónica con SPICE\nÚltimo tema de la serie en Electrónica con SPICE: el diodo y el rectificador. Lo básico está en la píldora formativa El diodo y el rectificador."
+  },
+  {
+    "objectID": "foro/spice/diodo-rectificador.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/spice/diodo-rectificador.html#la-duda-más-habitual-al-empezar",
+    "title": "El diodo y el rectificador: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Mi fuente es de 12 V de pico, pero a la salida del rectificador solo llegan unos 11,2 V. ¿Dónde se pierde el resto?»\n\nEn el diodo: cuando conduce, un diodo de silicio se queda con unos 0,7 V. Por eso la salida siempre es algo menor que el pico de entrada. Puedes medirlo:\nmeas tran vmax_ent max v(1)\nmeas tran vmax_sal max v(2)"
+  },
+  {
+    "objectID": "foro/spice/diodo-rectificador.html#un-pequeño-reto-para-practicar",
+    "href": "foro/spice/diodo-rectificador.html#un-pequeño-reto-para-practicar",
+    "title": "El diodo y el rectificador: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nCon el rectificador con condensador de la píldora, cambia el condensador de 470 µF por 100 µF y por 2200 µF, y mide el rizado (máximo menos mínimo de la salida) en cada caso:\n.tran 0.1m 300m\n.control\nrun\nmeas tran vmax max v(2) from=200m to=300m\nmeas tran vmin min v(2) from=200m to=300m\n.endc\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nMide cuando el condensador ya está cargado (de ahí from=200m). Con 100 µF el rizado pasa de 1,5 V; con 2200 µF baja a menos de una décima de voltio.\n\n\n\nDeja tus medidas en las respuestas. ¿Qué condensador elegirías y por qué? 🙂"
+  },
+  {
+    "objectID": "foro/spice/diodo-rectificador.html#respuestas",
+    "href": "foro/spice/diodo-rectificador.html#respuestas",
+    "title": "El diodo y el rectificador: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/spice/led-resistencia.html",
+    "href": "foro/spice/led-resistencia.html",
+    "title": "El LED y su resistencia: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Electrónica con SPICE\nNuevo tema en Electrónica con SPICE: el LED y su resistencia. Lo básico está en la píldora formativa El LED y su resistencia."
+  },
+  {
+    "objectID": "foro/spice/led-resistencia.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/spice/led-resistencia.html#la-duda-más-habitual-al-empezar",
+    "title": "El LED y su resistencia: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Mi LED tiene 9 V encima y por él pasan 9.00000e-12 A. ¿Por qué no luce?»\n\nEstá al revés. En d1 0 2 ledrojo el ánodo está en masa y el cátodo en el nudo 2: el diodo bloquea y solo pasa una corriente de fuga minúscula. El primer nudo es el ánodo (+):\nd1 2 0 ledrojo     ; ánodo en 2, cátodo en 0"
+  },
+  {
+    "objectID": "foro/spice/led-resistencia.html#un-pequeño-reto-para-practicar",
+    "href": "foro/spice/led-resistencia.html#un-pequeño-reto-para-practicar",
+    "title": "El LED y su resistencia: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nUn LED azul alimentado con los 5 V de un USB. Calcula la resistencia para unos 10 mA, elige el valor normalizado más cercano y simula cuánta corriente pasa:\nled azul\nv1 1 0 dc 5\nr1 1 2 ...\nd1 2 0 ledazul\n.model ledazul d(is=1.66e-27 n=2 rs=5)\n.control\nop\nprint v(2) i(v1)\n.endc\n.end\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nUn LED azul se queda con unos 3 V. R = (5 − 3) / 0,010. El valor normalizado más cercano es 220 Ω: con él pasará algo menos de 10 mA.\n\n\n\nDeja tu resultado en las respuestas. ¿Y con un LED rojo y la misma resistencia? 🙂"
+  },
+  {
+    "objectID": "foro/spice/led-resistencia.html#respuestas",
+    "href": "foro/spice/led-resistencia.html#respuestas",
+    "title": "El LED y su resistencia: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/spice/serie-paralelo.html",
+    "href": "foro/spice/serie-paralelo.html",
+    "title": "Serie y paralelo en ngspice: dudas y un pequeño reto",
+    "section": "",
+    "text": "← Electrónica con SPICE\nNuevo tema en Electrónica con SPICE: resistencias en serie y en paralelo. Lo básico está en la píldora formativa Resistencias en serie y en paralelo."
+  },
+  {
+    "objectID": "foro/spice/serie-paralelo.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/spice/serie-paralelo.html#la-duda-más-habitual-al-empezar",
+    "title": "Serie y paralelo en ngspice: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Quiero la corriente de una resistencia y escribo print i(r1), pero ngspice responde Error: no such function as i, or i(r1) is not available.»\n\ni(…) solo funciona con fuentes de tensión. Hay dos soluciones: intercalar una fuente de 0 V que haga de amperímetro (como en la píldora) o pedir la corriente interna de la resistencia con @r1[i]:\nprint @r1[i]"
+  },
+  {
+    "objectID": "foro/spice/serie-paralelo.html#un-pequeño-reto-para-practicar",
+    "href": "foro/spice/serie-paralelo.html#un-pequeño-reto-para-practicar",
+    "title": "Serie y paralelo en ngspice: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nUna resistencia de 470 Ω en serie con dos de 1 kΩ en paralelo, todo con 9 V. Calcula la corriente total y la tensión en el nudo 2, y compruébalo:\nmixto\nv1 1 0 dc 9\nr3 1 2 470\nr1 2 0 1k\nr2 2 0 1k\n.control\nop\nprint v(2) i(v1)\n.endc\n.end\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nPrimero el paralelo: dos iguales de 1 kΩ equivalen a 500 Ω. Después la serie: 470 + 500. Con la resistencia total sale la corriente (unos 9,3 mA), y con ella la tensión en el paralelo.\n\n\n\nDeja tus cálculos y la simulación en las respuestas. ¿Coinciden? 🙂"
+  },
+  {
+    "objectID": "foro/spice/serie-paralelo.html#respuestas",
+    "href": "foro/spice/serie-paralelo.html#respuestas",
+    "title": "Serie y paralelo en ngspice: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/sql/agrupar-group-by.html",
+    "href": "foro/sql/agrupar-group-by.html",
+    "title": "GROUP BY y HAVING: dudas y un pequeño reto",
+    "section": "",
+    "text": "← SQL con DuckDB\nNuevo tema en SQL con DuckDB: resumir datos por grupos. Lo básico está en la píldora formativa Resumir datos con GROUP BY y HAVING."
+  },
+  {
+    "objectID": "foro/sql/agrupar-group-by.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/sql/agrupar-group-by.html#la-duda-más-habitual-al-empezar",
+    "title": "GROUP BY y HAVING: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Escribo SELECT categoria, nombre, COUNT(*) FROM productos GROUP BY categoria y me sale column \"nombre\" must appear in the GROUP BY clause or must be part of an aggregate function.»\n\nEn cada grupo hay varios productos: ¿qué nombre debería mostrar? Cada columna del SELECT tiene que estar en el GROUP BY o dentro de una función de agregado. Quita nombre, o resúmelo de alguna forma:\nSELECT categoria, COUNT(*) AS productos, MIN(nombre) AS primero\nFROM productos\nGROUP BY categoria;"
+  },
+  {
+    "objectID": "foro/sql/agrupar-group-by.html#un-pequeño-reto-para-practicar",
+    "href": "foro/sql/agrupar-group-by.html#un-pequeño-reto-para-practicar",
+    "title": "GROUP BY y HAVING: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\n¿Qué tiendas han vendido más de 10 000 € en lo que va de 2026? Muestra el número de tienda y su importe, redondeado a dos decimales:\nSELECT id_tienda, ... AS importe\nFROM ventas\nWHERE ...\nGROUP BY ...\nHAVING ...;\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nEl importe es SUM(unidades * precio_unitario). La fecha se filtra antes de agrupar (WHERE fecha &gt;= '2026-01-01') y el importe después (HAVING). Spoiler: solo una tienda lo consigue, y por poco.\n\n\n\nDeja tu consulta en las respuestas. Para nota: ¿qué mes de 2026 fue el mejor? 🙂"
+  },
+  {
+    "objectID": "foro/sql/agrupar-group-by.html#respuestas",
+    "href": "foro/sql/agrupar-group-by.html#respuestas",
+    "title": "GROUP BY y HAVING: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/sql/null-dato-que-falta.html",
+    "href": "foro/sql/null-dato-que-falta.html",
+    "title": "NULL en SQL: dudas y un pequeño reto",
+    "section": "",
+    "text": "← SQL con DuckDB\nNuevo tema en SQL con DuckDB: NULL, el dato que falta. Lo básico está en la píldora formativa NULL: el dato que falta."
+  },
+  {
+    "objectID": "foro/sql/null-dato-que-falta.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/sql/null-dato-que-falta.html#la-duda-más-habitual-al-empezar",
+    "title": "NULL en SQL: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Busco los pasteles con un coste distinto de 0,38 € con WHERE coste &lt;&gt; 0.38 AND categoria = 'Pastelería' y salen cuatro. ¡Pero hay cinco! ¿Dónde está el Roscón de Reyes?»\n\nEl Roscón tiene el coste en NULL. ¿Es un coste desconocido distinto de 0,38? No se sabe, así que la condición da NULL y WHERE descarta la fila. Si también lo quieres, pídelo expresamente:\nWHERE (coste &lt;&gt; 0.38 OR coste IS NULL)\n  AND categoria = 'Pastelería'"
+  },
+  {
+    "objectID": "foro/sql/null-dato-que-falta.html#un-pequeño-reto-para-practicar",
+    "href": "foro/sql/null-dato-que-falta.html#un-pequeño-reto-para-practicar",
+    "title": "NULL en SQL: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nLista los empleados de la tienda 2 con su fecha de baja, pero que en lugar de NULL ponga «En activo»:\nSELECT nombre, ... AS baja\nFROM empleados\nWHERE id_tienda = 2;\n-- Sabela Míguez  En activo\n-- Martiño Vilar  2026-06-30\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nEs un trabajo para COALESCE. Pero cuidado: si escribes COALESCE(fecha_baja, 'En activo'), DuckDB protesta porque intenta convertir «En activo» en una fecha. Convierte antes la fecha en texto con CAST(fecha_baja AS VARCHAR).\n\n\n\nDeja tu consulta en las respuestas. ¿Dónde te has encontrado NULL en tus propios datos? 🙂"
+  },
+  {
+    "objectID": "foro/sql/null-dato-que-falta.html#respuestas",
+    "href": "foro/sql/null-dato-que-falta.html#respuestas",
+    "title": "NULL en SQL: dudas y un pequeño reto",
+    "section": "Respuestas",
+    "text": "Respuestas"
+  },
+  {
+    "objectID": "foro/sql/subconsultas-cte-case.html",
+    "href": "foro/sql/subconsultas-cte-case.html",
+    "title": "Subconsultas, CTE y CASE: dudas y un pequeño reto",
+    "section": "",
+    "text": "← SQL con DuckDB\nÚltimo tema de la serie en SQL con DuckDB: subconsultas, CTE y CASE. Lo básico está en la píldora formativa Subconsultas, CTE y CASE."
+  },
+  {
+    "objectID": "foro/sql/subconsultas-cte-case.html#la-duda-más-habitual-al-empezar",
+    "href": "foro/sql/subconsultas-cte-case.html#la-duda-más-habitual-al-empezar",
+    "title": "Subconsultas, CTE y CASE: dudas y un pequeño reto",
+    "section": "La duda más habitual al empezar",
+    "text": "La duda más habitual al empezar\n\n«Quiero los productos más caros que la media y escribo WHERE precio &gt; AVG(precio), pero DuckDB dice WHERE clause cannot contain aggregates!.»\n\nEl WHERE mira las filas una a una, y la media necesita todas. Calcúlala aparte, en una subconsulta entre paréntesis:\nSELECT nombre, precio\nFROM productos\nWHERE precio &gt; (SELECT AVG(precio) FROM productos);"
+  },
+  {
+    "objectID": "foro/sql/subconsultas-cte-case.html#un-pequeño-reto-para-practicar",
+    "href": "foro/sql/subconsultas-cte-case.html#un-pequeño-reto-para-practicar",
+    "title": "Subconsultas, CTE y CASE: dudas y un pequeño reto",
+    "section": "Un pequeño reto para practicar",
+    "text": "Un pequeño reto para practicar\nClasifica las líneas de venta según las unidades: Pequeña (1 o 2), Mediana (3 o 4) y Grande (5 o 6), y cuenta cuántas hay de cada tipo:\nSELECT CASE ... END AS tamano,\n       COUNT(*) AS lineas\nFROM ventas\nGROUP BY tamano\nORDER BY lineas DESC;\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nCASE WHEN unidades &lt;= 2 THEN 'Pequeña' WHEN … THEN 'Mediana' ELSE 'Grande' END. Las condiciones se comprueban en orden, así que en la segunda basta con unidades &lt;= 4. Saldrán tres filas, bastante igualadas.\n\n\n\nDeja tu consulta en las respuestas. ¿Te animas a escribirla con un WITH? 🙂"
+  },
+  {
+    "objectID": "foro/sql/subconsultas-cte-case.html#respuestas",
+    "href": "foro/sql/subconsultas-cte-case.html#respuestas",
+    "title": "Subconsultas, CTE y CASE: dudas y un pequeño reto",
     "section": "Respuestas",
     "text": "Respuestas"
   },

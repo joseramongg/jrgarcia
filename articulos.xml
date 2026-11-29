@@ -324,7 +324,7 @@ vmin                =  1.074035e+01 at=  8.406245e-02</code></pre>
 <ul>
 <li><em>Lessons in Electric Circuits</em>, vol.&nbsp;III, «Rectifier circuits»: <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/rectifier-circuits/">allaboutcircuits.com</a>.</li>
 <li>Con esta píldora se cierra la primera serie de SPICE. Vuelve al principio con <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Electrónica con ngspice»; los modelos de diodo son los del curso.</em></p>
 
@@ -636,7 +636,7 @@ v_5tau              =  8.939361e+00</code></pre>
 <ul>
 <li><em>Lessons in Electric Circuits</em>, vol.&nbsp;I, «RC and L/R time constants»: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-16/voltage-current-calculations/">allaboutcircuits.com</a>.</li>
 <li><strong>Siguiente píldora:</strong> de alterna a continua, con <a href="../spice-rectificador/">El diodo y el rectificador</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Electrónica con ngspice».</em></p>
 
@@ -968,7 +968,7 @@ i(v1) = -1.06221e-02</code></pre>
 <ul>
 <li><em>Lessons in Electric Circuits</em>, vol.&nbsp;III, sobre diodos y LED: <a href="https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/special-purpose-diodes/">allaboutcircuits.com</a>.</li>
 <li><strong>Siguiente píldora:</strong> guardar carga y medir el tiempo, con <a href="../spice-condensador/">El condensador</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Electrónica con ngspice»; los modelos de LED son los del curso.</em></p>
 
@@ -1271,7 +1271,7 @@ print v(2)
 <ul>
 <li><em>Lessons in Electric Circuits</em>, vol.&nbsp;I, «Voltage divider circuits»: <a href="https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/voltage-divider-circuits/">allaboutcircuits.com</a>.</li>
 <li><strong>Siguiente píldora:</strong> encender un LED sin quemarlo, con <a href="../spice-led/">El LED y su resistencia</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Electrónica con ngspice».</em></p>
 
@@ -1615,7 +1615,7 @@ i(v1) = -1.50058e-02</code></pre>
 <ul>
 <li><em>Lessons in Electric Circuits</em>, vol.&nbsp;I, capítulos de circuitos serie y paralelo: <a href="https://www.allaboutcircuits.com/textbook/">allaboutcircuits.com/textbook</a>.</li>
 <li><strong>Siguiente píldora:</strong> sacar una tensión menor de una pila, con <a href="../spice-divisor/">El divisor de tensión</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Electrónica con ngspice».</em></p>
 
@@ -1992,7 +1992,7 @@ print v(1) i(v1)
 <li>El manual de ngspice: <a href="https://ngspice.sourceforge.io/docs.html">ngspice.sourceforge.io/docs.html</a>.</li>
 <li><em>Lessons in Electric Circuits</em>, de Tony Kuphaldt, libre y con ejemplos de SPICE: <a href="https://www.allaboutcircuits.com/textbook/">allaboutcircuits.com/textbook</a>.</li>
 <li><strong>Siguiente píldora:</strong> varias resistencias, con <a href="../spice-serie-paralelo/">Serie y paralelo</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
 </ul>
 <p><em>Basado en mi curso «Electrónica con ngspice».</em></p>
 
@@ -2711,7 +2711,7 @@ font-style: inherit;">6</span>;</span></code></pre></div></div>
 <li>CTE en DuckDB: <a href="https://duckdb.org/docs/stable/sql/query_syntax/with">duckdb.org/docs/sql/query_syntax/with</a>.</li>
 <li><code>CASE</code> en DuckDB: <a href="https://duckdb.org/docs/stable/sql/expressions/case">duckdb.org/docs/sql/expressions/case</a>.</li>
 <li>Con esta píldora se cierra la primera serie de SQL. Vuelve al principio con <a href="../sql-primeros-pasos/">Primeros pasos con SQL y DuckDB</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
 
 
@@ -3296,7 +3296,7 @@ font-style: inherit;">BY</span> e.id_empleado;</span></code></pre></div></div>
 <ul>
 <li><code>JOIN</code> en DuckDB: <a href="https://duckdb.org/docs/stable/sql/query_syntax/from">duckdb.org/docs/sql/query_syntax/from</a>.</li>
 <li><strong>Siguiente píldora:</strong> consultas dentro de consultas, con <a href="../sql-subconsultas-cte/">Subconsultas, CTE y CASE</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
 
 
@@ -3836,7 +3836,7 @@ font-style: inherit;">DESC</span>;</span></code></pre></div></div>
 <ul>
 <li><code>GROUP BY</code> en DuckDB: <a href="https://duckdb.org/docs/stable/sql/query_syntax/groupby">duckdb.org/docs/sql/query_syntax/groupby</a>.</li>
 <li><strong>Siguiente píldora:</strong> combinar tablas, con <a href="../sql-join/">Unir tablas con JOIN</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
 
 
@@ -4253,7 +4253,7 @@ font-style: inherit;">FROM</span> tiendas;</span></code></pre></div></div>
 <ul>
 <li>NULL en DuckDB: <a href="https://duckdb.org/docs/stable/sql/data_types/nulls">duckdb.org/docs/sql/data_types/nulls</a>.</li>
 <li><strong>Siguiente píldora:</strong> resumir miles de filas en unas pocas, con <a href="../sql-agrupar/">Agrupar con GROUP BY</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
 
 
@@ -4775,7 +4775,7 @@ font-style: inherit;">6</span>;</span></code></pre></div></div>
 <ul>
 <li>Documentación de <code>WHERE</code> en DuckDB: <a href="https://duckdb.org/docs/stable/sql/query_syntax/where">duckdb.org/docs/sql/query_syntax/where</a>.</li>
 <li><strong>Siguiente píldora:</strong> el dato que falta, con <a href="../sql-null/">NULL en SQL</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
 
 
@@ -5224,7 +5224,7 @@ font-style: inherit;">BY</span> categoria;</span></code></pre></div></div>
 <ul>
 <li>La documentación de DuckDB: <a href="https://duckdb.org/docs/">duckdb.org/docs</a>.</li>
 <li><strong>Siguiente píldora:</strong> quedarse con las filas que interesan y ordenarlas, con <a href="../sql-filtrar-ordenar/">Filtrar y ordenar</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro.html">foro</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
 
 
