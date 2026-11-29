@@ -23,7 +23,7 @@
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -332,7 +332,7 @@ rend = 9.427338e+01</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -677,7 +677,7 @@ font-style: inherit;"># proporción que cumple la especificación</span></span><
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -983,7 +983,7 @@ meas ac fc1b when vdb(2)=-3</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -1300,7 +1300,7 @@ vmax2               =  1.141146e+01 at=  2.140469e-03</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -1612,7 +1612,7 @@ pm = 2.721222e-01</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -1938,7 +1938,7 @@ vsal_min            =  -2.374860e+00 at=  2.232800e-03</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -2250,7 +2250,7 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -2556,7 +2556,7 @@ Harmonic Frequency   Magnitude   Phase       Norm. Mag   Norm. Phase
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -2849,7 +2849,7 @@ vmax50              =  2.065249e+00 at=  1.496236e+03</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -3182,7 +3182,7 @@ g100k               =  -3.999197e+01</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -3490,7 +3490,7 @@ vm(2) = 9.959972e-02</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -3808,7 +3808,7 @@ i_5tau              =  -9.932623e-02</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -4119,7 +4119,7 @@ v(11) = 3.692302e+00</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -4478,7 +4478,7 @@ A=1 B=1  LED: 10.6194 mA</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -4782,7 +4782,7 @@ v(2)*(-i(v1)) = 1.887490e-02</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -5142,7 +5142,7 @@ font-style: inherit;">"temperatura"</span>))</span></code></pre></div></div>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -5489,7 +5489,7 @@ led-off PC .puerto ..o............. ok</code></pre>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -5807,7 +5807,7 @@ create principal  ' (lit) , 7 , ' (llama) , cuadrado-vm , ' . , ' (fin) ,</code>
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
@@ -6116,7 +6116,7 @@ variable estado
      Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
   :root {
     --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #B8D9FF;            /* fondo del panel (opción 3, 30-nov-2026; antes #E9F2FC) */
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
     --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
     --ml-texto-suave: #5A6570;      /* cita y pie */
     --ml-linea: rgba(39,128,227,.30);
