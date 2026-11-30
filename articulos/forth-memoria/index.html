@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -585,6 +585,32 @@ e12 3 cells + @ . 18  ok</code></pre>
 55 lecturas 2 cells + !  ok
 lecturas 2 cells + @ . 55  ok</code></pre>
 </section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Con la tabla <code>e12</code> y la palabra <code>e12@</code> de la píldora, define <code>.e12</code> que imprima <strong>los doce valores</strong> de la serie con un bucle:</p>
+<pre class="forth"><code>create e12  10 , 12 , 15 , 18 , 22 , 27 , 33 , 39 , 47 , 56 , 68 , 82 ,
+: e12@ ( n -- valor )  cells e12 + @ ;
+
+: .e12 ( -- )  ... ;
+.e12      \ 10 12 15 18 22 27 33 39 47 56 68 82</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Doce valores, posiciones de 0 a 11: <code>12 0 do … loop</code>. Dentro, <code>i</code> es la posición; pásala a <code>e12@</code> e imprime con <code>.</code>.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth/variables-memoria.html">tema del foro</a>.</p>
+</section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
 <table class="caption-top table">
@@ -1104,7 +1130,7 @@ lecturas 2 cells + @ . 55  ok</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

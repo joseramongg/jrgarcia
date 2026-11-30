@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -548,26 +548,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="los-datos">1. Los datos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MASS)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>fuman    <span class="ot">&lt;-</span> birthwt<span class="sc">$</span>bwt[birthwt<span class="sc">$</span>smoke <span class="sc">==</span> <span class="dv">1</span>]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>no_fuman <span class="ot">&lt;-</span> birthwt<span class="sc">$</span>bwt[birthwt<span class="sc">$</span>smoke <span class="sc">==</span> <span class="dv">0</span>]</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_fuman =</span> <span class="fu">length</span>(fuman), <span class="at">n_no =</span> <span class="fu">length</span>(no_fuman))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; n_fuman    n_no</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; n_fuman    n_no </span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      74     115</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mediana_fuman =</span> <span class="fu">median</span>(fuman), <span class="at">mediana_no =</span> <span class="fu">median</span>(no_fuman))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mediana_fuman    mediana_no</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mediana_fuman    mediana_no </span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;        2775.5        3100.0</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="el-bootstrap-la-muestra-como-si-fuera-la-población" class="level2">
 <h2 class="anchored" data-anchor-id="el-bootstrap-la-muestra-como-si-fuera-la-población">2. El bootstrap: la muestra como si fuera la población</h2>
 <p>La idea, de Bradley Efron (1979), es sencilla: si la muestra representa bien a la población, sacar muestras <strong>de la muestra</strong>, con reemplazo y del mismo tamaño, imita sacar muestras nuevas de la población. La variabilidad entre esas remuestras estima la variabilidad del estadístico.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>medianas <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">median</span>(<span class="fu">sample</span>(fuman, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(medianas)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 134.7986</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(medianas, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5%</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5% </span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2495  2977</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
 <li>La desviación típica de las 10 000 medianas (135 g) es el <strong>error típico</strong> de la mediana.</li>
 <li>Los percentiles 2,5 y 97,5 dan el <strong>IC 95 %</strong>: la mediana del peso de los hijos de fumadoras está entre 2495 y 2977 g.</li>
@@ -577,13 +581,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="el-ic-de-una-diferencia-de-medianas" class="level2">
 <h2 class="anchored" data-anchor-id="el-ic-de-una-diferencia-de-medianas">3. El IC de una diferencia de medianas</h2>
 <p>Lo mismo sirve para cualquier estadístico, por ejemplo la diferencia de medianas entre grupos:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>dif <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">median</span>(<span class="fu">sample</span>(no_fuman, <span class="at">replace =</span> <span class="cn">TRUE</span>)) <span class="sc">-</span> <span class="fu">median</span>(<span class="fu">sample</span>(fuman, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(no_fuman) <span class="sc">-</span> <span class="fu">median</span>(fuman)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 324.5</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(dif, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5%</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5% </span></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  42.0 656.5</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Histograma de 10 000 diferencias de medianas bootstrap del peso al nacer entre no fumadoras y fumadoras, centrado en unos 300 gramos y con un perfil irregular. Dos líneas discontinuas marcan el IC 95 %, de 42 a 656,5 gramos; la línea roja del 0 queda fuera, a la izquierda."></p>
@@ -594,33 +600,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="con-el-paquete-boot" class="level2">
 <h2 class="anchored" data-anchor-id="con-el-paquete-boot">4. Con el paquete <code>boot</code></h2>
 <p>El paquete <strong>boot</strong>, que viene con R, organiza el bootstrap y calcula intervalos más refinados. Hay que darle una función con dos argumentos: los datos y los índices de cada remuestra.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(boot)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(boot)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>mediana_b <span class="ot">&lt;-</span> <span class="cf">function</span>(x, i) <span class="fu">median</span>(x[i])</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>b <span class="ot">&lt;-</span> <span class="fu">boot</span>(fuman, <span class="at">statistic =</span> mediana_b, <span class="at">R =</span> <span class="dv">10000</span>)</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>b</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ORDINARY NONPARAMETRIC BOOTSTRAP</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Call:</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; boot(data = fuman, statistic = mediana_b, R = 10000)</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Bootstrap Statistics :</span></span>
 <span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     original  bias    std. error</span></span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; t1*   2775.5  0.9539    135.7541</span></span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">boot.ci</span>(b, <span class="at">type =</span> <span class="fu">c</span>(<span class="st">"perc"</span>, <span class="st">"bca"</span>))</span>
 <span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; BOOTSTRAP CONFIDENCE INTERVAL CALCULATIONS</span></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Based on 10000 bootstrap replicates</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CALL :</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; CALL : </span></span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; boot.ci(boot.out = b, type = c("perc", "bca"))</span></span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Intervals :</span></span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Level     Percentile            BCa</span></span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 95%   (2495, 2977 )   (2480, 2962 )</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Intervals : </span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Level     Percentile            BCa          </span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 95%   (2495, 2977 )   (2480, 2962 )  </span></span>
 <span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Calculations and Intervals on Original Scale</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
 <li><strong>Percentile:</strong> el mismo método que hemos hecho a mano.</li>
 <li><strong>BCa</strong> (<em>bias-corrected and accelerated</em>): corrige el sesgo y la asimetría; es el recomendado en la práctica.</li>
@@ -629,7 +637,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="la-prueba-de-permutación" class="level2">
 <h2 class="anchored" data-anchor-id="la-prueba-de-permutación">5. La prueba de permutación</h2>
 <p>Para el p-valor, la lógica es otra. Si fumar <strong>no</strong> influyera en el peso (H₀), las etiquetas «fumadora» y «no fumadora» serían intercambiables. Así que se <strong>barajan</strong> las etiquetas muchas veces y se mira con qué frecuencia sale una diferencia tan grande como la observada:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>observada <span class="ot">&lt;-</span> <span class="fu">mean</span>(no_fuman) <span class="sc">-</span> <span class="fu">mean</span>(fuman)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>observada <span class="ot">&lt;-</span> <span class="fu">mean</span>(no_fuman) <span class="sc">-</span> <span class="fu">mean</span>(fuman)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>observada</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 283.7767</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>todos <span class="ot">&lt;-</span> <span class="fu">c</span>(no_fuman, fuman)</span>
@@ -642,6 +651,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.0086</span></span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(no_fuman, fuman)<span class="sc">$</span>p.value</span>
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.007002548</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Solo en el 0,86 % de las permutaciones sale una diferencia de 284 g o mayor: <strong>p = 0,009</strong>. La t de Student daba 0,007. Dos caminos distintos, misma conclusión, y la permutación no ha necesitado suponer nada sobre la distribución de los datos.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -672,6 +682,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Pensar que el bootstrap arregla una muestra mala.</strong> El bootstrap supone que la muestra representa a la población; si la muestra es pequeña o está sesgada, las remuestras heredan el problema. Y con muy pocos datos (menos de 20 o 30), los intervalos bootstrap pueden ser demasiado estrechos.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Calcula el <strong>IC 95 % bootstrap de la media</strong> del peso de los hijos de fumadoras y compáralo con el de <code>t.test()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, <span class="fu">mean</span>(<span class="fu">sample</span>(fuman, <span class="at">replace =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Bootstrap: 2620 a 2919 g · t de Student: 2619 a 2925 g</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cambia <code>median</code> por <code>mean</code> en el código del artículo. Para la t: <code>t.test(fuman)$conf.int</code>.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/est-bootstrap.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -735,7 +769,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Con esta píldora se cierra la serie de estadística. Para aplicar todo esto a datos clínicos, sigue con la serie de medicina, que empieza en <a href="../med-ensayo-clinico/">Del ensayo clínico al resultado en 30 líneas de R</a>, o vuelve al principio con <a href="../est-poblacion-muestra/">Población, muestra y tipos de variables</a>.</li>
+<li><strong>Siguiente artículo:</strong> empieza la serie de Medicina y Bioestadística, en <a href="../med-ensayo-clinico/">Del ensayo clínico al resultado en 30 líneas de R</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1197,7 +1231,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

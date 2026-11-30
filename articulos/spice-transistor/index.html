@@ -28,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -51,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -508,6 +543,24 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="el-circuito" class="level2">
 <h2 class="anchored" data-anchor-id="el-circuito">1. El circuito</h2>
@@ -517,27 +570,31 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: entrada Vin de 3,3 voltios, resistencia Rb de 1 kiloohmio hasta la base del transistor Q1 2N2222; entre los 9 voltios de Vcc y el colector, Rc de 680 ohmios y un LED rojo; el emisor va a masa." width="381"></p>
 </figure>
 </div>
-<pre class="spice"><code>transistor como interruptor de un led
-vcc 3 0 dc 9
-vin 1 0 dc 3.3
-rb 1 2 1k
-q1 4 2 0 q2n2222
-rc 3 5 680
-d1 5 4 ledrojo
-.model ledrojo d(is=1e-19 n=1.7 rs=5)
-.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 xtb=1.5 br=6.092 cjc=7.306p cje=22.01p tr=46.91n tf=411.1p itf=0.6 vtf=1.7 xtf=3 rb=10 rc=1)
-.control
-op
-print v(2) v(4)
-let ib = -i(vin)*1000
-let ic = -i(vcc)*1000
-print ib ic
-.endc
-.end</code></pre>
-<pre><code>v(2) = 7.584427e-01
-v(4) = 2.813676e-02
-ib = 2.541557e+00
-ic = 1.058131e+01</code></pre>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">transistor como interruptor de un led</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">vcc 3 0 dc 9</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">vin 1 0 dc 3.3</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">rb 1 2 1k</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">q1 4 2 0 q2n2222</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">rc 3 5 680</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">d1 5 4 ledrojo</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">.model ledrojo d(is=1e-19 n=1.7 rs=5)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 xtb=1.5 br=6.092 cjc=7.306p cje=22.01p tr=46.91n tf=411.1p itf=0.6 vtf=1.7 xtf=3 rb=10 rc=1)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">op</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">print v(2) v(4)</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">let ib = -i(vin)*1000</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">let ic = -i(vcc)*1000</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="st">print ib ic</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(2) = 7.584427e-01</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(4) = 2.813676e-02</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ib = 2.541557e+00</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ic = 1.058131e+01</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
 <li>La base está a <strong>0,76 V</strong>: como un diodo conduciendo.</li>
 <li>El colector está a <strong>0,03 V</strong>: el transistor es casi un cable. Está <strong>saturado</strong>.</li>
@@ -549,7 +606,30 @@ ic = 1.058131e+01</code></pre>
 <p>Con <code>dc</code> se ve qué pasa con cada tensión de entrada:</p>
 <pre class="spice"><code>dc vin 0 3.3 0.05
 meas dc vumbral when vcc#branch=-1m</code></pre>
-<pre><code>vumbral             =  6.452276e-01</code></pre>
+<div class="cell" data-layout-align="center">
+<details class="code-fold">
+<summary>Circuito completo, para copiar y ejecutar</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="st">transistor como interruptor de un led</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="st">vcc 3 0 dc 9</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="st">vin 1 0 dc 3.3</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="st">rb 1 2 1k</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="st">q1 4 2 0 q2n2222</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="st">rc 3 5 680</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="st">d1 5 4 ledrojo</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="st">.model ledrojo d(is=1e-19 n=1.7 rs=5)</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="st">.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 xtb=1.5 br=6.092 cjc=7.306p cje=22.01p tr=46.91n tf=411.1p itf=0.6 vtf=1.7 xtf=3 rb=10 rc=1)</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="st">dc vin 0 3.3 0.05</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="st">meas dc vumbral when vcc#branch=-1m</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; vumbral             =  6.452276e-01</code></pre>
+</div>
+</div>
 <p>Por debajo de unos 0,6 V, el transistor está <strong>cortado</strong>: el LED, apagado. A 0,65 V ya pasa 1 mA, y hacia 0,8 V conduce del todo. Con 3,3 V (o 0 V), sobra margen: es un interruptor digital.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -580,6 +660,37 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
 <p>Si en lugar de un LED el transistor mueve un <strong>relé</strong> o un <strong>motor</strong>, al cortar la corriente la bobina genera un pico de tensión que puede destruir el transistor. Hace falta el diodo en paralelo de la <a href="../spice-bobinas/">píldora de bobinas</a>.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Cambia la resistencia de base de 1 kΩ por <strong>2,2 kΩ</strong> y comprueba que el transistor sigue <strong>saturado</strong> (colector cerca de 0 V) y que el LED recibe la misma corriente:</p>
+<pre class="spice"><code>rb 1 2 2.2k
+...
+.control
+op
+print v(2) v(4)
+let ib = -i(vin)*1000
+let ic = -i(vcc)*1000
+print ib ic
+.endc</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La corriente de base baja a unos 1,17 mA, pero sigue sobrando: el colector queda a 0,04 V y el LED, con 10,6 mA. Prueba después con 100 kΩ y verás que ya no satura.</p>
+</div>
+</div>
+</div>
+<p>Deja tus resultados en las respuestas. ¿Hasta qué Rb sigue saturado? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice/transistor.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -1085,7 +1196,7 @@ meas dc vumbral when vcc#branch=-1m</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

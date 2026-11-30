@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -508,7 +508,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Faltan tres días para enviar el póster al congreso y el comité pide añadir diez pacientes. Si el póster está hecho en PowerPoint, toca rehacer la tabla, el gráfico y cada cifra del texto. Si está hecho con <strong>Quarto</strong>, se cambian los datos y se pulsa <em>Render</em>.</p>
-<p>En este último artículo de la serie juntamos todo lo anterior en un <strong>póster A0</strong> real: el reanálisis del ensayo de la Clínica Mayo en colangitis biliar primaria del <a href="../med-ensayo-clinico/">primer artículo</a>. Los autores y el hospital son de ejemplo.</p>
+<p>En este artículo juntamos todo lo anterior en un <strong>póster A0</strong> real: el reanálisis del ensayo de la Clínica Mayo en colangitis biliar primaria del <a href="../med-ensayo-clinico/">primer artículo</a>. Los autores y el hospital son de ejemplo.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Póster vertical en tamaño A0 a dos columnas. Título: Bilirrubina y mortalidad en la colangitis biliar primaria. Columna izquierda: introducción, métodos, tabla de características basales y tabla del modelo de Cox. Columna derecha: curvas de supervivencia por grupos de bilirrubina con tabla de pacientes en riesgo, un recuadro verde con el mensaje principal, conclusiones y referencias."></p>
@@ -754,6 +754,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>En el póster, añade a la sección de resultados una frase con la <strong>mediana de supervivencia</strong> de todo el ensayo, calculada dentro del texto con <code>`r …`</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">survfit</span>(<span class="fu">Surv</span>(anios, muerte) <span class="sc">~</span> <span class="dv">1</span>, <span class="at">data =</span> ensayo)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; mediana: 9,3 años (IC 95 %: 8,45 a 10,5)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Guarda el modelo en un bloque oculto (<code>km &lt;- survfit(...)</code>) y en el texto usa <code>`r f(summary(km)$table["median"])`</code>, con la función <code>f()</code> del póster para la coma decimal.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/med-poster.html">tema del foro</a>.</p>
+</section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
 <table class="caption-top table">
@@ -819,7 +842,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Con este artículo se cierra la serie especial de medicina y bioestadística. Vuelve al principio con <a href="../med-ensayo-clinico/">Del ensayo clínico al resultado en 30 líneas de R</a> o cuéntanos en el foro qué análisis te gustaría ver.</li>
+<li><strong>Siguiente artículo:</strong> <a href="../med-guia-consulta/">Guía de consulta: qué análisis hacer según la pregunta clínica</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1281,7 +1304,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

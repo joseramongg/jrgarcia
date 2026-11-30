@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -555,22 +555,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="frecuencias-de-una-variable-categórica" class="level2">
 <h2 class="anchored" data-anchor-id="frecuencias-de-una-variable-categórica">1. Frecuencias de una variable categórica</h2>
 <p>En <code>ToothGrowth</code>, 60 cobayas recibieron tres dosis de vitamina C (0,5, 1 o 2 mg al día) de dos formas: zumo de naranja o ácido ascórbico.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dientes <span class="ot">&lt;-</span> ToothGrowth</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>dientes <span class="ot">&lt;-</span> ToothGrowth</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>dientes<span class="sc">$</span>suplemento <span class="ot">&lt;-</span> <span class="fu">factor</span>(dientes<span class="sc">$</span>supp, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Zumo de naranja"</span>, <span class="st">"Ácido ascórbico"</span>))</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>frec <span class="ot">&lt;-</span> <span class="fu">table</span>(dientes<span class="sc">$</span>dose)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>frec</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.5   1   2</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.5   1   2 </span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  20  20  20</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(frec)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       0.5         1         2</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;       0.5         1         2 </span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0.3333333 0.3333333 0.3333333</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(dientes<span class="sc">$</span>suplemento, dientes<span class="sc">$</span>dose)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                  </span></span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;                   0.5  1  2</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Zumo de naranja  10 10 10</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   Ácido ascórbico  10 10 10</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
 <li><code>table()</code> da la <strong>frecuencia absoluta</strong> (cuántos hay de cada valor).</li>
 <li><code>prop.table()</code>, la <strong>frecuencia relativa</strong> (qué proporción).</li>
@@ -580,7 +582,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="frecuencias-de-una-variable-continua-agrupar-en-clases" class="level2">
 <h2 class="anchored" data-anchor-id="frecuencias-de-una-variable-continua-agrupar-en-clases">2. Frecuencias de una variable continua: agrupar en clases</h2>
 <p>La duración de una erupción es continua: casi no hay dos iguales, y una tabla valor a valor no serviría. Se agrupa en <strong>clases</strong> (intervalos):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>erupciones <span class="ot">&lt;-</span> faithful<span class="sc">$</span>eruptions</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>erupciones <span class="ot">&lt;-</span> faithful<span class="sc">$</span>eruptions</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">range</span>(erupciones)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 1.6 5.1</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nclass.Sturges</span>(erupciones)</span>
@@ -599,6 +602,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 6 [4,4.5)   73    0.268       207</span></span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 7 [4.5,5)   61    0.224       268</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 8 [5,5.5)    4    0.015       272</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
 <li>La <strong>regla de Sturges</strong> sugiere unas 10 clases para 272 datos; aquí usamos 8 de medio minuto, que se leen mejor.</li>
 <li><code>right = FALSE</code> hace los intervalos <strong>cerrados por la izquierda</strong>: <code>[2, 2.5)</code> incluye el 2 pero no el 2,5. Así cada dato cae en una sola clase.</li>
@@ -608,18 +612,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="el-histograma" class="level2">
 <h2 class="anchored" data-anchor-id="el-histograma">3. El histograma</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(erupciones, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="fl">1.5</span>, <span class="fl">5.5</span>, <span class="at">by =</span> <span class="fl">0.25</span>), <span class="at">col =</span> <span class="st">"#c7d2fe"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(erupciones, <span class="at">breaks =</span> <span class="fu">seq</span>(<span class="fl">1.5</span>, <span class="fl">5.5</span>, <span class="at">by =</span> <span class="fl">0.25</span>), <span class="at">col =</span> <span class="st">"#c7d2fe"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Old Faithful: duración de las erupciones"</span>, <span class="at">xlab =</span> <span class="st">"Minutos"</span>, <span class="at">ylab =</span> <span class="st">"Erupciones"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="el-diagrama-de-caja" class="level2">
 <h2 class="anchored" data-anchor-id="el-diagrama-de-caja">4. El diagrama de caja</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(len <span class="sc">~</span> dose, <span class="at">data =</span> dientes, <span class="at">col =</span> <span class="st">"#c7d2fe"</span>, <span class="at">border =</span> <span class="st">"#3730a3"</span>,</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(len <span class="sc">~</span> dose, <span class="at">data =</span> dientes, <span class="at">col =</span> <span class="st">"#c7d2fe"</span>, <span class="at">border =</span> <span class="st">"#3730a3"</span>,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Crecimiento dental según la vitamina C"</span>, <span class="at">xlab =</span> <span class="st">"Dosis diaria (mg)"</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Longitud de los odontoblastos"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="A la izquierda, histograma de la duración de 272 erupciones con dos picos claros, uno hacia los 2 minutos y otro hacia los 4,5, y un valle casi vacío en medio. A la derecha, tres diagramas de caja de la longitud de los odontoblastos con dosis de 0,5, 1 y 2 mg: las cajas suben claramente con la dosis, con medianas cercanas a 10, 19 y 26."></p>
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="A la izquierda, histograma de la duración de 272 erupciones con dos picos claros, uno hacia los 2 minutos y otro hacia los 4,5, y un valle casi vacío en medio. A la derecha, tres diagramas de caja de la longitud de los odontoblastos con dosis de 0,5, 1 y 2 mg: las cajas suben claramente con la dosis, con medianas cercanas a 10, 19 y 26." width="1050"></p>
 </figure>
+</div>
+</div>
 </div>
 <ul>
 <li>El <strong>histograma</strong> de las erupciones tiene <strong>dos picos</strong>: hay dos tipos de erupción, cortas (unos 2 minutos) y largas (unos 4,5). Es una distribución <strong>bimodal</strong>, y su media (3,5 minutos) describe justo el tipo de erupción que casi nunca ocurre.</li>
@@ -629,8 +646,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="cómo-se-lee-un-diagrama-de-caja" class="level2">
 <h2 class="anchored" data-anchor-id="cómo-se-lee-un-diagrama-de-caja">5. Cómo se lee un diagrama de caja</h2>
 <p><code>boxplot.stats()</code> devuelve los cinco números que dibuja <code>boxplot()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot.stats</span>(dientes<span class="sc">$</span>len[dientes<span class="sc">$</span>dose <span class="sc">==</span> <span class="fl">0.5</span>])<span class="sc">$</span>stats</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot.stats</span>(dientes<span class="sc">$</span>len[dientes<span class="sc">$</span>dose <span class="sc">==</span> <span class="fl">0.5</span>])<span class="sc">$</span>stats</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  4.20  7.15  9.85 13.00 21.50</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -662,8 +681,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Los puntos que quedan <strong>a más de 1,5 veces el rango intercuartílico</strong> de la caja se dibujan sueltos: son los <strong>valores atípicos</strong>. En el ozono de la píldora anterior hay dos:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot.stats</span>(airquality<span class="sc">$</span>Ozone)<span class="sc">$</span>out</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot.stats</span>(airquality<span class="sc">$</span>Ozone)<span class="sc">$</span>out</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 135 168</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -690,6 +711,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Elegir mal las clases del histograma.</strong> Con muy pocas clases se pierden los dos picos de Old Faithful; con demasiadas, el gráfico se llena de dientes de sierra. Prueba varios <code>breaks</code> antes de quedarte con uno, y no elijas el que «mejor queda» para defender una conclusión.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Dibuja el histograma del <strong>tiempo de espera</strong> entre erupciones (<code>faithful$waiting</code>). ¿Cuántos picos tiene? ¿Cuántas esperas duran menos de 60 minutos?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(faithful<span class="sc">$</span>waiting, ...)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(...)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 77 esperas de menos de 60 minutos (28,3 %)</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>faithful$waiting &lt; 60</code> da <code>TRUE</code>/<code>FALSE</code>: con <code>sum()</code> cuentas los <code>TRUE</code> y con <code>mean()</code> obtienes la proporción.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/est-frecuencias-graficos.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -1222,7 +1267,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

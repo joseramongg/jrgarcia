@@ -51,7 +51,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -581,6 +581,33 @@ odr @ .bin 1  ok</code></pre>
 </div>
 <p>El bit 13 no es casual: en la placa <strong>Blue Pill</strong> el LED está en el pin PC13. En una placa real, <code>odr</code> sería la dirección del registro del puerto C (en Mecrisp-Stellaris hay incluso palabras listas para ello, como <code>bis!</code> y <code>bic!</code>), y <code>encender</code> y <code>apagar</code> se usarían igual.</p>
 </section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Con el registro simulado <code>odr</code> y la palabra <code>bit</code> de la píldora, define <code>conmutar</code>, que cambie un bit (si está a 1 lo pone a 0, y al revés), y <code>encendido?</code>, que deje una bandera según el bit esté a 1 o no:</p>
+<pre class="forth"><code>: conmutar ( n -- )  ... ;
+: encendido? ( n -- bandera )  ... ;
+
+0 odr !
+5 conmutar 5 encendido? .      \ -1
+5 conmutar 5 encendido? .      \ 0</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Para cambiar un bit, la operación es <code>xor</code> con su máscara (y guardar con <code>odr !</code>). Para consultarlo, <code>and</code> con la máscara deja 0 o la máscara; <code>0&lt;&gt;</code> lo convierte en bandera.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth/bits-registros.html">tema del foro</a>.</p>
+</section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
 <table class="caption-top table">
@@ -1093,7 +1120,7 @@ odr @ .bin 1  ok</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

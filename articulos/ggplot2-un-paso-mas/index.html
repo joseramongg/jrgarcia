@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -555,33 +555,43 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="los-datos">Los datos</h2>
 <p>Seguimos con el Excel de la <a href="../readxl-primeros-pasos/">píldora de readxl</a> (<a href="../readxl-primeros-pasos/ventas.xlsx">ventas.xlsx</a>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ventas <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">"ventas.xlsx"</span>, <span class="at">skip =</span> <span class="dv">2</span>, <span class="at">na =</span> <span class="st">"-"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  janitor<span class="sc">::</span><span class="fu">clean_names</span>() <span class="sc">|&gt;</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">fecha =</span> <span class="fu">as_date</span>(fecha_venta))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="lo-mínimo-datos-estética-y-una-geometría" class="level2">
 <h2 class="anchored" data-anchor-id="lo-mínimo-datos-estética-y-una-geometría">1. Lo mínimo: datos, estética y una geometría</h2>
 <p>¿Cuántas ventas hay de cada producto? <code>geom_bar()</code> <strong>cuenta las filas</strong> por ti:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(<span class="at">x =</span> producto)) <span class="sc">+</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(<span class="at">x =</span> producto)) <span class="sc">+</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>()</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="g1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras grises con el número de ventas de cada producto."></p>
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras grises con el número de ventas de cada producto." width="1050"></p>
 </figure>
+</div>
+</div>
 </div>
 </section>
 <section id="añadir-color-otra-columna-en-aes" class="level2">
 <h2 class="anchored" data-anchor-id="añadir-color-otra-columna-en-aes">2. Añadir color: otra columna en <code>aes()</code></h2>
 <p>Para repartir cada barra por tiendas, añadimos <code>fill = tienda</code> (<em>fill</em> es el relleno). <code>position = "dodge"</code> pone las barras una al lado de otra en lugar de apiladas:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(<span class="at">x =</span> producto, <span class="at">fill =</span> tienda)) <span class="sc">+</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(<span class="at">x =</span> producto, <span class="at">fill =</span> tienda)) <span class="sc">+</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"dodge"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="g2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Barras agrupadas por producto, con un color distinto para cada tienda."></p>
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Barras agrupadas por producto, con un color distinto para cada tienda." width="1050"></p>
 </figure>
+</div>
+</div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -600,13 +610,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="cambiar-de-geometría" class="level2">
 <h2 class="anchored" data-anchor-id="cambiar-de-geometría">3. Cambiar de geometría</h2>
 <p>Con los mismos datos, otra geometría cuenta otra historia. Un <strong>diagrama de caja</strong> (<code>geom_boxplot()</code>) muestra cómo se reparten los importes; encima, <code>geom_jitter()</code> dibuja cada venta como un punto:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(<span class="at">x =</span> producto, <span class="at">y =</span> importe)) <span class="sc">+</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(<span class="at">x =</span> producto, <span class="at">y =</span> importe)) <span class="sc">+</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">alpha =</span> <span class="fl">0.3</span>)    <span class="co"># alpha = transparencia</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="g3.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagramas de caja del importe por producto, con las ventas individuales como puntos semitransparentes."></p>
+<p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Diagramas de caja del importe por producto, con las ventas individuales como puntos semitransparentes." width="1050"></p>
 </figure>
+</div>
+</div>
 </div>
 <p>Las geometrías más usadas:</p>
 <table class="caption-top table">
@@ -643,24 +657,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="facetas-un-gráfico-por-grupo" class="level2">
 <h2 class="anchored" data-anchor-id="facetas-un-gráfico-por-grupo">4. Facetas: un gráfico por grupo</h2>
 <p>Preparamos las unidades vendidas por mes y producto (<code>floor_date()</code> es de la <a href="../lubridate-primeros-pasos/">píldora de lubridate</a>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>por_mes <span class="ot">&lt;-</span> ventas <span class="sc">|&gt;</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>por_mes <span class="ot">&lt;-</span> ventas <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">mes =</span> <span class="fu">floor_date</span>(fecha, <span class="st">"month"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(mes, producto) <span class="sc">|&gt;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">unidades =</span> <span class="fu">sum</span>(unidades), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><code>facet_wrap(~ producto)</code> dibuja <strong>un minigráfico por producto</strong>, todos con la misma escala para poder compararlos:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(por_mes, <span class="fu">aes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> unidades)) <span class="sc">+</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(por_mes, <span class="fu">aes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> unidades)) <span class="sc">+</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span> producto)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="g4.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Cuatro minigráficos de líneas, uno por producto: las botas suben en invierno y las sandalias en verano."></p>
+<p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Cuatro minigráficos de líneas, uno por producto: las botas suben en invierno y las sandalias en verano." width="1050"></p>
 </figure>
+</div>
+</div>
 </div>
 </section>
 <section id="los-retoques-finales" class="level2">
 <h2 class="anchored" data-anchor-id="los-retoques-finales">5. Los retoques finales</h2>
 <p>Ahora juntamos todo en un solo gráfico, con un color por producto, y lo dejamos listo para un informe:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(por_mes, <span class="fu">aes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> unidades, <span class="at">colour =</span> producto)) <span class="sc">+</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(por_mes, <span class="fu">aes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> unidades, <span class="at">colour =</span> producto)) <span class="sc">+</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_date</span>(<span class="at">date_labels =</span> <span class="st">"%b"</span>, <span class="at">date_breaks =</span> <span class="st">"2 months"</span>) <span class="sc">+</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title    =</span> <span class="st">"Botas en invierno, sandalias en verano"</span>,</span>
@@ -669,10 +690,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>       <span class="at">caption  =</span> <span class="st">"Datos ficticios: Zapatería El Paso"</span>) <span class="sc">+</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de líneas de colores con las unidades mensuales por producto: las botas altas en invierno y las sandalias con un pico en julio."></p>
+<p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de líneas de colores con las unidades mensuales por producto: las botas altas en invierno y las sandalias con un pico en julio." width="1050"></p>
 </figure>
+</div>
+</div>
 </div>
 <ul>
 <li><code>labs()</code> pone los textos. Un <strong>título que cuenta la conclusión</strong> se entiende mejor que uno que solo describe.</li>
@@ -682,8 +706,35 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="guardar-el-gráfico" class="level2">
 <h2 class="anchored" data-anchor-id="guardar-el-gráfico">6. Guardar el gráfico</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"ventas-por-mes.png"</span>, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">5</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"ventas-por-mes.png"</span>, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">5</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><code>ggsave()</code> guarda <strong>el último gráfico</strong> que hayas dibujado. Con <code>dpi = 300</code> sale nítido para imprimir o pegar en un documento.</p>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Con los datos de la serie (<a href="https://jrgarcia.es/articulos/readxl-primeros-pasos/ventas.xlsx">ventas.xlsx</a>), haz un gráfico de <strong>barras con el importe total de cada tienda</strong>, en el que cada barra esté <strong>dividida por colores según el producto</strong>. Ponle título y nombres a los ejes.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(ventas, <span class="fu">aes</span>(...)) <span class="sc">+</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_...</span>() <span class="sc">+</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(...)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>geom_col()</code> <strong>apila</strong> solo los valores de cada barra, así que no hace falta resumir antes. El color de relleno por producto va <strong>dentro</strong> de <code>aes()</code>: <code>fill = producto</code>. Los textos, con <code>labs(title = ..., x = ..., y = ..., fill = ...)</code>.</p>
+</div>
+</div>
+</div>
+<p>Comparte tu gráfico en las respuestas (puedes pegar la imagen) o el código. ¿Te animas a probar <code>position = "dodge"</code> o <code>facet_wrap()</code>? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/graficos-ggplot2.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -752,7 +803,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>La web oficial, con todas las geometrías: <a href="https://ggplot2.tidyverse.org/">ggplot2.tidyverse.org</a>.</li>
 <li>El capítulo «Data visualization» de <em>R for Data Science</em> (2.ª ed.): <a href="https://r4ds.hadley.nz/data-visualize">r4ds.hadley.nz/data-visualize</a>.</li>
 <li><em>ggplot2: Elegant Graphics for Data Analysis</em> (3.ª ed.), gratis en línea: <a href="https://ggplot2-book.org/">ggplot2-book.org</a>.</li>
-<li><strong>Siguiente píldora:</strong> repetir tareas sin bucles, con <a href="../r-purrr/">purrr</a>.</li>
+<li><strong>Siguiente píldora:</strong> <a href="../r-plotly/">Gráficos interactivos con plotly</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1214,7 +1265,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

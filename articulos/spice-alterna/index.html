@@ -28,6 +28,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -51,7 +86,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -546,6 +581,24 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="la-onda-senoidal">1. La onda senoidal</h2>
 <p>Una tensión alterna se describe con su <strong>frecuencia</strong> (en España, la red es de 50 Hz) y su <strong>valor de pico</strong>. Los «230 V» de un enchufe son el valor <strong>eficaz</strong> (RMS): el que produciría el mismo calor en una resistencia que una continua de 230 V. El pico es √2 veces mayor:</p>
 <p><span class="math display">\[V_{pico} = 230 \times \sqrt{2} \approx 325 \text{ V}\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="un-filtro-rc-en-alterna" class="level2">
 <h2 class="anchored" data-anchor-id="un-filtro-rc-en-alterna">2. Un filtro RC en alterna</h2>
@@ -555,24 +608,28 @@ window.Quarto = {
 <p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio y 1 kilohercio, R1 de 1,59 kiloohmios entre los nudos 1 y 2, y condensador C1 de 100 nanofaradios entre el nudo 2 y masa." width="302"></p>
 </figure>
 </div>
-<pre class="spice"><code>filtro rc en alterna
-v1 1 0 ac 1 sin(0 1 1k)
-r1 1 2 1.59k
-c1 2 0 100n
-.control
-ac lin 1 1k 1k
-print vm(2) vp(2)*180/pi
-ac lin 1 100 100
-print vm(2)
-ac lin 1 10k 10k
-print vm(2)
-.endc
-.end</code></pre>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">filtro rc en alterna</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">v1 1 0 ac 1 sin(0 1 1k)</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">r1 1 2 1.59k</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">c1 2 0 100n</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">ac lin 1 1k 1k</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">print vm(2) vp(2)*180/pi</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">ac lin 1 100 100</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">print vm(2)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">ac lin 1 10k 10k</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">print vm(2)</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vm(2) = 7.074511e-01</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vp(2)*180/pi = -4.49721e+01</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vm(2) = 9.950468e-01</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; vm(2) = 9.959972e-02</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>La fuente lleva <code>ac 1</code> (para el análisis <code>.ac</code>) y <code>sin(0 1 1k)</code> (para ver la onda en un transitorio). <code>ac lin 1 1k 1k</code> analiza <strong>un solo punto</strong>, a 1 kHz:</p>
-<pre><code>vm(2) = 7.074511e-01
-vp(2)*180/pi = -4.49721e+01
-vm(2) = 9.950468e-01
-vm(2) = 9.959972e-02</code></pre>
 <ul>
 <li>A <strong>1 kHz</strong>, la salida tiene 0,707 de la amplitud de la entrada y va <strong>45° retrasada</strong>.</li>
 <li>A <strong>100 Hz</strong>, pasa casi entera (0,995).</li>
@@ -601,6 +658,35 @@ vm(2) = 9.959972e-02</code></pre>
 <section id="por-qué-cambia-con-la-frecuencia" class="level2">
 <h2 class="anchored" data-anchor-id="por-qué-cambia-con-la-frecuencia">3. Por qué cambia con la frecuencia</h2>
 <p>Un condensador deja pasar mejor la alterna cuanto <strong>más rápida</strong> es: su oposición (la <strong>reactancia</strong>) es X = 1 / (2π f C). A 1 kHz, con 100 nF, X ≈ 1590 Ω, igual que la resistencia: por eso la salida es exactamente 1/√2 = 0,707 y el desfase, 45°. Esa frecuencia se llama <strong>frecuencia de corte</strong>.</p>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Con R = <strong>1 kΩ</strong> y C = <strong>100 nF</strong>, calcula la frecuencia de corte del filtro y comprueba con <code>.ac</code> que, a esa frecuencia, la salida es 0,707 veces la entrada:</p>
+<pre class="spice"><code>v1 1 0 ac 1
+r1 1 2 1k
+c1 2 0 100n
+.control
+ac lin 1 ... ...
+print vm(2)
+.endc</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>f = 1 / (2π R C) = 1 / (2π × 1000 × 0,0000001) ≈ 1591 Hz. Pon esa frecuencia en <code>ac lin 1 1591 1591</code>.</p>
+</div>
+</div>
+</div>
+<p>Deja tu resultado en las respuestas. ¿Qué pasa si duplicas el condensador? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice/alterna.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -1110,7 +1196,7 @@ vm(2) = 9.959972e-02</code></pre>
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

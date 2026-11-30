@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -556,29 +556,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="cuántos-núcleos-hay" class="level2">
 <h2 class="anchored" data-anchor-id="cuántos-núcleos-hay">1. ¿Cuántos núcleos hay?</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(parallel)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(parallel)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">detectCores</span>()</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 8</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Una costumbre sana: no usarlos <strong>todos</strong>, para que el ordenador siga respondiendo. Con 8, usar 4 o 6.</p>
 </section>
 <section id="una-tarea-que-se-puede-repartir" class="level2">
 <h2 class="anchored" data-anchor-id="una-tarea-que-se-puede-repartir">2. Una tarea que se puede repartir</h2>
 <p>Imagina que preparar el informe de cada tienda tarda un segundo (aquí lo simulamos con <code>Sys.sleep(1)</code>). Con <code>lapply()</code>, uno detrás de otro:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>informe <span class="ot">&lt;-</span> <span class="cf">function</span>(tienda) { <span class="fu">Sys.sleep</span>(<span class="dv">1</span>); <span class="fu">paste</span>(<span class="st">"Informe de"</span>, tienda, <span class="st">"listo"</span>) }</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>informe <span class="ot">&lt;-</span> <span class="cf">function</span>(tienda) { <span class="fu">Sys.sleep</span>(<span class="dv">1</span>); <span class="fu">paste</span>(<span class="st">"Informe de"</span>, tienda, <span class="st">"listo"</span>) }</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>tiendas <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Vigo"</span>, <span class="st">"Santiago"</span>, <span class="st">"A Coruña"</span>, <span class="st">"Lugo"</span>,</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>             <span class="st">"Ourense"</span>, <span class="st">"Pontevedra"</span>, <span class="st">"Ferrol"</span>, <span class="st">"Monforte"</span>)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(r1 <span class="ot">&lt;-</span> <span class="fu">lapply</span>(tiendas, informe))[[<span class="st">"elapsed"</span>]]</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 8.036</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 8.012</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Con <code>mclapply()</code> es cambiar una palabra y decir cuántos núcleos:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(r2 <span class="ot">&lt;-</span> <span class="fu">mclapply</span>(tiendas, informe, <span class="at">mc.cores =</span> <span class="dv">4</span>))[[<span class="st">"elapsed"</span>]]</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.019</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(r2 <span class="ot">&lt;-</span> <span class="fu">mclapply</span>(tiendas, informe, <span class="at">mc.cores =</span> <span class="dv">4</span>))[[<span class="st">"elapsed"</span>]]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.016</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Cuatro veces más rápido. Pero <code>mclapply()</code> <strong>no funciona en paralelo en Windows</strong> (allí se ejecuta en serie, sin avisar). La versión que vale para todos los sistemas crea un <strong>clúster</strong>: varias sesiones de R en segundo plano que reciben las tareas.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="dv">4</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="dv">4</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(r3 <span class="ot">&lt;-</span> <span class="fu">parLapply</span>(cl, tiendas, informe))[[<span class="st">"elapsed"</span>]]</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.005</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.006</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)            <span class="co"># cerrar siempre al terminar</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">identical</span>(r1, r3)</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Cronograma de ocho informes de un segundo. Con lapply() van uno tras otro en un solo núcleo y tardan 8 segundos. Con parLapply() y cuatro núcleos se reparten de dos en dos: Vigo y Ourense en el núcleo 1, Santiago y Pontevedra en el 2, A Coruña y Ferrol en el 3, Lugo y Monforte en el 4; tardan 2 segundos."></p>
@@ -588,24 +596,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="los-procesos-del-clúster-empiezan-vacíos" class="level2">
 <h2 class="anchored" data-anchor-id="los-procesos-del-clúster-empiezan-vacíos">3. Los procesos del clúster empiezan vacíos</h2>
 <p>Cada proceso del clúster es una sesión de R <strong>nueva</strong>: no ve tus variables ni tus paquetes. Este es el fallo más típico:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>iva <span class="ot">&lt;-</span> <span class="fl">0.21</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>iva <span class="ot">&lt;-</span> <span class="fl">0.21</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>con_iva <span class="ot">&lt;-</span> <span class="cf">function</span>(p) p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">+</span> iva)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>cl <span class="ot">&lt;-</span> <span class="fu">makeCluster</span>(<span class="dv">2</span>)</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">parLapply</span>(cl, <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>), con_iva)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error en checkForRemoteErrors(val):</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   2 nodes produced errors; first error: objeto 'iva' no encontrado</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error in `checkForRemoteErrors()`:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! 2 nodes produced errors; first error: objeto 'iva' no encontrado</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">clusterExport</span>(cl, <span class="st">"iva"</span>)              <span class="co"># enviar la variable a cada proceso</span></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">unlist</span>(<span class="fu">parLapply</span>(cl, <span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">200</span>), con_iva))</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 121 242</span></span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="fu">stopCluster</span>(cl)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Para los paquetes se usa <code>clusterEvalQ(cl, library(dplyr))</code>. Llevar esta cuenta a mano es pesado, y por eso existe el enfoque siguiente.</p>
 </section>
 <section id="el-enfoque-moderno-future-y-furrr" class="level2">
 <h2 class="anchored" data-anchor-id="el-enfoque-moderno-future-y-furrr">4. El enfoque moderno: future y furrr</h2>
 <p>El paquete <strong>future</strong> separa <strong>qué</strong> se calcula de <strong>cómo</strong> se ejecuta. Escribes el código una vez y eliges el modo con <code>plan()</code>: en serie (<code>sequential</code>) o en varias sesiones (<code>multisession</code>, que funciona en Windows, Mac y Linux). <strong>furrr</strong> añade versiones paralelas de las funciones de <a href="../r-purrr/">purrr</a>: <code>map()</code> pasa a ser <code>future_map()</code>. Y detecta solo las variables y paquetes que necesita cada tarea.</p>
 <p>Un caso real de paralelo: un <strong>bootstrap</strong>, 20 000 remuestreos para dar un intervalo de confianza a la mediana del importe de 5000 ventas (simuladas):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(future)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(future)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(furrr)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2025</span>)</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>importes <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">rlnorm</span>(<span class="dv">5000</span>, <span class="at">meanlog =</span> <span class="fl">4.5</span>, <span class="at">sdlog =</span> <span class="fl">0.5</span>), <span class="dv">2</span>)</span>
@@ -614,39 +625,49 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(sequential)</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(b1 <span class="ot">&lt;-</span> <span class="fu">future_map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20000</span>, boot_mediana,</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">.options =</span> <span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="dv">123</span>)))[[<span class="st">"elapsed"</span>]]</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 6.911</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 6.883</span></span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(multisession, <span class="at">workers =</span> <span class="dv">4</span>)</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(b2 <span class="ot">&lt;-</span> <span class="fu">future_map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">20000</span>, boot_mediana,</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>                                 <span class="at">.options =</span> <span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="dv">123</span>)))[[<span class="st">"elapsed"</span>]]</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.638</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 2.701</span></span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a><span class="fu">identical</span>(b1, b2)</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(b2, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>))</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5%</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5% </span></span>
 <span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 87.67 90.73</span></span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(sequential)          <span class="co"># volver al modo normal</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Fíjate en tres cosas. No hemos exportado <code>importes</code>: furrr lo ha encontrado solo. El tiempo baja de 6,9 a 2,6 segundos (no a la cuarta parte, porque arrancar las sesiones y enviarles los datos también cuesta). Y <code>identical(b1, b2)</code> es <code>TRUE</code>: con <code>seed = 123</code>, <strong>el resultado es el mismo en serie que en paralelo</strong>.</p>
 </section>
 <section id="azar-en-paralelo-la-semilla" class="level2">
 <h2 class="anchored" data-anchor-id="azar-en-paralelo-la-semilla">5. Azar en paralelo: la semilla</h2>
 <p>Con números aleatorios hay que tener cuidado. <code>set.seed()</code> fija la semilla de <strong>tu</strong> sesión, no la de los procesos paralelos. Si olvidas <code>seed</code>, future avisa:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>b3 <span class="ot">&lt;-</span> <span class="fu">future_map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, boot_mediana)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Aviso:</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; UNRELIABLE VALUE: Future (&lt;unnamed-6&gt;) unexpectedly generated random numbers</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; without specifying argument 'seed'. [...] To fix this, specify 'seed=TRUE'.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>b3 <span class="ot">&lt;-</span> <span class="fu">future_map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, boot_mediana)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Warning: UNRELIABLE VALUE: Future (&lt;unnamed-6&gt;) unexpectedly generated random</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; numbers without specifying argument 'seed'. There is a risk that those random</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; numbers are not statistically sound and the overall results might be invalid.</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; To fix this, specify 'seed=TRUE'. This ensures that proper, parallel-safe</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; random numbers are produced. To disable this check, use 'seed=NULL', or set</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; option 'future.rng.onMisuse' to "ignore". [future &lt;unnamed-6&gt;</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; (c9f960c511d6e5bbd8f5220b1ab93935-6); on</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; c9f960c511d6e5bbd8f5220b1ab93935@jrgarcia-HP-250-G8-Notebook-PC&lt;30029&gt;]</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><code>furrr_options(seed = TRUE)</code> da números aleatorios correctos en paralelo; <code>seed = 123</code> además los hace <strong>reproducibles</strong>: mismos resultados cada vez y con cualquier número de núcleos.</p>
 </section>
 <section id="cuándo-no-compensa" class="level2">
 <h2 class="anchored" data-anchor-id="cuándo-no-compensa">6. Cuándo no compensa</h2>
 <p>Repartir tiene un coste fijo: arrancar procesos, enviar datos y recoger resultados. Si cada tarea es diminuta, ese coste se come la ganancia:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(sequential)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(sequential)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10000</span>, sqrt))[[<span class="st">"elapsed"</span>]]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.004</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(multisession, <span class="at">workers =</span> <span class="dv">4</span>)</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">system.time</span>(<span class="fu">future_map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10000</span>, sqrt))[[<span class="st">"elapsed"</span>]]</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.414</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.425</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><strong>Cien veces más lento</strong> en paralelo. (Y, por supuesto, aquí lo correcto era <code>sqrt(1:10000)</code>, que está vectorizado.)</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -674,6 +695,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Paralelizar antes de vectorizar.</strong> Pasar un bucle lento a cuatro núcleos lo hace, como mucho, cuatro veces más rápido; vectorizarlo puede hacerlo cien veces más rápido, sin la complicación de procesos, semillas ni memoria repetida en cada sesión. El paralelo es el <strong>último</strong> paso, no el primero.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Con furrr, haz en paralelo 5000 remuestreos (<em>bootstrap</em>) de la <strong>media del consumo</strong> (<code>mpg</code>) de <code>mtcars</code> y da el intervalo del 95 %. Usa <code>seed = 42</code> para que el resultado sea reproducible.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(multisession, <span class="at">workers =</span> <span class="dv">4</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>medias <span class="ot">&lt;-</span> <span class="fu">future_map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, ..., <span class="at">.options =</span> <span class="fu">furrr_options</span>(<span class="at">seed =</span> <span class="dv">42</span>))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plan</span>(sequential)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">quantile</span>(medias, <span class="fu">c</span>(<span class="fl">0.025</span>, <span class="fl">0.975</span>)), <span class="dv">2</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;  2.5% 97.5%</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 18.10 22.23</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La función de cada remuestreo: <code>\(i) mean(sample(mtcars$mpg, replace = TRUE))</code>. El <code>i</code> no se usa: solo cuenta las repeticiones.</p>
+</div>
+</div>
+</div>
+<p>Deja tu código en las respuestas. ¿Sale lo mismo con <code>workers = 2</code>? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/paralelo.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -735,7 +784,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li><strong>Siguiente píldora:</strong> encontrar grupos y resumir variables sin una respuesta que predecir, en <a href="../r-no-supervisado/">Aprendizaje no supervisado: k-medias y PCA</a>.</li>
+<li><strong>Siguiente píldora:</strong> <a href="../duckdb-primeros-pasos/">SQL dentro de R con duckdb</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1197,7 +1246,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

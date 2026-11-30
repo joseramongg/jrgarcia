@@ -1,0 +1,117 @@
+---
+title: "Protocolo: [título del estudio]"
+subtitle: "Versión 1.0 · [fecha]"
+author: "[Investigador principal] · Servicio de [ ] · Hospital [ ]"
+lang: es
+format:
+  docx:
+    toc: true
+    number-sections: true
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+<!--
+Plantilla de protocolo de investigación clínica (jrgarcia.es, artículo «De la pregunta clínica
+al proyecto de investigación»). Cambia lo que va entre [corchetes] y los supuestos del bloque
+`supuestos`: el tamaño muestral del texto se recalcula solo al pulsar Render.
+Revisa siempre los requisitos concretos del CEIm de tu hospital.
+-->
+
+```{r}
+#| label: supuestos
+p_no_expuestos <- 0.20   # proporción del resultado en los no expuestos
+p_expuestos    <- 0.35   # proporción clínicamente relevante en los expuestos
+prevalencia    <- 0.20   # proporción de expuestos en la población
+alfa           <- 0.05
+potencia_obj   <- 0.80
+perdidas       <- 0.10   # proporción prevista de pérdidas
+
+library(pwr)
+h <- ES.h(p_expuestos, p_no_expuestos)
+n_total <- 50
+while (pwr.2p2n.test(h = h, n1 = n_total * prevalencia, n2 = n_total * (1 - prevalencia),
+                     sig.level = alfa)$power < potencia_obj) n_total <- n_total + 10
+n_revisar <- ceiling(n_total / (1 - perdidas))
+odds <- function(p) p / (1 - p)
+or_relevante <- odds(p_expuestos) / odds(p_no_expuestos)
+pct <- function(x) paste0(format(100 * x, decimal.mark = ","), " %")
+```
+
+# Resumen
+
+[Máximo 250 palabras: pregunta, diseño, población, variable principal, tamaño muestral y análisis.]
+
+# Antecedentes y justificación
+
+[Qué se sabe, qué no se sabe y por qué este estudio es útil para los pacientes del servicio.
+Citar la bibliografía clave.]
+
+# Hipótesis y objetivos
+
+**Pregunta (PICO).** En [población], ¿[exposición] frente a [comparación] se asocia a [resultado]?
+
+- **Objetivo principal:** [uno solo, medible].
+- **Objetivos secundarios:** [lista breve].
+
+# Diseño
+
+[Cohorte retrospectiva / prospectiva, casos y controles, transversal, ensayo clínico…].
+Guía de publicación que se seguirá: [STROBE / CONSORT / STARD].
+
+# Población
+
+- **Criterios de inclusión:** [ ].
+- **Criterios de exclusión:** [ ].
+- **Periodo y ámbito:** [fechas], [servicio y hospital].
+
+# Variables
+
+| Variable | Tipo | Valores / unidades | Fuente | Papel |
+|---|---|---|---|---|
+| [resultado principal] | [lógica] | [sí / no] | [ ] | resultado |
+| [exposición] | [ ] | [ ] | [ ] | exposición |
+| [edad] | entero | años | historia clínica | ajuste |
+
+# Tamaño muestral
+
+Asumiendo una proporción del resultado del `r pct(p_no_expuestos)` en los no expuestos, una
+prevalencia de la exposición del `r pct(prevalencia)` y considerando clínicamente relevante un
+aumento hasta el `r pct(p_expuestos)` (OR `r format(round(or_relevante, 2), decimal.mark = ",")`),
+se necesitan **`r n_total` pacientes** para detectar esa diferencia con una potencia del
+`r pct(potencia_obj)` y un error α bilateral del `r pct(alfa)`. Previendo un `r pct(perdidas)` de
+pérdidas, se incluirán **`r n_revisar` pacientes**.
+
+# Plan de análisis estadístico
+
+1. **Descripción:** Tabla 1 por grupo de exposición (`gtsummary::tbl_summary()`); media (DE) o
+   mediana (RIC) según la distribución, y n (%).
+2. **Análisis principal:** [regresión logística / Cox / …] ajustada por [variables], con OR/HR e
+   IC 95 %.
+3. **Datos faltantes:** se describirán por variable; análisis principal con casos completos y
+   [análisis de sensibilidad].
+4. **Análisis de sensibilidad:** [ ].
+5. **Software:** R `r paste(R.version$major, R.version$minor, sep = ".")`; nivel de significación
+   bilateral de 0,05.
+
+# Aspectos éticos y protección de datos
+
+El estudio se someterá al dictamen del CEIm de [ ]. Los datos se recogerán **seudonimizados**: la
+tabla que relaciona el número de historia con el código del estudio la custodiará el investigador
+principal, separada de la base de análisis (Ley Orgánica 3/2018, disposición adicional 17.ª, y
+Reglamento (UE) 2016/679). [Consentimiento informado / solicitud de exención].
+
+# Cronograma
+
+| Fase | Meses |
+|---|---|
+| Aprobación del CEIm | 1-2 |
+| Recogida de datos | 3-5 |
+| Análisis | 6 |
+| Comunicación (póster, artículo) | 7-8 |
+
+# Bibliografía
+
+[Formato Vancouver.]

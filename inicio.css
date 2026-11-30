@@ -19,3 +19,21 @@ body.quarto-dark .pil-datos    { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #2f3c4
 .pil-panel .tarjeta:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .pil-panel .tarjeta { border-color: var(--linea); }
 .pil-panel .tarjeta h4 { color: var(--tinta); }
+
+/* Bloque «Aprende desde cero» */
+.aprende { border: 1px solid var(--bs-border-color); border-radius: 1.1rem; padding: 1.2rem 1.4rem 1rem;
+  margin: 1.4rem 0 .4rem; background: var(--bs-tertiary-bg); }
+.aprende h2 { font-size: 1.25rem; margin: 0 0 .4rem; border: 0; padding: 0; }
+.aprende > p { margin-bottom: .8rem; }
+.aprende-enlaces { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin-bottom: .7rem; }
+@media (max-width: 991px) { .aprende-enlaces { grid-template-columns: repeat(2, 1fr); } }
+.aprende-enlaces a { display: flex; flex-direction: column; gap: .1rem; padding: .65rem .8rem; border-radius: .8rem;
+  border: 1px solid var(--linea); border-left: 5px solid var(--c); background: var(--bs-body-bg);
+  text-decoration: none; color: var(--bs-body-color); transition: transform .15s ease, box-shadow .15s ease; }
+.aprende-enlaces a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.aprende-enlaces b { color: var(--tinta); }
+.aprende-enlaces small { color: var(--bs-secondary-color); line-height: 1.25; }
+.aprende-pie { margin: 0; font-weight: 600; }
+
+/* La descripción de Inicio es solo para buscadores y redes: no se repite en pantalla */
+#title-block-header .description { display: none; }

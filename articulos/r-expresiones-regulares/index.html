@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -565,7 +565,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="los-datos">0. Los datos</h2>
 <p>Notas que escriben los empleados de la zapatería «El Paso», cada uno a su manera:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>notas <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Pedido VIG-2025-031: 3 pares talla 42, total 241,12 €"</span>,</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pedido SAN-2025-114 · 1 par talla 38 · total 82,68 €"</span>,</span>
@@ -574,27 +575,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Consulta sin pedido: ¿tenéis la talla 36?"</span>,</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Pedido SAN-2025-201: 4 pares talla 39, total 310,00 € (CP 15705)"</span></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>El objetivo, al final: una tabla con el tipo de nota, la tienda, los pares, la talla y el importe.</p>
 </section>
 <section id="buscar-un-texto-fijo" class="level2">
 <h2 class="anchored" data-anchor-id="buscar-un-texto-fijo">1. Buscar un texto fijo</h2>
 <p>El patrón más sencillo es un texto tal cual. Por defecto se distinguen mayúsculas y minúsculas:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="st">"Pedido"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="st">"Pedido"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE FALSE  TRUE FALSE  TRUE</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="fu">regex</span>(<span class="st">"pedido"</span>, <span class="at">ignore_case =</span> <span class="cn">TRUE</span>))</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE  TRUE FALSE  TRUE  TRUE  TRUE</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grepl</span>(<span class="st">"pedido"</span>, notas, <span class="at">ignore.case =</span> <span class="cn">TRUE</span>)          <span class="co"># lo mismo en R base</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE  TRUE FALSE  TRUE  TRUE  TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="los-caracteres-especiales" class="level2">
 <h2 class="anchored" data-anchor-id="los-caracteres-especiales">2. Los caracteres especiales</h2>
 <p>Algunos caracteres no se buscan a sí mismos: tienen un significado. El más traicionero es el <strong>punto</strong>, que significa «<strong>cualquier carácter</strong>»:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(<span class="fu">c</span>(<span class="st">"44.5"</span>, <span class="st">"4415"</span>), <span class="st">"44.5"</span>)       <span class="co"># el punto vale por el "1"</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(<span class="fu">c</span>(<span class="st">"44.5"</span>, <span class="st">"4415"</span>), <span class="st">"44.5"</span>)       <span class="co"># el punto vale por el "1"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE TRUE</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(<span class="fu">c</span>(<span class="st">"44.5"</span>, <span class="st">"4415"</span>), <span class="st">"44</span><span class="sc">\\</span><span class="st">.5"</span>)     <span class="co"># \\. = un punto de verdad</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(<span class="fu">c</span>(<span class="st">"44.5"</span>, <span class="st">"4415"</span>), <span class="fu">fixed</span>(<span class="st">"44.5"</span>))  <span class="co"># o sin patrones: texto literal</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Los especiales son <code>. ^ $ * + ? ( ) [ ] { } | \</code>. Para buscar uno de ellos se le pone delante una barra invertida, que <strong>en R se escribe doble</strong> (<code>"\\."</code>), porque la propia cadena de R ya usa <code>\</code> para cosas como <code>"\n"</code>.</p>
 </section>
 <section id="clases-y-cuantificadores" class="level2">
@@ -656,73 +662,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tbody>
 </table>
 <p>Con eso ya se describe un código de pedido: tres letras, guion, cuatro dígitos, guion, tres dígitos.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"[A-Za-z]{3}-</span><span class="sc">\\</span><span class="st">d{4}-</span><span class="sc">\\</span><span class="st">d{3}"</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "VIG-2025-031" "SAN-2025-114" "COR-2025-007" "vig-2025-140" NA</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"[A-Za-z]{3}-</span><span class="sc">\\</span><span class="st">d{4}-</span><span class="sc">\\</span><span class="st">d{3}"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "VIG-2025-031" "SAN-2025-114" "COR-2025-007" "vig-2025-140" NA            </span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] "SAN-2025-201"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="El patrón [A-Za-z]{3}-\d{4}-\d{3} descompuesto en cinco piezas alineadas con el texto VIG-2025-031: [A-Za-z]{3} con VIG (3 letras), un guion, \d{4} con 2025 (4 dígitos), otro guion y \d{3} con 031 (3 dígitos)."></p>
 </figure>
 </div>
 <p>La quinta nota no tiene código y devuelve <code>NA</code>. Con la talla aparece un detalle: <code>\\d+</code> se detiene en el punto de <code>44.5</code>. La parte decimal es <strong>opcional</strong>, así que va entre paréntesis seguida de <code>?</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"talla </span><span class="sc">\\</span><span class="st">d+"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"talla </span><span class="sc">\\</span><span class="st">d+"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "talla 42" "talla 38" "talla 40" "talla 44" "talla 36" "talla 39"</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"talla </span><span class="sc">\\</span><span class="st">d+(</span><span class="sc">\\</span><span class="st">.5)?"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "talla 42"   "talla 38"   "talla 40"   "talla 44.5" "talla 36"</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "talla 42"   "talla 38"   "talla 40"   "talla 44.5" "talla 36"  </span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6] "talla 39"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Y el importe: un signo menos opcional, cifras, y una coma con decimales también opcional:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"-?</span><span class="sc">\\</span><span class="st">d+(,</span><span class="sc">\\</span><span class="st">d+)? €"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(notas, <span class="st">"-?</span><span class="sc">\\</span><span class="st">d+(,</span><span class="sc">\\</span><span class="st">d+)? €"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "241,12 €"  "82,68 €"   "-121,12 €" "95 €"      NA          "310,00 €"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="anclas-y-alternativas" class="level2">
 <h2 class="anchored" data-anchor-id="anclas-y-alternativas">4. Anclas y alternativas</h2>
 <p><code>^</code> ancla el patrón al <strong>principio</strong> del texto y <code>$</code> al <strong>final</strong>. La barra <code>|</code> significa «<strong>o</strong>»:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="st">"^Pedido"</span>)              <span class="co"># empieza por "Pedido"</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="st">"^Pedido"</span>)              <span class="co"># empieza por "Pedido"</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE FALSE  TRUE FALSE  TRUE</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="st">"€$"</span>)                   <span class="co"># termina en "€"</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE  TRUE  TRUE  TRUE FALSE FALSE</span></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(notas, <span class="st">"^(Pedido|Devolución)"</span>)</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE  TRUE  TRUE FALSE  TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Las anclas son las que permiten <strong>validar</strong> un formato completo, y no solo encontrarlo dentro del texto. Un código postal español tiene cinco dígitos y empieza por una provincia del 01 al 52:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"15705"</span>, <span class="st">"1570"</span>, <span class="st">"08001"</span>, <span class="st">"52005"</span>, <span class="st">"5A001"</span>, <span class="st">"99999"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>cp <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"15705"</span>, <span class="st">"1570"</span>, <span class="st">"08001"</span>, <span class="st">"52005"</span>, <span class="st">"5A001"</span>, <span class="st">"99999"</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(cp, <span class="st">"^(0[1-9]|[1-4]</span><span class="sc">\\</span><span class="st">d|5[0-2])</span><span class="sc">\\</span><span class="st">d{3}$"</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE  TRUE  TRUE FALSE FALSE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Sin <code>^</code> y <code>$</code>, <code>"157051"</code> (seis cifras) pasaría, porque <strong>contiene</strong> un trozo válido de cinco.</p>
 </section>
 <section id="grupos-sacar-los-trozos" class="level2">
 <h2 class="anchored" data-anchor-id="grupos-sacar-los-trozos">5. Grupos: sacar los trozos</h2>
 <p>Los paréntesis, además de agrupar, <strong>capturan</strong> lo que encuentran. <code>str_match()</code> devuelve una matriz: la primera columna es la coincidencia completa y las siguientes, cada grupo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_match</span>(notas, <span class="st">"([A-Za-z]{3})-(</span><span class="sc">\\</span><span class="st">d{4})-(</span><span class="sc">\\</span><span class="st">d{3})"</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      [,1]           [,2]  [,3]   [,4]</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_match</span>(notas, <span class="st">"([A-Za-z]{3})-(</span><span class="sc">\\</span><span class="st">d{4})-(</span><span class="sc">\\</span><span class="st">d{3})"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      [,1]           [,2]  [,3]   [,4] </span></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1,] "VIG-2025-031" "VIG" "2025" "031"</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [2,] "SAN-2025-114" "SAN" "2025" "114"</span></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [3,] "COR-2025-007" "COR" "2025" "007"</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [4,] "vig-2025-140" "vig" "2025" "140"</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5,] NA             NA    NA     NA</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [5,] NA             NA    NA     NA   </span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [6,] "SAN-2025-201" "SAN" "2025" "201"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Al sustituir, <code>\\1</code>, <code>\\2</code>… recuperan cada grupo, y permiten <strong>reordenar</strong>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_replace</span>(notas[<span class="dv">1</span>], <span class="st">"(</span><span class="sc">\\</span><span class="st">w{3})-(</span><span class="sc">\\</span><span class="st">d{4})-(</span><span class="sc">\\</span><span class="st">d{3})"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">3/</span><span class="sc">\\</span><span class="st">2 (</span><span class="sc">\\</span><span class="st">1)"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_replace</span>(notas[<span class="dv">1</span>], <span class="st">"(</span><span class="sc">\\</span><span class="st">w{3})-(</span><span class="sc">\\</span><span class="st">d{4})-(</span><span class="sc">\\</span><span class="st">d{3})"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">3/</span><span class="sc">\\</span><span class="st">2 (</span><span class="sc">\\</span><span class="st">1)"</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Pedido 031/2025 (VIG): 3 pares talla 42, total 241,12 €"</span></span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sub</span>(<span class="st">"(</span><span class="sc">\\</span><span class="st">w{3})-(</span><span class="sc">\\</span><span class="st">d{4})-(</span><span class="sc">\\</span><span class="st">d{3})"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">3/</span><span class="sc">\\</span><span class="st">2 (</span><span class="sc">\\</span><span class="st">1)"</span>, notas[<span class="dv">1</span>])     <span class="co"># R base</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "Pedido 031/2025 (VIG): 3 pares talla 42, total 241,12 €"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Para sacar <strong>todas</strong> las coincidencias, no solo la primera, <code>str_extract_all()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract_all</span>(<span class="st">"Tallas disponibles: 38, 39, 40 y 42"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">d+"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract_all</span>(<span class="st">"Tallas disponibles: 38, 39, 40 y 42"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">d+"</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "38" "39" "40" "42"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Devuelve una <a href="../r-listas-matrices/">lista</a>, porque cada texto puede tener un número distinto de coincidencias.</p>
 </section>
 <section id="codicioso-o-perezoso" class="level2">
 <h2 class="anchored" data-anchor-id="codicioso-o-perezoso">6. Codicioso o perezoso</h2>
 <p>Los cuantificadores son <strong>codiciosos</strong>: se comen todo lo que pueden. Si quieres el mínimo, añade <code>?</code> detrás:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(<span class="st">"total 241,12 € (envío 5 €)"</span>, <span class="st">"total .+€"</span>)      <span class="co"># hasta el ÚLTIMO €</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(<span class="st">"total 241,12 € (envío 5 €)"</span>, <span class="st">"total .+€"</span>)      <span class="co"># hasta el ÚLTIMO €</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "total 241,12 € (envío 5 €"</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str_extract</span>(<span class="st">"total 241,12 € (envío 5 €)"</span>, <span class="st">"total .+?€"</span>)     <span class="co"># hasta el PRIMERO</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "total 241,12 €"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="todo-junto-de-notas-a-tabla" class="level2">
 <h2 class="anchored" data-anchor-id="todo-junto-de-notas-a-tabla">7. Todo junto: de notas a tabla</h2>
 <p>Con <a href="../tidyverse-primeros-pasos/">dplyr</a>, un patrón por columna. <code>str_match(…)[, 2]</code> toma el primer grupo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">nota =</span> notas) <span class="sc">|&gt;</span></span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">nota =</span> notas) <span class="sc">|&gt;</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">str_detect</span>(nota, <span class="fu">regex</span>(<span class="st">"^(pedido|devolución)"</span>, <span class="at">ignore_case =</span> <span class="cn">TRUE</span>))) <span class="sc">|&gt;</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">tipo   =</span> <span class="fu">str_to_lower</span>(<span class="fu">str_extract</span>(nota, <span class="st">"^</span><span class="sc">\\</span><span class="st">w+"</span>)),</span>
@@ -737,11 +762,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 × 5</span></span>
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   tipo       tienda pares talla  total</span></span>
 <span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;      &lt;chr&gt;  &lt;int&gt; &lt;dbl&gt;  &lt;dbl&gt;</span></span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 pedido     VIG        3  42    241.</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 pedido     VIG        3  42    241. </span></span>
 <span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 pedido     SAN        1  38     82.7</span></span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 devolución COR        2  40   -121.</span></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 pedido     VIG        1  44.5   95</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 devolución COR        2  40   -121. </span></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 pedido     VIG        1  44.5   95  </span></span>
 <span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 pedido     SAN        4  39    310</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Dos detalles: <code>\\w</code> sí incluye las letras con tilde (por eso «devolución» sale entera), y el importe hay que pasarlo de coma a punto antes de <code>as.numeric()</code>.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -769,6 +795,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>El cuantificador solo afecta a lo que tiene justo delante.</strong> La primera versión del patrón de los pares fue <code>"(\\d+) pares?"</code>, pensando en «par o pares». Pero <code>s?</code> hace opcional solo la <code>s</code>: el patrón exige «pare» y no encuentra «1 par», que salía <code>NA</code>. Para que sea opcional un trozo de varios caracteres hay que agruparlo: <code>"par(es)?"</code>.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Escribe un patrón que diga si cada texto es <strong>exactamente</strong> un código de pedido válido: tres letras <strong>mayúsculas</strong>, guion, cuatro cifras, guion y tres cifras.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>codigos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"VIG-2025-031"</span>, <span class="st">"vig-2025-140"</span>, <span class="st">"SAN-25-114"</span>,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>             <span class="st">"COR-2025-0071"</span>, <span class="st">"Pedido SAN-2025-201"</span>)</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">str_detect</span>(codigos, <span class="st">"..."</span>)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1]  TRUE FALSE FALSE FALSE FALSE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Sin anclas, <code>"[A-Z]{3}-\\d{4}-\\d{3}"</code> acepta <code>COR-2025-0071</code> y <code>Pedido SAN-2025-201</code> porque <strong>contienen</strong> un código. Añade <code>^</code> al principio y <code>$</code> al final.</p>
+</div>
+</div>
+</div>
+<p>Deja tu patrón en las respuestas. ¿Cómo aceptarías también las minúsculas? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/expresiones-regulares.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -842,7 +894,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li><strong>Siguiente píldora:</strong> qué hay de verdad dentro de un objeto de R, en <a href="../r-objetos-por-dentro/">Objetos por dentro</a>.</li>
+<li><strong>Siguiente píldora:</strong> <a href="../ggplot2-un-paso-mas/">Gráficos con ggplot2: un paso más</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1304,7 +1356,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

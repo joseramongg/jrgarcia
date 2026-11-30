@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -553,7 +553,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="un-gráfico-de-dispersión" class="level2">
 <h2 class="anchored" data-anchor-id="un-gráfico-de-dispersión">1. Un gráfico de dispersión</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plotly)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>coches <span class="ot">&lt;-</span> mtcars</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>coches<span class="sc">$</span>modelo <span class="ot">&lt;-</span> <span class="fu">rownames</span>(mtcars)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>coches<span class="sc">$</span>cambio <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(coches<span class="sc">$</span>am <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"Manual"</span>, <span class="st">"Automático"</span>)</span>
@@ -564,6 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">separators =</span> <span class="st">",."</span>)</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(p)</span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] "plotly"     "htmlwidget"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <ul>
 <li>Las columnas se indican con <strong>tilde</strong> (<code>~wt</code>): es la forma de plotly de decir «la columna <code>wt</code>».</li>
 <li><code>color = ~cambio</code> colorea por grupos y crea la leyenda, en la que se puede pulsar para ocultarlos.</li>
@@ -574,28 +576,34 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="guardarlo-como-página-web" class="level2">
 <h2 class="anchored" data-anchor-id="guardarlo-como-página-web">2. Guardarlo como página web</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>htmlwidgets<span class="sc">::</span><span class="fu">saveWidget</span>(p, <span class="st">"coches.html"</span>, <span class="at">selfcontained =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">"Consumo y peso"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>htmlwidgets<span class="sc">::</span><span class="fu">saveWidget</span>(p, <span class="st">"coches.html"</span>, <span class="at">selfcontained =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">"Consumo y peso"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"coches.html"</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Con <code>selfcontained = TRUE</code>, todo el gráfico (datos y código) va dentro de un único fichero HTML, que se puede enviar por correo o subir a una web. Es el que está insertado al principio de este artículo.</p>
 </section>
 <section id="de-ggplot2-a-interactivo-en-una-línea" class="level2">
 <h2 class="anchored" data-anchor-id="de-ggplot2-a-interactivo-en-una-línea">3. De ggplot2 a interactivo en una línea</h2>
 <p>Si ya tienes un gráfico de <a href="../ggplot2-un-paso-mas/">ggplot2</a>, <code>ggplotly()</code> lo convierte:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>g <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(airquality, <span class="fu">aes</span>(Temp, Ozone, <span class="at">colour =</span> <span class="fu">factor</span>(Month))) <span class="sc">+</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Temperatura (°F)"</span>, <span class="at">y =</span> <span class="st">"Ozono"</span>, <span class="at">colour =</span> <span class="st">"Mes"</span>)</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> <span class="fu">ggplotly</span>(g)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Es la forma más rápida de empezar: haces el gráfico como siempre y le añades interactividad al final. Para controlar los detalles (las etiquetas al pasar el ratón, por ejemplo), <code>plot_ly()</code> da más juego.</p>
 </section>
 <section id="series-temporales-con-zoom" class="level2">
 <h2 class="anchored" data-anchor-id="series-temporales-con-zoom">4. Series temporales con zoom</h2>
 <p>Para una serie larga, un <strong>deslizador</strong> bajo el gráfico permite elegir el periodo:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>aire <span class="ot">&lt;-</span> airquality</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>aire <span class="ot">&lt;-</span> airquality</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>aire<span class="sc">$</span>fecha <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">paste</span>(<span class="dv">1973</span>, aire<span class="sc">$</span>Month, aire<span class="sc">$</span>Day, <span class="at">sep =</span> <span class="st">"-"</span>))</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pl <span class="ot">&lt;-</span> <span class="fu">plot_ly</span>(aire, <span class="at">x =</span> <span class="sc">~</span>fecha, <span class="at">y =</span> <span class="sc">~</span>Temp, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">"lines"</span>, <span class="at">line =</span> <span class="fu">list</span>(<span class="at">color =</span> <span class="st">"#be185d"</span>)) <span class="sc">|&gt;</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">layout</span>(<span class="at">xaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">""</span>, <span class="at">rangeslider =</span> <span class="fu">list</span>(<span class="at">visible =</span> <span class="cn">TRUE</span>)), <span class="at">yaxis =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Temperatura (°F)"</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Imagen fija del gráfico interactivo: puntos naranjas (cambio automático) y azules (manual) del consumo frente al peso de 32 coches, con la barra de herramientas de plotly arriba a la derecha y la leyenda."></p>
@@ -634,6 +642,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Mandar datos sensibles dentro del HTML.</strong> Un gráfico autocontenido lleva <strong>todos los datos</strong> dentro del fichero, aunque solo se vean resumidos: cualquiera puede extraerlos. Con datos de pacientes o de personas, agrega o anonimiza antes de compartirlo.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Con <code>plot_ly()</code>, dibuja el <strong>ozono</strong> frente a la <strong>temperatura</strong> de <code>airquality</code>, coloreado por mes, de forma que al pasar el ratón se vea la <strong>fecha</strong> de cada día.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>aire<span class="sc">$</span>fecha <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">paste</span>(<span class="dv">1973</span>, aire<span class="sc">$</span>Month, aire<span class="sc">$</span>Day, <span class="at">sep =</span> <span class="st">"-"</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(aire, <span class="at">x =</span> <span class="sc">~</span>Temp, <span class="at">y =</span> <span class="sc">~</span>Ozone, <span class="at">color =</span> <span class="sc">~</span><span class="fu">factor</span>(Month), <span class="at">text =</span> <span class="sc">~</span>fecha, ...)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Usa <code>type = "scatter", mode = "markers"</code> y <code>hovertemplate = "%{text}&lt;br&gt;Ozono: %{y}&lt;extra&gt;&lt;/extra&gt;"</code>. Los días sin ozono no se dibujan.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/plotly.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -704,7 +735,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
 <li>Para combinar estos gráficos con texto en un informe, <a href="../r-quarto/">Informes con Quarto</a>.</li>
-<li><strong>Siguiente píldora:</strong> cómo entran y salen los datos de R, en <a href="../r-importar-exportar/">Importar y exportar datos: CSV, RDS y Excel</a>.</li>
+<li><strong>Siguiente píldora:</strong> <a href="../r-familia-apply/">La familia apply: apply, lapply, sapply y tapply</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1166,7 +1197,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

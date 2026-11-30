@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -546,7 +546,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="los-datos" class="level2">
 <h2 class="anchored" data-anchor-id="los-datos">1. Los datos</h2>
 <p>La variable de resultado será la <strong>muerte en los 5 primeros años</strong>. Para que todos tengan la misma oportunidad de morir, nos quedamos con quienes fallecieron o se siguieron al menos 5 años. «FLC alto» es el <strong>decil superior</strong> de FLC, como en el estudio original.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(survival)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gtsummary)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(broom)</span>
@@ -568,32 +569,37 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;fct&gt;    &lt;int&gt;      &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;</span></span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 No        5716       64.2       1.05      0.102</span></span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 Sí         657       73.4       1.49      0.428</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Con FLC altas mueren el <strong>43 %</strong> a los 5 años, frente al 10 %. Pero también son <strong>nueve años mayores</strong> y tienen la creatinina más alta. Ahí está el problema.</p>
 </section>
 <section id="el-modelo-crudo" class="level2">
 <h2 class="anchored" data-anchor-id="el-modelo-crudo">2. El modelo crudo</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cruda <span class="ot">&lt;-</span> <span class="fu">glm</span>(muerte_5a <span class="sc">~</span> flc_alto, <span class="at">data =</span> cohorte, <span class="at">family =</span> binomial)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>cruda <span class="ot">&lt;-</span> <span class="fu">glm</span>(muerte_5a <span class="sc">~</span> flc_alto, <span class="at">data =</span> cohorte, <span class="at">family =</span> binomial)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(cruda, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 2 × 7</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   term        estimate std.error statistic  p.value conf.low conf.high</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;          &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept)    0.114    0.0436     -49.8 0           0.105     0.124</span></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 flc_altoSí     6.55     0.0901      20.9 1.17e-96    5.49      7.82</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p><code>exponentiate = TRUE</code> convierte los coeficientes (que están en escala logarítmica) en <strong>odds ratios</strong>. La OR cruda es <strong>6,55</strong>: las FLC altas multiplican por seis y medio la <em>odds</em> de morir.</p>
 </section>
 <section id="el-modelo-ajustado" class="level2">
 <h2 class="anchored" data-anchor-id="el-modelo-ajustado">3. El modelo ajustado</h2>
 <p>Se añaden las variables que pueden <strong>confundir</strong>: las que se asocian a la vez con la exposición (FLC) y con el resultado (muerte), sin estar en el camino causal entre ellas.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ajustada <span class="ot">&lt;-</span> <span class="fu">glm</span>(muerte_5a <span class="sc">~</span> flc_alto <span class="sc">+</span> edad_10 <span class="sc">+</span> sexo <span class="sc">+</span> creatinine, <span class="at">data =</span> cohorte, <span class="at">family =</span> binomial)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ajustada <span class="ot">&lt;-</span> <span class="fu">glm</span>(muerte_5a <span class="sc">~</span> flc_alto <span class="sc">+</span> edad_10 <span class="sc">+</span> sexo <span class="sc">+</span> creatinine, <span class="at">data =</span> cohorte, <span class="at">family =</span> binomial)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tidy</span>(ajustada, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 5 × 7</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   term         estimate std.error statistic   p.value  conf.low conf.high</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;           &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1 (Intercept) 0.0000635    0.331     -29.2  6.21e-187 0.0000328  0.000120</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 flc_altoSí  2.91         0.108       9.90 4.33e- 23 2.36       3.60</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 edad_10     2.78         0.0427     23.9  4.05e-126 2.56       3.02</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 sexoHombre  1.31         0.0875      3.05 2.28e-  3 1.10       1.55</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2 flc_altoSí  2.91         0.108       9.90 4.33e- 23 2.36       3.60    </span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3 edad_10     2.78         0.0427     23.9  4.05e-126 2.56       3.02    </span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 4 sexoHombre  1.31         0.0875      3.05 2.28e-  3 1.10       1.55    </span></span>
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 5 creatinine  1.46         0.0888      4.26 2.01e-  5 1.24       1.75</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Cada OR se lee <strong>a igualdad de las demás variables</strong>:</p>
 <ul>
 <li><strong>FLC altas:</strong> OR 2,91. A igual edad, sexo y creatinina, la <em>odds</em> de morir se multiplica por casi 3.</li>
@@ -605,14 +611,466 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="crudo-frente-a-ajustado" class="level2">
 <h2 class="anchored" data-anchor-id="crudo-frente-a-ajustado">4. Crudo frente a ajustado</h2>
 <p>La tabla que se publica pone los dos modelos lado a lado:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>t_cruda <span class="ot">&lt;-</span> <span class="fu">tbl_regression</span>(cruda, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">label =</span> flc_alto <span class="sc">~</span> <span class="st">"FLC en el decil superior"</span>)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>t_cruda <span class="ot">&lt;-</span> <span class="fu">tbl_regression</span>(cruda, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>, <span class="at">label =</span> flc_alto <span class="sc">~</span> <span class="st">"FLC en el decil superior"</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>t_ajust <span class="ot">&lt;-</span> <span class="fu">tbl_regression</span>(ajustada, <span class="at">exponentiate =</span> <span class="cn">TRUE</span>,</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                          <span class="at">label =</span> <span class="fu">list</span>(flc_alto <span class="sc">~</span> <span class="st">"FLC en el decil superior"</span>, edad_10 <span class="sc">~</span> <span class="st">"Edad (por 10 años)"</span>,</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                                       sexo <span class="sc">~</span> <span class="st">"Sexo"</span>, creatinine <span class="sc">~</span> <span class="st">"Creatinina (mg/dL)"</span>))</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tbl_merge</span>(<span class="fu">list</span>(t_cruda, t_ajust), <span class="at">tab_spanner =</span> <span class="fu">c</span>(<span class="st">"**Cruda**"</span>, <span class="st">"**Ajustada**"</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<table class="caption-top table">
+<div class="cell-output-display">
+<div id="lausumcjxs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#lausumcjxs table {
+  font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#lausumcjxs thead, #lausumcjxs tbody, #lausumcjxs tfoot, #lausumcjxs tr, #lausumcjxs td, #lausumcjxs th {
+  border-style: none;
+}
+
+#lausumcjxs p {
+  margin: 0;
+  padding: 0;
+}
+
+#lausumcjxs .gt_table {
+  display: table;
+  border-collapse: collapse;
+  line-height: normal;
+  margin-left: auto;
+  margin-right: auto;
+  color: #333333;
+  font-size: 16px;
+  font-weight: normal;
+  font-style: normal;
+  background-color: #FFFFFF;
+  width: auto;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #A8A8A8;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #A8A8A8;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_caption {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+#lausumcjxs .gt_title {
+  color: #333333;
+  font-size: 125%;
+  font-weight: initial;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-color: #FFFFFF;
+  border-bottom-width: 0;
+}
+
+#lausumcjxs .gt_subtitle {
+  color: #333333;
+  font-size: 85%;
+  font-weight: initial;
+  padding-top: 3px;
+  padding-bottom: 5px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-color: #FFFFFF;
+  border-top-width: 0;
+}
+
+#lausumcjxs .gt_heading {
+  background-color: #FFFFFF;
+  text-align: center;
+  border-bottom-color: #FFFFFF;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_bottom_border {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_col_headings {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_col_heading {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 6px;
+  padding-left: 5px;
+  padding-right: 5px;
+  overflow-x: hidden;
+}
+
+#lausumcjxs .gt_column_spanner_outer {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: normal;
+  text-transform: inherit;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+#lausumcjxs .gt_column_spanner_outer:first-child {
+  padding-left: 0;
+}
+
+#lausumcjxs .gt_column_spanner_outer:last-child {
+  padding-right: 0;
+}
+
+#lausumcjxs .gt_column_spanner {
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: bottom;
+  padding-top: 5px;
+  padding-bottom: 5px;
+  overflow-x: hidden;
+  display: inline-block;
+  width: 100%;
+}
+
+#lausumcjxs .gt_spanner_row {
+  border-bottom-style: hidden;
+}
+
+#lausumcjxs .gt_group_heading {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  text-align: left;
+}
+
+#lausumcjxs .gt_empty_group_heading {
+  padding: 0.5px;
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  vertical-align: middle;
+}
+
+#lausumcjxs .gt_from_md > :first-child {
+  margin-top: 0;
+}
+
+#lausumcjxs .gt_from_md > :last-child {
+  margin-bottom: 0;
+}
+
+#lausumcjxs .gt_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  margin: 10px;
+  border-top-style: solid;
+  border-top-width: 1px;
+  border-top-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 1px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 1px;
+  border-right-color: #D3D3D3;
+  vertical-align: middle;
+  overflow-x: hidden;
+}
+
+#lausumcjxs .gt_stub {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lausumcjxs .gt_stub_row_group {
+  color: #333333;
+  background-color: #FFFFFF;
+  font-size: 100%;
+  font-weight: initial;
+  text-transform: inherit;
+  border-right-style: solid;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+  padding-left: 5px;
+  padding-right: 5px;
+  vertical-align: top;
+}
+
+#lausumcjxs .gt_row_group_first td {
+  border-top-width: 2px;
+}
+
+#lausumcjxs .gt_row_group_first th {
+  border-top-width: 2px;
+}
+
+#lausumcjxs .gt_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lausumcjxs .gt_first_summary_row {
+  border-top-style: solid;
+  border-top-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_first_summary_row.thick {
+  border-top-width: 2px;
+}
+
+#lausumcjxs .gt_last_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_grand_summary_row {
+  color: #333333;
+  background-color: #FFFFFF;
+  text-transform: inherit;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lausumcjxs .gt_first_grand_summary_row {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-top-style: double;
+  border-top-width: 6px;
+  border-top-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_last_grand_summary_row_top {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-bottom-style: double;
+  border-bottom-width: 6px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_striped {
+  background-color: rgba(128, 128, 128, 0.05);
+}
+
+#lausumcjxs .gt_table_body {
+  border-top-style: solid;
+  border-top-width: 2px;
+  border-top-color: #D3D3D3;
+  border-bottom-style: solid;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_footnotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_footnote {
+  margin: 0px;
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lausumcjxs .gt_sourcenotes {
+  color: #333333;
+  background-color: #FFFFFF;
+  border-bottom-style: none;
+  border-bottom-width: 2px;
+  border-bottom-color: #D3D3D3;
+  border-left-style: none;
+  border-left-width: 2px;
+  border-left-color: #D3D3D3;
+  border-right-style: none;
+  border-right-width: 2px;
+  border-right-color: #D3D3D3;
+}
+
+#lausumcjxs .gt_sourcenote {
+  font-size: 90%;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+#lausumcjxs .gt_left {
+  text-align: left;
+}
+
+#lausumcjxs .gt_center {
+  text-align: center;
+}
+
+#lausumcjxs .gt_right {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#lausumcjxs .gt_font_normal {
+  font-weight: normal;
+}
+
+#lausumcjxs .gt_font_bold {
+  font-weight: bold;
+}
+
+#lausumcjxs .gt_font_italic {
+  font-style: italic;
+}
+
+#lausumcjxs .gt_super {
+  font-size: 65%;
+}
+
+#lausumcjxs .gt_footnote_marks {
+  font-size: 75%;
+  vertical-align: 0.4em;
+  position: initial;
+}
+
+#lausumcjxs .gt_asterisk {
+  font-size: 100%;
+  vertical-align: 0;
+}
+
+#lausumcjxs .gt_indent_1 {
+  text-indent: 5px;
+}
+
+#lausumcjxs .gt_indent_2 {
+  text-indent: 10px;
+}
+
+#lausumcjxs .gt_indent_3 {
+  text-indent: 15px;
+}
+
+#lausumcjxs .gt_indent_4 {
+  text-indent: 20px;
+}
+
+#lausumcjxs .gt_indent_5 {
+  text-indent: 25px;
+}
+
+#lausumcjxs .katex-display {
+  display: inline-flex !important;
+  margin-bottom: 0.75em !important;
+}
+
+#lausumcjxs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+  height: 0px !important;
+}
+</style>
+
+<table class="gt_table caption-top table table-sm table-striped small" data-quarto-bootstrap="false">
 <colgroup>
-<col style="width: 11%">
+<col style="width: 14%">
 <col style="width: 14%">
 <col style="width: 14%">
 <col style="width: 14%">
@@ -621,100 +1079,135 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <col style="width: 14%">
 </colgroup>
 <thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: center;">Cruda</th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;">Ajustada</th>
-<th style="text-align: center;"></th>
-<th style="text-align: center;"></th>
+<tr class="gt_col_headings gt_spanner_row header">
+<th rowspan="2" id="label" class="gt_col_heading gt_columns_bottom_border gt_left" data-quarto-table-cell-role="th" scope="col"><strong>Característica</strong></th>
+<th colspan="3" id="level-1;-estimate_1" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+<strong>Cruda</strong>
+</div></th>
+<th colspan="3" id="level-1;-estimate_2" class="gt_center gt_columns_top_border gt_column_spanner_outer" data-quarto-table-cell-role="th" scope="colgroup"><div class="gt_column_spanner">
+<strong>Ajustada</strong>
+</div></th>
+</tr>
+<tr class="gt_col_headings even">
+<th id="estimate_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>OR</strong></th>
+<th id="conf.low_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>95% CI</strong></th>
+<th id="p.value_1" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>p-valor</strong></th>
+<th id="estimate_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>OR</strong></th>
+<th id="conf.low_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>95% CI</strong></th>
+<th id="p.value_2" class="gt_col_heading gt_columns_bottom_border gt_center" data-quarto-table-cell-role="th" scope="col"><strong>p-valor</strong></th>
 </tr>
 </thead>
-<tbody>
+<tbody class="gt_table_body">
 <tr class="odd">
-<td style="text-align: left;"><strong>Característica</strong></td>
-<td style="text-align: center;"><strong>OR</strong></td>
-<td style="text-align: center;"><strong>IC 95 %</strong></td>
-<td style="text-align: center;"><strong>p</strong></td>
-<td style="text-align: center;"><strong>OR</strong></td>
-<td style="text-align: center;"><strong>IC 95 %</strong></td>
-<td style="text-align: center;"><strong>p</strong></td>
+<td class="gt_row gt_left" headers="label">FLC en el decil superior</td>
+<td class="gt_row gt_center" headers="estimate_1"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_1"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_2"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_2"><br>
+</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>FLC en el decil superior</strong></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;No</td>
+<td class="gt_row gt_center" headers="estimate_1">—</td>
+<td class="gt_row gt_center" headers="conf.low_1">—</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2">—</td>
+<td class="gt_row gt_center" headers="conf.low_2">—</td>
+<td class="gt_row gt_center" headers="p.value_2"><br>
+</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">No</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"></td>
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Sí</td>
+<td class="gt_row gt_center" headers="estimate_1">6,55</td>
+<td class="gt_row gt_center" headers="conf.low_1">5,49 – 7,82</td>
+<td class="gt_row gt_center" headers="p.value_1">&lt;0,001</td>
+<td class="gt_row gt_center" headers="estimate_2">2,91</td>
+<td class="gt_row gt_center" headers="conf.low_2">2,36 – 3,60</td>
+<td class="gt_row gt_center" headers="p.value_2">&lt;0,001</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Sí</td>
-<td style="text-align: center;">6,55</td>
-<td style="text-align: center;">5,49 – 7,82</td>
-<td style="text-align: center;">&lt;0,001</td>
-<td style="text-align: center;">2,91</td>
-<td style="text-align: center;">2,36 – 3,60</td>
-<td style="text-align: center;">&lt;0,001</td>
+<td class="gt_row gt_left" headers="label">Edad (por 10 años)</td>
+<td class="gt_row gt_center" headers="estimate_1"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_1"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2">2,78</td>
+<td class="gt_row gt_center" headers="conf.low_2">2,56 – 3,02</td>
+<td class="gt_row gt_center" headers="p.value_2">&lt;0,001</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Edad (por 10 años)</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">2,78</td>
-<td style="text-align: center;">2,56 – 3,02</td>
-<td style="text-align: center;">&lt;0,001</td>
+<td class="gt_row gt_left" headers="label">Sexo</td>
+<td class="gt_row gt_center" headers="estimate_1"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_1"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_2"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_2"><br>
+</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong>Sexo</strong></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Mujer</td>
+<td class="gt_row gt_center" headers="estimate_1"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_1"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2">—</td>
+<td class="gt_row gt_center" headers="conf.low_2">—</td>
+<td class="gt_row gt_center" headers="p.value_2"><br>
+</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Mujer</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;">—</td>
-<td style="text-align: center;"></td>
+<td class="gt_row gt_left" headers="label">&nbsp;&nbsp;&nbsp;&nbsp;Hombre</td>
+<td class="gt_row gt_center" headers="estimate_1"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_1"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2">1,31</td>
+<td class="gt_row gt_center" headers="conf.low_2">1,10 – 1,55</td>
+<td class="gt_row gt_center" headers="p.value_2">0,002</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Hombre</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">1,31</td>
-<td style="text-align: center;">1,10 – 1,55</td>
-<td style="text-align: center;">0,002</td>
+<td class="gt_row gt_left" headers="label">Creatinina (mg/dL)</td>
+<td class="gt_row gt_center" headers="estimate_1"><br>
+</td>
+<td class="gt_row gt_center" headers="conf.low_1"><br>
+</td>
+<td class="gt_row gt_center" headers="p.value_1"><br>
+</td>
+<td class="gt_row gt_center" headers="estimate_2">1,46</td>
+<td class="gt_row gt_center" headers="conf.low_2">1,24 – 1,75</td>
+<td class="gt_row gt_center" headers="p.value_2">&lt;0,001</td>
 </tr>
-<tr class="odd">
-<td style="text-align: left;">Creatinina (mg/dL)</td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;">1,46</td>
-<td style="text-align: center;">1,24 – 1,75</td>
-<td style="text-align: center;">&lt;0,001</td>
+</tbody><tfoot>
+<tr class="gt_sourcenotes odd">
+<td colspan="7" class="gt_sourcenote">Abreviaciones: CI = Intervalo de confianza, OR = Razón de probabilidades</td>
 </tr>
-</tbody>
+</tfoot>
+
 </table>
+
+</div>
+</div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Dos odds ratios de muerte a 5 años con FLC en el decil superior, en escala logarítmica: la cruda, 6,55, y la ajustada por edad, sexo y creatinina, 2,91. Las dos quedan claramente por encima de 1, pero la ajustada es menos de la mitad."></p>
@@ -764,6 +1257,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>En la misma cohorte, calcula la <strong>OR de ser hombre</strong> para la muerte a 5 años, cruda y ajustada por edad. ¿Qué pasa y por qué?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(muerte_5a <span class="sc">~</span> sexo, ...)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">glm</span>(muerte_5a <span class="sc">~</span> sexo <span class="sc">+</span> edad_10, ...)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; OR cruda: 1,06 · OR ajustada por edad: 1,59</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Compara la edad media de hombres y mujeres con <code>group_by(sexo) |&gt; summarise(mean(age))</code>. Las mujeres de la cohorte son mayores: la edad «tapaba» el mayor riesgo de los hombres. Es una <strong>confusión negativa</strong>.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/med-regresion-logistica.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -1284,7 +1801,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -555,7 +555,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="el-código-con-el-fallo" class="level2">
 <h2 class="anchored" data-anchor-id="el-código-con-el-fallo">0. El código con el fallo</h2>
 <p>Dos funciones para calcular el precio medio por par de una tienda. La segunda llama a la primera:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>precio_medio <span class="ot">&lt;-</span> <span class="cf">function</span>(ventas) {</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>precio_medio <span class="ot">&lt;-</span> <span class="cf">function</span>(ventas) {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">&lt;-</span> <span class="fu">sum</span>(ventas<span class="sc">$</span>importe)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  pares <span class="ot">&lt;-</span> <span class="fu">sum</span>(ventas<span class="sc">$</span>unidades)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  total <span class="sc">/</span> pares</span>
@@ -570,7 +571,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">importe  =</span> <span class="fu">c</span>(<span class="st">"241.12"</span>, <span class="st">"82.68"</span>, <span class="st">"121.12"</span>, <span class="st">"163.21"</span>, <span class="st">"70.50"</span>)</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_tienda</span>(ventas, <span class="st">"Vigo"</span>)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error en sum(ventas$importe): 'type' (character) de argumento no válido</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error in `sum()`:</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! 'type' (character) de argumento no válido</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Cuatro cajas unidas por flechas con el método para depurar: 1. Leer, ¿qué ha fallado?, el mensaje de error; 2. Localizar, ¿en qué función?, con traceback() y rlang::last_trace(); 3. Inspeccionar, ¿por qué?, con browser() y debugonce(f); 4. Proteger, ¿cómo evitar que vuelva?, con stopifnot() y stop()."></p>
@@ -589,14 +592,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1: informe_tienda(ventas, "Vigo")</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Hemos llamado a <code>informe_tienda()</code> (1), que llamó a <code>precio_medio()</code> (2), y ahí, en su línea 3 de código, saltó el error. En RStudio, el botón <strong>Show Traceback</strong> que aparece junto al error hace lo mismo.</p>
 <p>Los paquetes del tidyverse dan errores más explicados, y su equivalente a <code>traceback()</code> es <code>rlang::last_trace()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>ventas <span class="sc">|&gt;</span> <span class="fu">group_by</span>(tienda) <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">total =</span> <span class="fu">sum</span>(importe))</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error in `summarise()`:</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ℹ In argument: `total = sum(importe)`.</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ℹ In group 1: `tienda = "Lugo"`.</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Caused by error in `sum()`:</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! 'type' (character) de argumento no válido</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Run `rlang::last_trace()` to see where the error occurred.</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! 'type' (character) de argumento no válido</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Fíjate en que dplyr ya dice en qué argumento y en qué grupo ha fallado.</p>
 </section>
 <section id="inspeccionar-browser" class="level2">
@@ -680,13 +684,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="el-fallo-silencioso" class="level2">
 <h2 class="anchored" data-anchor-id="el-fallo-silencioso">5. El fallo silencioso</h2>
 <p>Arreglamos la causa (<code>importe</code> a número) y todo parece ir bien… hasta que alguien escribe la tienda en minúsculas:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ventas<span class="sc">$</span>importe <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(ventas<span class="sc">$</span>importe)</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ventas<span class="sc">$</span>importe <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(ventas<span class="sc">$</span>importe)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_tienda</span>(ventas, <span class="st">"Vigo"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 80.95</span></span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_tienda</span>(ventas, <span class="st">"vigo"</span>)</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NaN</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Sin error, sin aviso: un <code>NaN</code>. Estos fallos son <strong>peores</strong> que los errores, porque pueden llegar a un informe sin que nadie lo note. La técnica más sencilla es imprimir pistas con <code>message()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>precio_medio <span class="ot">&lt;-</span> <span class="cf">function</span>(ventas) {</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>precio_medio <span class="ot">&lt;-</span> <span class="cf">function</span>(ventas) {</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">"filas: "</span>, <span class="fu">nrow</span>(ventas), <span class="st">" · importe: "</span>, <span class="fu">sum</span>(ventas<span class="sc">$</span>importe))</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  total <span class="ot">&lt;-</span> <span class="fu">sum</span>(ventas<span class="sc">$</span>importe)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  pares <span class="ot">&lt;-</span> <span class="fu">sum</span>(ventas<span class="sc">$</span>unidades)</span>
@@ -695,12 +702,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_tienda</span>(ventas, <span class="st">"vigo"</span>)</span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; filas: 0 · importe: 0</span></span>
 <span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] NaN</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Cero filas: el filtro no encuentra «vigo», y 0 / 0 es <code>NaN</code>. (Se usa <code>message()</code> y no <code>print()</code> porque los mensajes se pueden silenciar con <code>suppressMessages()</code> y no se mezclan con el resultado.)</p>
 </section>
 <section id="proteger-que-falle-pronto-y-con-un-mensaje-claro" class="level2">
 <h2 class="anchored" data-anchor-id="proteger-que-falle-pronto-y-con-un-mensaje-claro">6. Proteger: que falle pronto y con un mensaje claro</h2>
 <p>Una vez entendido el fallo, el último paso es que <strong>no pueda repetirse en silencio</strong>. Se comprueban los datos al principio de la función:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>informe_tienda <span class="ot">&lt;-</span> <span class="cf">function</span>(datos, tienda) {</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>informe_tienda <span class="ot">&lt;-</span> <span class="cf">function</span>(datos, tienda) {</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">is.data.frame</span>(datos), <span class="fu">is.numeric</span>(datos<span class="sc">$</span>importe))</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span>tienda <span class="sc">%in%</span> datos<span class="sc">$</span>tienda) {</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">"La tienda «"</span>, tienda, <span class="st">"» no existe. Tiendas: "</span>,</span>
@@ -710,13 +719,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">round</span>(<span class="fu">precio_medio</span>(sub), <span class="dv">2</span>)</span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_tienda</span>(ventas, <span class="st">"vigo"</span>)</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error: La tienda «vigo» no existe. Tiendas: Vigo, Santiago, Lugo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error:</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! La tienda «vigo» no existe. Tiendas: Vigo, Santiago, Lugo</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Y si vuelve a llegar el importe como texto, el error ya dice exactamente qué pasa, en la primera línea:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ventas2 <span class="ot">&lt;-</span> ventas</span>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>ventas2 <span class="ot">&lt;-</span> ventas</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>ventas2<span class="sc">$</span>importe <span class="ot">&lt;-</span> <span class="fu">as.character</span>(ventas2<span class="sc">$</span>importe)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">informe_tienda</span>(ventas2, <span class="st">"Vigo"</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error en informe_tienda(ventas2, "Vigo"):</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   is.numeric(datos$importe) is not TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Error in `informe_tienda()`:</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; ! is.numeric(datos$importe) is not TRUE</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <p>Para mensajes y manejo de errores más elaborados (avisos, <code>tryCatch()</code>, condiciones propias), la píldora de <a href="../r-errores-condiciones/">errores y condiciones</a>.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -744,6 +757,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Confundir variables con comandos o funciones dentro del navegador.</strong> En el ejemplo, antes de ejecutar la línea que crea <code>sub</code>, escribir <code>sub</code> en <code>Browse[1]&gt;</code> muestra… el código de la función <code>base::sub()</code>, porque la variable aún no existe. Y si tienes una variable llamada <code>n</code> o <code>c</code>, al escribirla el navegador la toma como comando: usa <code>print(n)</code> para verla.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Esta función devuelve <code>NA</code> para A Coruña. Usa <code>debugonce()</code> o <code>browser()</code> para averiguar por qué y arréglala.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>ventas <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">tienda  =</span> <span class="fu">c</span>(<span class="st">"Vigo"</span>, <span class="st">"Vigo"</span>, <span class="st">"A Coruña"</span>, <span class="st">"A Coruña"</span>, <span class="st">"Lugo"</span>),</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">importe =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">120</span>, <span class="dv">95</span>, <span class="cn">NA</span>, <span class="dv">60</span>))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>media_por_tienda <span class="ot">&lt;-</span> <span class="cf">function</span>(datos) {</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  res <span class="ot">&lt;-</span> <span class="fu">c</span>()</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">unique</span>(datos<span class="sc">$</span>tienda)) res[t] <span class="ot">&lt;-</span> <span class="fu">mean</span>(datos<span class="sc">$</span>importe[datos<span class="sc">$</span>tienda <span class="sc">==</span> t])</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  res</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">media_por_tienda</span>(ventas)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     Vigo A Coruña     Lugo</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      100       NA       60</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dentro del bucle, mira <code>datos$importe[datos$tienda == t]</code> cuando <code>t</code> vale «A Coruña»: hay un <code>NA</code>. <code>mean(…, na.rm = TRUE)</code> lo arregla (y da 95). Ya puestos, reserva <code>res</code> con <code>numeric()</code>.</p>
+</div>
+</div>
+</div>
+<p>Deja tu arreglo en las respuestas. ¿Avisarías de alguna forma de que había un importe vacío? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/r/depurar.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -810,7 +855,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li><strong>Siguiente píldora:</strong> cuando el código funciona pero tarda demasiado, en <a href="../r-rendimiento/">Rendimiento: medir, vectorizar y data.table</a>.</li>
+<li><strong>Siguiente píldora:</strong> <a href="../r-git-renv/">Proyectos reproducibles: git y renv</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/r.html">foro de Ciencia de datos con R</a>.</li>
 </ul>
 
@@ -1272,7 +1317,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

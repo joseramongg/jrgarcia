@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-63d645d9abef02b504b94a27c3f3b338.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-dark-e38a15d9d037f58f4b27c4c81d8da9e8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-f726a92b9f35426d20744f6c0b238255.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -543,6 +543,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="el-bucle" class="level2">
 <h2 class="anchored" data-anchor-id="el-bucle">1. El bucle</h2>
@@ -552,49 +570,64 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, R1 de 1 kiloohmio más o menos 5 % entre los nudos 1 y 2, y C1 de 100 nanofaradios más o menos 10 % entre el nudo 2 y masa." width="302"></p>
 </figure>
 </div>
-<pre class="spice"><code>monte carlo de un filtro rc
-v1 1 0 ac 1
-r1 1 2 1k
-c1 2 0 100n
-.ac dec 50 100 100k
-.control
-setseed 7
-let k = 0
-while k &lt; 500
-  alter r1 = 1k   * (1 + 0.05/3 * sgauss(0))
-  alter c1 = 100n * (1 + 0.10/3 * sgauss(0))
-  run
-  meas ac fc when vdb(2)=-3
-  echo "MC $&amp;fc"
-  destroy all
-  let k = k + 1
-end
-.endc
-.end</code></pre>
-<p>Cada vuelta escribe una línea <code>MC 1612.34</code>. Con <code>ngspice -b mc.cir | grep MC &gt; mc.txt</code> quedan las 500 frecuencias en un fichero.</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">spice</span>(<span class="st">'</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="st">monte carlo de un filtro rc</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="st">v1 1 0 ac 1</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="st">r1 1 2 1k</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="st">c1 2 0 100n</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="st">.ac dec 50 100 100k</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="st">setseed 7</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">let k = 0</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">while k &lt; 500</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">  alter r1 = 1k   * (1 + 0.05/3 * sgauss(0))</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">  alter c1 = 100n * (1 + 0.10/3 * sgauss(0))</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="st">  run</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="st">  meas ac fc when vdb(2)=-3</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="st">  echo "MC $&amp;fc"</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="st">  destroy all</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="st">  let k = k + 1</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="st">end</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="st">'</span>, <span class="at">mostrar =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Cada vuelta escribe una línea <code>MC 1612.34</code>. Con <code>mostrar = FALSE</code>, <code>spice()</code> no imprime las 1000 líneas de la simulación: las guarda en <code>mc</code> para analizarlas.</p>
 </section>
 <section id="el-resultado-como-datos" class="level2">
 <h2 class="anchored" data-anchor-id="el-resultado-como-datos">2. El resultado, como datos</h2>
-<p>Un resumen con <code>awk</code> (o con R, abajo):</p>
-<pre><code>500 circuitos
-media 1585,9 Hz · desviación típica 61,1 Hz · mínimo 1395 Hz · máximo 1766 Hz</code></pre>
+<p>Las 500 líneas <code>MC …</code> quedan guardadas en <code>mc</code>. Sacamos las frecuencias y las resumimos con R:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>fc <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">sub</span>(<span class="st">"^MC "</span>, <span class="st">""</span>, <span class="fu">grep</span>(<span class="st">"^MC "</span>, mc, <span class="at">value =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(fc)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 500</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">c</span>(<span class="at">media =</span> <span class="fu">mean</span>(fc), <span class="at">desviacion =</span> <span class="fu">sd</span>(fc), <span class="at">minimo =</span> <span class="fu">min</span>(fc), <span class="at">maximo =</span> <span class="fu">max</span>(fc)), <span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;      media desviacion     minimo     maximo </span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     1586.4       61.2     1396.0     1766.1</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Histograma de 500 frecuencias de corte simuladas: forma de campana centrada cerca de 1590 hercios, entre unos 1400 y 1770 hercios, con el valor nominal de 1592 hercios marcado."></p>
 </figure>
 </div>
 <ul>
-<li>El valor nominal es 1592 Hz, pero hay circuitos que cortan en <strong>1395 Hz</strong> y otros en <strong>1766 Hz</strong>: un ±12 %.</li>
-<li>El 95 % cae entre la media ± 2 desviaciones: <strong>1464 a 1708 Hz</strong>.</li>
+<li>El valor nominal es 1592 Hz, pero hay circuitos que cortan en <strong>1396 Hz</strong> y otros en <strong>1766 Hz</strong>: un ±12 %.</li>
+<li>El 95 % cae entre la media ± 2 desviaciones: <strong>1464 a 1709 Hz</strong>.</li>
 <li>La tolerancia del condensador (10 %) pesa más que la de la resistencia (5 %). Para mejorar el circuito, conviene pagar por un condensador mejor.</li>
 </ul>
 </section>
 <section id="del-simulador-a-r" class="level2">
 <h2 class="anchored" data-anchor-id="del-simulador-a-r">3. Del simulador a R</h2>
 <p>Es un conjunto de datos como cualquier otro:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mc <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"mc.txt"</span>, <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">"etiqueta"</span>, <span class="st">"fc"</span>))</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(mc<span class="sc">$</span>fc)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(mc<span class="sc">$</span>fc <span class="sc">&gt;</span> <span class="dv">1500</span> <span class="sc">&amp;</span> mc<span class="sc">$</span>fc <span class="sc">&lt;</span> <span class="dv">1700</span>)   <span class="co"># proporción que cumple la especificación</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(fc)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    Min. 1st Qu.  Median    Mean 3rd Qu.    Max. </span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;    1396    1543    1586    1586    1626    1766</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(fc <span class="sc">&gt;</span> <span class="dv">1500</span> <span class="sc">&amp;</span> fc <span class="sc">&lt;</span> <span class="dv">1700</span>)   <span class="co"># proporción que cumple la especificación</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; [1] 0.898</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Si prefieres la terminal, <code>ngspice -b mc.cir | grep MC &gt; mc.txt</code> deja las frecuencias en un fichero que R lee con <code>read.table("mc.txt", col.names = c("etiqueta", "fc"))</code>.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -608,6 +641,30 @@ media 1585,9 Hz · desviación típica 61,1 Hz · mínimo 1395 Hz · máximo 176
 <p>El análisis del <strong>peor caso</strong> pone todas las piezas en su extremo a la vez (R y C al máximo): es seguro pero pesimista, porque eso casi nunca pasa. <strong>Monte Carlo</strong> dice <strong>qué proporción</strong> de circuitos cumplirá. En una fábrica, esa es la pregunta que importa.</p>
 </div>
 </div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>¿Qué mejora más la dispersión de la frecuencia de corte: una resistencia del <strong>1 %</strong> (con el condensador al 10 %) o un condensador del <strong>2 %</strong> (con la resistencia al 5 %)? Haz las dos simulaciones y compara las desviaciones típicas:</p>
+<pre class="spice"><code>alter r1 = 1k   * (1 + 0.01/3 * sgauss(0))   * opción A
+alter c1 = 100n * (1 + 0.02/3 * sgauss(0))   * opción B</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Con <code>setseed 7</code>: la opción A deja la desviación en unos 55 Hz (antes, 61); la B, en unos 30 Hz. Lo que manda es la pieza con más tolerancia: mejorar la resistencia apenas ayuda.</p>
+</div>
+</div>
+</div>
+<p>Deja tus resultados en las respuestas. ¿Cuál saldría más barata? 🙂</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice/montecarlo.html">tema del foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
@@ -1117,7 +1174,7 @@ media 1585,9 Hz · desviación típica 61,1 Hz · mínimo 1395 Hz · máximo 176
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 José Ramón García · jrgarcia.es</p>
+<p>© 2026 José Ramón García · Licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a></p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
