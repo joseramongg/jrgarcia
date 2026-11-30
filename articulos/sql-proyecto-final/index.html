@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="José Ramón García">
+<meta name="description" content="Todo lo de la serie en un solo proyecto: 15 524 pruebas de COVID-19 reales de un hospital pediátrico, un esquema con restricciones que caza los errores de los datos, consultas con ventanas, FILTER y LAG, y un informe final en R con DBI, ggplot2 y gt.">
+
+<title>Proyecto final: de un caso real al informe con R – José Ramón García</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../img/logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-6f8a7f5ae1f8c77f6b1d4f84921fbcdf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-ee5241c709ff9cb7bd7f16a66975fceb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-6f8a7f5ae1f8c77f6b1d4f84921fbcdf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<meta property="og:title" content="Proyecto final: de un caso real al informe con R – José Ramón García">
+<meta property="og:description" content="Todo lo de la serie en un solo proyecto: 15 524 pruebas de COVID-19 reales de un hospital pediátrico, un esquema con restricciones que caza los errores de los datos, consultas con ventanas, FILTER y LAG, y un informe final en R con DBI, ggplot2 y gt.">
+<meta property="og:image" content="https://jrgarcia.es/articulos/sql-proyecto-final/grafico.png">
+<meta property="og:site_name" content="José Ramón García">
+<meta property="og:image:height" content="600">
+<meta property="og:image:width" content="1200">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">José Ramón García</span>
+    </a>
+  </div>
+        <div class="quarto-navbar-tools tools-end">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
+</div>
+          <div id="quarto-search" class="" title="Buscar"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  body.quarto-dark {
+    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
+    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
+    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+<input type="checkbox" id="ml-toggle" class="visually-hidden" aria-hidden="true">
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+<label for="ml-toggle" class="ml-velo" aria-hidden="true"></label>
+
+<div class="ml-panel" role="navigation" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  <nav class="ml-nav">
+    <a class="no-external" href="index.html" data-ruta="index.html">Inicio</a>
+    <a class="no-external" href="articulos.html" data-ruta="articulos.html">Artículos</a>
+    <a class="no-external" href="foro.html" data-ruta="foro.html">Foro</a>
+    <a class="no-external" href="trayectoria.html" data-ruta="trayectoria.html">Trayectoria</a>
+  </nav>
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Proyecto final: de un caso real al informe con R</h1>
+<p class="subtitle lead">Píldora formativa de SQL: consultas paso a paso</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">SQL</div>
+    <div class="quarto-category">DuckDB</div>
+    <div class="quarto-category">R</div>
+    <div class="quarto-category">píldoras formativas</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Todo lo de la serie en un solo proyecto: 15 524 pruebas de COVID-19 reales de un hospital pediátrico, un esquema con restricciones que caza los errores de los datos, consultas con ventanas, FILTER y LAG, y un informe final en R con DBI, ggplot2 y gt.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Autor/a</div>
+    <div class="quarto-title-meta-contents">
+             <p>José Ramón García </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Fecha de publicación</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">30 de noviembre de 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Hasta aquí, la serie ha trabajado con una panadería inventada. Para cerrar, un <strong>caso real</strong>: las pruebas de COVID-19 que hizo un hospital pediátrico de Filadelfia durante los primeros 107 días de la pandemia de 2020. Vamos a recorrer el camino completo de un proyecto de datos: <strong>leer</strong> los datos en bruto, <strong>diseñar</strong> un esquema con restricciones, <strong>limpiar</strong> lo que no encaja, <strong>analizar</strong> con SQL y <strong>presentar</strong> el resultado en R. Cada paso remite a la píldora donde se explicó.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Paso</th>
+<th>Herramienta</th>
+<th>Píldora</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leer un CSV sin crear la tabla antes</td>
+<td><code>read_csv()</code></td>
+<td><a href="../sql-primeros-pasos/">Primeros pasos</a></td>
+</tr>
+<tr class="even">
+<td>Tablas con claves y restricciones</td>
+<td><code>PRIMARY KEY</code>, <code>REFERENCES</code>, <code>CHECK</code></td>
+<td><a href="../sql-crear-tablas/">Crear tablas</a></td>
+</tr>
+<tr class="odd">
+<td>Limpiar al cargar</td>
+<td><code>INSERT … SELECT</code> con <code>CASE</code></td>
+<td><a href="../sql-modificar-datos/">Modificar datos</a></td>
+</tr>
+<tr class="even">
+<td>Contar con condiciones</td>
+<td><code>COUNT(*) FILTER (WHERE …)</code></td>
+<td><a href="../sql-embudos/">Embudos</a></td>
+</tr>
+<tr class="odd">
+<td>Media móvil</td>
+<td><code>SUM(…) OVER (… RANGE BETWEEN …)</code></td>
+<td><a href="../sql-ventanas-lag-acumulados/">Acumulados</a></td>
+</tr>
+<tr class="even">
+<td>Comparar con la fila anterior</td>
+<td><code>LAG()</code></td>
+<td><a href="../sql-ventanas-lag-acumulados/">Acumulados</a></td>
+</tr>
+<tr class="odd">
+<td>Percentiles</td>
+<td><code>median()</code>, <code>quantile_cont()</code></td>
+<td><a href="../sql-agrupar/">Agrupar</a></td>
+</tr>
+<tr class="even">
+<td>Del SQL a R</td>
+<td><code>DBI</code>, <code>ggplot2</code>, <code>gt</code></td>
+<td><a href="../sql-desde-r/">SQL desde R</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="los-datos" class="level2">
+<h2 class="anchored" data-anchor-id="los-datos">0. Los datos</h2>
+<p>Están en el paquete de R <strong>medicaldata</strong> (<code>install.packages("medicaldata")</code>), en la tabla <code>covid_testing</code>. Es un conjunto real, con los pacientes identificados por un número; el paquete añade nombres inventados que no aportan nada, así que los quitamos antes de exportar:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(medicaldata)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> covid_testing</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>datos<span class="sc">$</span>fake_first_name <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>datos<span class="sc">$</span>fake_last_name  <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>readr<span class="sc">::</span><span class="fu">write_csv</span>(datos, <span class="st">"covid_testing.csv"</span>, <span class="at">na =</span> <span class="st">""</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Las columnas que vamos a usar:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Columna</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>subject_id</code></td>
+<td>Número del paciente</td>
+</tr>
+<tr class="even">
+<td><code>gender</code>, <code>age</code></td>
+<td>Sexo y edad (en años)</td>
+</tr>
+<tr class="odd">
+<td><code>pan_day</code></td>
+<td>Día de la pandemia en que se tomó la muestra</td>
+</tr>
+<tr class="even">
+<td><code>clinic_name</code></td>
+<td>Unidad que pidió la prueba (urgencias, UCI pediátrica…)</td>
+</tr>
+<tr class="odd">
+<td><code>demo_group</code></td>
+<td>Tipo de persona: paciente, empleado (<code>client</code>), otros adultos</td>
+</tr>
+<tr class="even">
+<td><code>result</code></td>
+<td><code>positive</code>, <code>negative</code> o <code>invalid</code></td>
+</tr>
+<tr class="odd">
+<td><code>ct_result</code></td>
+<td>Ciclos de la PCR (<em>Ct</em>): cuanto más bajo, más carga viral</td>
+</tr>
+<tr class="even">
+<td><code>drive_thru_ind</code></td>
+<td>1 si la muestra se tomó en el autoservicio, sin bajar del coche</td>
+</tr>
+<tr class="odd">
+<td><code>col_rec_tat</code></td>
+<td>Horas desde que se toma la muestra hasta que llega al laboratorio</td>
+</tr>
+<tr class="even">
+<td><code>rec_ver_tat</code></td>
+<td>Horas desde que llega hasta que se valida el resultado</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="leer-en-bruto-y-mirar" class="level2">
+<h2 class="anchored" data-anchor-id="leer-en-bruto-y-mirar">1. Leer en bruto y mirar</h2>
+<p>Primero, una tabla <strong>en bruto</strong> (<code>crudo</code>) tal como viene. Nada de restricciones todavía: queremos ver los datos antes de decidir nada.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">-- duckdb covid.duckdb</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> crudo <span class="kw">AS</span> <span class="kw">SELECT</span> <span class="op">*</span> <span class="kw">FROM</span> read_csv(<span class="st">'covid_testing.csv'</span>);</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> pruebas, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> subject_id) <span class="kw">AS</span> pacientes,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">MIN</span>(pan_day) <span class="kw">AS</span> primer_dia, <span class="fu">MAX</span>(pan_day) <span class="kw">AS</span> ultimo_dia</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> crudo;</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> result, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> n <span class="kw">FROM</span> crudo <span class="kw">GROUP</span> <span class="kw">BY</span> result <span class="kw">ORDER</span> <span class="kw">BY</span> n <span class="kw">DESC</span>;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌─────────┬───────────┬────────────┬────────────┐
+│ pruebas │ pacientes │ primer_dia │ ultimo_dia │
+├─────────┼───────────┼────────────┼────────────┤
+│   15524 │     12344 │          4 │        107 │
+└─────────┴───────────┴────────────┴────────────┘
+┌──────────┬───────┐
+│  result  │   n   │
+├──────────┼───────┤
+│ negative │ 14358 │
+│ positive │   865 │
+│ invalid  │   301 │
+└──────────┴───────┘</code></pre>
+<p>Hay <strong>más pruebas que pacientes</strong>: algunos se hicieron varias. Antes de separar los pacientes en su propia tabla, comprobamos que el sexo y la edad de cada uno no cambian entre pruebas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> subject_id, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> gender) <span class="kw">AS</span> sexos, <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> age) <span class="kw">AS</span> edades</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> crudo <span class="kw">GROUP</span> <span class="kw">BY</span> subject_id</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> gender) <span class="op">&gt;</span> <span class="dv">1</span> <span class="kw">OR</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> age) <span class="op">&gt;</span> <span class="dv">1</span>;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌────────────┬───────┬────────┐
+│ subject_id │ sexos │ edades │
+└────────────┴───────┴────────┘
+            0 rows</code></pre>
+<p>Cero filas: cada paciente tiene un solo sexo y una sola edad. Podemos <a href="../sql-normalizacion/">normalizar</a> sin perder nada.</p>
+</section>
+<section id="diseñar-el-esquema" class="level2">
+<h2 class="anchored" data-anchor-id="diseñar-el-esquema">2. Diseñar el esquema</h2>
+<p>Dos tablas: <strong>pacientes</strong> (una fila por persona) y <strong>pruebas</strong> (una fila por muestra). Las restricciones dicen lo que consideramos un dato <strong>posible</strong>: una edad entre 0 y 120 años, un resultado de tres valores, unos tiempos entre 0 y 72 horas.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> pacientes (</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  id_paciente <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  sexo        <span class="dt">VARCHAR</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (sexo <span class="kw">IN</span> (<span class="st">'female'</span>, <span class="st">'male'</span>)),</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  edad        <span class="dt">DECIMAL</span>(<span class="dv">4</span>,<span class="dv">1</span>) <span class="kw">CHECK</span> (edad <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">120</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>);</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">TABLE</span> pruebas (</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  id_prueba        <span class="dt">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  id_paciente      <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> pacientes (id_paciente),</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  dia              <span class="dt">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  unidad           <span class="dt">VARCHAR</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  grupo            <span class="dt">VARCHAR</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  resultado        <span class="dt">VARCHAR</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (resultado <span class="kw">IN</span> (<span class="st">'positive'</span>, <span class="st">'negative'</span>, <span class="st">'invalid'</span>)),</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>  ct               <span class="dt">DECIMAL</span>(<span class="dv">4</span>,<span class="dv">2</span>),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>  autoservicio     <span class="dt">BOOLEAN</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>  horas_recepcion  <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">1</span>) <span class="kw">CHECK</span> (horas_recepcion <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">72</span>),</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  horas_validacion <span class="dt">DECIMAL</span>(<span class="dv">8</span>,<span class="dv">1</span>) <span class="kw">CHECK</span> (horas_validacion <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">72</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>);</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Y al cargar los pacientes, la primera sorpresa:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> pacientes</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> subject_id, gender, age <span class="kw">FROM</span> crudo;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Constraint Error: CHECK constraint failed on table "pacientes" with expression CHECK((edad BETWEEN 0 AND 120))</code></pre>
+<p><strong>La restricción ha hecho su trabajo</strong>: hay un dato imposible y la base de datos se niega a guardarlo.</p>
+</section>
+<section id="encontrar-y-limpiar-lo-que-no-encaja" class="level2">
+<h2 class="anchored" data-anchor-id="encontrar-y-limpiar-lo-que-no-encaja">3. Encontrar y limpiar lo que no encaja</h2>
+<p>Buscamos en <code>crudo</code> todo lo que violaría las restricciones:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'edad &gt; 120'</span> <span class="kw">AS</span> problema, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> filas <span class="kw">FROM</span> crudo <span class="kw">WHERE</span> age <span class="op">&gt;</span> <span class="dv">120</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span> <span class="kw">SELECT</span> <span class="st">'recepción &lt; 0 o &gt; 72 h'</span>, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> crudo <span class="kw">WHERE</span> col_rec_tat <span class="kw">NOT</span> <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">72</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span> <span class="kw">SELECT</span> <span class="st">'validación &lt; 0 o &gt; 72 h'</span>, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> crudo <span class="kw">WHERE</span> rec_ver_tat <span class="kw">NOT</span> <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">72</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="kw">UNION</span> <span class="kw">ALL</span> <span class="kw">SELECT</span> <span class="st">'ct vacío'</span>, <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> crudo <span class="kw">WHERE</span> ct_result <span class="kw">IS</span> <span class="kw">NULL</span>;</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> subject_id, age, col_rec_tat, rec_ver_tat <span class="kw">FROM</span> crudo</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> age <span class="op">&gt;</span> <span class="dv">120</span> <span class="kw">OR</span> col_rec_tat <span class="op">&gt;</span> <span class="dv">1000</span> <span class="kw">OR</span> rec_ver_tat <span class="op">&lt;</span> <span class="dv">0</span> <span class="kw">ORDER</span> <span class="kw">BY</span> subject_id;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌─────────────────────────┬───────┐
+│        problema         │ filas │
+├─────────────────────────┼───────┤
+│ edad &gt; 120              │     1 │
+│ recepción &lt; 0 o &gt; 72 h  │     8 │
+│ validación &lt; 0 o &gt; 72 h │    16 │
+│ ct vacío                │   209 │
+└─────────────────────────┴───────┘
+┌────────────┬────────┬─────────────┬─────────────┐
+│ subject_id │  age   │ col_rec_tat │ rec_ver_tat │
+├────────────┼────────┼─────────────┼─────────────┤
+│        214 │    0.6 │      1057.5 │         4.5 │
+│        801 │    6.0 │     61370.2 │         4.1 │
+│       3049 │  138.0 │        23.8 │         3.7 │
+│       4268 │    1.0 │        16.0 │       -18.6 │
+│      11684 │   15.0 │      1322.1 │         8.6 │
+└────────────┴────────┴─────────────┴─────────────┘</code></pre>
+<p>Un paciente de 138 años, una muestra que tardó <strong>siete años</strong> (61 370 horas) en llegar al laboratorio y otra que se validó 18 horas <strong>antes</strong> de recibirse. Son errores de registro. La decisión: <strong>no borrar la prueba</strong> (su resultado sí vale), sino dejar vacío (<code>NULL</code>) el dato imposible. Se hace al copiar de <code>crudo</code> a las tablas definitivas:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> pacientes</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> subject_id, gender,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span> <span class="cf">WHEN</span> age <span class="op">&lt;=</span> <span class="dv">120</span> <span class="cf">THEN</span> age <span class="cf">END</span>            <span class="co">-- 138 años: imposible → NULL</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> crudo;</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> pruebas</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="dt">rowid</span> <span class="op">+</span> <span class="dv">1</span>, subject_id, pan_day, clinic_name, demo_group, result, ct_result,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>       drive_thru_ind <span class="op">=</span> <span class="dv">1</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span> <span class="cf">WHEN</span> col_rec_tat <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">72</span> <span class="cf">THEN</span> col_rec_tat <span class="cf">END</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>       <span class="cf">CASE</span> <span class="cf">WHEN</span> rec_ver_tat <span class="kw">BETWEEN</span> <span class="dv">0</span> <span class="kw">AND</span> <span class="dv">72</span> <span class="cf">THEN</span> rec_ver_tat <span class="cf">END</span></span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> crudo;</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> pacientes) <span class="kw">AS</span> pacientes,</span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>       (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> pruebas)   <span class="kw">AS</span> pruebas;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌───────────┬─────────┐
+│ pacientes │ pruebas │
+├───────────┼─────────┤
+│     12344 │   15524 │
+└───────────┴─────────┘</code></pre>
+<p>Todas las filas dentro. Y a partir de ahora, las restricciones protegen la base de lo que llegue:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">INSERT</span> <span class="kw">INTO</span> pruebas (id_prueba, id_paciente, dia, unidad, grupo, resultado, autoservicio)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (<span class="dv">99999</span>, <span class="dv">999999</span>, <span class="dv">50</span>, <span class="st">'clinical lab'</span>, <span class="st">'patient'</span>, <span class="st">'positive'</span>, <span class="kw">false</span>);</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>Constraint Error: Violates foreign key constraint because key "id_paciente: 999999" does not exist in the referenced table</code></pre>
+<p>Una prueba de un paciente que no existe, rechazada.</p>
+</section>
+<section id="positividad-semana-a-semana" class="level2">
+<h2 class="anchored" data-anchor-id="positividad-semana-a-semana">4. Positividad semana a semana</h2>
+<p>Para el análisis creamos una <a href="../sql-vistas-indices/">vista</a> con las pruebas <strong>válidas</strong> (sin las <code>invalid</code>), los datos del paciente y una columna lógica <code>positiva</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="kw">VIEW</span> validas <span class="kw">AS</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> p.<span class="op">*</span>, pa.sexo, pa.edad, resultado <span class="op">=</span> <span class="st">'positive'</span> <span class="kw">AS</span> positiva</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> pruebas p <span class="kw">JOIN</span> pacientes pa <span class="kw">USING</span> (id_paciente)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> resultado <span class="op">&lt;&gt;</span> <span class="st">'invalid'</span>;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La <strong>positividad</strong> (porcentaje de pruebas positivas) por semana, con una media móvil de tres semanas. Fíjate en la media móvil: no es la media de tres porcentajes, sino <strong>positivas de tres semanas entre pruebas de tres semanas</strong>, que pesa cada semana según cuántas pruebas tuvo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> dia <span class="op">//</span> <span class="dv">7</span> <span class="op">+</span> <span class="dv">1</span> <span class="kw">AS</span> semana,</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> pruebas,</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> positiva) <span class="kw">AS</span> positivas,</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fl">100.0</span> <span class="op">*</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> positiva) <span class="op">/</span> <span class="fu">COUNT</span>(<span class="op">*</span>), <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"% positivas"</span>,</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fl">100.0</span> <span class="op">*</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> positiva)) <span class="kw">OVER</span> w</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>                   <span class="op">/</span> <span class="fu">SUM</span>(<span class="fu">COUNT</span>(<span class="op">*</span>)) <span class="kw">OVER</span> w, <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"% móvil 3 sem."</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> validas</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> semana</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>WINDOW w <span class="kw">AS</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> semana <span class="kw">ROWS</span> <span class="kw">BETWEEN</span> <span class="dv">2</span> <span class="kw">PRECEDING</span> <span class="kw">AND</span> <span class="kw">CURRENT</span> <span class="kw">ROW</span>)</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> semana;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌────────┬─────────┬───────────┬─────────────┬────────────────┐
+│ semana │ pruebas │ positivas │ % positivas │ % móvil 3 sem. │
+├────────┼─────────┼───────────┼─────────────┼────────────────┤
+│      1 │       1 │         0 │         0.0 │            0.0 │
+│      2 │     177 │        10 │         5.6 │            5.6 │
+│      3 │     531 │        37 │         7.0 │            6.6 │
+│      4 │    1122 │        60 │         5.3 │            5.8 │
+│      5 │    1308 │        69 │         5.3 │            5.6 │
+│      6 │    1069 │        57 │         5.3 │            5.3 │
+│      7 │    1070 │        67 │         6.3 │            5.6 │
+│      8 │     892 │        60 │         6.7 │            6.1 │
+│      9 │     957 │        55 │         5.7 │            6.2 │
+│     10 │     991 │        57 │         5.8 │            6.1 │
+│     11 │    1197 │        58 │         4.8 │            5.4 │
+│     12 │    1318 │        74 │         5.6 │            5.4 │
+│     13 │    1400 │        74 │         5.3 │            5.3 │
+│     14 │    1287 │        64 │         5.0 │            5.3 │
+│     15 │    1337 │        88 │         6.6 │            5.6 │
+│     16 │     566 │        35 │         6.2 │            5.9 │
+└────────┴─────────┴───────────┴─────────────┴────────────────┘</code></pre>
+<p><code>SUM(COUNT(*)) OVER w</code> parece raro, pero tiene lógica: primero se agrupa por semana (<code>COUNT(*)</code>) y después la ventana suma esos recuentos. La cláusula <code>WINDOW w AS (…)</code> evita escribir la ventana dos veces. La positividad se mantiene estable, entre el 5 y el 7 %, mientras el número de pruebas se multiplica por siete.</p>
+</section>
+<section id="quién-da-positivo-por-edad" class="level2">
+<h2 class="anchored" data-anchor-id="quién-da-positivo-por-edad">5. ¿Quién da positivo? Por edad</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="cf">CASE</span> <span class="cf">WHEN</span> edad <span class="op">&lt;</span> <span class="dv">5</span>  <span class="cf">THEN</span> <span class="st">'1. 0-4'</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>            <span class="cf">WHEN</span> edad <span class="op">&lt;</span> <span class="dv">12</span> <span class="cf">THEN</span> <span class="st">'2. 5-11'</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>            <span class="cf">WHEN</span> edad <span class="op">&lt;</span> <span class="dv">18</span> <span class="cf">THEN</span> <span class="st">'3. 12-17'</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">WHEN</span> edad <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="cf">THEN</span> <span class="st">'4. 18 o más'</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">ELSE</span> <span class="st">'5. sin dato'</span> <span class="cf">END</span> <span class="kw">AS</span> edad,</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> pruebas,</span>
+<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fl">100.0</span> <span class="op">*</span> <span class="fu">AVG</span>(positiva:<span class="ch">:INTEGER</span>), <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"% positivas"</span>,</span>
+<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fl">100.0</span> <span class="op">*</span> <span class="fu">AVG</span>(positiva:<span class="ch">:INTEGER</span>) <span class="kw">FILTER</span> (<span class="kw">WHERE</span> autoservicio), <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"% en autoservicio"</span></span>
+<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> validas</span>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="kw">ALL</span> <span class="kw">ORDER</span> <span class="kw">BY</span> edad;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌─────────────┬─────────┬─────────────┬───────────────────┐
+│    edad     │ pruebas │ % positivas │ % en autoservicio │
+├─────────────┼─────────┼─────────────┼───────────────────┤
+│ 1. 0-4      │    5754 │         3.8 │               3.2 │
+│ 2. 5-11     │    2833 │         4.5 │               4.5 │
+│ 3. 12-17    │    2425 │         7.2 │               6.2 │
+│ 4. 18 o más │    4210 │         8.1 │               9.0 │
+│ 5. sin dato │       1 │         0.0 │              NULL │
+└─────────────┴─────────┴─────────────┴───────────────────┘</code></pre>
+<p>Dos trucos: la <strong>media de un 0/1</strong> (<code>AVG(positiva::INTEGER)</code>) es directamente la proporción de positivos, y el número delante de cada grupo (<code>1.</code>, <code>2.</code>…) hace que <code>ORDER BY</code> los ordene por edad y no alfabéticamente. La positividad <strong>se duplica</strong> de los menores de 5 años a los adultos. Y ahí está el paciente de 138 años, ahora en «sin dato»: la limpieza no lo ha hecho desaparecer.</p>
+</section>
+<section id="pacientes-que-repiten-cambia-el-resultado" class="level2">
+<h2 class="anchored" data-anchor-id="pacientes-que-repiten-cambia-el-resultado">6. Pacientes que repiten: ¿cambia el resultado?</h2>
+<p>Con <code>LAG()</code> comparamos cada prueba con la <strong>anterior del mismo paciente</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">WITH</span> secuencia <span class="kw">AS</span> (</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">SELECT</span> id_paciente, dia, resultado,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>         <span class="fu">LAG</span>(resultado) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> id_paciente <span class="kw">ORDER</span> <span class="kw">BY</span> dia, id_prueba) <span class="kw">AS</span> anterior,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>         <span class="fu">LAG</span>(dia)       <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> id_paciente <span class="kw">ORDER</span> <span class="kw">BY</span> dia, id_prueba) <span class="kw">AS</span> dia_anterior</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">FROM</span> validas</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> anterior <span class="op">||</span> <span class="st">' → '</span> <span class="op">||</span> resultado <span class="kw">AS</span> cambio,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> veces,</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> id_paciente) <span class="kw">AS</span> pacientes,</span>
+<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>       <span class="fu">median</span>(dia <span class="op">-</span> dia_anterior) <span class="kw">AS</span> <span class="ot">"mediana de días"</span></span>
+<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> secuencia</span>
+<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> anterior <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span></span>
+<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> cambio <span class="kw">ORDER</span> <span class="kw">BY</span> veces <span class="kw">DESC</span>;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌─────────────────────┬───────┬───────────┬─────────────────┐
+│       cambio        │ veces │ pacientes │ mediana de días │
+├─────────────────────┼───────┼───────────┼─────────────────┤
+│ negative → negative │  2729 │      1553 │            16.0 │
+│ negative → positive │    68 │        59 │            13.5 │
+│ positive → negative │    66 │        56 │            14.5 │
+│ positive → positive │    59 │        39 │            17.0 │
+└─────────────────────┴───────┴───────────┴─────────────────┘</code></pre>
+<p>La mayoría de las repeticiones son <strong>controles negativos</strong> (pacientes que vuelven, por ejemplo, antes de una operación). Los 59 pacientes que pasan de negativo a positivo son los <strong>contagios detectados en el seguimiento</strong>; los 56 que pasan de positivo a negativo, las <strong>altas</strong> de la infección, a unas dos semanas de mediana.</p>
+</section>
+<section id="tiempos-de-respuesta-por-unidad" class="level2">
+<h2 class="anchored" data-anchor-id="tiempos-de-respuesta-por-unidad">7. Tiempos de respuesta por unidad</h2>
+<p>Para el laboratorio, lo importante es cuánto tarda un resultado. La mediana dice lo habitual; el <strong>percentil 90</strong>, cuánto esperan los peores casos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> unidad,</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> pruebas,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fu">median</span>(horas_recepcion), <span class="dv">1</span>)  <span class="kw">AS</span> <span class="ot">"recepción (mediana h)"</span>,</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(quantile_cont(horas_recepcion, <span class="fl">0.9</span>), <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"recepción (p90)"</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fu">median</span>(horas_validacion), <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"validación (mediana h)"</span>,</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>       <span class="fu">round</span>(<span class="fl">100.0</span> <span class="op">*</span> <span class="fu">AVG</span>(positiva:<span class="ch">:INTEGER</span>), <span class="dv">1</span>) <span class="kw">AS</span> <span class="ot">"% positivas"</span></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> validas</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> unidad</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;=</span> <span class="dv">250</span></span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> pruebas <span class="kw">DESC</span>;</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌───────────────────┬─────────┬───────────────────────┬─────────────────┬────────────────────────┬─────────────┐
+│      unidad       │ pruebas │ recepción (mediana h) │ recepción (p90) │ validación (mediana h) │ % positivas │
+├───────────────────┼─────────┼───────────────────────┼─────────────────┼────────────────────────┼─────────────┤
+│ clinical lab      │    7402 │                   2.9 │             6.2 │                    5.0 │         6.2 │
+│ emergency dept    │    3354 │                   0.5 │             1.6 │                    4.9 │         5.4 │
+│ oncology day hosp │     511 │                   0.9 │             1.6 │                    4.9 │         1.6 │
+│ nicu              │     287 │                   0.7 │             1.6 │                    4.7 │         0.0 │
+│ laboratory        │     262 │                   1.6 │            25.4 │                    5.6 │         1.1 │
+│ picu              │     260 │                   0.7 │             1.9 │                    4.9 │        11.9 │
+└───────────────────┴─────────┴───────────────────────┴─────────────────┴────────────────────────┴─────────────┘</code></pre>
+<p>La <strong>validación</strong> tarda lo mismo en todas partes (unas 5 horas: es el laboratorio). La diferencia está en la <strong>recepción</strong>: urgencias entrega las muestras en media hora; las del laboratorio clínico (casi todas del autoservicio) tardan casi tres. Y en <code>laboratory</code> la mediana es buena, pero 1 de cada 10 muestras tarda más de un día: un problema que la mediana sola habría escondido. Las medianas ignoran los <code>NULL</code>, así que los tiempos imposibles que vaciamos en el paso 3 no estropean el cálculo.</p>
+</section>
+<section id="del-sql-al-informe-con-r" class="level2">
+<h2 class="anchored" data-anchor-id="del-sql-al-informe-con-r">8. Del SQL al informe con R</h2>
+<p>La base de datos ya ha hecho el trabajo pesado. A R solo le pedimos un resumen diario, pequeño, para dibujarlo. Esta vez la media móvil es de <strong>7 días</strong> con <code>RANGE</code>, que cuenta <strong>días de calendario</strong>: hay días sin pruebas, y <code>ROWS</code> tomaría siete filas aunque abarcasen diez días.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DBI)</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(duckdb)</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>con <span class="ot">&lt;-</span> <span class="fu">dbConnect</span>(<span class="fu">duckdb</span>(), <span class="at">dbdir =</span> <span class="st">"covid.duckdb"</span>, <span class="at">read_only =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>diario <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con, <span class="st">"</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT dia,</span></span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a><span class="st">         COUNT(*) AS pruebas,</span></span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a><span class="st">         COUNT(*) FILTER (WHERE positiva) AS positivas,</span></span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a><span class="st">         100.0 * SUM(COUNT(*) FILTER (WHERE positiva)) OVER w</span></span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a><span class="st">               / SUM(COUNT(*)) OVER w AS movil7</span></span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM validas</span></span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="st">  GROUP BY dia</span></span>
+<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a><span class="st">  WINDOW w AS (ORDER BY dia RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)</span></span>
+<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a><span class="st">  ORDER BY dia"</span>)</span>
+<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(diario)</span>
+<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # A tibble: 102 × 4</span></span>
+<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;     dia pruebas positivas movil7</span></span>
+<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt;   &lt;int&gt;   &lt;dbl&gt;     &lt;dbl&gt;  &lt;dbl&gt;</span></span>
+<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1     4       1         0      0</span></span>
+<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2     7       2         0      0</span></span>
+<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3     8       3         0      0</span></span>
+<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; # ℹ 99 more rows</span></span>
+<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>diario <span class="sc">|&gt;</span></span>
+<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(dia <span class="sc">&gt;=</span> <span class="dv">14</span>) <span class="sc">|&gt;</span>                       <span class="co"># las dos primeras semanas casi no hay pruebas</span></span>
+<span id="cb24-27"><a href="#cb24-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(dia, movil7)) <span class="sc">+</span></span>
+<span id="cb24-28"><a href="#cb24-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="fu">aes</span>(<span class="at">y =</span> positivas <span class="sc">/</span> pruebas <span class="sc">*</span> <span class="dv">100</span>), <span class="at">fill =</span> <span class="st">"grey85"</span>, <span class="at">width =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb24-29"><a href="#cb24-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">colour =</span> <span class="st">"#0f7b33"</span>, <span class="at">linewidth =</span> <span class="fl">1.2</span>) <span class="sc">+</span></span>
+<span id="cb24-30"><a href="#cb24-30" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Día de la pandemia"</span>, <span class="at">y =</span> <span class="st">"% de pruebas positivas"</span>,</span>
+<span id="cb24-31"><a href="#cb24-31" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Positividad diaria (barras) y media móvil de 7 días (línea)"</span>) <span class="sc">+</span></span>
+<span id="cb24-32"><a href="#cb24-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras grises con el porcentaje diario de pruebas positivas entre los días 14 y 107 de la pandemia, muy irregular (entre el 1,5 % y el 14,6 %), y una línea verde con la media móvil de 7 días, estable entre el 5 % y el 7 %."></p>
+</figure>
+</div>
+<p>Las barras diarias saltan del 2 al 15 %; la media móvil enseña la tendencia real, estable. Para la tabla del informe, <strong>gt</strong> con el resumen por edad del paso 5:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gt)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>edad <span class="ot">&lt;-</span> <span class="fu">dbGetQuery</span>(con, <span class="st">"</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="st">  SELECT CASE WHEN edad &lt; 5 THEN '0-4' WHEN edad &lt; 12 THEN '5-11'</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="st">              WHEN edad &lt; 18 THEN '12-17' ELSE '18 o más' END AS edad,</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="st">         COUNT(*) AS pruebas,</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="st">         AVG(positiva::INTEGER) AS positivas</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="st">  FROM validas WHERE edad IS NOT NULL</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="st">  GROUP BY ALL ORDER BY MIN(edad)"</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>edad <span class="sc">|&gt;</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">gt</span>() <span class="sc">|&gt;</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cols_label</span>(<span class="at">edad =</span> <span class="st">"Edad (años)"</span>, <span class="at">pruebas =</span> <span class="st">"Pruebas"</span>, <span class="at">positivas =</span> <span class="st">"Positivas"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_number</span>(pruebas, <span class="at">decimals =</span> <span class="dv">0</span>, <span class="at">sep_mark =</span> <span class="st">"."</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">fmt_percent</span>(positivas, <span class="at">decimals =</span> <span class="dv">1</span>, <span class="at">dec_mark =</span> <span class="st">","</span>) <span class="sc">|&gt;</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tab_header</span>(<span class="at">title =</span> <span class="st">"Positividad por edad"</span>)</span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a><span class="fu">dbDisconnect</span>(con)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si ese código va en los bloques <code>{r}</code> de un documento <a href="../r-quarto/">Quarto</a>, con un par de párrafos de texto entre ellos, el informe se regenera entero cada vez que llegan datos nuevos: se carga el CSV en <code>crudo</code>, se repite el paso 3 y se pulsa <em>Render</em>.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un proyecto de datos tiene <strong>capas</strong>: los datos <strong>en bruto</strong> tal como llegan (<code>crudo</code>), las tablas <strong>definitivas</strong> con restricciones que deciden qué es un dato posible, las <strong>vistas</strong> para analizar y, al final, <strong>R</strong> solo para presentar. Las restricciones no son burocracia: en este caso real cazaron un paciente de 138 años y una muestra de siete años antes de que estropearan ningún cálculo.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Advertencia</span>Error frecuente
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Borrar las filas con datos raros.</strong> Si hubiéramos borrado las 24 pruebas con tiempos imposibles, habríamos perdido también sus resultados, que eran correctos. Lo prudente es <strong>vaciar solo el dato imposible</strong> (<code>NULL</code>) y dejar constancia de la regla en el código de carga. Y nunca tocar la tabla <code>crudo</code>: es la prueba de lo que llegó.</p>
+</div>
+</div>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paso</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Leer un CSV a una tabla</td>
+<td><code>CREATE TABLE crudo AS SELECT * FROM read_csv('f.csv');</code></td>
+</tr>
+<tr class="even">
+<td>¿Un dato es constante por grupo?</td>
+<td><code>HAVING COUNT(DISTINCT x) &gt; 1</code></td>
+</tr>
+<tr class="odd">
+<td>Dato posible</td>
+<td><code>CHECK (edad BETWEEN 0 AND 120)</code></td>
+</tr>
+<tr class="even">
+<td>Vaciar lo imposible al cargar</td>
+<td><code>CASE WHEN edad &lt;= 120 THEN edad END</code></td>
+</tr>
+<tr class="odd">
+<td>Proporción de un sí/no</td>
+<td><code>AVG(positiva::INTEGER)</code></td>
+</tr>
+<tr class="even">
+<td>Media móvil ponderada</td>
+<td><code>SUM(x) OVER w / SUM(n) OVER w</code></td>
+</tr>
+<tr class="odd">
+<td>Ventana con nombre</td>
+<td><code>WINDOW w AS (ORDER BY dia RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)</code></td>
+</tr>
+<tr class="even">
+<td>Comparar con la prueba anterior</td>
+<td><code>LAG(resultado) OVER (PARTITION BY paciente ORDER BY dia)</code></td>
+</tr>
+<tr class="odd">
+<td>Percentil 90</td>
+<td><code>quantile_cont(x, 0.9)</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li>Los datos: <a href="https://higgi13425.github.io/medicaldata/">paquete medicaldata</a> y la descripción de <code>covid_testing</code> (<code>?medicaldata::covid_testing</code>).</li>
+<li>Documentación de DuckDB sobre las <a href="https://duckdb.org/docs/stable/sql/functions/window_functions">funciones ventana</a> y la cláusula <code>WINDOW</code>.</li>
+<li><strong>Fin de la serie.</strong> Con esto se cierra el recorrido de SQL. Para repasarlo en orden, las <a href="../../rutas.html">rutas de aprendizaje</a>; para el análisis estadístico de datos como estos, la serie de <a href="../../articulos.html#r">Medicina y Bioestadística</a> en la pestaña de R.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jrgarcia\.es");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="dark_dimmed">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      if (authorPrefersDark) {
+          [baseTheme, altTheme] = [altTheme, baseTheme];
+      }
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "joseramongg/foro";
+    script.dataset.repoId = "R_kgDOV_-dtA";
+    script.dataset.category = "SQL con DuckDB";
+    script.dataset.categoryId = "DIC_kwDOV_-dtM4DMOyc";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "es";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 José Ramón García · jrgarcia.es</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Hecho con <a href="https://quarto.org">Quarto</a> desde RStudio</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

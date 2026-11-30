@@ -450,9 +450,9 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Los artículos de la web están agrupados por series en <a href="./articulos.html">Artículos</a>. Aquí aparecen ordenados como un <strong>temario</strong>, en tres rutas. Puedes seguir una de principio a fin o usarla como índice para repasar un tema concreto. Los marcados como <em>en preparación</em> se irán publicando.</p>
 <div class="pst-tabs pil-tabs" role="tablist" aria-label="Rutas">
-  <button type="button" role="tab" class="pst-tab pil-datos" data-id="r" aria-selected="true"><span><b>R de cero a avanzado</b><small>28 artículos · 9 en preparación</small></span></button>
+  <button type="button" role="tab" class="pst-tab pil-datos" data-id="r" aria-selected="true"><span><b>R de cero a avanzado</b><small>37 artículos</small></span></button>
   <button type="button" role="tab" class="pst-tab pil-tec" data-id="estadistica" aria-selected="false"><span><b>Estadística y bioestadística</b><small>24 artículos</small></span></button>
-  <button type="button" role="tab" class="pst-tab pil-sql" data-id="sql" aria-selected="false"><span><b>SQL hasta nivel experto</b><small>20 artículos · 6 en preparación</small></span></button>
+  <button type="button" role="tab" class="pst-tab pil-sql" data-id="sql" aria-selected="false"><span><b>SQL hasta nivel experto</b><small>26 artículos</small></span></button>
 </div>
 <div id="r" class="pil-panel pil-datos activo" role="tabpanel">
 <p><strong>Programación en R.</strong> Del primer script al código profesional, en el orden de un temario universitario de R.</p>
@@ -461,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li><a href="articulos/r-instalar-rstudio/">Instalar R y RStudio: tu primer script</a></li>
 <li><a href="articulos/readxl-primeros-pasos/">Leer ficheros Excel con readxl</a></li>
-<li><span class="ruta-pendiente">Importar y exportar datos: CSV, RDS y Excel</span> <em>(en preparación)</em></li>
+<li><a href="articulos/r-importar-exportar/">Importar y exportar datos: CSV, RDS y Excel</a></li>
 </ol>
 </section>
 <section id="estructuras-de-datos" class="level4">
@@ -504,7 +504,7 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/r-dplyr-a-fondo/">dplyr a fondo: contar, resumir y unir tablas</a></li>
 <li><a href="articulos/r-tidyr/">tidyr: cambiar la forma de una tabla</a></li>
 <li><a href="articulos/lubridate-primeros-pasos/">Trabajar con fechas con lubridate</a></li>
-<li><span class="ruta-pendiente">Expresiones regulares</span> <em>(en preparación)</em></li>
+<li><a href="articulos/r-expresiones-regulares/">Expresiones regulares</a></li>
 <li><a href="articulos/gt-primeros-pasos/">Tablas para informes con gt</a></li>
 <li><a href="articulos/r-quarto/">Informes con Quarto</a></li>
 <li><a href="articulos/duckdb-primeros-pasos/">SQL dentro de R con duckdb</a></li>
@@ -520,22 +520,22 @@ ul.task-list li input[type="checkbox"] {
 <h4 class="anchored" data-anchor-id="modelos-y-ciencia-de-datos">8. Modelos y ciencia de datos</h4>
 <ol type="1">
 <li><a href="articulos/r-modelos/">Modelos con lm, glm y broom</a></li>
-<li><span class="ruta-pendiente">Aprendizaje no supervisado: k-medias y componentes principales</span> <em>(en preparación)</em></li>
-<li><span class="ruta-pendiente">Aprendizaje supervisado con tidymodels</span> <em>(en preparación)</em></li>
+<li><a href="articulos/r-no-supervisado/">Aprendizaje no supervisado: k-medias y PCA</a></li>
+<li><a href="articulos/r-tidymodels/">Aprendizaje supervisado con tidymodels</a></li>
 </ol>
 </section>
 <section id="programar-como-un-profesional" class="level4">
 <h4 class="anchored" data-anchor-id="programar-como-un-profesional">9. Programar como un profesional</h4>
 <ol type="1">
-<li><span class="ruta-pendiente">Objetos por dentro: atributos, coma flotante y copia al modificar</span> <em>(en preparación)</em></li>
-<li><span class="ruta-pendiente">Entornos, ámbito léxico y clausuras</span> <em>(en preparación)</em></li>
+<li><a href="articulos/r-objetos-por-dentro/">Objetos por dentro: atributos, coma flotante y copia al modificar</a></li>
+<li><a href="articulos/r-entornos-clausuras/">Entornos, ámbito léxico y clausuras</a></li>
 <li><a href="articulos/r-clases-s3-s4/">Clases y métodos S3 y S4</a></li>
 <li><a href="articulos/r-tidy-eval/">Funciones con tidyverse: las llaves dobles</a></li>
-<li><span class="ruta-pendiente">Depurar código</span> <em>(en preparación)</em></li>
+<li><a href="articulos/r-depurar/">Depurar código</a></li>
 <li><a href="articulos/r-git-renv/">Proyectos reproducibles: git y renv</a></li>
 <li><a href="articulos/r-testthat-paquete/">Pruebas con testthat y tu primer paquete</a></li>
-<li><span class="ruta-pendiente">Rendimiento: medir, vectorizar y data.table</span> <em>(en preparación)</em></li>
-<li><span class="ruta-pendiente">Cálculo en paralelo</span> <em>(en preparación)</em></li>
+<li><a href="articulos/r-rendimiento/">Rendimiento: medir, vectorizar y data.table</a></li>
+<li><a href="articulos/r-paralelo/">Cálculo en paralelo</a></li>
 <li><a href="articulos/r-proyecto-final/">Proyecto final: un análisis de principio a fin</a></li>
 </ol>
 </section>
@@ -625,8 +625,8 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/sql-rollup-pivot/">Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT</a></li>
 <li><a href="articulos/sql-patrones/">Patrones: top-N, duplicados, huecos e islas</a></li>
 <li><a href="articulos/sql-cohortes/">Cohortes y retención</a></li>
-<li><span class="ruta-pendiente">Embudos de conversión</span> <em>(en preparación)</em></li>
-<li><span class="ruta-pendiente">LATERAL, listas y JSON</span> <em>(en preparación)</em></li>
+<li><a href="articulos/sql-embudos/">Embudos de conversión</a></li>
+<li><a href="articulos/sql-lateral-json/">LATERAL, listas y JSON</a></li>
 </ol>
 </section>
 <section id="postgresql-y-rendimiento" class="level4">
@@ -634,15 +634,15 @@ ul.task-list li input[type="checkbox"] {
 <ol type="1">
 <li><a href="articulos/sql-postgresql/">Del DuckDB de la serie a PostgreSQL</a></li>
 <li><a href="articulos/sql-rendimiento/">Rendimiento: por qué una consulta es lenta</a></li>
-<li><span class="ruta-pendiente">Concurrencia: niveles de aislamiento y bloqueos</span> <em>(en preparación)</em></li>
-<li><span class="ruta-pendiente">Funciones y triggers en PL/pgSQL</span> <em>(en preparación)</em></li>
-<li><span class="ruta-pendiente">Roles, permisos y copias de seguridad</span> <em>(en preparación)</em></li>
+<li><a href="articulos/sql-concurrencia/">Concurrencia: niveles de aislamiento y bloqueos</a></li>
+<li><a href="articulos/sql-plpgsql/">Funciones y triggers en PL/pgSQL</a></li>
+<li><a href="articulos/sql-roles-copias/">Roles, permisos y copias de seguridad</a></li>
 </ol>
 </section>
 <section id="proyecto-final" class="level4">
 <h4 class="anchored" data-anchor-id="proyecto-final">6. Proyecto final</h4>
 <ol type="1">
-<li><span class="ruta-pendiente">De un caso real al informe con R</span> <em>(en preparación)</em></li>
+<li><a href="articulos/sql-proyecto-final/">Proyecto final: de un caso real al informe con R</a></li>
 </ol>
 </section>
 </div>
