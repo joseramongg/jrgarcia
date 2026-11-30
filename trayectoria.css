@@ -2,9 +2,9 @@
 .tr-exp { --c:#1f6fb2; --tinta:#174f80; --suave:#dcecfd; --linea:#a9cffb; }
 .tr-for { --c:#0e7c32; --tinta:#0a5724; --suave:#d7f6e1; --linea:#9eebb7; }
 .tr-doc { --c:#b45309; --tinta:#8a3f06; --suave:#ffe7cc; --linea:#ffc78a; }
-body.quarto-dark .tr-exp { --c:#4aa8f0; --tinta:#9fd0f8; --suave:#16283a; --linea:#24445f; }
-body.quarto-dark .tr-for { --c:#2bb559; --tinta:#8de0a9; --suave:#102c19; --linea:#1d4b2c; }
-body.quarto-dark .tr-doc { --c:#e8913f; --tinta:#f6c493; --suave:#33220f; --linea:#5a3b1a; }
+body.quarto-dark .tr-exp { --c:#4aa8f0; --tinta:#9fd0f8; --suave:#2f3c43; --linea:#355267; }
+body.quarto-dark .tr-for { --c:#2bb559; --tinta:#8de0a9; --suave:#2b3d2e; --linea:#2b5637; }
+body.quarto-dark .tr-doc { --c:#e8913f; --tinta:#f6c493; --suave:#45382a; --linea:#674b2f; }
 .tr-ico { width:1em; height:1em; display:block; }
 .tr-intro { max-width:46rem; font-size:1.05rem; }
 

@@ -9,12 +9,12 @@
 .serie-tec   { --c: #6d28d9; --tinta: #5b21b6; --suave: #d1b8ff; --linea: #b38aff; }
 
 /* Tema oscuro */
-body.quarto-dark .serie-todas { --c: #9aa5b1; --tinta: #d9dee3; --suave: #2a3138; --linea: #3e4750; }
-body.quarto-dark .serie-r     { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #16283a; --linea: #24445f; }
-body.quarto-dark .serie-sql   { --c: #2bb559; --tinta: #8de0a9; --suave: #102c19; --linea: #1d4b2c; }
-body.quarto-dark .serie-forth { --c: #e8913f; --tinta: #f6c493; --suave: #33220f; --linea: #5a3b1a; }
-body.quarto-dark .serie-spice { --c: #ec5f99; --tinta: #f8a9ca; --suave: #351523; --linea: #5c2640; }
-body.quarto-dark .serie-tec   { --c: #a07cf0; --tinta: #cdb8fb; --suave: #241b3a; --linea: #3d2f61; }
+body.quarto-dark .serie-todas { --c: #9aa5b1; --tinta: #d9dee3; --suave: #3b3b3a; --linea: #4f5153; }
+body.quarto-dark .serie-r     { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #2f3c43; --linea: #355267; }
+body.quarto-dark .serie-sql   { --c: #2bb559; --tinta: #8de0a9; --suave: #2b3d2e; --linea: #2b5637; }
+body.quarto-dark .serie-forth { --c: #e8913f; --tinta: #f6c493; --suave: #45382a; --linea: #674b2f; }
+body.quarto-dark .serie-spice { --c: #ec5f99; --tinta: #f8a9ca; --suave: #463137; --linea: #693b4b; }
+body.quarto-dark .serie-tec   { --c: #a07cf0; --tinta: #cdb8fb; --suave: #3b3543; --linea: #504467; }
 
 
 /* Iconos de categoría */

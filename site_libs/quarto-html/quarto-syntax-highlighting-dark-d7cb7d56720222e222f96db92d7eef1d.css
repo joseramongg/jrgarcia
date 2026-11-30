@@ -1,0 +1,247 @@
+/* quarto syntax highlight colors */
+:root {
+  --quarto-hl-al-color: #de6262;
+  --quarto-hl-an-color: #c2a680;
+  --quarto-hl-at-color: #ede0ce;
+  --quarto-hl-bn-color: #ebb626;
+  --quarto-hl-bu-color: #de6262;
+  --quarto-hl-ch-color: #ebb626;
+  --quarto-hl-co-color: #c2a680;
+  --quarto-hl-cv-color: #c2a680;
+  --quarto-hl-cn-color: #de6262;
+  --quarto-hl-cf-color: #39b81f;
+  --quarto-hl-dt-color: #39b81f;
+  --quarto-hl-dv-color: #ebb626;
+  --quarto-hl-do-color: #c2a680;
+  --quarto-hl-er-color: #de6262;
+  --quarto-hl-ex-color: #39b81f;
+  --quarto-hl-fl-color: #ebb626;
+  --quarto-hl-fu-color: #de6262;
+  --quarto-hl-im-color: #39b81f;
+  --quarto-hl-in-color: #c2a680;
+  --quarto-hl-kw-color: #39b81f;
+  --quarto-hl-op-color: #39b81f;
+  --quarto-hl-ot-color: #ede0ce;
+  --quarto-hl-pp-color: #39b81f;
+  --quarto-hl-re-color: #ede0ce;
+  --quarto-hl-sc-color: #de6262;
+  --quarto-hl-ss-color: #ebb626;
+  --quarto-hl-st-color: #ebb626;
+  --quarto-hl-va-color: #ede0ce;
+  --quarto-hl-vs-color: #ebb626;
+  --quarto-hl-wa-color: #c2a680;
+}
+
+/* other quarto variables */
+:root {
+  --quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* syntax highlight based on Pandoc's rules */
+pre > code.sourceCode > span {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+code.sourceCode > span {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+div.sourceCode,
+div.sourceCode pre.sourceCode {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+/* Normal */
+code span {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+/* Alert */
+code span.al {
+  color: #de6262;
+  font-style: inherit;
+}
+
+/* Annotation */
+code span.an {
+  color: #c2a680;
+  font-style: inherit;
+}
+
+/* Attribute */
+code span.at {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+/* BaseN */
+code span.bn {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* BuiltIn */
+code span.bu {
+  color: #de6262;
+  font-style: inherit;
+}
+
+/* ControlFlow */
+code span.cf {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* Char */
+code span.ch {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* Constant */
+code span.cn {
+  color: #de6262;
+  font-style: inherit;
+}
+
+/* Comment */
+code span.co {
+  color: #c2a680;
+  font-style: inherit;
+}
+
+/* CommentVar */
+code span.cv {
+  color: #c2a680;
+  font-style: inherit;
+}
+
+/* Documentation */
+code span.do {
+  color: #c2a680;
+  font-style: inherit;
+}
+
+/* DataType */
+code span.dt {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* DecVal */
+code span.dv {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* Error */
+code span.er {
+  color: #de6262;
+  font-style: inherit;
+}
+
+/* Extension */
+code span.ex {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* Float */
+code span.fl {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* Function */
+code span.fu {
+  color: #de6262;
+  font-style: inherit;
+}
+
+/* Import */
+code span.im {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* Information */
+code span.in {
+  color: #c2a680;
+  font-style: inherit;
+}
+
+/* Keyword */
+code span.kw {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* Operator */
+code span.op {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* Other */
+code span.ot {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+/* Preprocessor */
+code span.pp {
+  color: #39b81f;
+  font-style: inherit;
+}
+
+/* RegionMarker */
+code span.re {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+/* SpecialChar */
+code span.sc {
+  color: #de6262;
+  font-style: inherit;
+}
+
+/* SpecialString */
+code span.ss {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* String */
+code span.st {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* Variable */
+code span.va {
+  color: #ede0ce;
+  font-style: inherit;
+}
+
+/* VerbatimString */
+code span.vs {
+  color: #ebb626;
+  font-style: inherit;
+}
+
+/* Warning */
+code span.wa {
+  color: #c2a680;
+  font-style: inherit;
+}
+
+.prevent-inlining {
+  content: "</";
+}
+
+/*# sourceMappingURL=e2b6fab39876e14beb2d7540579e735e.css.map */

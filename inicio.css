@@ -2,9 +2,9 @@
 .pil-personas { --c: #b45309; --tinta: #8a3f06; --suave: #ffddb8; --linea: #ffc78a; }
 .pil-tec      { --c: #6d28d9; --tinta: #5b21b6; --suave: #d1b8ff; --linea: #b38aff; }
 .pil-datos    { --c: #1f6fb2; --tinta: #174f80; --suave: #b9dafd; --linea: #8dc1fc; }
-body.quarto-dark .pil-personas { --c: #e8913f; --tinta: #f6c493; --suave: #33220f; --linea: #5a3b1a; }
-body.quarto-dark .pil-tec      { --c: #a07cf0; --tinta: #cdb8fb; --suave: #241b3a; --linea: #3d2f61; }
-body.quarto-dark .pil-datos    { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #16283a; --linea: #24445f; }
+body.quarto-dark .pil-personas { --c: #e8913f; --tinta: #f6c493; --suave: #45382a; --linea: #674b2f; }
+body.quarto-dark .pil-tec      { --c: #a07cf0; --tinta: #cdb8fb; --suave: #3b3543; --linea: #504467; }
+body.quarto-dark .pil-datos    { --c: #4aa8f0; --tinta: #9fd0f8; --suave: #2f3c43; --linea: #355267; }
 
 .pil-tabs { grid-template-columns: repeat(3, 1fr); margin: 1.6rem 0 1.2rem; }
 @media (max-width: 991px) { .pil-tabs { grid-template-columns: 1fr; } }

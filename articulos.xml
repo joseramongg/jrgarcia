@@ -33,10 +33,12 @@
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -842,10 +844,12 @@ font-style: inherit;">#&gt; 1     0.621    0.379</span></span></code></pre></div
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -1497,10 +1501,12 @@ font-style: inherit;">#&gt;     3    112        52      1</span></span></code></
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -2202,10 +2208,12 @@ font-style: inherit;">#&gt; [1] 0.414</span></span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -3090,10 +3098,12 @@ font-style: inherit;">#&gt; 2 fread      505.44ms     175MB</span></span></code>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -3915,10 +3925,12 @@ font-style: inherit;">#&gt;   is.numeric(datos$importe) is not TRUE</span></span
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -4791,10 +4803,12 @@ font-style: inherit;">#&gt; [1] 6</span></span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -5695,10 +5709,12 @@ font-style: inherit;">#&gt; └─pares = [5:0x5c47a8ac5e08] &lt;dbl&gt;</span><
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -6664,10 +6680,12 @@ font-style: inherit;">#&gt; 5 pedido     SAN        4  39    310</span></span></
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -7491,10 +7509,12 @@ font-style: inherit;">#&gt; [1] "2025-01-23,A Coruña,Zapatos,2," "2025-05-24,A 
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -9529,10 +9549,12 @@ font-style: inherit;">dbDisconnect</span>(con)</span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -10233,10 +10255,12 @@ font-style: inherit;">#&gt; INSERT INTO public.productos VALUES (2, 'Bolla de tr
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -11280,10 +11304,12 @@ font-style: inherit;">row</span>)</span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -12365,10 +12391,12 @@ font-style: inherit;">1</span></span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -13120,10 +13148,12 @@ font-style: inherit;">AS</span> t(l);</span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -14180,10 +14210,12 @@ font-style: inherit;">DESC</span>;</span></code></pre></div></div>
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -14783,10 +14815,12 @@ font-style: inherit;">"Temperatura (°F)"</span>))</span></code></pre></div></di
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -15477,10 +15511,12 @@ font-style: inherit;">#&gt; [1] "R3"        "R4"        "ggplot2"   "Okabe-Ito" 
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -16460,10 +16496,12 @@ font-style: inherit;">#&gt; &lt;Tension S4&gt; 118/76 135/88</span></span></code
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
@@ -17313,10 +17351,12 @@ font-style: inherit;">#&gt;  -17.579095    3.932409</span></span></code></pre></
     --ml-aro: #268BD4;
   }
   /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
   body.quarto-dark {
-    --ml-fondo: #1E2A36; --ml-texto: rgba(255,255,255,.9); --ml-texto-suave: rgba(255,255,255,.65);
-    --ml-linea: rgba(255,255,255,.12); --ml-hover: rgba(255,255,255,.07);
-    --ml-activo: rgba(255,255,255,.1); --ml-activo-texto: #fff; --ml-aro: #4AA8F0;
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
   }
 
   /* Botón ☰ fijo arriba a la izquierda */
