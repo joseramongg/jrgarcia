@@ -559,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página:</p>
+<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página. Los circuitos con un análisis en el tiempo (<code>tran</code>), en frecuencia (<code>ac</code>) o un barrido (<code>dc</code>) llevan <code>plot = …</code>: <strong>el gráfico de las ondas sale en el panel <em>Plots</em> de RStudio</strong>. Para experimentar, cambia los valores del circuito o las señales que se dibujan (por ejemplo, <code>plot = c("v(1)", "v(2)")</code>), o añade un análisis solo para el gráfico con <code>analisis = "tran 10u 5m"</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
 </div>
@@ -599,7 +599,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="st">meas tran vsal_min min v(5) from=1m to=3m</span></span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
 <span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>, <span class="at">plot =</span> <span class="st">"v(5)"</span>)</span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(2) = 2.061807e+00</span></span>
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(3) = 5.406149e+00</span></span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(4) = 1.408217e+00</span></span>

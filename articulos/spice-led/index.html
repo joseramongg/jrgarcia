@@ -600,7 +600,7 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página:</p>
+<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página. Los circuitos con un análisis en el tiempo (<code>tran</code>), en frecuencia (<code>ac</code>) o un barrido (<code>dc</code>) llevan <code>plot = …</code>: <strong>el gráfico de las ondas sale en el panel <em>Plots</em> de RStudio</strong>. Para experimentar, cambia los valores del circuito o las señales que se dibujan (por ejemplo, <code>plot = c("v(1)", "v(2)")</code>), o añade un análisis solo para el gráfico con <code>analisis = "tran 10u 5m"</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
 </div>
@@ -622,9 +622,17 @@ window.Quarto = {
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="st">print v(2) i(v1)</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(2) = 1.776938e+00</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; i(v1) = -1.06221e-02</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>, <span class="at">plot =</span> <span class="st">"-i(v1)*1000"</span>, <span class="at">analisis =</span> <span class="st">"dc v1 0 9 0.05"</span>,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>      <span class="at">ylab =</span> <span class="st">"Corriente del LED (mA)"</span>, <span class="at">titulo =</span> <span class="st">"Corriente del LED según la tensión de la pila"</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; v(2) = 1.776938e+00</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; i(v1) = -1.06221e-02</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Corriente del LED rojo frente a la tensión de la pila, de 0 a 9 voltios: es cero hasta unos 1,6 voltios y después sube en línea recta hasta unos 10,6 miliamperios con 9 voltios." width="1050"></p>
+</figure>
+</div>
+</div>
 </div>
 <p>El LED se queda con 1,78 V y pasan 10,6 mA: justo lo que buscábamos. Los tres parámetros del modelo (<code>is</code>, <code>n</code> y <code>rs</code>) están ajustados para que un LED rojo de 5 mm dé 1,8 V a 10 mA.</p>
 </section>

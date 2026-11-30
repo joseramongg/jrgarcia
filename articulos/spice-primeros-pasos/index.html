@@ -554,6 +554,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td><code>spice("…")</code></td>
 <td>Ejecutar el circuito desde R, RStudio o Quarto</td>
 </tr>
+<tr class="odd">
+<td><code>plot = …</code></td>
+<td>Dibujar las ondas en RStudio</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -664,26 +668,45 @@ i(v1) = -9.00000e-03</code></pre>
 <li><strong>En Windows</strong>, la función usa <code>ngspice_con.exe</code>, la versión de consola de ngspice. Si R no la encuentra, indica dónde está: <code>Sys.setenv(NGSPICE = "C:/Spice64/bin/ngspice_con.exe")</code>.</li>
 </ul>
 <p>Si el circuito lleva comillas dobles (por ejemplo, en un <code>echo "…"</code>), enciérralo entre comillas simples: <code>spice('…')</code>.</p>
+<section id="ver-las-ondas-plot" class="level3">
+<h3 class="anchored" data-anchor-id="ver-las-ondas-plot">Ver las ondas: <code>plot</code></h3>
+<p>La orden <code>plot</code> de ngspice abre su propia ventana, que desde RStudio no se ve. En su lugar, <code>spice()</code> tiene el argumento <code>plot</code>: dibuja esos vectores del <strong>último análisis</strong> del circuito (<code>tran</code>, <code>ac</code> o <code>dc</code>) en el panel <em>Plots</em> de RStudio, o en tu documento Quarto. El eje horizontal se pone solo: tiempo, frecuencia (en escala logarítmica) o el valor que se barre.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"…circuito…"</span>, <span class="at">plot =</span> <span class="fu">c</span>(<span class="st">"v(1)"</span>, <span class="st">"v(2)"</span>))         <span class="co"># dos tensiones</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"…circuito…"</span>, <span class="at">plot =</span> <span class="st">"vdb(2)"</span>)                  <span class="co"># ganancia en dB, en un .ac</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"…circuito…"</span>, <span class="at">plot =</span> <span class="st">"-i(v1)*1000"</span>, <span class="at">ylab =</span> <span class="st">"Corriente (mA)"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si el circuito solo calcula un punto (<code>op</code>), <code>analisis</code> añade un análisis <strong>solo para el gráfico</strong>, sin tocar el circuito. Por ejemplo, la corriente de este circuito para cada tensión de la pila:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"…circuito…"</span>, <span class="at">plot =</span> <span class="st">"-i(v1)*1000"</span>, <span class="at">analisis =</span> <span class="st">"dc v1 0 9 0.1"</span>, <span class="at">ylab =</span> <span class="st">"Corriente (mA)"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Y para seguir con los datos en R (calcular, comparar dos simulaciones, hacer tu propio gráfico con ggplot2), guárdalos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>datos <span class="ot">&lt;-</span> <span class="fu">attr</span>(<span class="fu">spice</span>(<span class="st">"…circuito…"</span>, <span class="at">plot =</span> <span class="st">"v(2)"</span>), <span class="st">"datos"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(datos)   <span class="co"># primera columna: tiempo, frecuencia o barrido; después, cada vector</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
 </section>
 <section id="ver-la-ley-de-ohm-variar-la-tensión" class="level2">
 <h2 class="anchored" data-anchor-id="ver-la-ley-de-ohm-variar-la-tensión">6. Ver la ley de Ohm: variar la tensión</h2>
 <p>Con <code>dc</code> repetimos el cálculo para varias tensiones de la fuente: de 0 a 9 V, de 3 en 3.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="st">ley de ohm</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="st">v1 1 0 dc 9</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="st">r1 1 0 1k</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="st">dc v1 0 9 3</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="st">print v(1) i(v1)</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Index   v-sweep         v(1)            i(v1)</span></span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0    0.000000e+00    0.000000e+00    0.000000e+00</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    3.000000e+00    3.000000e+00    -3.00000e-03</span></span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    6.000000e+00    6.000000e+00    -6.00000e-03</span></span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    9.000000e+00    9.000000e+00    -9.00000e-03</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="st">ley de ohm</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="st">v1 1 0 dc 9</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="st">r1 1 0 1k</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="st">dc v1 0 9 3</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="st">print v(1) i(v1)</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>, <span class="at">plot =</span> <span class="st">"-i(v1)*1000"</span>, <span class="at">ylab =</span> <span class="st">"Corriente (mA)"</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; Index   v-sweep         v(1)            i(v1)</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 0    0.000000e+00    0.000000e+00    0.000000e+00</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 1    3.000000e+00    3.000000e+00    -3.00000e-03</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 2    6.000000e+00    6.000000e+00    -6.00000e-03</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a><span class="co">#&gt; 3    9.000000e+00    9.000000e+00    -9.00000e-03</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Corriente frente a la tensión de la fuente: una recta que pasa por el origen y llega a 9 miliamperios con 9 voltios." width="1050"></p>
+</figure>
+</div>
+</div>
 </div>
 <p>3 V → 3 mA, 6 V → 6 mA, 9 V → 9 mA: doble tensión, doble corriente. Eso es la <strong>ley de Ohm</strong>: V = I × R.</p>
 </section>
@@ -698,16 +721,16 @@ i(v1) = -9.00000e-03</code></pre>
 <section id="practica" class="level2">
 <h2 class="anchored" data-anchor-id="practica">Practica</h2>
 <p>¿Qué resistencia hay que poner con una pila de 9 V para que pasen <strong>3 mA</strong>? Calcúlala con la ley de Ohm y <strong>compruébala</strong> con ngspice:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="st">reto 3 mA</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="st">v1 1 0 dc 9</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="st">r1 1 0 ...</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="st">op</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="st">print i(v1)</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">spice</span>(<span class="st">"</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="st">reto 3 mA</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="st">v1 1 0 dc 9</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="st">r1 1 0 ...</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="st">.control</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="st">op</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="st">print i(v1)</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="st">.endc</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="st">.end</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="st">"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -744,6 +767,14 @@ i(v1) = -9.00000e-03</code></pre>
 <tr class="odd">
 <td>Ejecutar desde R o Quarto</td>
 <td><code>source("https://jrgarcia.es/spice.R")</code> y <code>spice("…")</code></td>
+</tr>
+<tr class="even">
+<td>Dibujar las ondas</td>
+<td><code>spice("…", plot = c("v(1)", "v(2)"))</code></td>
+</tr>
+<tr class="odd">
+<td>Gráfico de un circuito con <code>op</code></td>
+<td><code>spice("…", plot = "v(2)", analisis = "dc v1 0 9 0.1")</code></td>
 </tr>
 <tr class="even">
 <td>Instalar en Ubuntu</td>
