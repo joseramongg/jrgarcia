@@ -592,6 +592,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: la pata PA1 de la Blue Pill va a una resistencia de 150 ohmios y a un LED rojo hacia masa; con el pin a 3,3 voltios el LED se enciende."></p>
 </figure>
 </div>
+<p>Así queda montado en una protoboard (solo la parte de la placa que se usa):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Mecrisp en la Blue Pill: el primer LED»: la Blue Pill encajada en la placa y, a la derecha, los componentes con sus cables; la columna resaltada es la de la pata del microcontrolador." width="412"></p>
+</figure>
+</div>
 <pre class="forth"><code>include simulada.fs  ok
 placa-init  1 PA salida  ok
 1 PA alto  PA .puerto ..............o. ok

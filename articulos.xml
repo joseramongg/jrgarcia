@@ -956,6 +956,12 @@ font-style: inherit;">+ rthjc=1.6 cthj=5m rthca=62)"</span></span></code></pre><
 <p><img src="https://jrgarcia.es/articulos/spice-vdmos/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente Vg de 10 voltios en la puerta, nudo g, del MOSFET M1 IRF530; el drenador, nudo d, va a la alimentación Vdd de 12 voltios a través de la carga RL de 2 ohmios; la fuente del transistor va a masa." width="381"></p>
 </figure>
 </div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-vdmos/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «MOSFET de potencia y calor: el modelo VDMOS»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="649"></p>
+</figure>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -2815,6 +2821,12 @@ font-style: inherit;">#&gt; teoria = 1.287481e-08</span></span></code></pre></di
 <p><img src="https://jrgarcia.es/articulos/spice-ruido/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, resistencia R1 de 10 kiloohmios entre los nudos 1 y 2, y condensador C1 de 1 nanofaradio entre el nudo 2 y masa." width="302"></p>
 </figure>
 </div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-ruido/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Ruido: el soplido de las resistencias»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="506"></p>
+</figure>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -3483,6 +3495,12 @@ font-style: inherit;">#&gt; s_v1 = 1.000000e+00</span></span></code></pre></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://jrgarcia.es/articulos/spice-sensibilidad/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: transistor NPN Q1 2N2222; su base va al nudo 2, punto medio de un divisor con R1 de 47 kiloohmios hacia la alimentación de 12 voltios y R2 de 10 kiloohmios hacia masa; el colector, nudo 3, va a la alimentación por RC de 4,7 kiloohmios, y el emisor, nudo 4, a masa por RE de 1 kiloohmio." width="381"></p>
+</figure>
+</div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-sensibilidad/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Sensibilidad: qué componente importa»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="649"></p>
 </figure>
 </div>
 <div class="cell" data-layout-align="center">
@@ -4214,6 +4232,12 @@ font-style: inherit;">#&gt; pmax                =  9.227105e-01 at=  2.502800e-0
 <p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 5 voltios, resistencia R1 de 10 kiloohmios entre los nudos 1 y 2, y termistor NTC de 10 kiloohmios a 25 grados entre el nudo 2 y masa." width="302"></p>
 </figure>
 </div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Fuentes de comportamiento: circuitos con fórmulas»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="524"></p>
+</figure>
+</div>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
 background-color: null;
@@ -4666,6 +4690,12 @@ font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre><
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://jrgarcia.es/articulos/spice-zona-segura/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 9 voltios, resistencia R1 de 47 ohmios entre los nudos 1 y 2, y LED rojo D1 entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-zona-segura/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «La zona segura: avisos SOA»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="417"></p>
 </figure>
 </div>
 <div class="cell" data-layout-align="center">
@@ -5310,6 +5340,12 @@ font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre><
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://jrgarcia.es/articulos/spice-corrientes/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 12 voltios, resistencia R1 de 1 kiloohmio entre los nudos 1 y 2, y del nudo 2 a masa dos resistencias en paralelo, R2 de 2 kiloohmios y R3 de 3 kiloohmios." width="382"></p>
+</figure>
+</div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-corrientes/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «La corriente de cada componente»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="471"></p>
 </figure>
 </div>
 <div class="cell" data-layout-align="center">
@@ -6009,6 +6045,12 @@ font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre><
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="https://jrgarcia.es/articulos/spice-temperatura/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 5 voltios, resistencia R1 de 4,3 kiloohmios entre los nudos 1 y 2, y diodo D1 1N4148 entre el nudo 2 y masa." width="302"></p>
+</figure>
+</div>
+<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/spice-temperatura/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «La temperatura en ngspice»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="417"></p>
 </figure>
 </div>
 <div class="cell" data-layout-align="center">
