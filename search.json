@@ -3826,7 +3826,7 @@
     "href": "articulos/r-plotly/index.html#fuentes",
     "title": "Gráficos interactivos con plotly",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?plotly::plot_ly, ?plotly::layout, ?plotly::ggplotly y ?htmlwidgets::saveWidget. Usado con plotly 4.12.1: las versiones anteriores a la 4.11 no funcionan bien con ggplot2 4.0.\nSievert C. Interactive Web-Based Data Visualization with R, plotly, and shiny. Chapman & Hall, 2020: plotly-r.com.\nEpi R Handbook (Batra, Neale, et al. Manual de R para Epidemiología, 2021; licencia CC BY-NC-SA 4.0): Gráficos interactivos."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?plotly::plot_ly, ?plotly::layout, ?plotly::ggplotly y ?htmlwidgets::saveWidget. Usado con plotly 4.12.1: las versiones anteriores a la 4.11 no funcionan bien con ggplot2 4.0.\nSievert C. Interactive Web-Based Data Visualization with R, plotly, and shiny. Chapman & Hall, 2020: plotly-r.com.\nEpi R Handbook (Batra, Neale, et al. Manual de R para Epidemiología, 2021; licencia CC BY-NC-SA 4.0): Gráficos interactivos.\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R).\nLos datos: Chambers JM, Cleveland WS, Kleiner B, Tukey PA. Graphical Methods for Data Analysis. Wadsworth, 1983 (airquality: calidad del aire en Nueva York de mayo a septiembre de 1973, paquete datasets de R)."
   },
   {
     "objectID": "articulos/r-plotly/index.html#para-seguir-aprendiendo",
@@ -3981,6 +3981,13 @@
     "title": "Modelos con lm, glm y broom",
     "section": "Chuleta",
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nRegresión lineal\nlm(y ~ x, data = d)\n\n\nVarias variables\nlm(y ~ x1 + x2, data = d)\n\n\nCoeficientes\ntidy(ajuste)\n\n\nCon intervalos de confianza\ntidy(ajuste, conf.int = TRUE)\n\n\nR² y calidad\nglance(ajuste)\n\n\nPredicciones y residuos\naugment(ajuste, data = d)\n\n\nPredecir casos nuevos\npredict(ajuste, newdata = …)\n\n\nRegresión logística\nglm(y ~ x, data = d, family = binomial)\n\n\nProbabilidades\npredict(m, newdata = …, type = \"response\")"
+  },
+  {
+    "objectID": "articulos/r-modelos/index.html#fuentes",
+    "href": "articulos/r-modelos/index.html#fuentes",
+    "title": "Modelos con lm, glm y broom",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
   },
   {
     "objectID": "articulos/r-modelos/index.html#para-seguir-aprendiendo",
@@ -4155,7 +4162,7 @@
     "href": "articulos/r-graficos-base/index.html#fuentes",
     "title": "Gráficos con R base",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?plot, ?par, ?barplot, ?boxplot, ?abline, ?legend, ?png, ?colors y ?palette.colors.\nAn Introduction to R (manual oficial), capítulo 12 (gráficos): cran.r-project.org/doc/manuals/r-release/R-intro.html."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?plot, ?par, ?barplot, ?boxplot, ?abline, ?legend, ?png, ?colors y ?palette.colors.\nAn Introduction to R (manual oficial), capítulo 12 (gráficos): cran.r-project.org/doc/manuals/r-release/R-intro.html.\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R).\nLos datos: Chambers JM, Cleveland WS, Kleiner B, Tukey PA. Graphical Methods for Data Analysis. Wadsworth, 1983 (airquality: calidad del aire en Nueva York de mayo a septiembre de 1973, paquete datasets de R).\nLos datos: Crampton EW. The growth of the odontoblasts of the incisor tooth as a criterion of the vitamin C intake of the guinea pig. J Nutr. 1947;33:491-504 (ToothGrowth, paquete datasets de R)."
   },
   {
     "objectID": "articulos/r-graficos-base/index.html#para-seguir-aprendiendo",
@@ -4576,6 +4583,13 @@
     "title": "Data frames: tablas de datos",
     "section": "Chuleta",
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear una tabla\ndata.frame(a = c(…), b = c(…))\n\n\nVer su estructura\nstr(tabla)\n\n\nFilas y columnas\nnrow(tabla), ncol(tabla)\n\n\nUna columna\ntabla$columna\n\n\nUna fila\ntabla[2, ]\n\n\nFiltrar filas\ntabla[tabla$ventas &gt; 8000, ]\n\n\nAñadir una columna\ntabla$nueva &lt;- cálculo\n\n\nPrimeras filas\nhead(tabla)\n\n\nResumen\nsummary(tabla$columna)"
+  },
+  {
+    "objectID": "articulos/r-data-frames/index.html#fuentes",
+    "href": "articulos/r-data-frames/index.html#fuentes",
+    "title": "Data frames: tablas de datos",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
   },
   {
     "objectID": "articulos/r-data-frames/index.html#para-seguir-aprendiendo",
@@ -5324,7 +5338,7 @@
     "href": "articulos/ley-antifraude/index.html#inspecciones-y-sanciones",
     "title": "Ley Antifraude",
     "section": "Inspecciones y sanciones",
-    "text": "Inspecciones y sanciones\nTodos los sistemas informáticos deben estar homologados por la Agencia Tributaria antes del 1 de julio de 2025. Además, la Administración tendrá la potestad de personarse y exigir acceso completo e inmediato a los sistemas, así como requerir copia de los registros con el objetivo de verificar el cumplimiento de los requisitos del Reglamento.\nEn definitiva, esta ley busca reducir el fraude, prohibir la utilización de software de doble uso, prohibir llevar contabilidades distintas e impedir la alteración de transacciones ya registradas.\nEl incumplimiento de la ley conlleva dos tipos de sanciones, una dirigida a los fabricantes de «software de doble uso» y otra para los usuarios. Cualquier autónomo o empresa que no cumpla con la Ley 11/2021 podrá ser sancionado con multas de hasta 50.000 y 150.000 euros, respectivamente."
+    "text": "Inspecciones y sanciones\nTodos los sistemas informáticos deben cumplir los requisitos del reglamento, y su fabricante debe acreditarlo con una declaración responsable (no hay una homologación previa de la Agencia Tributaria). Además, la Administración tendrá la potestad de personarse y exigir acceso completo e inmediato a los sistemas, así como requerir copia de los registros con el objetivo de verificar el cumplimiento de los requisitos del Reglamento.\nEn definitiva, esta ley busca reducir el fraude, prohibir la utilización de software de doble uso, prohibir llevar contabilidades distintas e impedir la alteración de transacciones ya registradas.\nEl incumplimiento de la ley conlleva dos tipos de sanciones (artículo 201 bis de la Ley General Tributaria): los fabricantes y comercializadores de «software de doble uso» se exponen a multas de hasta 150.000 euros, y los autónomos y empresas que lo usen, de hasta 50.000 euros por ejercicio."
   },
   {
     "objectID": "articulos/ley-antifraude/index.html#razones-para-adelantarse-a-la-ley",
@@ -5332,6 +5346,13 @@
     "title": "Ley Antifraude",
     "section": "Razones para adelantarse a la ley",
     "text": "Razones para adelantarse a la ley\n\n\nPrevención\nEn Meigasoft hemos trabajado desde la salida de la ley en el cumplimiento de los requisitos. Nuestros clientes disfrutarán de total garantía.\n\n\nActualización\nNuestros sistemas estarán continuamente actualizados ante los futuros cambios de la Ley 11/2021, de forma transparente para nuestros clientes.\n\n\nCompetitividad\nEl ahorro de tiempo en gestiones revertirá en una ventaja competitiva de nuestros clientes respecto a su competencia."
+  },
+  {
+    "objectID": "articulos/ley-antifraude/index.html#fuentes",
+    "href": "articulos/ley-antifraude/index.html#fuentes",
+    "title": "Ley Antifraude",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLey 11/2021, de 9 de julio, de medidas de prevención y lucha contra el fraude fiscal: BOE-A-2021-11473.\nReal Decreto 1007/2023, de 5 de diciembre, por el que se aprueba el Reglamento que establece los requisitos de los sistemas informáticos de facturación: BOE-A-2023-24840.\nAgencia Tributaria, Sistemas informáticos de facturación y VERI*FACTU.\n\nTexto escrito por el autor para Meigasoft, publicado originalmente en meigasoft.es y reproducido aquí con su permiso. No está incluido en la licencia CC BY-NC-SA de esta web."
   },
   {
     "objectID": "articulos/ggplot2-un-paso-mas/index.html",
@@ -6283,7 +6304,7 @@
     "href": "articulos/est-poblacion-muestra/index.html#fuentes",
     "title": "Población, muestra y tipos de variables",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda de las funciones usadas, desde la consola: ?str, ?factor, ?summary, ?sample, ?set.seed y ?infert.\nContento Rubio MR. Estadística con aplicaciones en R. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulos 1 y 2: el contexto estadístico y los conceptos fundamentales (variable, universo, población y muestra).\nLos datos: Trichopoulos D, et al. Induced abortion and secondary infertility. BJOG. 1976;83:645-50 (infert, incluido en el paquete datasets de R).\nPara los factores en R: la píldora Texto y factores: stringr y forcats."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda de las funciones usadas, desde la consola: ?str, ?factor, ?summary, ?sample, ?set.seed y ?infert.\nContento Rubio MR. Estadística con aplicaciones en R. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulos 1 y 2: el contexto estadístico y los conceptos fundamentales (variable, universo, población y muestra).\nLos datos: Trichopoulos D, et al. Induced abortion and secondary infertility. BJOG. 1976;83:645-50 (infert, incluido en el paquete datasets de R).\nPara los factores en R: la píldora Texto y factores: stringr y forcats.\nLos datos del reto: Crampton EW. The growth of the odontoblasts of the incisor tooth as a criterion of the vitamin C intake of the guinea pig. J Nutr. 1947;33:491-504 (ToothGrowth, paquete datasets de R)."
   },
   {
     "objectID": "articulos/est-poblacion-muestra/index.html#para-seguir-aprendiendo",
@@ -6360,7 +6381,7 @@
     "href": "articulos/est-frecuencias-graficos/index.html#fuentes",
     "title": "Tablas de frecuencias, histogramas y diagramas de caja",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda de las funciones usadas: ?table, ?prop.table, ?cut, ?nclass.Sturges, ?hist, ?boxplot, ?boxplot.stats, ?faithful y ?ToothGrowth.\nContento Rubio MR. Estadística con aplicaciones en R. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulo 2: componentes del análisis descriptivo y distribucionalidad.\nLos datos: Azzalini A, Bowman AW. A look at some data on the Old Faithful geyser. Appl Stat. 1990;39:357-65 (faithful); Crampton EW. The growth of the odontoblasts of the incisor tooth as a criterion of the vitamin C intake of the guinea pig. J Nutr. 1947;33:491-504 (ToothGrowth). Los dos, en el paquete datasets de R."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda de las funciones usadas: ?table, ?prop.table, ?cut, ?nclass.Sturges, ?hist, ?boxplot, ?boxplot.stats, ?faithful y ?ToothGrowth.\nContento Rubio MR. Estadística con aplicaciones en R. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulo 2: componentes del análisis descriptivo y distribucionalidad.\nLos datos: Azzalini A, Bowman AW. A look at some data on the Old Faithful geyser. Appl Stat. 1990;39:357-65 (faithful); Crampton EW. The growth of the odontoblasts of the incisor tooth as a criterion of the vitamin C intake of the guinea pig. J Nutr. 1947;33:491-504 (ToothGrowth). Los dos, en el paquete datasets de R.\nLos datos: Chambers JM, Cleveland WS, Kleiner B, Tukey PA. Graphical Methods for Data Analysis. Wadsworth, 1983 (airquality: calidad del aire en Nueva York de mayo a septiembre de 1973, paquete datasets de R)."
   },
   {
     "objectID": "articulos/est-frecuencias-graficos/index.html#para-seguir-aprendiendo",
@@ -7095,7 +7116,7 @@
     "href": "articulos/est-regresion-simple/index.html#fuentes",
     "title": "Correlación y regresión lineal simple",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?cor, ?cor.test, ?lm, ?summary.lm, ?confint, ?predict.lm, ?plot.lm y ?cars.\nContento Rubio MR. Estadística con aplicaciones en R. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulo 9: regresión lineal, inferencia sobre la pendiente, intervalos de confianza y de predicción, correlación y supuestos.\nLos datos: Ezekiel M. Methods of Correlation Analysis. Wiley, 1930 (cars, paquete datasets de R).\nUna primera aproximación a los modelos en la serie de R: Modelos con lm, glm y broom."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?cor, ?cor.test, ?lm, ?summary.lm, ?confint, ?predict.lm, ?plot.lm y ?cars.\nContento Rubio MR. Estadística con aplicaciones en R. Bogotá: Universidad de Bogotá Jorge Tadeo Lozano, 2019 (ISBN 978-958-725-272-9), capítulo 9: regresión lineal, inferencia sobre la pendiente, intervalos de confianza y de predicción, correlación y supuestos.\nLos datos: Ezekiel M. Methods of Correlation Analysis. Wiley, 1930 (cars, paquete datasets de R).\nUna primera aproximación a los modelos en la serie de R: Modelos con lm, glm y broom.\nLos datos del reto: Azzalini A, Bowman AW. A look at some data on the Old Faithful geyser. Appl Stat. 1990;39:357-65 (faithful, paquete datasets de R)."
   },
   {
     "objectID": "articulos/est-regresion-simple/index.html#para-seguir-aprendiendo",
@@ -8460,7 +8481,7 @@
     "href": "articulos/med-protocolo/index.html#fuentes",
     "title": "De la pregunta clínica al proyecto de investigación",
     "section": "Fuentes",
-    "text": "Fuentes\n\nEpi R Handbook (Batra, Neale, et al. Manual de R para Epidemiología, 2021; licencia CC BY-NC-SA 4.0): Pruebas estadísticas sencillas y Regresión univariante y multivariable.\nR Core Team (2026). R: A language and environment for statistical computing, versión 4.6.2. Ayuda de ?power.prop.test y ?power.t.test; Champely S. pwr: Basic Functions for Power Analysis (?pwr.2p2n.test).\nLey Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, disposición adicional decimoséptima.\nvon Elm E, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. Lancet. 2007;370:1453-7.\nChan AW, et al. SPIRIT 2013 statement: defining standard protocol items for clinical trials. Ann Intern Med. 2013;158:200-7.\n\nContenido formativo: no sustituye al asesoramiento de un bioestadístico ni al juicio clínico. El ejemplo y sus cifras son ilustrativos."
+    "text": "Fuentes\n\nEpi R Handbook (Batra, Neale, et al. Manual de R para Epidemiología, 2021; licencia CC BY-NC-SA 4.0): Pruebas estadísticas sencillas y Regresión univariante y multivariable.\nR Core Team (2026). R: A language and environment for statistical computing, versión 4.6.2. Ayuda de ?power.prop.test y ?power.t.test; Champely S. pwr: Basic Functions for Power Analysis (?pwr.2p2n.test).\nLey Orgánica 3/2018, de Protección de Datos Personales y garantía de los derechos digitales, disposición adicional decimoséptima.\nvon Elm E, et al. The Strengthening the Reporting of Observational Studies in Epidemiology (STROBE) statement. Lancet. 2007;370:1453-7.\nHopewell S, et al. CONSORT 2025 statement: updated guideline for reporting randomised trials. BMJ. 2025;389:e081123.\nBossuyt PM, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. BMJ. 2015;351:h5527.\nChan AW, et al. SPIRIT 2013 statement: defining standard protocol items for clinical trials. Ann Intern Med. 2013;158:200-7.\n\nContenido formativo: no sustituye al asesoramiento de un bioestadístico ni al juicio clínico. El ejemplo y sus cifras son ilustrativos."
   },
   {
     "objectID": "articulos/med-protocolo/index.html#para-seguir-aprendiendo",
@@ -8544,7 +8565,7 @@
     "href": "articulos/neoerp/index.html",
     "title": "neoERP",
     "section": "",
-    "text": "☰\n\n\n\n  \n    \n  \n  \n    Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.\n  \n  \n    Inicio\n    Artículos\n    Foro\n    Trayectoria\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto y cada vez se adapta menos al crecimiento de su empresa, ha llegado el momento de pasar a una solución a medida con un programa que le ayude a crecer, adaptado a la Nueva Ley Antifraude, y le ayude a reducir el tiempo de los procesos para aumentar la rentabilidad, aportando facilidad de uso y potencia unidas en una herramienta.\n\n\n\n\n\nEstamos especializados en segmentos de negocio relacionados con la producción, la logística, el inventario, la facturación y la contabilidad. Ofrecemos soluciones de gestión empresarial integrales y estamos a su disposición para presentarle nuestro producto sin ningún tipo de compromiso.\nAcceda a nuestra web y descubra nuestros productos:\n\nNeoERP: nuestro programa de gestión empresarial integrado con el módulo de contabilidad.\nVelfix: potente solución para el retail que permite controlar su tienda física con tienda online y los marketplaces.\nNeoPROJECT: programa especializado en el sector de almacenes de distribución y gestión de proyectos de obras y reformas.\nNeoGERO: especializado en el segmento de residencias de mayores, con todos los módulos necesarios para la gestión del negocio.\nErpCRETO: programa de gestión empresarial especializado en el segmento de prefabricados de hormigón.\nNeoCONTA: solución que complementa nuestro sistema integral NeoERP y que supone un ahorro en costes fundamental para el funcionamiento estratégico de la empresa.\n\nHaga clic aquí para solicitar una demo y nos pondremos en contacto para programar una sesión online o presencial sin ningún tipo de compromiso."
+    "text": "☰\n\n\n\n  \n    \n  \n  \n    Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.\n  \n  \n    Inicio\n    Artículos\n    Foro\n    Trayectoria\n  \n  \n    \n      \n      \n      \n      \n    \n    © 2026 · www.jrgarcia.es\n  \n\n\n\n\n\n\n\nSi el programa de gestión de su negocio se ha quedado obsoleto y cada vez se adapta menos al crecimiento de su empresa, ha llegado el momento de pasar a una solución a medida con un programa que le ayude a crecer, adaptado a la Nueva Ley Antifraude, y le ayude a reducir el tiempo de los procesos para aumentar la rentabilidad, aportando facilidad de uso y potencia unidas en una herramienta.\n\n\n\n\n\nEstamos especializados en segmentos de negocio relacionados con la producción, la logística, el inventario, la facturación y la contabilidad. Ofrecemos soluciones de gestión empresarial integrales y estamos a su disposición para presentarle nuestro producto sin ningún tipo de compromiso.\nAcceda a nuestra web y descubra nuestros productos:\n\nNeoERP: nuestro programa de gestión empresarial integrado con el módulo de contabilidad.\nVelfix: potente solución para el retail que permite controlar su tienda física con tienda online y los marketplaces.\nNeoPROJECT: programa especializado en el sector de almacenes de distribución y gestión de proyectos de obras y reformas.\nNeoGERO: especializado en el segmento de residencias de mayores, con todos los módulos necesarios para la gestión del negocio.\nErpCRETO: programa de gestión empresarial especializado en el segmento de prefabricados de hormigón.\nNeoCONTA: solución que complementa nuestro sistema integral NeoERP y que supone un ahorro en costes fundamental para el funcionamiento estratégico de la empresa.\n\nHaga clic aquí para solicitar una demo y nos pondremos en contacto para programar una sesión online o presencial sin ningún tipo de compromiso.\nTexto escrito por el autor para Meigasoft, publicado originalmente en meigasoft.es y reproducido aquí con su permiso. No está incluido en la licencia CC BY-NC-SA de esta web."
   },
   {
     "objectID": "articulos/r-condiciones-bucles/index.html",
@@ -8957,7 +8978,7 @@
     "href": "articulos/r-familia-apply/index.html#fuentes",
     "title": "La familia apply: apply, lapply, sapply y tapply",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?apply, ?lapply (incluye sapply y vapply), ?tapply, ?mapply, ?split y ?airquality.\nWickham H. Advanced R. 2.ª ed. Chapman & Hall, 2019, capítulo 9 (programación funcional): adv-r.hadley.nz."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?apply, ?lapply (incluye sapply y vapply), ?tapply, ?mapply, ?split y ?airquality.\nWickham H. Advanced R. 2.ª ed. Chapman & Hall, 2019, capítulo 9 (programación funcional): adv-r.hadley.nz.\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R).\nLos datos: Chambers JM, Cleveland WS, Kleiner B, Tukey PA. Graphical Methods for Data Analysis. Wadsworth, 1983 (airquality: calidad del aire en Nueva York de mayo a septiembre de 1973, paquete datasets de R)."
   },
   {
     "objectID": "articulos/r-familia-apply/index.html#para-seguir-aprendiendo",
@@ -9216,7 +9237,7 @@
     "href": "articulos/r-listas-matrices/index.html#fuentes",
     "title": "Listas y matrices",
     "section": "Fuentes",
-    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?matrix, ?dim, ?list, ?`[[`, ?solve, ?str y ?cars.\nAn Introduction to R (manual oficial), capítulos 5 (matrices) y 6 (listas y data frames): cran.r-project.org/doc/manuals/r-release/R-intro.html."
+    "text": "Fuentes\n\nR: R Core Team (2026). R: A Language and Environment for Statistical Computing, versión 4.6.2. r-project.org. Ayuda: ?matrix, ?dim, ?list, ?`[[`, ?solve, ?str y ?cars.\nAn Introduction to R (manual oficial), capítulos 5 (matrices) y 6 (listas y data frames): cran.r-project.org/doc/manuals/r-release/R-intro.html.\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
   },
   {
     "objectID": "articulos/r-listas-matrices/index.html#para-seguir-aprendiendo",
@@ -11382,11 +11403,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nInstalar tidyverse (una vez)\ninstall.packages(\"tidyverse\")\n\n\nCargarlo (cada sesión)\nlibrary(tidyverse)\n\n\nConvertir una tabla en tibble\nas_tibble(datos)\n\n\nQuedarme con filas\nfilter(datos, condición)\n\n\nQuedarme con columnas\nselect(datos, col1, col2)\n\n\nOrdenar\narrange(datos, col) / arrange(datos, desc(col))\n\n\nCrear una columna\nmutate(datos, nueva = cálculo)\n\n\nResumir por grupos\ndatos |&gt; group_by(grupo) |&gt; summarise(media = mean(col))\n\n\nEncadenar pasos\n|&gt; (o %&gt;%)\n\n\nHacer un gráfico\nggplot(datos, aes(x, y)) + geom_point()"
   },
   {
+    "objectID": "articulos/tidyverse-primeros-pasos/index.html#fuentes",
+    "href": "articulos/tidyverse-primeros-pasos/index.html#fuentes",
+    "title": "Primeros pasos con tidyverse",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
+  },
+  {
     "objectID": "articulos/tidyverse-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/tidyverse-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con tidyverse",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\n¿Es tu primer contacto con R? Empieza por el nivel básico de la serie: Instalar R y RStudio.\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nBasado en el capítulo «tidyverse» de R Notas para profesionales, con los comandos actualizados a la versión 2.0 de tidyverse."
+    "text": "Para seguir aprendiendo\n\n¿Es tu primer contacto con R? Empieza por el nivel básico de la serie: Instalar R y RStudio.\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nInspirado en el capítulo «tidyverse» de R Notes for Professionals (GoalKicker.com, compilado a partir de la documentación de Stack Overflow; licencia CC BY-SA 3.0), con los comandos actualizados a la versión 2.0 de tidyverse. El texto y los ejemplos son propios."
   },
   {
     "objectID": "experiencia.html",
