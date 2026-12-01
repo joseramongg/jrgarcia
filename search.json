@@ -1939,11 +1939,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nGuardar una consulta\nCREATE VIEW v AS SELECT …;\n\n\nCambiarla\nCREATE OR REPLACE VIEW v AS SELECT …;\n\n\nBorrarla\nDROP VIEW v;\n\n\nAgrupar por todo lo que no se resume\nGROUP BY ALL\n\n\nCrear un índice\nCREATE INDEX idx ON tabla(col);\n\n\nVer el plan\nEXPLAIN SELECT …;\n\n\nVer el plan con tiempos reales\nEXPLAIN ANALYZE SELECT …;"
   },
   {
+    "objectID": "articulos/sql-vistas-indices/index.html#fuentes",
+    "href": "articulos/sql-vistas-indices/index.html#fuentes",
+    "title": "Vistas, índices y EXPLAIN",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nVistas en DuckDB: duckdb.org/docs/sql/statements/create_view.\nPerfilado de consultas: duckdb.org/docs/guides/meta/explain_analyze."
+  },
+  {
     "objectID": "articulos/sql-vistas-indices/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-vistas-indices/index.html#para-seguir-aprendiendo",
     "title": "Vistas, índices y EXPLAIN",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nVistas en DuckDB: duckdb.org/docs/sql/statements/create_view.\nPerfilado de consultas: duckdb.org/docs/guides/meta/explain_analyze.\nSiguiente píldora: usar la base de datos desde R, con SQL desde R.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: usar la base de datos desde R, con SQL desde R.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-ventanas-lag-acumulados/index.html",
@@ -2002,11 +2009,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nValor del mes anterior\nLAG(col) OVER (ORDER BY mes)\n\n\nValor del mes siguiente\nLEAD(col) OVER (ORDER BY mes)\n\n\nDiferencia con el anterior\ncol - LAG(col) OVER (ORDER BY mes)\n\n\nAcumulado\nSUM(col) OVER (ORDER BY mes)\n\n\nMedia móvil de 3\nAVG(col) OVER (ORDER BY mes ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)\n\n\nAcumulado por grupo\nSUM(col) OVER (PARTITION BY grupo ORDER BY mes)"
   },
   {
+    "objectID": "articulos/sql-ventanas-lag-acumulados/index.html#fuentes",
+    "href": "articulos/sql-ventanas-lag-acumulados/index.html#fuentes",
+    "title": "Ventanas: LAG, acumulados y medias móviles",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nMarcos de ventana en DuckDB: duckdb.org/docs/sql/functions/window_functions."
+  },
+  {
     "objectID": "articulos/sql-ventanas-lag-acumulados/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-ventanas-lag-acumulados/index.html#para-seguir-aprendiendo",
     "title": "Ventanas: LAG, acumulados y medias móviles",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nMarcos de ventana en DuckDB: duckdb.org/docs/sql/functions/window_functions.\nSiguiente píldora: dejar de consultar y empezar a construir, con Crear tablas y restricciones.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: dejar de consultar y empezar a construir, con Crear tablas y restricciones.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-rollup-pivot/index.html",
@@ -2065,11 +2079,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nSubtotales y total\nGROUP BY ROLLUP (a, b)\n\n\nTodas las combinaciones\nGROUP BY CUBE (a, b)\n\n\nTotales al final\nORDER BY a NULLS LAST\n\n\n¿Es fila de total?\nGROUPING(a) (1 = sí)\n\n\nEtiquetar el total\nCOALESCE(a, 'TOTAL')\n\n\nUna columna por valor\nPIVOT t ON col USING SUM(x) GROUP BY fila\n\n\nDe columnas a filas\nUNPIVOT t ON c1, c2 INTO NAME nombre VALUE valor"
   },
   {
+    "objectID": "articulos/sql-rollup-pivot/index.html#fuentes",
+    "href": "articulos/sql-rollup-pivot/index.html#fuentes",
+    "title": "Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nGROUPING SETS, ROLLUP y CUBE en DuckDB: duckdb.org/docs/sql/query_syntax/grouping_sets.\nPIVOT: duckdb.org/docs/sql/statements/pivot."
+  },
+  {
     "objectID": "articulos/sql-rollup-pivot/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-rollup-pivot/index.html#para-seguir-aprendiendo",
     "title": "Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nGROUPING SETS, ROLLUP y CUBE en DuckDB: duckdb.org/docs/sql/query_syntax/grouping_sets.\nPIVOT: duckdb.org/docs/sql/statements/pivot.\nSiguiente píldora: los problemas clásicos de entrevista, con Patrones: top-N, duplicados, huecos e islas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: los problemas clásicos de entrevista, con Patrones: top-N, duplicados, huecos e islas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-rendimiento/index.html",
@@ -2135,11 +2156,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nVer el plan y el tiempo real\nEXPLAIN ANALYZE SELECT …;\n\n\nCrear un índice\nCREATE INDEX idx ON tabla(col);\n\n\nÍndice para varias columnas\nCREATE INDEX idx ON tabla(col1, col2);\n\n\nActualizar estadísticas\nANALYZE tabla;\n\n\nFiltrar un año con índice\nWHERE fecha &gt;= '2024-01-01' AND fecha &lt; '2025-01-01'"
   },
   {
+    "objectID": "articulos/sql-rendimiento/index.html#fuentes",
+    "href": "articulos/sql-rendimiento/index.html#fuentes",
+    "title": "Rendimiento: por qué una consulta es lenta",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nUsing EXPLAIN, en la documentación de PostgreSQL: postgresql.org/docs/current/using-explain.html.\nUse The Index, Luke, guía gratuita sobre índices: use-the-index-luke.com/es."
+  },
+  {
     "objectID": "articulos/sql-rendimiento/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-rendimiento/index.html#para-seguir-aprendiendo",
     "title": "Rendimiento: por qué una consulta es lenta",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nUsing EXPLAIN, en la documentación de PostgreSQL: postgresql.org/docs/current/using-explain.html.\nUse The Index, Luke, guía gratuita sobre índices: use-the-index-luke.com/es.\nSiguiente píldora: SQL analítico avanzado, empezando por los Embudos de conversión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: SQL analítico avanzado, empezando por los Embudos de conversión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-primeros-pasos/index.html",
@@ -2212,11 +2240,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear la base (una vez)\nduckdb panaderia.duckdb &lt; panaderia.sql\n\n\nAbrirla\nduckdb panaderia.duckdb\n\n\nVer las tablas\nSHOW TABLES;\n\n\nVer las columnas\nDESCRIBE tabla;\n\n\nTodas las columnas\nSELECT * FROM tabla;\n\n\nAlgunas columnas\nSELECT col1, col2 FROM tabla;\n\n\nUna columna calculada\nSELECT precio - coste AS margen FROM productos;\n\n\nLas primeras filas\n… LIMIT 5;\n\n\nSin repetidos\nSELECT DISTINCT col FROM tabla;\n\n\nSalir\n.quit"
   },
   {
+    "objectID": "articulos/sql-primeros-pasos/index.html#fuentes",
+    "href": "articulos/sql-primeros-pasos/index.html#fuentes",
+    "title": "Primeros pasos con SQL y DuckDB",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa documentación de DuckDB: duckdb.org/docs."
+  },
+  {
     "objectID": "articulos/sql-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con SQL y DuckDB",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa documentación de DuckDB: duckdb.org/docs.\nSiguiente píldora: quedarse con las filas que interesan y ordenarlas, con Filtrar y ordenar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: quedarse con las filas que interesan y ordenarlas, con Filtrar y ordenar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-plpgsql/index.html",
@@ -2275,11 +2310,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFunción PL/pgSQL\nCREATE OR REPLACE FUNCTION f(p INTEGER) RETURNS NUMERIC LANGUAGE plpgsql AS $$ … $$;\n\n\nFunción de una sola consulta\n… LANGUAGE sql AS $$ SELECT … $$;\n\n\nDevolver filas\nRETURNS TABLE (col1 TEXT, col2 NUMERIC)\n\n\nVariables\nDECLARE v NUMERIC;\n\n\nGuardar un resultado\nSELECT x INTO v FROM …;\n\n\n¿Encontró filas?\nIF NOT FOUND THEN … END IF;\n\n\nLanzar un error\nRAISE EXCEPTION 'Texto %', valor;\n\n\nAvisar sin parar\nRAISE NOTICE 'Texto %', valor;\n\n\nTrigger antes / después\nCREATE TRIGGER t BEFORE / AFTER UPDATE ON tabla FOR EACH ROW EXECUTE FUNCTION f();\n\n\nBorrar\nDROP TRIGGER t ON tabla; · DROP FUNCTION f;"
   },
   {
+    "objectID": "articulos/sql-plpgsql/index.html#fuentes",
+    "href": "articulos/sql-plpgsql/index.html#fuentes",
+    "title": "Funciones y triggers en PL/pgSQL",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nDocumentación de PostgreSQL: PL/pgSQL y triggers."
+  },
+  {
     "objectID": "articulos/sql-plpgsql/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-plpgsql/index.html#para-seguir-aprendiendo",
     "title": "Funciones y triggers en PL/pgSQL",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de PostgreSQL: PL/pgSQL y triggers.\nSiguiente píldora: quién puede hacer qué, y cómo no perder nunca los datos, en Roles, permisos y copias de seguridad.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: quién puede hacer qué, y cómo no perder nunca los datos, en Roles, permisos y copias de seguridad.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-null/index.html",
@@ -2338,11 +2380,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFilas donde falta el dato\nWHERE col IS NULL\n\n\nFilas donde está el dato\nWHERE col IS NOT NULL\n\n\nContar filas\nCOUNT(*)\n\n\nContar valores conocidos\nCOUNT(col)\n\n\nSustituir NULL\nCOALESCE(col, 0)\n\n\n¡No!\nWHERE col = NULL (nunca encuentra nada)"
   },
   {
+    "objectID": "articulos/sql-null/index.html#fuentes",
+    "href": "articulos/sql-null/index.html#fuentes",
+    "title": "NULL: el dato que falta",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nNULL en DuckDB: duckdb.org/docs/sql/data_types/nulls."
+  },
+  {
     "objectID": "articulos/sql-null/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-null/index.html#para-seguir-aprendiendo",
     "title": "NULL: el dato que falta",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nNULL en DuckDB: duckdb.org/docs/sql/data_types/nulls.\nSiguiente píldora: resumir miles de filas en unas pocas, con Agrupar con GROUP BY.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: resumir miles de filas en unas pocas, con Agrupar con GROUP BY.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-modificar-datos/index.html",
@@ -2408,11 +2457,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nAñadir filas\nINSERT INTO t VALUES (…), (…);\n\n\nSolo algunas columnas\nINSERT INTO t (a, b) VALUES (…);\n\n\nAñadir desde una consulta\nINSERT INTO t SELECT … FROM …;\n\n\nCambiar valores\nUPDATE t SET col = valor WHERE …;\n\n\nBorrar filas\nDELETE FROM t WHERE …;\n\n\nVer lo modificado\n… RETURNING *;\n\n\nAñadir una columna\nALTER TABLE t ADD COLUMN col VARCHAR;\n\n\nTrabajar con red\nBEGIN TRANSACTION; … COMMIT; o ROLLBACK;"
   },
   {
+    "objectID": "articulos/sql-modificar-datos/index.html#fuentes",
+    "href": "articulos/sql-modificar-datos/index.html#fuentes",
+    "title": "INSERT, UPDATE, DELETE y transacciones",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nTransacciones en DuckDB: duckdb.org/docs/sql/statements/transactions."
+  },
+  {
     "objectID": "articulos/sql-modificar-datos/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-modificar-datos/index.html#para-seguir-aprendiendo",
     "title": "INSERT, UPDATE, DELETE y transacciones",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nTransacciones en DuckDB: duckdb.org/docs/sql/statements/transactions.\nSiguiente píldora: cómo repartir los datos en tablas, con Diseñar una base de datos: normalización.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cómo repartir los datos en tablas, con Diseñar una base de datos: normalización.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-join/index.html",
@@ -2478,11 +2534,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCombinar lo que casa\nFROM a JOIN b ON a.id = b.id\n\n\nTodas las filas de la izquierda\nFROM a LEFT JOIN b ON a.id = b.id\n\n\nFilas sin pareja\nLEFT JOIN … WHERE b.id IS NULL\n\n\nAlias de tabla\nFROM ventas v (o ventas AS v)\n\n\nTres tablas\nFROM a JOIN b ON … JOIN c ON …\n\n\nUna tabla consigo misma\nFROM empleados e JOIN empleados j ON e.id_jefe = j.id_empleado"
   },
   {
+    "objectID": "articulos/sql-join/index.html#fuentes",
+    "href": "articulos/sql-join/index.html#fuentes",
+    "title": "Unir tablas con JOIN",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nJOIN en DuckDB: duckdb.org/docs/sql/query_syntax/from."
+  },
+  {
     "objectID": "articulos/sql-join/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-join/index.html#para-seguir-aprendiendo",
     "title": "Unir tablas con JOIN",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nJOIN en DuckDB: duckdb.org/docs/sql/query_syntax/from.\nSiguiente píldora: consultas dentro de consultas, con Subconsultas, CTE y CASE.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: consultas dentro de consultas, con Subconsultas, CTE y CASE.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-fechas-texto/index.html",
@@ -2548,11 +2611,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nAño, mes\nyear(fecha), month(fecha)\n\n\nDía de la semana (lunes = 1)\nisodow(fecha)\n\n\nFormato español\nstrftime(fecha, '%d/%m/%Y')\n\n\nAgrupar por mes\nGROUP BY strftime(fecha, '%Y-%m')\n\n\nAños entre dos fechas\ndate_diff('year', inicio, fin)\n\n\nSumar un plazo\nfecha + INTERVAL 30 DAY\n\n\nHoy\ncurrent_date\n\n\nMayúsculas / longitud\nupper(t), length(t)\n\n\nUnir textos\na \\|\\| ' ' \\|\\| b\n\n\nPartir por un separador\nsplit_part(t, ' ', 1)\n\n\nSustituir\nreplace(t, 'viejo', 'nuevo')\n\n\nBuscar sin mayúsculas\nWHERE t ILIKE '%tarta%'\n\n\nConvertir\nCAST(x AS DATE), CAST(x AS VARCHAR)"
   },
   {
+    "objectID": "articulos/sql-fechas-texto/index.html#fuentes",
+    "href": "articulos/sql-fechas-texto/index.html#fuentes",
+    "title": "Fechas y texto en SQL",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nFunciones de fecha en DuckDB: duckdb.org/docs/sql/functions/date.\nFunciones de texto: duckdb.org/docs/stable/sql/functions/text."
+  },
+  {
     "objectID": "articulos/sql-fechas-texto/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-fechas-texto/index.html#para-seguir-aprendiendo",
     "title": "Fechas y texto en SQL",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nFunciones de fecha en DuckDB: duckdb.org/docs/sql/functions/date.\nFunciones de texto: duckdb.org/docs/stable/sql/functions/text.\nSiguiente píldora: clasificar filas sin perder el detalle, con Funciones ventana: rankings.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: clasificar filas sin perder el detalle, con Funciones ventana: rankings.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-desde-r/index.html",
@@ -2611,11 +2681,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nConectar (solo lectura)\ncon &lt;- dbConnect(duckdb(), dbdir = \"base.duckdb\", read_only = TRUE)\n\n\nVer tablas / columnas\ndbListTables(con) · dbListFields(con, \"t\")\n\n\nSQL directo\ndbGetQuery(con, \"SELECT …\")\n\n\nCon valores variables\ndbGetQuery(con, \"… WHERE x = ?\", params = list(v))\n\n\nModificar (INSERT, UPDATE…)\ndbExecute(con, \"…\")\n\n\nUsar dplyr\ntbl(con, \"tabla\") \\|&gt; filter(…) \\|&gt; summarise(…)\n\n\nVer el SQL generado\nshow_query()\n\n\nTraer a R\ncollect()\n\n\nCerrar\ndbDisconnect(con)"
   },
   {
+    "objectID": "articulos/sql-desde-r/index.html#fuentes",
+    "href": "articulos/sql-desde-r/index.html#fuentes",
+    "title": "SQL desde R: DBI y dbplyr",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), capítulo «Databases»: r4ds.hadley.nz/databases.\ndbplyr: dbplyr.tidyverse.org."
+  },
+  {
     "objectID": "articulos/sql-desde-r/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-desde-r/index.html#para-seguir-aprendiendo",
     "title": "SQL desde R: DBI y dbplyr",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Databases»: r4ds.hadley.nz/databases.\ndbplyr: dbplyr.tidyverse.org.\nSiguiente píldora: consultas que se llaman a sí mismas, con CTE recursivas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: consultas que se llaman a sí mismas, con CTE recursivas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-crear-tablas/index.html",
@@ -2674,11 +2751,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear una tabla\nCREATE TABLE t (id INTEGER PRIMARY KEY, nombre VARCHAR NOT NULL);\n\n\nDinero con 2 decimales\nimporte DECIMAL(8,2)\n\n\nValor por defecto\nciudad VARCHAR DEFAULT 'Santiago'\n\n\nSin repetidos\nemail VARCHAR UNIQUE\n\n\nUna regla\nCHECK (valoracion BETWEEN 1 AND 5)\n\n\nClave ajena\nid_proveedor INTEGER REFERENCES proveedores(id_proveedor)\n\n\nVer sus columnas\nDESCRIBE t;\n\n\nTabla desde consulta\nCREATE TABLE r AS SELECT …;\n\n\nBorrar la tabla\nDROP TABLE t;"
   },
   {
+    "objectID": "articulos/sql-crear-tablas/index.html#fuentes",
+    "href": "articulos/sql-crear-tablas/index.html#fuentes",
+    "title": "Crear tablas y restricciones",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nCREATE TABLE en DuckDB: duckdb.org/docs/sql/statements/create_table."
+  },
+  {
     "objectID": "articulos/sql-crear-tablas/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-crear-tablas/index.html#para-seguir-aprendiendo",
     "title": "Crear tablas y restricciones",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCREATE TABLE en DuckDB: duckdb.org/docs/sql/statements/create_table.\nSiguiente píldora: añadir, cambiar y borrar filas con seguridad, con INSERT, UPDATE, DELETE y transacciones.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: añadir, cambiar y borrar filas con seguridad, con INSERT, UPDATE, DELETE y transacciones.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-cohortes/index.html",
@@ -2737,11 +2821,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nPaso\nSQL\n\n\n\n\nCohorte de cada cliente\nMIN(date_trunc('quarter', fecha)) … GROUP BY cliente\n\n\nPeriodos desde el alta\ndate_diff('quarter', cohorte, trimestre)\n\n\nClientes activos por periodo\nSELECT DISTINCT cohorte, cliente, t y COUNT(*)\n\n\nPorcentaje\n100.0 * activos / tamaño_cohorte\n\n\nTabla cohorte × periodo\nPIVOT … ON t USING FIRST(pct)\n\n\n\nCambiando 'quarter' por 'month' tienes cohortes mensuales."
   },
   {
+    "objectID": "articulos/sql-cohortes/index.html#fuentes",
+    "href": "articulos/sql-cohortes/index.html#fuentes",
+    "title": "Cohortes y retención",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nCohort analysis, en la Wikipedia: en.wikipedia.org/wiki/Cohort_analysis."
+  },
+  {
     "objectID": "articulos/sql-cohortes/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-cohortes/index.html#para-seguir-aprendiendo",
     "title": "Cohortes y retención",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCohort analysis, en la Wikipedia: en.wikipedia.org/wiki/Cohort_analysis.\nSiguiente píldora: la base de datos de las empresas, con PostgreSQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: la base de datos de las empresas, con PostgreSQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/spice-transistor/index.html",
@@ -2793,11 +2884,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nUn NPN\nq1 colector base emisor q2n2222\n\n\nCorriente de base\nlet ib = -i(vin)*1000 (mA)\n\n\n¿Está saturado?\nV(colector) cerca de 0 V (menos de 0,2 V)\n\n\nBarrer la entrada\ndc vin 0 3.3 0.05\n\n\nUmbral de conducción\nmeas dc u when vcc#branch=-1m\n\n\nResistencia de base\nRb = (Ventrada − 0,7) / (5 a 10 × Ic / β)"
   },
   {
+    "objectID": "articulos/spice-transistor/index.html#fuentes",
+    "href": "articulos/spice-transistor/index.html#fuentes",
+    "title": "El transistor como interruptor",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. III, «The transistor as a switch»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 11)."
+  },
+  {
     "objectID": "articulos/spice-transistor/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-transistor/index.html#para-seguir-aprendiendo",
     "title": "El transistor como interruptor",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «The transistor as a switch»: allaboutcircuits.com.\nSiguiente píldora: el mismo transistor, ahora amplificando, con Amplificador con transistor.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 11)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: el mismo transistor, ahora amplificando, con Amplificador con transistor.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-subcircuitos/index.html",
@@ -2842,11 +2940,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn valor con nombre\n.param rbase=1k\n\n\nUna expresión\n{rbase*10} (entre llaves)\n\n\nUn bloque con parámetros\n.subckt filtro_rc entrada salida params: r=1k c=100n … .ends\n\n\nUsarlo\nx1 1 2 filtro_rc r=2k\n\n\nCambiar un parámetro\nalterparam rbase=2k y reset\n\n\nCargar una biblioteca\n.include mis-piezas.lib"
   },
   {
+    "objectID": "articulos/spice-subcircuitos/index.html#fuentes",
+    "href": "articulos/spice-subcircuitos/index.html#fuentes",
+    "title": "Subcircuitos y parámetros",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nManual de ngspice, capítulo 2 (.param y .subckt): ngspice.sourceforge.io/docs.html.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 19)."
+  },
+  {
     "objectID": "articulos/spice-subcircuitos/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-subcircuitos/index.html#para-seguir-aprendiendo",
     "title": "Subcircuitos y parámetros",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nManual de ngspice, capítulo 2 (.param y .subckt): ngspice.sourceforge.io/docs.html.\nSiguiente píldora: las piezas reales no valen exactamente lo que pone, con Tolerancias y Monte Carlo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 19)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: las piezas reales no valen exactamente lo que pone, con Tolerancias y Monte Carlo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-resonancia/index.html",
@@ -2898,11 +3003,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nFrecuencia de resonancia\nf₀ = 1 / (2π √(L C))\n\n\nCalcularla en ngspice\nlet f0 = 1/(2*3.14159265*sqrt(10m*1u))\n\n\nFactor de calidad\nQ = (1 / R) √(L / C)\n\n\nBarrido fino\nac dec 200 100 10k\n\n\nMáximo y su frecuencia\nmeas ac vmax max vm(3)\n\n\nRepetir con otro valor\nalter r1 50 y otra vez ac"
   },
   {
+    "objectID": "articulos/spice-resonancia/index.html#fuentes",
+    "href": "articulos/spice-resonancia/index.html#fuentes",
+    "title": "Resonancia RLC",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. II, «Resonance»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 7)."
+  },
+  {
     "objectID": "articulos/spice-resonancia/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-resonancia/index.html#para-seguir-aprendiendo",
     "title": "Resonancia RLC",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. II, «Resonance»: allaboutcircuits.com.\nSiguiente píldora: las ondas que no son senoides, con Fourier: señales y armónicos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 7)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: las ondas que no son senoides, con Fourier: señales y armónicos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-primeros-pasos/index.html",
@@ -2982,11 +3094,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nEjecutar desde R o Quarto\nsource(\"https://jrgarcia.es/spice.R\") y spice(\"…\")\n\n\nDibujar las ondas\nspice(\"…\", plot = c(\"v(1)\", \"v(2)\"))\n\n\nGráfico de un circuito con op\nspice(\"…\", plot = \"v(2)\", analisis = \"dc v1 0 9 0.1\")\n\n\nInstalar en Ubuntu\nsudo apt install ngspice\n\n\nFuente de continua\nv1 1 0 dc 9\n\n\nResistencia\nr1 1 2 1k\n\n\nPunto de trabajo\nop (dentro de .control)\n\n\nVariar una fuente\ndc v1 0 9 1 (de 0 a 9 V, de 1 en 1)\n\n\nVer resultados\nprint v(1) i(v1)\n\n\nTensión entre dos nudos\nprint v(1)-v(2)\n\n\nSimular\nngspice -b circuito.cir\n\n\nMúltiplos\nk · meg · m · u · n · p"
   },
   {
+    "objectID": "articulos/spice-primeros-pasos/index.html#fuentes",
+    "href": "articulos/spice-primeros-pasos/index.html#fuentes",
+    "title": "Primeros pasos con ngspice",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nEl manual de ngspice: ngspice.sourceforge.io/docs.html.\nLessons in Electric Circuits, de Tony Kuphaldt, libre y con ejemplos de SPICE: allaboutcircuits.com/textbook.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
     "objectID": "articulos/spice-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con ngspice",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nEl manual de ngspice: ngspice.sourceforge.io/docs.html.\nLessons in Electric Circuits, de Tony Kuphaldt, libre y con ejemplos de SPICE: allaboutcircuits.com/textbook.\nSiguiente píldora: varias resistencias, con Serie y paralelo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: varias resistencias, con Serie y paralelo.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-operacional/index.html",
@@ -3038,11 +3157,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nUsar un subcircuito\nx1 entrada+ entrada- salida opamp\n\n\nGanancia no inversora\n1 + R2 / R1\n\n\nGanancia inversora\n−R2 / R1 (la señal entra por R1 a la entrada −)\n\n\nAncho de banda\nGBW / ganancia\n\n\nCambiar una senoide\nalter @vin[sin] [ 0 1.5 1k ]\n\n\n¿Se recorta?\nSalida máxima menor que la alimentación"
   },
   {
+    "objectID": "articulos/spice-operacional/index.html#fuentes",
+    "href": "articulos/spice-operacional/index.html#fuentes",
+    "title": "El amplificador operacional",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. III, «Operational amplifiers»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 13)."
+  },
+  {
     "objectID": "articulos/spice-operacional/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-operacional/index.html#para-seguir-aprendiendo",
     "title": "El amplificador operacional",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Operational amplifiers»: allaboutcircuits.com.\nSiguiente píldora: bloques reutilizables y valores con nombre, con Subcircuitos y parámetros.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 13)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: bloques reutilizables y valores con nombre, con Subcircuitos y parámetros.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-montecarlo/index.html",
@@ -3094,11 +3220,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nValor con tolerancia\nalter r1 = 1k * (1 + 0.05/3 * sgauss(0))\n\n\nUniforme en vez de normal\nsunif(0) (entre −1 y 1)\n\n\nRepetir N veces\nlet k = 0 · while k &lt; 500 · let k = k + 1 · end\n\n\nResultado repetible\nsetseed 7\n\n\nNo llenar la memoria\ndestroy all en cada vuelta\n\n\nSacar los datos\necho \"MC $&fc\" y grep MC"
   },
   {
+    "objectID": "articulos/spice-montecarlo/index.html#fuentes",
+    "href": "articulos/spice-montecarlo/index.html#fuentes",
+    "title": "Tolerancias y Monte Carlo",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nManual de ngspice, capítulo «Monte Carlo simulation» (en el apartado de ejemplos de control): ngspice.sourceforge.io/docs.html.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 21)."
+  },
+  {
     "objectID": "articulos/spice-montecarlo/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-montecarlo/index.html#para-seguir-aprendiendo",
     "title": "Tolerancias y Monte Carlo",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nManual de ngspice, capítulo «Monte Carlo simulation» (en el apartado de ejemplos de control): ngspice.sourceforge.io/docs.html.\nSiguiente píldora: el proyecto final de la serie, con Una fuente conmutada buck.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 21)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: el proyecto final de la serie, con Una fuente conmutada buck.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-interruptores/index.html",
@@ -3157,11 +3290,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn interruptor\ns1 1 2 a 0 llave y .model llave sw(vt=0.5 ron=0.05 roff=100meg)\n\n\nAbrirlo / cerrarlo\nva a 0 dc 0 / dc 1\n\n\nRepetir para cada valor\nforeach x 0 1 … end\n\n\nCambiar una fuente en el bucle\nalter va dc = $x\n\n\nCalcular y escribir\nlet ima = -i(v1)*1000 · echo \"… $&ima mA\"\n\n\nPuerta Y / O\nInterruptores en serie / en paralelo"
   },
   {
+    "objectID": "articulos/spice-interruptores/index.html#fuentes",
+    "href": "articulos/spice-interruptores/index.html#fuentes",
+    "title": "Interruptores y lógica",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. IV, «Switches» y «Logic gates»: allaboutcircuits.com/textbook/digital.\n\nBasado en mi curso «Electrónica con ngspice» (paso 8)."
+  },
+  {
     "objectID": "articulos/spice-interruptores/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-interruptores/index.html#para-seguir-aprendiendo",
     "title": "Interruptores y lógica",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. IV, «Switches» y «Logic gates»: allaboutcircuits.com/textbook/digital.\nSiguiente píldora (nivel intermedio): simplificar cualquier circuito, con El teorema de Thévenin.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (paso 8)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora (nivel intermedio): simplificar cualquier circuito, con El teorema de Thévenin.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-filtros/index.html",
@@ -3213,11 +3353,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nBarrer en escala logarítmica\nac dec 10 10 100k\n\n\nGanancia en dB\nvdb(2)\n\n\nFase en grados\nvp(2)*180/pi\n\n\nFrecuencia de corte\nmeas ac fc when vdb(2)=-3\n\n\nGanancia a una frecuencia\nmeas ac g find vdb(2) at=10k\n\n\nGuardar el Bode\nwrdata bode.txt vdb(2) vp(2)\n\n\ndB desde una relación\n20 × log₁₀(salida / entrada)"
   },
   {
+    "objectID": "articulos/spice-filtros/index.html#fuentes",
+    "href": "articulos/spice-filtros/index.html#fuentes",
+    "title": "Filtros RC y diagrama de Bode",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. II, «Filters»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 7)."
+  },
+  {
     "objectID": "articulos/spice-filtros/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-filtros/index.html#para-seguir-aprendiendo",
     "title": "Filtros RC y diagrama de Bode",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. II, «Filters»: allaboutcircuits.com.\nSiguiente píldora: cuando un circuito «se dispara» a una frecuencia, con Resonancia RLC.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 7)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cuando un circuito «se dispara» a una frecuencia, con Resonancia RLC.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-condensador/index.html",
@@ -3269,11 +3416,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn condensador descargado\nc1 2 0 100u ic=0\n\n\nConstante de tiempo\nτ = R × C (ohmios × faradios = segundos)\n\n\nCargado al 63 % / al 99 %\n1 τ / 5 τ\n\n\nSimular en el tiempo\n.tran paso final uic y run\n\n\nValor en un instante\nmeas tran x find v(2) at=1\n\n\nCuándo llega a un valor\nmeas tran t when v(2)=5.69\n\n\nGuardar los datos\nwrdata fichero.txt v(2)\n\n\nGráfica rápida\nplot v(2) (en la consola de ngspice)"
   },
   {
+    "objectID": "articulos/spice-condensador/index.html#fuentes",
+    "href": "articulos/spice-condensador/index.html#fuentes",
+    "title": "El condensador: carga y tiempo",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. I, «RC and L/R time constants»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
     "objectID": "articulos/spice-condensador/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-condensador/index.html#para-seguir-aprendiendo",
     "title": "El condensador: carga y tiempo",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «RC and L/R time constants»: allaboutcircuits.com.\nSiguiente píldora: de alterna a continua, con El diodo y el rectificador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: de alterna a continua, con El diodo y el rectificador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-bobinas/index.html",
@@ -3325,11 +3479,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nUna bobina\nl1 2 0 100m\n\n\nQue empiece sin corriente\nic=0 y .tran … uic\n\n\nConstante de tiempo\nτ = L / R\n\n\nCorriente final en continua\nV / R (la bobina es un cable)\n\n\nCorriente en un instante\nmeas tran x find i(v1) at=1m\n\n\nProteger al desconectar\nDiodo en paralelo con la bobina"
   },
   {
+    "objectID": "articulos/spice-bobinas/index.html#fuentes",
+    "href": "articulos/spice-bobinas/index.html#fuentes",
+    "title": "Bobinas y transitorios RL",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. I, «Inductors» y «RC and L/R time constants»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 4)."
+  },
+  {
     "objectID": "articulos/spice-bobinas/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-bobinas/index.html#para-seguir-aprendiendo",
     "title": "Bobinas y transitorios RL",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Inductors» y «RC and L/R time constants»: allaboutcircuits.com.\nSiguiente píldora: cuando la tensión cambia todo el rato, con Corriente alterna con .ac.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 4)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cuando la tensión cambia todo el rato, con Corriente alterna con .ac.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-alterna/index.html",
@@ -3381,11 +3542,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nFuente para .ac\nv1 1 0 ac 1\n\n\nY además una senoide para .tran\nv1 1 0 ac 1 sin(0 1 1k)\n\n\nAnalizar a una frecuencia\nac lin 1 1k 1k\n\n\nAmplitud y fase\nprint vm(2) vp(2)*180/pi (fase en grados)\n\n\nPico desde el eficaz\nVpico = Veficaz × √2\n\n\nReactancia de un condensador\nX = 1 / (2π f C)\n\n\nFrecuencia de corte RC\nf = 1 / (2π R C)"
   },
   {
+    "objectID": "articulos/spice-alterna/index.html#fuentes",
+    "href": "articulos/spice-alterna/index.html#fuentes",
+    "title": "Corriente alterna con .ac",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. II, «Basic AC theory»: allaboutcircuits.com/textbook/alternating-current.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 5)."
+  },
+  {
     "objectID": "articulos/spice-alterna/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-alterna/index.html#para-seguir-aprendiendo",
     "title": "Corriente alterna con .ac",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. II, «Basic AC theory»: allaboutcircuits.com/textbook/alternating-current.\nSiguiente píldora: todas las frecuencias a la vez, con Filtros RC y diagrama de Bode.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 5)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: todas las frecuencias a la vez, con Filtros RC y diagrama de Bode.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/r-vectores/index.html",
@@ -3458,11 +3626,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear un vector\nx &lt;- c(120, 95, 140)\n\n\nCuántos valores\nlength(x)\n\n\nTotal, media, máximo\nsum(x), mean(x), max(x)\n\n\nOperar con todos\nx * 1.21\n\n\nComparar con todos\nx &gt; 100\n\n\nContar los que cumplen\nsum(x &gt; 100)\n\n\nVer el tipo\nclass(x)\n\n\nDel 1 al 10\n1:10\n\n\nDe 25 en 25\nseq(0, 100, by = 25)\n\n\nIgnorar los NA\nmean(x, na.rm = TRUE)"
   },
   {
+    "objectID": "articulos/r-vectores/index.html#fuentes",
+    "href": "articulos/r-vectores/index.html#fuentes",
+    "title": "Vectores y tipos de datos",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nHands-On Programming with R, de Garrett Grolemund, gratis en línea: rstudio-education.github.io/hopr."
+  },
+  {
     "objectID": "articulos/r-vectores/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-vectores/index.html#para-seguir-aprendiendo",
     "title": "Vectores y tipos de datos",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nHands-On Programming with R, de Garrett Grolemund, gratis en línea: rstudio-education.github.io/hopr.\nSiguiente píldora: sacar valores concretos de un vector, con Elegir elementos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: sacar valores concretos de un vector, con Elegir elementos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-tidymodels/index.html",
@@ -3612,11 +3787,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nQuitar espacios sobrantes\nstr_squish(x)\n\n\nMayúscula inicial\nstr_to_title(x)\n\n\n¿Contiene…?\nstr_detect(x, \"patrón\")\n\n\nSustituir\nstr_replace_all(x, \"-\", \" \")\n\n\nUn trozo\nstr_sub(x, 1, 3)\n\n\nUnir\nstr_c(\"a\", \"b\", sep = \" \")\n\n\nLongitud\nstr_length(x)\n\n\nOrdenar por frecuencia\nfct_infreq(x)\n\n\nOrdenar por otra columna\nfct_reorder(x, valor)\n\n\nRenombrar\nfct_recode(x, \"nuevo\" = \"viejo\")\n\n\nAgrupar las pequeñas\nfct_lump_n(x, n = 5)"
   },
   {
+    "objectID": "articulos/r-texto-factores/index.html#fuentes",
+    "href": "articulos/r-texto-factores/index.html#fuentes",
+    "title": "Texto y factores: stringr y forcats",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), capítulos «Strings» y «Factors»: r4ds.hadley.nz/strings y r4ds.hadley.nz/factors."
+  },
+  {
     "objectID": "articulos/r-texto-factores/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-texto-factores/index.html#para-seguir-aprendiendo",
     "title": "Texto y factores: stringr y forcats",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulos «Strings» y «Factors»: r4ds.hadley.nz/strings y r4ds.hadley.nz/factors.\nSiguiente píldora: Expresiones regulares.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Expresiones regulares.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-rendimiento/index.html",
@@ -3752,11 +3934,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nAplicar a cada elemento (lista)\nmap(x, \\(e) …)\n\n\n…y obtener números\nmap_dbl(x, \\(e) …)\n\n\n…y obtener textos\nmap_chr(x, \\(e) …)\n\n\nMedia de cada columna\nmap_dbl(tabla, \\(col) mean(col, na.rm = TRUE))\n\n\nDividir por grupos\nsplit(tabla, tabla$grupo)\n\n\nRecorrer dos listas\nmap2(x, y, \\(a, b) …)\n\n\nSolo hacer algo (guardar)\nwalk(x, \\(e) …)\n\n\nLeer todos los CSV\nmap(ficheros, read_csv) \\|&gt; list_rbind()"
   },
   {
+    "objectID": "articulos/r-purrr/index.html#fuentes",
+    "href": "articulos/r-purrr/index.html#fuentes",
+    "title": "purrr: repetir sin bucles",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), capítulo «Iteration»: r4ds.hadley.nz/iteration."
+  },
+  {
     "objectID": "articulos/r-purrr/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-purrr/index.html#para-seguir-aprendiendo",
     "title": "purrr: repetir sin bucles",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Iteration»: r4ds.hadley.nz/iteration.\nSiguiente píldora: Errores y condiciones: stop, warning y tryCatch.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Errores y condiciones: stop, warning y tryCatch.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-plotly/index.html",
@@ -3987,14 +4176,14 @@
     "href": "articulos/r-modelos/index.html#fuentes",
     "title": "Modelos con lm, glm y broom",
     "section": "Fuentes",
-    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
+    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R).\nIntroduction to Modern Statistics, gratis en línea: openintro-ims.netlify.app.\nbroom: broom.tidymodels.org."
   },
   {
     "objectID": "articulos/r-modelos/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-modelos/index.html#para-seguir-aprendiendo",
     "title": "Modelos con lm, glm y broom",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nIntroduction to Modern Statistics, gratis en línea: openintro-ims.netlify.app.\nbroom: broom.tidymodels.org.\nSiguiente píldora: Aprendizaje no supervisado: k-medias y PCA.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Aprendizaje no supervisado: k-medias y PCA.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-instalar-rstudio/index.html",
@@ -4067,11 +4256,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nSumar, restar, multiplicar, dividir\n+, -, *, /\n\n\nPotencia y raíz\n2^10, sqrt(81)\n\n\nRedondear\nround(17.6789, 2)\n\n\nGuardar un valor\nprecio &lt;- 12.5\n\n\nVer un objeto\nprecio\n\n\nComentario\n# texto\n\n\nEjecutar la línea\nCtrl + Intro\n\n\nEjecutar el script\nCtrl + Mayús + Intro\n\n\nAyuda\n?round"
   },
   {
+    "objectID": "articulos/r-instalar-rstudio/index.html#fuentes",
+    "href": "articulos/r-instalar-rstudio/index.html#fuentes",
+    "title": "Instalar R y RStudio: tu primer script",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), gratis en línea: r4ds.hadley.nz."
+  },
+  {
     "objectID": "articulos/r-instalar-rstudio/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-instalar-rstudio/index.html#para-seguir-aprendiendo",
     "title": "Instalar R y RStudio: tu primer script",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), gratis en línea: r4ds.hadley.nz.\nSiguiente píldora: los ladrillos de R, con Vectores y tipos de datos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: los ladrillos de R, con Vectores y tipos de datos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-graficos-base/index.html",
@@ -4242,11 +4438,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear una función\nf &lt;- function(x) { x * 2 }\n\n\nCon varios argumentos\nfunction(peso, altura) { … }\n\n\nValor por defecto\nfunction(precio, iva = 21) { … }\n\n\nLlamarla\nf(10) · con_iva(100, iva = 10)\n\n\nAvisar de un error\nif (…) stop(\"mensaje\")\n\n\nDevolver varios valores\nc(media = …, maximo = …)\n\n\nCargar mis funciones\nsource(\"funciones.R\")"
   },
   {
+    "objectID": "articulos/r-funciones/index.html#fuentes",
+    "href": "articulos/r-funciones/index.html#fuentes",
+    "title": "Funciones propias",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), capítulo «Functions»: r4ds.hadley.nz/functions."
+  },
+  {
     "objectID": "articulos/r-funciones/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-funciones/index.html#para-seguir-aprendiendo",
     "title": "Funciones propias",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Functions»: r4ds.hadley.nz/functions.\nSiguiente píldora: con lo básico de R dominado, toca el conjunto de paquetes más usado para analizar datos, en Primeros pasos con tidyverse.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: con lo básico de R dominado, toca el conjunto de paquetes más usado para analizar datos, en Primeros pasos con tidyverse.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-expresiones-regulares/index.html",
@@ -4501,11 +4704,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nContar por grupo\ncount(datos, grupo, sort = TRUE)\n\n\nResumir por grupo\nsummarise(datos, total = sum(x), .by = grupo)\n\n\nLo mismo en varias columnas\nacross(c(a, b), \\(x) sum(x, na.rm = TRUE))\n\n\nClasificar en varios casos\ncase_when(x &lt; 60 ~ \"a\", x &lt; 150 ~ \"b\", .default = \"c\")\n\n\nLa fila del máximo por grupo\nslice_max(datos, x, n = 1, by = grupo)\n\n\nAñadir columnas de otra tabla\nleft_join(a, b, by = \"clave\")\n\n\nSolo lo que casa\ninner_join(a, b, by = \"clave\")\n\n\nLo que no tiene pareja\nanti_join(a, b, by = \"clave\")\n\n\nCombinaciones distintas\ndistinct(datos, a, b)"
   },
   {
+    "objectID": "articulos/r-dplyr-a-fondo/index.html#fuentes",
+    "href": "articulos/r-dplyr-a-fondo/index.html#fuentes",
+    "title": "dplyr a fondo: contar, resumir y unir tablas",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), capítulo «Joins»: r4ds.hadley.nz/joins."
+  },
+  {
     "objectID": "articulos/r-dplyr-a-fondo/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-dplyr-a-fondo/index.html#para-seguir-aprendiendo",
     "title": "dplyr a fondo: contar, resumir y unir tablas",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Joins»: r4ds.hadley.nz/joins.\nSiguiente píldora: cambiar la forma de una tabla, con tidyr.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cambiar la forma de una tabla, con tidyr.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-data-frames/index.html",
@@ -4589,14 +4799,14 @@
     "href": "articulos/r-data-frames/index.html#fuentes",
     "title": "Data frames: tablas de datos",
     "section": "Fuentes",
-    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
+    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R).\nR for Data Science (2.ª ed.), capítulo «Data transformation»: r4ds.hadley.nz/data-transform."
   },
   {
     "objectID": "articulos/r-data-frames/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-data-frames/index.html#para-seguir-aprendiendo",
     "title": "Data frames: tablas de datos",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Data transformation»: r4ds.hadley.nz/data-transform.\nSiguiente píldora: Listas y matrices.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Listas y matrices.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-clases-s3-s4/index.html",
@@ -5432,11 +5642,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nComando\n\n\n\n\nEmpezar un gráfico\nggplot(datos, aes(x = col1, y = col2))\n\n\nBarras contando filas\n+ geom_bar()\n\n\nBarras con un valor\n+ geom_col()\n\n\nBarras una al lado de otra\n+ geom_bar(position = \"dodge\")\n\n\nLíneas / puntos\n+ geom_line() / + geom_point()\n\n\nDiagrama de caja\n+ geom_boxplot()\n\n\nColor por grupo\naes(colour = grupo) o aes(fill = grupo)\n\n\nUn gráfico por grupo\n+ facet_wrap(~ grupo)\n\n\nTítulos y ejes\n+ labs(title = \"…\", x = \"…\", y = \"…\")\n\n\nFondo limpio\n+ theme_minimal()\n\n\nLeyenda abajo\n+ theme(legend.position = \"bottom\")\n\n\nGuardar\nggsave(\"grafico.png\", width = 8, height = 5, dpi = 300)"
   },
   {
+    "objectID": "articulos/ggplot2-un-paso-mas/index.html#fuentes",
+    "href": "articulos/ggplot2-un-paso-mas/index.html#fuentes",
+    "title": "Gráficos con ggplot2: un paso más",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa web oficial, con todas las geometrías: ggplot2.tidyverse.org.\nEl capítulo «Data visualization» de R for Data Science (2.ª ed.): r4ds.hadley.nz/data-visualize.\nggplot2: Elegant Graphics for Data Analysis (3.ª ed.), gratis en línea: ggplot2-book.org."
+  },
+  {
     "objectID": "articulos/ggplot2-un-paso-mas/index.html#para-seguir-aprendiendo",
     "href": "articulos/ggplot2-un-paso-mas/index.html#para-seguir-aprendiendo",
     "title": "Gráficos con ggplot2: un paso más",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa web oficial, con todas las geometrías: ggplot2.tidyverse.org.\nEl capítulo «Data visualization» de R for Data Science (2.ª ed.): r4ds.hadley.nz/data-visualize.\nggplot2: Elegant Graphics for Data Analysis (3.ª ed.), gratis en línea: ggplot2-book.org.\nSiguiente píldora: Gráficos interactivos con plotly.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Gráficos interactivos con plotly.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/forth-termometro/index.html",
@@ -5502,11 +5719,18 @@
     "text": "Chuleta\n\n\n\nPieza\nCódigo\n\n\n\n\nTabla de calibración\ncreate tabla-ntc 3495 , 3337 , …\n\n\nLeer la tabla\n: ntc@ ( i -- c ) cells tabla-ntc + @ ;\n\n\nLectura a décimas\ncuentas&gt;decimas (interpolación con */)\n\n\nEscribir con coma\ns&gt;d &lt;# # [char] , hold #s #&gt; type\n\n\nUna línea CSV\nminuto ; temperatura\n\n\nBucle hasta pulsar una tecla\nbegin … key? until\n\n\nGuardar en el PC\npicocom … --logfile registro.csv\n\n\nLeer en R\nread.csv2(\"registro.csv\", header = FALSE)"
   },
   {
+    "objectID": "articulos/forth-termometro/index.html#fuentes",
+    "href": "articulos/forth-termometro/index.html#fuentes",
+    "title": "Proyecto: un termómetro registrador",
+    "section": "Fuentes",
+    "text": "Fuentes\nBasado en mi curso «Forth con gforth» (fase 23)."
+  },
+  {
     "objectID": "articulos/forth-termometro/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-termometro/index.html#para-seguir-aprendiendo",
     "title": "Proyecto: un termómetro registrador",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCon esta píldora se cierra la serie de Forth, de cero a avanzado. Vuelve al principio con la presentación de Forth, o cuéntanos tu proyecto en el foro.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth» (fase 23)."
+    "text": "Para seguir aprendiendo\n\nCon esta píldora se cierra la serie de Forth, de cero a avanzado. Vuelve al principio con la presentación de Forth, o cuéntanos tu proyecto en el foro.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-primeros-pasos/index.html",
@@ -5548,7 +5772,21 @@
     "href": "articulos/forth-primeros-pasos/index.html#pruébalo",
     "title": "Forth: un lenguaje pequeño con mucha potencia",
     "section": "Pruébalo",
-    "text": "Pruébalo\nInstala gforth y escribe los ejemplos en su intérprete:\n\nMac: brew install gforth\nLinux (Ubuntu/Debian): sudo apt install gforth\nWindows: instalador en gforth.org o sudo apt install gforth dentro de WSL.\n\nPara seguir aprendiendo:\n\nStarting Forth, de Leo Brodie, el clásico para empezar, en línea: forth.com/starting-forth.\nThinking Forth, del mismo autor, sobre cómo diseñar programas, de descarga libre: thinking-forth.sourceforge.net.\nSiguiente píldora: ponerlo en marcha, con Instalar gforth y primera sesión.\n¿Dudas o ideas? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth», que sigue el temario de Starting Forth y adapta las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+    "text": "Pruébalo\nInstala gforth y escribe los ejemplos en su intérprete:\n\nMac: brew install gforth\nLinux (Ubuntu/Debian): sudo apt install gforth\nWindows: instalador en gforth.org o sudo apt install gforth dentro de WSL."
+  },
+  {
+    "objectID": "articulos/forth-primeros-pasos/index.html#fuentes",
+    "href": "articulos/forth-primeros-pasos/index.html#fuentes",
+    "title": "Forth: un lenguaje pequeño con mucha potencia",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, de Leo Brodie, el clásico para empezar, en línea: forth.com/starting-forth.\nThinking Forth, del mismo autor, sobre cómo diseñar programas, de descarga libre: thinking-forth.sourceforge.net.\n\nBasado en mi curso «Forth con gforth», que sigue el temario de Starting Forth y adapta las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+  },
+  {
+    "objectID": "articulos/forth-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "href": "articulos/forth-primeros-pasos/index.html#para-seguir-aprendiendo",
+    "title": "Forth: un lenguaje pequeño con mucha potencia",
+    "section": "Para seguir aprendiendo",
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: ponerlo en marcha, con Instalar gforth y primera sesión.\n¿Dudas o ideas? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-memoria/index.html",
@@ -5607,11 +5845,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn valor fijo\n1000 constant r1\n\n\nUna variable\nvariable vin\n\n\nGuardar\n12 vin !\n\n\nLeer\nvin @\n\n\nLeer e imprimir\nvin ?\n\n\nSumar a una variable\n3 vin +!\n\n\nValor cambiable sin @\n12 value tension · 24 to tension\n\n\nTabla con valores\ncreate t  1 , 2 , 3 ,\n\n\nTabla vacía de 10\ncreate t 10 cells allot\n\n\nElemento n de la tabla\nt n cells + @"
   },
   {
+    "objectID": "articulos/forth-memoria/index.html#fuentes",
+    "href": "articulos/forth-memoria/index.html#fuentes",
+    "title": "Variables, constantes y memoria en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 8, sobre variables, constantes y tablas: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-memoria/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-memoria/index.html#para-seguir-aprendiendo",
     "title": "Variables, constantes y memoria en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 8, sobre variables, constantes y tablas: forth.com/starting-forth.\nSiguiente píldora: bajar hasta el bit, con Bits y registros.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: bajar hasta el bit, con Bits y registros.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-malabares-pila/index.html",
@@ -5684,11 +5929,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUsar un número dos veces\ndup\n\n\nTirar el de arriba\ndrop\n\n\nCambiar el orden de los dos de arriba\nswap\n\n\nCopiar el segundo encima\nover\n\n\nSubir el tercero\nrot\n\n\nBajar el de arriba al tercer puesto\nrot rot\n\n\nCopiar los dos de arriba\n2dup\n\n\nElevar al cuadrado\ndup *\n\n\nVaciar la pila\nclearstack"
   },
   {
+    "objectID": "articulos/forth-malabares-pila/index.html#fuentes",
+    "href": "articulos/forth-malabares-pila/index.html#fuentes",
+    "title": "Malabares con la pila",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 2, sobre las palabras de pila: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-malabares-pila/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-malabares-pila/index.html#para-seguir-aprendiendo",
     "title": "Malabares con la pila",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 2, sobre las palabras de pila: forth.com/starting-forth.\nSiguiente píldora: guardar estos cálculos como palabras propias, con Definir palabras.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: guardar estos cálculos como palabras propias, con Definir palabras.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-immediate/index.html",
@@ -5740,11 +5992,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nQue una palabra actúe al compilar\n: p … ; immediate\n\n\nCalcular algo al compilar\n[ 3 cuadrado ] literal\n\n\nCompilar una palabra en lugar de ejecutarla\npostpone nombre\n\n\nMi propia estructura\n: si postpone if ; immediate\n\n\nVer qué ha quedado compilado\nsee nombre"
   },
   {
+    "objectID": "articulos/forth-immediate/index.html#fuentes",
+    "href": "articulos/forth-immediate/index.html#fuentes",
+    "title": "immediate: ampliar el compilador",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 11, sobre el compilador: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-immediate/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-immediate/index.html#para-seguir-aprendiendo",
     "title": "immediate: ampliar el compilador",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 11, sobre el compilador: forth.com/starting-forth.\nSiguiente píldora (nivel avanzado): cómo diseñar programas en Forth, con Pensar en Forth: descomponer y factorizar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora (nivel avanzado): cómo diseñar programas en Forth, con Pensar en Forth: descomponer y factorizar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-factorizar/index.html",
@@ -5803,11 +6062,18 @@
     "text": "Chuleta\n\n\n\nSituación\nQué hacer\n\n\n\n\nPalabra de más de dos líneas\nPartirla en palabras con nombre\n\n\nMuchos &gt;r rot pick\nSeñal de que falta factorizar\n\n\nCódigo repetido\nUna palabra para él\n\n\nNueva funcionalidad\nCombinar palabras que ya existen\n\n\nEmpezar un programa\nEscribir primero la palabra de arriba"
   },
   {
+    "objectID": "articulos/forth-factorizar/index.html#fuentes",
+    "href": "articulos/forth-factorizar/index.html#fuentes",
+    "title": "Pensar en Forth: descomponer y factorizar",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nThinking Forth, de Leo Brodie, de descarga libre (licencia CC BY-NC-SA): thinking-forth.sourceforge.net. Los capítulos 3 y 6 tratan de descomponer y factorizar.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+  },
+  {
     "objectID": "articulos/forth-factorizar/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-factorizar/index.html#para-seguir-aprendiendo",
     "title": "Pensar en Forth: descomponer y factorizar",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nThinking Forth, de Leo Brodie, de descarga libre (licencia CC BY-NC-SA): thinking-forth.sourceforge.net. Los capítulos 3 y 6 tratan de descomponer y factorizar.\nSiguiente píldora: cómo escribir para que otros (y tú) lo entiendan, con Estilo y nombres.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cómo escribir para que otros (y tú) lo entiendan, con Estilo y nombres.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-dobles-formato/index.html",
@@ -5866,11 +6132,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn número doble\n1234567. (con punto)\n\n\nSimple a doble\ns&gt;d\n\n\nImprimir un doble\nd.\n\n\nCéntimos como euros\ns&gt;d &lt;# # # [char] , hold #s #&gt; type\n\n\nCeros a la izquierda (2 cifras)\ns&gt;d &lt;# # # #&gt; type\n\n\nInsertar un carácter\n[char] , hold\n\n\nCon signo\ns&gt;d tuck dabs &lt;# #s rot sign #&gt; type\n\n\nAlineado a la derecha\nn ancho .r"
   },
   {
+    "objectID": "articulos/forth-dobles-formato/index.html#fuentes",
+    "href": "articulos/forth-dobles-formato/index.html#fuentes",
+    "title": "Números dobles y salida con formato",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 7, sobre números con signo, dobles y formato: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-dobles-formato/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-dobles-formato/index.html#para-seguir-aprendiendo",
     "title": "Números dobles y salida con formato",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 7, sobre números con signo, dobles y formato: forth.com/starting-forth.\nSiguiente píldora: trabajar con palabras y frases, con Textos y cadenas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: trabajar con palabras y frases, con Textos y cadenas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-definir-palabras/index.html",
@@ -5936,11 +6209,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nDefinir una palabra\n: nombre ( antes -- después )  … ;\n\n\nResistencias en serie\n: serie ( r1 r2 -- r )  + ;\n\n\nResistencias en paralelo\n: paralelo ( r1 r2 -- r )  2dup * rot rot + / ;\n\n\nVer cómo está definida\nsee nombre\n\n\nComprobar lo que deja\n… .s\n\n\nRecargar mis palabras\ninclude electronica.fs"
   },
   {
+    "objectID": "articulos/forth-definir-palabras/index.html#fuentes",
+    "href": "articulos/forth-definir-palabras/index.html#fuentes",
+    "title": "Definir palabras en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 1, sobre el diccionario y las definiciones: forth.com/starting-forth.\nThinking Forth, sobre cómo dividir un problema en palabras pequeñas: thinking-forth.sourceforge.net."
+  },
+  {
     "objectID": "articulos/forth-definir-palabras/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-definir-palabras/index.html#para-seguir-aprendiendo",
     "title": "Definir palabras en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 1, sobre el diccionario y las definiciones: forth.com/starting-forth.\nThinking Forth, sobre cómo dividir un problema en palabras pequeñas: thinking-forth.sourceforge.net.\nSiguiente píldora: que tus palabras tomen decisiones, con Decisiones con if.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: que tus palabras tomen decisiones, con Decisiones con if.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-create-does/index.html",
@@ -5999,11 +6279,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nPalabra definidora\n: tipo  create …  does&gt; … ;\n\n\nGuardar un dato al crear\ncreate ,\n\n\nLeerlo al usar\ndoes&gt; @\n\n\nTabla consultable\ncreate  does&gt; swap cells + @ y valores con ,\n\n\nDato que cambia\ncreate 0 ,  does&gt; 1 over +! @\n\n\nCrear una palabra de la familia\n13 led led-rojo"
   },
   {
+    "objectID": "articulos/forth-create-does/index.html#fuentes",
+    "href": "articulos/forth-create-does/index.html#fuentes",
+    "title": "create … does>: palabras que crean palabras",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 11, sobre palabras definidoras y el compilador: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-create-does/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-create-does/index.html#para-seguir-aprendiendo",
     "title": "create … does>: palabras que crean palabras",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 11, sobre palabras definidoras y el compilador: forth.com/starting-forth.\nSiguiente píldora: palabras que trabajan mientras se compila, con immediate.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: palabras que trabajan mientras se compila, con immediate.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-bucles/index.html",
@@ -6069,11 +6356,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nRepetir n veces (de 0 a n − 1)\nn 0 do … loop\n\n\nContar de 1 a n\nn 1+ 1 do i . loop\n\n\nEl contador\ni\n\n\nAvanzar de 10 en 10\n… do … 10 +loop\n\n\nQue no entre con 0 vueltas\nn 0 ?do … loop\n\n\nRepetir hasta que se cumpla algo\nbegin … condición until\n\n\nSaltar de línea\ncr\n\n\nImprimir alineado\nn ancho .r"
   },
   {
+    "objectID": "articulos/forth-bucles/index.html#fuentes",
+    "href": "articulos/forth-bucles/index.html#fuentes",
+    "title": "Bucles en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 6, sobre los bucles: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-bucles/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-bucles/index.html#para-seguir-aprendiendo",
     "title": "Bucles en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 6, sobre los bucles: forth.com/starting-forth.\nSiguiente píldora: guardar datos en memoria, con Variables, constantes y memoria.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: guardar datos en memoria, con Variables, constantes y memoria.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/est-teorema-central/index.html",
@@ -6622,11 +6916,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nInstalar (una vez)\ninstall.packages(\"duckdb\")\n\n\nAbrir en memoria\ncon &lt;- dbConnect(duckdb())\n\n\nAbrir un fichero\ncon &lt;- dbConnect(duckdb(), dbdir = \"base.duckdb\")\n\n\nGuardar una tabla\ndbWriteTable(con, \"nombre\", datos)\n\n\nVer las tablas\ndbListTables(con)\n\n\nConsultar con SQL\ndbGetQuery(con, \"SELECT …\")\n\n\nValor variable\ndbGetQuery(con, \"… WHERE x &gt; ?\", params = list(10))\n\n\nUsar dplyr\ntbl(con, \"nombre\")\n\n\nVer el SQL de dplyr\nshow_query(consulta)\n\n\nTraer a R\ncollect(consulta)\n\n\nLeer un CSV con SQL\ndbGetQuery(con, \"SELECT * FROM 'fichero.csv'\")\n\n\nCerrar\ndbDisconnect(con)"
   },
   {
+    "objectID": "articulos/duckdb-primeros-pasos/index.html#fuentes",
+    "href": "articulos/duckdb-primeros-pasos/index.html#fuentes",
+    "title": "SQL dentro de R con duckdb",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa documentación oficial para R: duckdb.org/docs/stable/clients/r.\nEl capítulo «Databases» de R for Data Science (2.ª ed.): r4ds.hadley.nz/databases."
+  },
+  {
     "objectID": "articulos/duckdb-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/duckdb-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "SQL dentro de R con duckdb",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa documentación oficial para R: duckdb.org/docs/stable/clients/r.\nEl capítulo «Databases» de R for Data Science (2.ª ed.): r4ds.hadley.nz/databases.\nAntes de esta píldora conviene dominar el nivel intermedio de la serie, desde tidyverse hasta gt.\nSiguiente píldora: poner números a las relaciones entre variables, con Modelos con lm, glm y broom.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nAntes de esta píldora conviene dominar el nivel intermedio de la serie, desde tidyverse hasta gt.\nSiguiente píldora: poner números a las relaciones entre variables, con Modelos con lm, glm y broom.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos.html",
@@ -7175,11 +7476,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nPasar a hexadecimal / volver\nhex · decimal\n\n\nUn número hex o binario suelto\n$FF · %1010\n\n\nVer en binario\n: .bin ( n -- )  base @ swap 2 base ! . base ! ;\n\n\nMáscara del bit n\n1 n lshift\n\n\nPoner un bit a 1\nvalor mascara or\n\n\nPoner un bit a 0\nvalor mascara invert and\n\n\nCambiar un bit\nvalor mascara xor\n\n\n¿Está a 1?\nvalor mascara and 0&lt;&gt;"
   },
   {
+    "objectID": "articulos/forth-bits/index.html#fuentes",
+    "href": "articulos/forth-bits/index.html#fuentes",
+    "title": "Bits y registros en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 7, sobre números, bases y operaciones lógicas: forth.com/starting-forth.\nMecrisp-Stellaris, Forth para microcontroladores STM32: mecrisp.sourceforge.net."
+  },
+  {
     "objectID": "articulos/forth-bits/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-bits/index.html#para-seguir-aprendiendo",
     "title": "Bits y registros en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 7, sobre números, bases y operaciones lógicas: forth.com/starting-forth.\nMecrisp-Stellaris, Forth para microcontroladores STM32: mecrisp.sourceforge.net.\nSiguiente píldora: decimales sin coma flotante, con Coma fija y la pila de retorno.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: decimales sin coma flotante, con Coma fija y la pila de retorno.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-coma-fija/index.html",
@@ -7231,11 +7539,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nDecimales sin coma flotante\nUnidades pequeñas: mV, céntimos, décimas de grado\n\n\nCociente y resto\na b / · a b mod\n\n\nMultiplicar y dividir sin desbordar\na b c */ (a × b / c)\n\n\nUn porcentaje\nn pct 100 */\n\n\nApartar un número\n&gt;r … r&gt; (dentro de la misma definición)\n\n\nUsarlo sin sacarlo\nr@\n\n\nTamaño de una celda\n1 cells . (8 bytes en un PC de 64 bits)"
   },
   {
+    "objectID": "articulos/forth-coma-fija/index.html#fuentes",
+    "href": "articulos/forth-coma-fija/index.html#fuentes",
+    "title": "Coma fija y la pila de retorno",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 5, sobre aritmética de coma fija: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-coma-fija/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-coma-fija/index.html#para-seguir-aprendiendo",
     "title": "Coma fija y la pila de retorno",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 5, sobre aritmética de coma fija: forth.com/starting-forth.\nSiguiente píldora: escribir los números como quieras (euros, voltios), con Números dobles y salida con formato.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: escribir los números como quieras (euros, voltios), con Números dobles y salida con formato.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-decisiones/index.html",
@@ -7301,11 +7616,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nComparar\na b =, a b &lt;&gt;, a b &lt;, a b &gt;, a b &lt;=, a b &gt;=\n\n\n¿Es cero?\nn 0=\n\n\nSi…\ncondición if … then\n\n\nSi… si no…\ncondición if … else … then\n\n\nLas dos condiciones\nc1 c2 and\n\n\nAlguna de las dos\nc1 c2 or\n\n\nEscribir un texto\n.\" texto\" (dentro de una definición)"
   },
   {
+    "objectID": "articulos/forth-decisiones/index.html#fuentes",
+    "href": "articulos/forth-decisiones/index.html#fuentes",
+    "title": "Decisiones con if en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 4, sobre las decisiones: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-decisiones/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-decisiones/index.html#para-seguir-aprendiendo",
     "title": "Decisiones con if en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 4, sobre las decisiones: forth.com/starting-forth.\nSiguiente píldora: repetir operaciones, con Bucles en Forth.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: repetir operaciones, con Bucles en Forth.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-diccionario/index.html",
@@ -7371,11 +7693,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nLa dirección de una palabra\n' nombre (en una definición: ['] nombre)\n\n\nEjecutarla\nexecute\n\n\nPasar una palabra a otra\n… ' paralelo combinar\n\n\nTabla de palabras\ncreate t ' a , ' b , · t n cells + @ execute\n\n\nPalabra diferida\ndefer p · ' otra is p\n\n\nPunto de retorno\nmarker -nombre · -nombre\n\n\nVer la definición\nsee nombre"
   },
   {
+    "objectID": "articulos/forth-diccionario/index.html#fuentes",
+    "href": "articulos/forth-diccionario/index.html#fuentes",
+    "title": "El diccionario, ’ y execute",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 9, sobre el diccionario y las direcciones de ejecución: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-diccionario/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-diccionario/index.html#para-seguir-aprendiendo",
     "title": "El diccionario, ’ y execute",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 9, sobre el diccionario y las direcciones de ejecución: forth.com/starting-forth.\nSiguiente píldora: guardar y leer datos del disco, con Ficheros y bloques.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: guardar y leer datos del disco, con Ficheros y bloques.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-estilo/index.html",
@@ -7434,11 +7763,18 @@
     "text": "Chuleta\n\n\n\nPara…\nUsa\n\n\n\n\nUna palabra que pregunta\nnombre?\n\n\nUna que escribe\n.nombre\n\n\nGuardar / leer\nnombre! / nombre@\n\n\nConvertir\n&gt;unidad\n\n\nDocumentar la pila\n( entrada -- salida )\n\n\nExplicar una línea\n\\ comentario\n\n\nRecargar limpio\nmarker -fichero al principio"
   },
   {
+    "objectID": "articulos/forth-estilo/index.html#fuentes",
+    "href": "articulos/forth-estilo/index.html#fuentes",
+    "title": "Estilo y nombres en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nThinking Forth, capítulo 5, «Implementation: Elements of Forth Style»: thinking-forth.sourceforge.net.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+  },
+  {
     "objectID": "articulos/forth-estilo/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-estilo/index.html#para-seguir-aprendiendo",
     "title": "Estilo y nombres en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nThinking Forth, capítulo 5, «Implementation: Elements of Forth Style»: thinking-forth.sourceforge.net.\nSiguiente píldora: programas con menos decisiones, con Menos if: tablas de decisión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: programas con menos decisiones, con Menos if: tablas de decisión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-ficheros/index.html",
@@ -7490,11 +7826,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear un fichero\ns\" f.csv\" w/o create-file throw\n\n\nAbrirlo para leer\ns\" f.csv\" r/o open-file throw\n\n\nEscribir una línea\ns\" texto\" fid write-line throw\n\n\nLeer una línea\nbuf 80 fid read-line throw (→ long hay?)\n\n\nLeer todo\nbegin … read-line throw while … repeat drop\n\n\nCerrar\nfid close-file throw\n\n\nUsar un fichero de bloques\nuse bloques.fb\n\n\nVer / cargar un bloque\nn list · n load\n\n\nGuardar cambios\nupdate flush"
   },
   {
+    "objectID": "articulos/forth-ficheros/index.html#fuentes",
+    "href": "articulos/forth-ficheros/index.html#fuentes",
+    "title": "Ficheros y bloques",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nFicheros en el manual de gforth: gforth.org/manual/1.0/Files-Tutorial.html.\nStarting Forth, capítulo 3, sobre bloques y el editor: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-ficheros/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-ficheros/index.html#para-seguir-aprendiendo",
     "title": "Ficheros y bloques",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nFicheros en el manual de gforth: gforth.org/manual/1.0/Files-Tutorial.html.\nStarting Forth, capítulo 3, sobre bloques y el editor: forth.com/starting-forth.\nSiguiente píldora: palabras que fabrican palabras, con create … does&gt;.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: palabras que fabrican palabras, con create … does&gt;.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-instalar-gforth/index.html",
@@ -7574,11 +7917,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nInstalar en Ubuntu\nsudo apt install gforth\n\n\nArrancar\ngforth\n\n\nImprimir el número de arriba\n.\n\n\nVer la pila sin tocarla\n.s\n\n\nVaciar la pila\nclearstack\n\n\nDefinir una palabra\n: nombre ( antes -- después )  … ;\n\n\nComentario de línea\n\\ texto\n\n\nVer una definición\nsee nombre\n\n\nCargar un fichero\ninclude fichero.fs\n\n\nArrancar cargando un fichero\ngforth fichero.fs\n\n\nSalir\nbye"
   },
   {
+    "objectID": "articulos/forth-instalar-gforth/index.html#fuentes",
+    "href": "articulos/forth-instalar-gforth/index.html#fuentes",
+    "title": "Instalar gforth y primera sesión",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, de Leo Brodie, capítulo 1, en línea: forth.com/starting-forth.\nEl manual de gforth: gforth.org/manual."
+  },
+  {
     "objectID": "articulos/forth-instalar-gforth/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-instalar-gforth/index.html#para-seguir-aprendiendo",
     "title": "Instalar gforth y primera sesión",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, de Leo Brodie, capítulo 1, en línea: forth.com/starting-forth.\nEl manual de gforth: gforth.org/manual.\nSiguiente píldora: mover los números dentro de la pila, con Malabares con la pila.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: mover los números dentro de la pila, con Malabares con la pila.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-mecrisp/index.html",
@@ -7644,11 +7994,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nGrabar Mecrisp\nst-flash write mecrisp-stellaris-stm32f103.bin 0x08000000\n\n\nAbrir la consola\npicocom -b 115200 --imap lfcrlf /dev/ttyUSB0\n\n\nPreparar la placa\nplaca-init\n\n\nUn pin como salida\n1 PA salida\n\n\nEncenderlo / apagarlo\n1 PA alto · 1 PA bajo\n\n\nLED de la placa\nled-on · led-off\n\n\nEsperar\n300 ms\n\n\nGuardar en la flash\ncompiletoflash … compiletoram\n\n\nProbar en el PC\ninclude simulada.fs"
   },
   {
+    "objectID": "articulos/forth-mecrisp/index.html#fuentes",
+    "href": "articulos/forth-mecrisp/index.html#fuentes",
+    "title": "Mecrisp en la Blue Pill: el primer LED",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nMecrisp-Stellaris: mecrisp.sourceforge.net.\n\nBasado en mi curso «Forth con gforth» (fase 22), con su biblioteca blue-pill.fs y su placa simulada."
+  },
+  {
     "objectID": "articulos/forth-mecrisp/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-mecrisp/index.html#para-seguir-aprendiendo",
     "title": "Mecrisp en la Blue Pill: el primer LED",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nMecrisp-Stellaris: mecrisp.sourceforge.net.\nLa descarga de Mecrisp incluye un fichero de documentación con todas sus palabras (mecrisp-stellaris-glossary.txt).\nSiguiente píldora: un proyecto completo, con Un termómetro registrador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth» (fase 22), con su biblioteca blue-pill.fs y su placa simulada."
+    "text": "Para seguir aprendiendo\n\nLa descarga de Mecrisp incluye un fichero de documentación con todas sus palabras (mecrisp-stellaris-glossary.txt).\nSiguiente píldora: un proyecto completo, con Un termómetro registrador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-por-dentro/index.html",
@@ -7707,11 +8064,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\n\nConcepto\nEn el juguete\nEn un Forth real\n\n\n\n\nDefinición\ncreate hilo ' a , ' b ,\n: palabra a b ;\n\n\nPuntero de instrucción\nip\nun registro del procesador\n\n\nBucle NEXT\ncorre\ndos o tres instrucciones máquina\n\n\nNúmero en el código\n(lit) n\nlit (lo pone el compilador)\n\n\nLlamar / volver\n(llama) / (vuelve)\nentrar en la palabra / exit (el ;)\n\n\nEjecutar un texto\nevaluate\nel intérprete externo"
   },
   {
+    "objectID": "articulos/forth-por-dentro/index.html#fuentes",
+    "href": "articulos/forth-por-dentro/index.html#fuentes",
+    "title": "Cómo se construye un Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nMoving Forth, de Brad Rodriguez, sobre cómo se implementa Forth: bradrodriguez.com/papers/moving1.htm.\nCollapse OS, un sistema mínimo escrito en Forth: collapseos.org.\n\nBasado en mi curso «Forth con gforth» (fase 21)."
+  },
+  {
     "objectID": "articulos/forth-por-dentro/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-por-dentro/index.html#para-seguir-aprendiendo",
     "title": "Cómo se construye un Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nMoving Forth, de Brad Rodriguez, sobre cómo se implementa Forth: bradrodriguez.com/papers/moving1.htm.\nCollapse OS, un sistema mínimo escrito en Forth: collapseos.org.\nSiguiente píldora: Forth en un microcontrolador de verdad, con Mecrisp en la Blue Pill.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nBasado en mi curso «Forth con gforth» (fase 21)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Forth en un microcontrolador de verdad, con Mecrisp en la Blue Pill.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-tablas-decision/index.html",
@@ -7777,11 +8141,18 @@
     "text": "Chuleta\n\n\n\nEn lugar de…\nUsa…\n\n\n\n\nUna palabra con bandera\nDos palabras: led-on / led-off\n\n\nif dentro de if\nand / or entre banderas\n\n\nVarios if según un valor\ncase … of … endof … endcase\n\n\nRecortar con if\n0 max 1000 min\n\n\nDecidir el signo\n0&lt; 2* 1+\n\n\nMuchos estados con if\nUna tabla de xt y execute"
   },
   {
+    "objectID": "articulos/forth-tablas-decision/index.html#fuentes",
+    "href": "articulos/forth-tablas-decision/index.html#fuentes",
+    "title": "Menos if: tablas de decisión",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nThinking Forth, capítulo 8, «Minimizing Control Structures»: thinking-forth.sourceforge.net.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0) y de mi curso «Forth con gforth»."
+  },
+  {
     "objectID": "articulos/forth-tablas-decision/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-tablas-decision/index.html#para-seguir-aprendiendo",
     "title": "Menos if: tablas de decisión",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nThinking Forth, capítulo 8, «Minimizing Control Structures»: thinking-forth.sourceforge.net.\nSiguiente píldora: cómo funciona Forth por dentro, con Cómo se construye un Forth.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth.\n\nAdaptado de las ideas de Thinking Forth (Leo Brodie, licencia CC BY-NC-SA 2.0) y de mi curso «Forth con gforth»."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cómo funciona Forth por dentro, con Cómo se construye un Forth.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/forth-textos/index.html",
@@ -7847,11 +8218,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCódigo de un carácter\nchar A · [char] A (en una definición)\n\n\nEscribir un carácter\n65 emit\n\n\nUna cadena\ns\" texto\" (deja dirección y longitud)\n\n\nEscribirla\ntype\n\n\nSu longitud\ns\" texto\" nip\n\n\nFrase fija en una definición\n.\" texto\"\n\n\n¿Son iguales?\ncompare 0=\n\n\nTexto a número\ns&gt;number? (doble + bandera)\n\n\nGuardar un texto\ncreate t 20 allot · s\" …\" t swap move"
   },
   {
+    "objectID": "articulos/forth-textos/index.html#fuentes",
+    "href": "articulos/forth-textos/index.html#fuentes",
+    "title": "Textos y cadenas en Forth",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nStarting Forth, capítulo 10, sobre entrada y salida de texto: forth.com/starting-forth."
+  },
+  {
     "objectID": "articulos/forth-textos/index.html#para-seguir-aprendiendo",
     "href": "articulos/forth-textos/index.html#para-seguir-aprendiendo",
     "title": "Textos y cadenas en Forth",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nStarting Forth, capítulo 10, sobre entrada y salida de texto: forth.com/starting-forth.\nSiguiente píldora: las palabras como datos, con El diccionario, ’ y execute.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: las palabras como datos, con El diccionario, ’ y execute.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Programación en Forth."
   },
   {
     "objectID": "articulos/gt-primeros-pasos/index.html",
@@ -7917,11 +8295,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nInstalar (una vez)\ninstall.packages(\"gt\")\n\n\nCrear la tabla\ndatos |&gt; gt()\n\n\nTítulo y subtítulo\ntab_header(title = \"…\", subtitle = \"…\")\n\n\nRenombrar columnas\ncols_label(col = \"Nombre bonito\")\n\n\nEuros\nfmt_currency(col, currency = \"EUR\", locale = \"es\")\n\n\nPorcentaje\nfmt_percent(col, decimals = 1, locale = \"es\")\n\n\nNúmeros con separador\nfmt_number(col, decimals = 0, locale = \"es\")\n\n\nFechas\nfmt_date(col, date_style = \"day_m_year\")\n\n\nColorear por valor\ndata_color(columns = col, palette = \"Blues\")\n\n\nNota al pie\ntab_source_note(\"Fuente: …\")\n\n\nGuardar\ngtsave(tabla, \"tabla.html\")"
   },
   {
+    "objectID": "articulos/gt-primeros-pasos/index.html#fuentes",
+    "href": "articulos/gt-primeros-pasos/index.html#fuentes",
+    "title": "Tablas para informes con gt",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa web oficial, con muchos ejemplos: gt.rstudio.com."
+  },
+  {
     "objectID": "articulos/gt-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/gt-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Tablas para informes con gt",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa web oficial, con muchos ejemplos: gt.rstudio.com.\nSiguiente píldora: juntar texto, código, gráficos y tablas en un informe, con Quarto.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: juntar texto, código, gráficos y tablas en un informe, con Quarto.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/lubridate-primeros-pasos/index.html",
@@ -8001,11 +8386,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nTexto día/mes/año a fecha\ndmy(\"29/11/2025\")\n\n\nTexto año-mes-día a fecha\nymd(\"2025-11-29\")\n\n\nCon hora\ndmy_hm(\"29/11/2025 18:30\")\n\n\nAño, mes, día\nyear(f), month(f), day(f)\n\n\nNombre del mes\nmonth(f, label = TRUE, abbr = FALSE)\n\n\nDía de la semana (lunes = 1)\nwday(f, label = TRUE, week_start = 1)\n\n\nSumar plazos\nf + days(30), f + months(1)\n\n\nDías entre dos fechas\nf2 - f1\n\n\nFecha de hoy\ntoday()\n\n\nPrincipio de mes\nfloor_date(f, \"month\")\n\n\nQuitar la hora\nas_date(fecha_hora)"
   },
   {
+    "objectID": "articulos/lubridate-primeros-pasos/index.html#fuentes",
+    "href": "articulos/lubridate-primeros-pasos/index.html#fuentes",
+    "title": "Trabajar con fechas con lubridate",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa web oficial: lubridate.tidyverse.org.\nEl capítulo «Dates and times» de R for Data Science (2.ª ed.): r4ds.hadley.nz/datetimes."
+  },
+  {
     "objectID": "articulos/lubridate-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/lubridate-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Trabajar con fechas con lubridate",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa web oficial: lubridate.tidyverse.org.\nEl capítulo «Dates and times» de R for Data Science (2.ª ed.): r4ds.hadley.nz/datetimes.\nSiguiente píldora: limpiar textos y ordenar categorías, con Texto y factores.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: limpiar textos y ordenar categorías, con Texto y factores.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/med-datos-clinicos/index.html",
@@ -8631,11 +9023,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nHacer una cosa u otra\nif (x &gt; 100) { … } else { … }\n\n\nVarios casos\nif (…) { … } else if (…) { … } else { … }\n\n\nDecidir para cada valor\nifelse(x &gt; 100, \"sí\", \"no\")\n\n\nRecorrer los valores\nfor (v in x) { … }\n\n\nRecorrer las posiciones\nfor (i in seq_along(x)) { … }\n\n\nRepetir mientras…\nwhile (condición) { … }\n\n\nEscribir en la consola\nprint(x) · cat(\"texto\", x, \"\\n\")\n\n\nParar un bucle infinito\nEsc"
   },
   {
+    "objectID": "articulos/r-condiciones-bucles/index.html#fuentes",
+    "href": "articulos/r-condiciones-bucles/index.html#fuentes",
+    "title": "Condiciones y bucles",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nHands-On Programming with R, capítulo «Loops»: rstudio-education.github.io/hopr/loops.html."
+  },
+  {
     "objectID": "articulos/r-condiciones-bucles/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-condiciones-bucles/index.html#para-seguir-aprendiendo",
     "title": "Condiciones y bucles",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nHands-On Programming with R, capítulo «Loops»: rstudio-education.github.io/hopr/loops.html.\nSiguiente píldora: crear tus propias funciones, con Funciones propias.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: crear tus propias funciones, con Funciones propias.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-depurar/index.html",
@@ -8792,11 +9191,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUn elemento\nx[2]\n\n\nVarios\nx[c(1, 3)] · x[2:4]\n\n\nTodos menos uno\nx[-1]\n\n\nPor nombre\nx[\"viernes\"]\n\n\nLos que cumplen\nx[x &gt; 100]\n\n\nEn qué posiciones\nwhich(x &gt; 100)\n\n\nCambiar un valor\nx[2] &lt;- 100\n\n\nElemento de una lista\nlista[[1]] · lista$nombre\n\n\nTrozo de una lista\nlista[1]"
   },
   {
+    "objectID": "articulos/r-elegir-elementos/index.html#fuentes",
+    "href": "articulos/r-elegir-elementos/index.html#fuentes",
+    "title": "Elegir elementos: [, [[ y $",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nAdvanced R (2.ª ed.), capítulo «Subsetting», de Hadley Wickham: adv-r.hadley.nz/subsetting.html."
+  },
+  {
     "objectID": "articulos/r-elegir-elementos/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-elegir-elementos/index.html#para-seguir-aprendiendo",
     "title": "Elegir elementos: [, [[ y $",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nAdvanced R (2.ª ed.), capítulo «Subsetting», de Hadley Wickham: adv-r.hadley.nz/subsetting.html.\nSiguiente píldora: tablas de datos, con Data frames y listas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: tablas de datos, con Data frames y listas.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-errores-condiciones/index.html",
@@ -9051,11 +9457,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nEmpezar el historial\ngit init\n\n\nGuardar una versión\ngit add -A · git commit -m \"mensaje\"\n\n\nVer el historial\ngit log --oneline\n\n\nVer qué ha cambiado\ngit diff\n\n\nDeshacer cambios sin guardar de un fichero\ngit restore fichero.R\n\n\nLibrería propia del proyecto\nrenv::init()\n\n\nApuntar las versiones\nrenv::snapshot()\n\n\nReinstalarlas en otro ordenador\nrenv::restore()\n\n\n¿Está todo al día?\nrenv::status()"
   },
   {
+    "objectID": "articulos/r-git-renv/index.html#fuentes",
+    "href": "articulos/r-git-renv/index.html#fuentes",
+    "title": "Proyectos reproducibles: git y renv",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nHappy Git and GitHub for the useR, de Jenny Bryan, gratis en línea: happygitwithr.com.\nrenv: rstudio.github.io/renv."
+  },
+  {
     "objectID": "articulos/r-git-renv/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-git-renv/index.html#para-seguir-aprendiendo",
     "title": "Proyectos reproducibles: git y renv",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nHappy Git and GitHub for the useR, de Jenny Bryan, gratis en línea: happygitwithr.com.\nrenv: rstudio.github.io/renv.\nSiguiente píldora: comprobar que tus funciones hacen lo que deben, con Pruebas con testthat y tu primer paquete.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: comprobar que tus funciones hacen lo que deben, con Pruebas con testthat y tu primer paquete.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-importar-exportar/index.html",
@@ -9478,11 +9891,18 @@
     "text": "Practica\nSiguiendo el proyecto, saca una tabla con el importe total de cada tienda en cada temporada (una fila por tienda, una columna por temporada), sin las ventas sin importe:\nventas |&gt;\n  summarise(...) |&gt;\n  pivot_wider(...)\n#&gt; 1 Vigo  2120  3607  1031\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nsummarise(importe = round(sum(importe)), .by = c(tienda, temporada)) y después pivot_wider(names_from = temporada, values_from = importe). Recuerda quitar antes los NA con drop_na(importe).\n\n\n\n¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el tema del foro."
   },
   {
+    "objectID": "articulos/r-proyecto-final/index.html#fuentes",
+    "href": "articulos/r-proyecto-final/index.html#fuentes",
+    "title": "Proyecto final: un análisis de principio a fin",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), el libro completo: r4ds.hadley.nz.\nAdvanced R, para ir más allá: adv-r.hadley.nz."
+  },
+  {
     "objectID": "articulos/r-proyecto-final/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-proyecto-final/index.html#para-seguir-aprendiendo",
     "title": "Proyecto final: un análisis de principio a fin",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nSiguiente artículo: empieza la ruta de estadística con R, en Población, muestra y tipos de variables.\nR for Data Science (2.ª ed.), el libro completo: r4ds.hadley.nz.\nAdvanced R, para ir más allá: adv-r.hadley.nz.\nCon esta píldora se cierra el recorrido general de R, de cero a avanzado. ¿Trabajas en sanidad? Después de la estadística llega la serie de medicina y bioestadística, con su guía de consulta para tener siempre a mano.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente artículo: empieza la ruta de estadística con R, en Población, muestra y tipos de variables.\nCon esta píldora se cierra el recorrido general de R, de cero a avanzado. ¿Trabajas en sanidad? Después de la estadística llega la serie de medicina y bioestadística, con su guía de consulta para tener siempre a mano.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-quarto/index.html",
@@ -9548,11 +9968,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nTítulo y autor\ntitle: y author: en la cabecera\n\n\nTextos automáticos en castellano\nlang: es\n\n\nÍndice\ntoc: true\n\n\nUn solo fichero HTML\nembed-resources: true\n\n\nOcultar todo el código\nexecute: echo: false\n\n\nUn número en el texto\n`r round(total)`\n\n\nPie de figura\n#\\| fig-cap: \"…\"\n\n\nEjecutar sin mostrar\n#\\| include: false\n\n\nGenerar\nRender (Ctrl + Mayús + K)\n\n\nWord o PDF\nformat: docx · format: pdf"
   },
   {
+    "objectID": "articulos/r-quarto/index.html#fuentes",
+    "href": "articulos/r-quarto/index.html#fuentes",
+    "title": "Informes con Quarto",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa guía oficial de Quarto: quarto.org/docs/guide.\nR for Data Science (2.ª ed.), capítulo «Quarto»: r4ds.hadley.nz/quarto."
+  },
+  {
     "objectID": "articulos/r-quarto/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-quarto/index.html#para-seguir-aprendiendo",
     "title": "Informes con Quarto",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa guía oficial de Quarto: quarto.org/docs/guide.\nR for Data Science (2.ª ed.), capítulo «Quarto»: r4ds.hadley.nz/quarto.\nSiguiente píldora (nivel avanzado): funciones que trabajan con columnas, con Funciones con tidyverse.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora (nivel avanzado): funciones que trabajan con columnas, con Funciones con tidyverse.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-testthat-paquete/index.html",
@@ -9618,11 +10045,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear un paquete\nusethis::create_package(\"nombre\")\n\n\nFichero de funciones\nusethis::use_r(\"tema\")\n\n\nDocumentar\n#' Título, #' @param, #' @return, #' @export\n\n\nGenerar la ayuda\ndevtools::document()\n\n\nCargar mientras desarrollo\ndevtools::load_all()\n\n\nPreparar las pruebas\nusethis::use_testthat(3) · usethis::use_test(\"tema\")\n\n\nComprobar un valor\nexpect_equal(f(x), esperado)\n\n\nComprobar un error\nexpect_error(f(x), \"mensaje\")\n\n\nPasar las pruebas\ndevtools::test()\n\n\nRevisión completa\ndevtools::check()\n\n\nInstalarlo\ndevtools::install()"
   },
   {
+    "objectID": "articulos/r-testthat-paquete/index.html#fuentes",
+    "href": "articulos/r-testthat-paquete/index.html#fuentes",
+    "title": "Pruebas con testthat y tu primer paquete",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR Packages (2.ª ed.), de Hadley Wickham y Jennifer Bryan, gratis en línea: r-pkgs.org.\ntestthat: testthat.r-lib.org."
+  },
+  {
     "objectID": "articulos/r-testthat-paquete/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-testthat-paquete/index.html#para-seguir-aprendiendo",
     "title": "Pruebas con testthat y tu primer paquete",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR Packages (2.ª ed.), de Hadley Wickham y Jennifer Bryan, gratis en línea: r-pkgs.org.\ntestthat: testthat.r-lib.org.\nSiguiente píldora: Rendimiento: medir, vectorizar y data.table.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Rendimiento: medir, vectorizar y data.table.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-tidy-eval/index.html",
@@ -9688,11 +10122,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nPasar una columna\nfunction(datos, col) datos \\|&gt; summarise(m = mean({{ col }}))\n\n\nAgrupar por una columna pasada\n.by = {{ grupo }}\n\n\nColumna en un gráfico\naes(x = {{ col }})\n\n\nNombre de columna en texto\n.data[[nombre]]\n\n\nElegir columnas por texto\nselect(all_of(nombres)) · .by = all_of(nombre)\n\n\nVarias columnas\nfunction(datos, ...) across(c(...), …)\n\n\nNombres nuevos con across\n.names = \"total_{.col}\""
   },
   {
+    "objectID": "articulos/r-tidy-eval/index.html#fuentes",
+    "href": "articulos/r-tidy-eval/index.html#fuentes",
+    "title": "Funciones con tidyverse: las llaves dobles",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nProgramming with dplyr: dplyr.tidyverse.org/articles/programming.html.\nR for Data Science (2.ª ed.), capítulo «Functions»: r4ds.hadley.nz/functions."
+  },
+  {
     "objectID": "articulos/r-tidy-eval/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-tidy-eval/index.html#para-seguir-aprendiendo",
     "title": "Funciones con tidyverse: las llaves dobles",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nProgramming with dplyr: dplyr.tidyverse.org/articles/programming.html.\nR for Data Science (2.ª ed.), capítulo «Functions»: r4ds.hadley.nz/functions.\nSiguiente píldora: Objetos por dentro: atributos, coma flotante y copia al modificar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Objetos por dentro: atributos, coma flotante y copia al modificar.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/r-tidyr/index.html",
@@ -9758,11 +10199,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUna columna por categoría\npivot_wider(names_from = cat, values_from = valor)\n\n\nColumnas a filas\npivot_longer(cols = T1:T4, names_to = \"trim\", values_to = \"valor\")\n\n\nPartir por un separador\nseparate_wider_delim(col, delim = \"-\", names = c(\"a\", \"b\"))\n\n\nSustituir los NA\nreplace_na(list(col = 0))\n\n\nQuitar filas con NA\ndrop_na()\n\n\nAñadir combinaciones que faltan\ncomplete(a, b, fill = list(valor = 0))"
   },
   {
+    "objectID": "articulos/r-tidyr/index.html#fuentes",
+    "href": "articulos/r-tidyr/index.html#fuentes",
+    "title": "tidyr: cambiar la forma de una tabla",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nR for Data Science (2.ª ed.), capítulo «Data tidying»: r4ds.hadley.nz/data-tidy."
+  },
+  {
     "objectID": "articulos/r-tidyr/index.html#para-seguir-aprendiendo",
     "href": "articulos/r-tidyr/index.html#para-seguir-aprendiendo",
     "title": "tidyr: cambiar la forma de una tabla",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nR for Data Science (2.ª ed.), capítulo «Data tidying»: r4ds.hadley.nz/data-tidy.\nSiguiente píldora: las fechas de este Excel, con lubridate.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: las fechas de este Excel, con lubridate.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/readxl-primeros-pasos/index.html",
@@ -9849,11 +10297,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nComando\n\n\n\n\nCargar readxl (cada sesión)\nlibrary(readxl)\n\n\nVer las hojas\nexcel_sheets(\"fichero.xlsx\")\n\n\nLeer la primera hoja\nread_excel(\"fichero.xlsx\")\n\n\nLeer otra hoja\nread_excel(\"fichero.xlsx\", sheet = \"Hoja\")\n\n\nSaltar filas de título\nread_excel(\"fichero.xlsx\", skip = 2)\n\n\nConvertir guiones en NA\nread_excel(\"fichero.xlsx\", na = \"-\")\n\n\nLeer un rango\nread_excel(\"fichero.xlsx\", range = \"Hoja!A1:D20\")\n\n\nLimpiar los nombres\ndatos |&gt; janitor::clean_names()"
   },
   {
+    "objectID": "articulos/readxl-primeros-pasos/index.html#fuentes",
+    "href": "articulos/readxl-primeros-pasos/index.html#fuentes",
+    "title": "Leer ficheros Excel con readxl",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa web oficial: readxl.tidyverse.org.\nEl capítulo «Spreadsheets» de R for Data Science (2.ª ed.): r4ds.hadley.nz/spreadsheets."
+  },
+  {
     "objectID": "articulos/readxl-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/readxl-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Leer ficheros Excel con readxl",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa web oficial: readxl.tidyverse.org.\nEl capítulo «Spreadsheets» de R for Data Science (2.ª ed.): r4ds.hadley.nz/spreadsheets.\nSiguiente píldora: Importar y exportar datos: CSV, RDS y Excel.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: Importar y exportar datos: CSV, RDS y Excel.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "articulos/spice-amplificador/index.html",
@@ -9905,11 +10360,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nPunto de trabajo\nop y print v(2) v(3) v(4) @q1[ic]\n\n\nTensión de base\nVcc × R2 / (R1 + R2)\n\n\nCorriente de colector\n(Vb − 0,65) / Re\n\n\nColector a media alimentación\nVc ≈ Vcc / 2\n\n\nGanancia\nmeas ac g find vm(5) at=1k\n\n\nGanancia teórica con Ce\n≈ Rc × Ic / 25 mV\n\n\nGanancia teórica sin Ce\n≈ Rc / Re"
   },
   {
+    "objectID": "articulos/spice-amplificador/index.html#fuentes",
+    "href": "articulos/spice-amplificador/index.html#fuentes",
+    "title": "Amplificador con transistor",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. III, «Common-emitter amplifier»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 11)."
+  },
+  {
     "objectID": "articulos/spice-amplificador/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-amplificador/index.html#para-seguir-aprendiendo",
     "title": "Amplificador con transistor",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Common-emitter amplifier»: allaboutcircuits.com.\nSiguiente píldora: el otro gran transistor, con MOSFET.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 11)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: el otro gran transistor, con MOSFET.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-buck/index.html",
@@ -9961,11 +10423,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nSeñal de control PWM\npulse(0 5 0 10n 10n Ton T)\n\n\nTensión de salida ideal\nVin × Ton / T\n\n\nMedia en régimen\nmeas tran vmed avg v(out) from=2.5m to=3m\n\n\nRizado\nmax y min en el mismo intervalo\n\n\nRendimiento\nPout / Pin × 100\n\n\nPaso de simulación fino\n.tran 0.05u 3m 0 0.05u (paso máximo)"
   },
   {
+    "objectID": "articulos/spice-buck/index.html#fuentes",
+    "href": "articulos/spice-buck/index.html#fuentes",
+    "title": "Proyecto: una fuente conmutada buck",
+    "section": "Fuentes",
+    "text": "Fuentes\nBasado en mi curso «Electrónica con ngspice» (capítulo 23)."
+  },
+  {
     "objectID": "articulos/spice-buck/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-buck/index.html#para-seguir-aprendiendo",
     "title": "Proyecto: una fuente conmutada buck",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCon esta píldora se cierra la serie de SPICE, de cero a avanzado. Vuelve al principio con Primeros pasos con ngspice, o cuéntanos tu circuito en el foro.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 23)."
+    "text": "Para seguir aprendiendo\n\nCon esta píldora se cierra la serie de SPICE, de cero a avanzado. Vuelve al principio con Primeros pasos con ngspice, o cuéntanos tu circuito en el foro.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-divisor/index.html",
@@ -10024,11 +10493,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo\n\n\n\n\nTensión de salida (fórmula)\nVsal = Vent × R2 / (R1 + R2)\n\n\nLa mitad de la tensión\nR1 = R2\n\n\nSimular\nop y print v(2)\n\n\nAñadir una carga\nrcarga 2 0 4.7k\n\n\nVariar una resistencia\ndc r2 1k 50k 1k\n\n\nRegla práctica\nCarga ≥ 10 × R2"
   },
   {
+    "objectID": "articulos/spice-divisor/index.html#fuentes",
+    "href": "articulos/spice-divisor/index.html#fuentes",
+    "title": "El divisor de tensión",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. I, «Voltage divider circuits»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
     "objectID": "articulos/spice-divisor/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-divisor/index.html#para-seguir-aprendiendo",
     "title": "El divisor de tensión",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Voltage divider circuits»: allaboutcircuits.com.\nSiguiente píldora: encender un LED sin quemarlo, con El LED y su resistencia.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: encender un LED sin quemarlo, con El LED y su resistencia.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-fourier/index.html",
@@ -10080,11 +10556,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUna onda cuadrada\npulse(-1 1 0 1u 1u 0.5m 1m) (bajo, alto, retardo, subida, bajada, ancho, periodo)\n\n\nDescomponerla\nfourier 1k v(1) tras run, o .four 1k v(1)\n\n\nMás armónicos\nset nfreqs=20 antes de fourier\n\n\nLa distorsión\nEl valor THD de la cabecera\n\n\nFundamental de una cuadrada\n4/π × amplitud"
   },
   {
+    "objectID": "articulos/spice-fourier/index.html#fuentes",
+    "href": "articulos/spice-fourier/index.html#fuentes",
+    "title": "Fourier: señales y armónicos",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. II, «Mixed-frequency AC signals»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 9)."
+  },
+  {
     "objectID": "articulos/spice-fourier/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-fourier/index.html#para-seguir-aprendiendo",
     "title": "Fourier: señales y armónicos",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. II, «Mixed-frequency AC signals»: allaboutcircuits.com.\nSiguiente píldora (nivel avanzado): el componente que cambió el mundo, con El transistor como interruptor.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 9)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora (nivel avanzado): el componente que cambió el mundo, con El transistor como interruptor.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-led/index.html",
@@ -10143,11 +10626,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nResistencia del LED\nR = (Vpila − VLED) / I\n\n\nTensión típica a 10 mA\nrojo 1,8 V · verde 2,1 V · azul y blanco 3,0 V\n\n\nUn LED en SPICE\nd1 2 0 ledrojo\n\n\nSu modelo (rojo)\n.model ledrojo d(is=1e-19 n=1.7 rs=5)\n\n\nModelo verde\n.model ledverde d(is=7.5e-21 n=1.9 rs=5)\n\n\nModelo azul o blanco\n.model ledazul d(is=1.66e-27 n=2 rs=5)\n\n\nPotencia en la resistencia\nP = (Vpila − VLED) × I"
   },
   {
+    "objectID": "articulos/spice-led/index.html#fuentes",
+    "href": "articulos/spice-led/index.html#fuentes",
+    "title": "El LED y su resistencia",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. III, sobre diodos y LED: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de LED son los del curso."
+  },
+  {
     "objectID": "articulos/spice-led/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-led/index.html#para-seguir-aprendiendo",
     "title": "El LED y su resistencia",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, sobre diodos y LED: allaboutcircuits.com.\nSiguiente píldora: guardar carga y medir el tiempo, con El condensador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de LED son los del curso."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: guardar carga y medir el tiempo, con El condensador.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-mosfet/index.html",
@@ -10199,11 +10689,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo / compruebo\n\n\n\n\nUn MOSFET N\nm1 drenador puerta fuente sustrato nmos1\n\n\nModelo sencillo\n.model nmos1 nmos(level=1 vto=1.5 kp=2)\n\n\nCorriente de drenador\nprint @m1[id] (en op)\n\n\nCorriente en un barrido\nvdd#branch (los @… no se guardan en dc)\n\n\nCalor en el MOSFET\nV(drenador) × Id\n\n\n¿Sirve para 3,3 V?\nHoja de datos: RDS(on) a VGS = 2,5 V o 4,5 V"
   },
   {
+    "objectID": "articulos/spice-mosfet/index.html#fuentes",
+    "href": "articulos/spice-mosfet/index.html#fuentes",
+    "title": "MOSFET: el interruptor de potencia",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. III, «Enhancement-type IGFETs»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 12)."
+  },
+  {
     "objectID": "articulos/spice-mosfet/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-mosfet/index.html#para-seguir-aprendiendo",
     "title": "MOSFET: el interruptor de potencia",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Enhancement-type IGFETs»: allaboutcircuits.com.\nSiguiente píldora: el amplificador que se usa como una pieza de construcción, con El amplificador operacional.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 12)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: el amplificador que se usa como una pieza de construcción, con El amplificador operacional.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-potencia/index.html",
@@ -10262,11 +10759,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo / calculo\n\n\n\n\nPotencia\nP = V × I · P = V² / R · P = I² × R\n\n\nPotencia de una resistencia en ngspice\nprint @r1[p]\n\n\nPotencia que da la fuente\nprint -i(v1)*9\n\n\nRepetir con otro valor\nalter r1 470 y op\n\n\nMargen de seguridad\nResistencia de al menos el doble de la potencia\n\n\nDuración de una pila\nhoras = mAh / mA"
   },
   {
+    "objectID": "articulos/spice-potencia/index.html#fuentes",
+    "href": "articulos/spice-potencia/index.html#fuentes",
+    "title": "Potencia y energía",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. I, «Calculating electric power»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (paso 4)."
+  },
+  {
     "objectID": "articulos/spice-potencia/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-potencia/index.html#para-seguir-aprendiendo",
     "title": "Potencia y energía",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Calculating electric power»: allaboutcircuits.com.\nSiguiente píldora: encender y apagar con lógica, con Interruptores y lógica.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (paso 4)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: encender y apagar con lógica, con Interruptores y lógica.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-rectificador/index.html",
@@ -10311,11 +10815,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFuente senoidal\nv1 1 0 sin(0 12 50) (media, pico, frecuencia)\n\n\nDiodo\nd1 ánodo cátodo d1n4007\n\n\nModelo del 1N4007\n.model d1n4007 d(is=7n rs=0.04 n=2 cjo=10p tt=4u)\n\n\nModelo del 1N4148\n.model d1n4148 d(is=2.52n rs=0.568 n=1.752 cjo=4p m=0.4 tt=20n)\n\n\nMáximo de una señal\nmeas tran x max v(2)\n\n\nSolo en un intervalo\n… from=60m to=100m\n\n\nTensión que se queda el diodo\nunos 0,7 V (silicio)"
   },
   {
+    "objectID": "articulos/spice-rectificador/index.html#fuentes",
+    "href": "articulos/spice-rectificador/index.html#fuentes",
+    "title": "El diodo y el rectificador",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. III, «Rectifier circuits»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de diodo son los del curso."
+  },
+  {
     "objectID": "articulos/spice-rectificador/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-rectificador/index.html#para-seguir-aprendiendo",
     "title": "El diodo y el rectificador",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. III, «Rectifier circuits»: allaboutcircuits.com.\nSiguiente píldora: cuánta energía se lleva cada componente, con Potencia y energía.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»; los modelos de diodo son los del curso."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: cuánta energía se lleva cada componente, con Potencia y energía.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-serie-paralelo/index.html",
@@ -10360,11 +10871,18 @@
     "text": "Chuleta\n\n\n\n\nSerie\nParalelo\n\n\n\n\nCorriente\nLa misma por todos\nSe reparte (la suma va a la pila)\n\n\nTensión\nSe reparte (suma = pila)\nLa misma en todos\n\n\nResistencia total\nR1 + R2 + R3\n1 / (1/R1 + 1/R2 + 1/R3)\n\n\nDos iguales\n2R\nR/2\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nTensión de un nudo\nprint v(2)\n\n\nTensión en un componente\nprint v(1)-v(2)\n\n\nCorriente de una rama\nvamp 1 2 dc 0 y print i(vamp)\n\n\nDecimales\n2.2k (con punto)"
   },
   {
+    "objectID": "articulos/spice-serie-paralelo/index.html#fuentes",
+    "href": "articulos/spice-serie-paralelo/index.html#fuentes",
+    "title": "Resistencias en serie y en paralelo",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. I, capítulos de circuitos serie y paralelo: allaboutcircuits.com/textbook.\n\nBasado en mi curso «Electrónica con ngspice»."
+  },
+  {
     "objectID": "articulos/spice-serie-paralelo/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-serie-paralelo/index.html#para-seguir-aprendiendo",
     "title": "Resistencias en serie y en paralelo",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, capítulos de circuitos serie y paralelo: allaboutcircuits.com/textbook.\nSiguiente píldora: sacar una tensión menor de una pila, con El divisor de tensión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice»."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: sacar una tensión menor de una pila, con El divisor de tensión.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/spice-thevenin/index.html",
@@ -10423,11 +10941,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEscribo / hago\n\n\n\n\nVth\nop sin carga y print v(nudo)\n\n\nRth\ntf v(nudo) v1 → output_impedance_at_v(nudo)\n\n\nVer todo lo que calcula tf\nprint all\n\n\nTensión en una carga\nVth × RL / (Rth + RL)\n\n\nRth a mano\nPilas como cables y resistencia entre los dos puntos"
   },
   {
+    "objectID": "articulos/spice-thevenin/index.html#fuentes",
+    "href": "articulos/spice-thevenin/index.html#fuentes",
+    "title": "Redes y el teorema de Thévenin",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLessons in Electric Circuits, vol. I, «Thevenin’s Theorem»: allaboutcircuits.com.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 3)."
+  },
+  {
     "objectID": "articulos/spice-thevenin/index.html#para-seguir-aprendiendo",
     "href": "articulos/spice-thevenin/index.html#para-seguir-aprendiendo",
     "title": "Redes y el teorema de Thévenin",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLessons in Electric Circuits, vol. I, «Thevenin’s Theorem»: allaboutcircuits.com.\nSiguiente píldora: el componente que se opone a los cambios de corriente, con Bobinas y transitorios RL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE.\n\nBasado en mi curso «Electrónica con ngspice» (capítulo 3)."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: el componente que se opone a los cambios de corriente, con Bobinas y transitorios RL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Electrónica con SPICE."
   },
   {
     "objectID": "articulos/sql-agrupar/index.html",
@@ -10486,11 +11011,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nContar filas\nSELECT COUNT(*) FROM t;\n\n\nTotal, media, mínimo, máximo\nSUM(col), AVG(col), MIN(col), MAX(col)\n\n\nRedondear\nROUND(AVG(precio), 2)\n\n\nUn resumen por grupo\nSELECT grupo, SUM(col) FROM t GROUP BY grupo;\n\n\nFiltrar filas antes\nWHERE fecha &gt;= '2026-01-01'\n\n\nFiltrar grupos después\nHAVING SUM(col) &gt; 900\n\n\n\nOrden de escritura: SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY … LIMIT …."
   },
   {
+    "objectID": "articulos/sql-agrupar/index.html#fuentes",
+    "href": "articulos/sql-agrupar/index.html#fuentes",
+    "title": "Resumir datos con GROUP BY y HAVING",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nGROUP BY en DuckDB: duckdb.org/docs/sql/query_syntax/groupby."
+  },
+  {
     "objectID": "articulos/sql-agrupar/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-agrupar/index.html#para-seguir-aprendiendo",
     "title": "Resumir datos con GROUP BY y HAVING",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nGROUP BY en DuckDB: duckdb.org/docs/sql/query_syntax/groupby.\nSiguiente píldora: combinar tablas, con Unir tablas con JOIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: combinar tablas, con Unir tablas con JOIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-concurrencia/index.html",
@@ -10563,11 +11095,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nRestar sin perder ventas\nUPDATE t SET x = x - 1 WHERE …\n\n\nLeer y bloquear\nSELECT … FOR UPDATE\n\n\nNo esperar si está bloqueada\nSELECT … FOR UPDATE NOWAIT\n\n\nSaltar las filas bloqueadas (colas de trabajo)\nSELECT … FOR UPDATE SKIP LOCKED\n\n\nElegir el aislamiento\nBEGIN ISOLATION LEVEL REPEATABLE READ;\n\n\nEl más estricto\nBEGIN ISOLATION LEVEL SERIALIZABLE;\n\n\nVer quién está conectado\nSELECT pid, state, query FROM pg_stat_activity;\n\n\nVer cuánto tarda una orden\n\\timing on (en psql)"
   },
   {
+    "objectID": "articulos/sql-concurrencia/index.html#fuentes",
+    "href": "articulos/sql-concurrencia/index.html#fuentes",
+    "title": "Concurrencia: niveles de aislamiento y bloqueos",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nDocumentación de PostgreSQL, capítulo 13 (control de concurrencia): postgresql.org/docs/current/mvcc.html."
+  },
+  {
     "objectID": "articulos/sql-concurrencia/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-concurrencia/index.html#para-seguir-aprendiendo",
     "title": "Concurrencia: niveles de aislamiento y bloqueos",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de PostgreSQL, capítulo 13 (control de concurrencia): postgresql.org/docs/current/mvcc.html.\nSiguiente píldora: programar dentro de la base de datos, en Funciones y triggers en PL/pgSQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: programar dentro de la base de datos, en Funciones y triggers en PL/pgSQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-cte-recursivas/index.html",
@@ -10619,11 +11158,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nUna CTE recursiva\nWITH RECURSIVE x AS (inicio UNION ALL paso) SELECT …\n\n\nRecorrer una jerarquía\ninicio: WHERE id_jefe IS NULL; paso: JOIN x ON e.id_jefe = x.id\n\n\nLlevar la cuenta del nivel\n1 AS nivel … x.nivel + 1\n\n\nConstruir la ruta\nnombre AS ruta … x.ruta \\|\\| ' &gt; ' \\|\\| e.nombre\n\n\nSerie de fechas\nSELECT fecha + 1 FROM dias WHERE fecha &lt; fin\n\n\nAtajo en DuckDB\ngenerate_series(inicio, fin, INTERVAL 1 DAY)"
   },
   {
+    "objectID": "articulos/sql-cte-recursivas/index.html#fuentes",
+    "href": "articulos/sql-cte-recursivas/index.html#fuentes",
+    "title": "CTE recursivas: jerarquías y calendarios",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nCTE recursivas en DuckDB: duckdb.org/docs/sql/query_syntax/with."
+  },
+  {
     "objectID": "articulos/sql-cte-recursivas/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-cte-recursivas/index.html#para-seguir-aprendiendo",
     "title": "CTE recursivas: jerarquías y calendarios",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCTE recursivas en DuckDB: duckdb.org/docs/sql/query_syntax/with.\nSiguiente píldora: subtotales y tablas cruzadas, con ROLLUP, CUBE y PIVOT.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: subtotales y tablas cruzadas, con ROLLUP, CUBE y PIVOT.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-embudos/index.html",
@@ -10696,11 +11242,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nPaso\nSQL\n\n\n\n\nNumerar eventos por cliente\nROW_NUMBER() OVER (PARTITION BY cliente ORDER BY fecha)\n\n\nFecha del evento número k\nMIN(fecha) FILTER (WHERE n = k)\n\n\nDentro de un plazo\nf2 &lt;= f1 + INTERVAL 60 DAY\n\n\nContar los que cumplen\nCOUNT(*) FILTER (WHERE paso2 AND paso3)\n\n\nConversión respecto al paso anterior\n100.0 * x / LAG(x) OVER (ORDER BY paso)\n\n\nRespecto al inicio\n100.0 * x / FIRST_VALUE(x) OVER (ORDER BY paso)\n\n\nVista temporal reutilizable\nCREATE OR REPLACE TEMP VIEW … AS …"
   },
   {
+    "objectID": "articulos/sql-embudos/index.html#fuentes",
+    "href": "articulos/sql-embudos/index.html#fuentes",
+    "title": "Embudos de conversión",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nDocumentación de DuckDB sobre FILTER y las funciones ventana: duckdb.org/docs/sql/query_syntax/filter."
+  },
+  {
     "objectID": "articulos/sql-embudos/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-embudos/index.html#para-seguir-aprendiendo",
     "title": "Embudos de conversión",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de DuckDB sobre FILTER y las funciones ventana: duckdb.org/docs/sql/query_syntax/filter.\nSiguiente píldora: datos que no caben en una celda, en LATERAL, listas y JSON.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: datos que no caben en una celda, en LATERAL, listas y JSON.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-filtrar-ordenar/index.html",
@@ -10766,11 +11319,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nFiltrar\nSELECT … FROM t WHERE precio &gt; 10;\n\n\nTexto o fecha\nWHERE localidad = 'Ames' · WHERE fecha &gt;= '2026-01-01'\n\n\nLas dos condiciones\nWHERE a AND b\n\n\nAlguna de las dos\nWHERE a OR b\n\n\nUno de una lista\nWHERE categoria IN ('Pan', 'Salado')\n\n\nEntre dos valores\nWHERE precio BETWEEN 2 AND 5\n\n\nEmpieza por…\nWHERE nombre LIKE 'Pan%'\n\n\nOrdenar\nORDER BY precio · ORDER BY precio DESC\n\n\nLos 3 primeros\nORDER BY precio DESC LIMIT 3\n\n\n\nOrden de escritura: SELECT … FROM … WHERE … ORDER BY … LIMIT …."
   },
   {
+    "objectID": "articulos/sql-filtrar-ordenar/index.html#fuentes",
+    "href": "articulos/sql-filtrar-ordenar/index.html#fuentes",
+    "title": "Filtrar y ordenar con WHERE y ORDER BY",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nDocumentación de WHERE en DuckDB: duckdb.org/docs/sql/query_syntax/where."
+  },
+  {
     "objectID": "articulos/sql-filtrar-ordenar/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-filtrar-ordenar/index.html#para-seguir-aprendiendo",
     "title": "Filtrar y ordenar con WHERE y ORDER BY",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de WHERE en DuckDB: duckdb.org/docs/sql/query_syntax/where.\nSiguiente píldora: el dato que falta, con NULL en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: el dato que falta, con NULL en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-lateral-json/index.html",
@@ -10836,11 +11396,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nTop N por grupo\nFROM grupos g, LATERAL (SELECT … WHERE … = g.id ORDER BY … LIMIT N)\n\n\nQue aparezcan grupos vacíos\nLEFT JOIN LATERAL (…) ON true\n\n\nJuntar en una lista\nlist(x ORDER BY y)\n\n\nDesplegar una lista\nunnest(lista)\n\n\n¿Contiene un valor?\nlist_contains(lista, valor)\n\n\nUna estructura\n{'a': x, 'b': y}\n\n\nConvertir a JSON\nto_json(x)\n\n\nUn campo como texto\njson-&gt;&gt;'$.campo'\n\n\nUn elemento de un array\njson-&gt;'$.lineas[0]'\n\n\nArray JSON a filas\nunnest(json_extract(json, '$.lineas[*]'))\n\n\nLeer un fichero JSON\nSELECT * FROM read_json('fichero.json')\n\n\n\nEn PostgreSQL existen los mismos conceptos con otros nombres: jsonb, -&gt;, -&gt;&gt;, jsonb_array_elements() y LATERAL."
   },
   {
+    "objectID": "articulos/sql-lateral-json/index.html#fuentes",
+    "href": "articulos/sql-lateral-json/index.html#fuentes",
+    "title": "LATERAL, listas y JSON",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nDocumentación de DuckDB sobre listas y JSON: duckdb.org/docs/stable/sql/functions/list y duckdb.org/docs/stable/data/json/overview."
+  },
+  {
     "objectID": "articulos/sql-lateral-json/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-lateral-json/index.html#para-seguir-aprendiendo",
     "title": "LATERAL, listas y JSON",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de DuckDB sobre listas y JSON: duckdb.org/docs/stable/sql/functions/list y duckdb.org/docs/stable/data/json/overview.\nSiguiente píldora: qué pasa cuando dos personas modifican los mismos datos a la vez, en Concurrencia: niveles de aislamiento y bloqueos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: qué pasa cuando dos personas modifican los mismos datos a la vez, en Concurrencia: niveles de aislamiento y bloqueos.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-normalizacion/index.html",
@@ -10899,11 +11466,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nSi ves…\nHaz…\n\n\n\n\nVarios valores en una celda\nUna fila por valor (1.ª forma normal)\n\n\nUn dato que depende de parte de la clave\nLlévalo a la tabla de esa parte (2.ª)\n\n\nUn dato que depende de otra columna (cliente → teléfono)\nTabla propia (3.ª)\n\n\nRelación muchos a muchos\nTabla intermedia con clave doble\n\n\nNecesitas verlo todo junto\nJOIN (o una vista)"
   },
   {
+    "objectID": "articulos/sql-normalizacion/index.html#fuentes",
+    "href": "articulos/sql-normalizacion/index.html#fuentes",
+    "title": "Diseñar una base de datos: normalización",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nNormalización de bases de datos, en la Wikipedia: es.wikipedia.org/wiki/Normalización_de_bases_de_datos."
+  },
+  {
     "objectID": "articulos/sql-normalizacion/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-normalizacion/index.html#para-seguir-aprendiendo",
     "title": "Diseñar una base de datos: normalización",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nNormalización de bases de datos, en la Wikipedia: es.wikipedia.org/wiki/Normalización_de_bases_de_datos.\nSiguiente píldora (nivel avanzado): consultas guardadas y bases más rápidas, con Vistas, índices y EXPLAIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora (nivel avanzado): consultas guardadas y bases más rápidas, con Vistas, índices y EXPLAIN.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-patrones/index.html",
@@ -10962,11 +11536,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nLos N mejores por grupo\nQUALIFY ROW_NUMBER() OVER (PARTITION BY g ORDER BY x DESC) &lt;= N\n\n\nGrupos repetidos\nGROUP BY cols HAVING COUNT(*) &gt; 1\n\n\nFilas repetidas completas\nQUALIFY COUNT(*) OVER (PARTITION BY cols) &gt; 1\n\n\nIdentificar rachas\nfecha - ROW_NUMBER() OVER (ORDER BY fecha) y agrupar\n\n\nEncontrar huecos\nLEAD(fecha) OVER (ORDER BY fecha) - fecha - 1 &gt; 0"
   },
   {
+    "objectID": "articulos/sql-patrones/index.html#fuentes",
+    "href": "articulos/sql-patrones/index.html#fuentes",
+    "title": "Patrones: top-N, duplicados, huecos e islas",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nSQL Antipatterns y Practical SQL son buenos libros para seguir practicando patrones."
+  },
+  {
     "objectID": "articulos/sql-patrones/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-patrones/index.html#para-seguir-aprendiendo",
     "title": "Patrones: top-N, duplicados, huecos e islas",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nSQL Antipatterns y Practical SQL son buenos libros para seguir practicando patrones.\nSiguiente píldora: medir si los clientes vuelven, con Cohortes y retención.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: medir si los clientes vuelven, con Cohortes y retención.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-postgresql/index.html",
@@ -11025,11 +11606,18 @@
     "text": "Chuleta\n\n\n\nQuiero…\nEn psql\n\n\n\n\nEntrar\npsql -U usuario -d base\n\n\nVer tablas\n\\dt\n\n\nVer una tabla\n\\d tabla\n\n\nEjecutar un script\n\\i fichero.sql\n\n\nAyuda\n\\? (órdenes de psql) · \\h SELECT (SQL)\n\n\nSalir\n\\q\n\n\nTop-N por grupo\nsubconsulta con RANK() y WHERE puesto &lt;= N\n\n\nAño de una fecha\nEXTRACT(YEAR FROM fecha)\n\n\nJuntar textos\nSTRING_AGG(col, ', ')\n\n\nId automático\nINTEGER GENERATED ALWAYS AS IDENTITY"
   },
   {
+    "objectID": "articulos/sql-postgresql/index.html#fuentes",
+    "href": "articulos/sql-postgresql/index.html#fuentes",
+    "title": "Del DuckDB de la serie a PostgreSQL",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLa documentación oficial (con tutorial): postgresql.org/docs."
+  },
+  {
     "objectID": "articulos/sql-postgresql/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-postgresql/index.html#para-seguir-aprendiendo",
     "title": "Del DuckDB de la serie a PostgreSQL",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLa documentación oficial (con tutorial): postgresql.org/docs.\nSiguiente píldora: por qué una consulta es lenta y cómo arreglarla, con Rendimiento.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: por qué una consulta es lenta y cómo arreglarla, con Rendimiento.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-proyecto-final/index.html",
@@ -11123,11 +11711,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nPaso\nSQL\n\n\n\n\nLeer un CSV a una tabla\nCREATE TABLE crudo AS SELECT * FROM read_csv('f.csv');\n\n\n¿Un dato es constante por grupo?\nHAVING COUNT(DISTINCT x) &gt; 1\n\n\nDato posible\nCHECK (edad BETWEEN 0 AND 120)\n\n\nVaciar lo imposible al cargar\nCASE WHEN edad &lt;= 120 THEN edad END\n\n\nProporción de un sí/no\nAVG(positiva::INTEGER)\n\n\nMedia móvil ponderada\nSUM(x) OVER w / SUM(n) OVER w\n\n\nVentana con nombre\nWINDOW w AS (ORDER BY dia RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)\n\n\nComparar con la prueba anterior\nLAG(resultado) OVER (PARTITION BY paciente ORDER BY dia)\n\n\nPercentil 90\nquantile_cont(x, 0.9)"
   },
   {
+    "objectID": "articulos/sql-proyecto-final/index.html#fuentes",
+    "href": "articulos/sql-proyecto-final/index.html#fuentes",
+    "title": "Proyecto final: de un caso real al informe con R",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nLos datos: paquete medicaldata y la descripción de covid_testing (?medicaldata::covid_testing).\nDocumentación de DuckDB sobre las funciones ventana y la cláusula WINDOW."
+  },
+  {
     "objectID": "articulos/sql-proyecto-final/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-proyecto-final/index.html#para-seguir-aprendiendo",
     "title": "Proyecto final: de un caso real al informe con R",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nLos datos: paquete medicaldata y la descripción de covid_testing (?medicaldata::covid_testing).\nDocumentación de DuckDB sobre las funciones ventana y la cláusula WINDOW.\nFin de la serie. Con esto se cierra el recorrido de SQL. Para repasarlo en orden, las rutas de aprendizaje; para el análisis estadístico de datos como estos, la serie de Medicina y Bioestadística en la pestaña de R.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nFin de la serie. Con esto se cierra el recorrido de SQL. Para repasarlo en orden, las rutas de aprendizaje; para el análisis estadístico de datos como estos, la serie de Medicina y Bioestadística en la pestaña de R.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-roles-copias/index.html",
@@ -11193,11 +11788,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nCrear un usuario\nCREATE ROLE ana LOGIN PASSWORD '…';\n\n\nCrear un grupo\nCREATE ROLE lectura NOLOGIN;\n\n\nDar lectura\nGRANT SELECT ON tabla TO lectura;\n\n\nLectura de unas columnas\nGRANT SELECT (a, b) ON tabla TO lectura;\n\n\nLectura de todas las tablas\nGRANT SELECT ON ALL TABLES IN SCHEMA public TO lectura;\n\n\nMeter en el grupo\nGRANT lectura TO ana;\n\n\nQuitar un permiso\nREVOKE SELECT ON tabla FROM lectura;\n\n\nCambiar la contraseña\nALTER ROLE ana PASSWORD '…';\n\n\nCopia completa\npg_dump -Fc -f copia.dump base\n\n\nVer su contenido\npg_restore -l copia.dump\n\n\nRestaurar\npg_restore -d base_nueva copia.dump\n\n\nCopia de una tabla en SQL\npg_dump -t tabla --inserts base &gt; tabla.sql"
   },
   {
+    "objectID": "articulos/sql-roles-copias/index.html#fuentes",
+    "href": "articulos/sql-roles-copias/index.html#fuentes",
+    "title": "Roles, permisos y copias de seguridad",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nDocumentación de PostgreSQL: roles y privilegios y copias de seguridad."
+  },
+  {
     "objectID": "articulos/sql-roles-copias/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-roles-copias/index.html#para-seguir-aprendiendo",
     "title": "Roles, permisos y copias de seguridad",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nDocumentación de PostgreSQL: roles y privilegios y copias de seguridad.\nSiguiente píldora: todo junto, en el Proyecto final: de un caso real al informe con R.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: todo junto, en el Proyecto final: de un caso real al informe con R.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-subconsultas-cte/index.html",
@@ -11263,11 +11865,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nComparar con un valor calculado\nWHERE precio &gt; (SELECT AVG(precio) FROM productos)\n\n\nQue esté en otra consulta\nWHERE id IN (SELECT id FROM otra)\n\n\nQue no esté\nWHERE id NOT IN (SELECT id FROM otra)\n\n\nUn paso con nombre\nWITH paso AS (SELECT …) SELECT … FROM paso\n\n\nVarios pasos\nWITH a AS (…), b AS (…) SELECT …\n\n\nClasificar\nCASE WHEN c1 THEN 'x' WHEN c2 THEN 'y' ELSE 'z' END\n\n\nUnir por columna de igual nombre\nJOIN productos USING (id_producto)"
   },
   {
+    "objectID": "articulos/sql-subconsultas-cte/index.html#fuentes",
+    "href": "articulos/sql-subconsultas-cte/index.html#fuentes",
+    "title": "Subconsultas, CTE y CASE",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nCTE en DuckDB: duckdb.org/docs/sql/query_syntax/with.\nCASE en DuckDB: duckdb.org/docs/sql/expressions/case."
+  },
+  {
     "objectID": "articulos/sql-subconsultas-cte/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-subconsultas-cte/index.html#para-seguir-aprendiendo",
     "title": "Subconsultas, CTE y CASE",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nCTE en DuckDB: duckdb.org/docs/sql/query_syntax/with.\nCASE en DuckDB: duckdb.org/docs/sql/expressions/case.\nSiguiente píldora (nivel intermedio): Fechas y texto en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora (nivel intermedio): Fechas y texto en SQL.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/sql-ventanas-rankings/index.html",
@@ -11326,11 +11935,18 @@
     "text": "Chuleta\n\n\n\n\n\n\n\nQuiero…\nEscribo\n\n\n\n\nNumerar filas\nROW_NUMBER() OVER (ORDER BY col)\n\n\nPuesto con empates (con huecos)\nRANK() OVER (ORDER BY col DESC)\n\n\nPuesto con empates (sin huecos)\nDENSE_RANK() OVER (ORDER BY col DESC)\n\n\nRanking dentro de cada grupo\nRANK() OVER (PARTITION BY grupo ORDER BY col DESC)\n\n\nEl primero de cada grupo\nQUALIFY RANK() OVER (PARTITION BY … ORDER BY …) = 1\n\n\nTotal en cada fila\nSUM(col) OVER ()\n\n\nPorcentaje sobre el total\n100 * col / SUM(col) OVER ()"
   },
   {
+    "objectID": "articulos/sql-ventanas-rankings/index.html#fuentes",
+    "href": "articulos/sql-ventanas-rankings/index.html#fuentes",
+    "title": "Funciones ventana: rankings y porcentajes",
+    "section": "Fuentes",
+    "text": "Fuentes\n\nFunciones ventana en DuckDB: duckdb.org/docs/sql/functions/window_functions."
+  },
+  {
     "objectID": "articulos/sql-ventanas-rankings/index.html#para-seguir-aprendiendo",
     "href": "articulos/sql-ventanas-rankings/index.html#para-seguir-aprendiendo",
     "title": "Funciones ventana: rankings y porcentajes",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\nFunciones ventana en DuckDB: duckdb.org/docs/sql/functions/window_functions.\nSiguiente píldora: comparar con el mes anterior y acumular, con Ventanas: LAG, acumulados y medias móviles.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
+    "text": "Para seguir aprendiendo\n\nSiguiente píldora: comparar con el mes anterior y acumular, con Ventanas: LAG, acumulados y medias móviles.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de SQL con DuckDB."
   },
   {
     "objectID": "articulos/tidyverse-primeros-pasos/index.html",
@@ -11407,14 +12023,14 @@
     "href": "articulos/tidyverse-primeros-pasos/index.html#fuentes",
     "title": "Primeros pasos con tidyverse",
     "section": "Fuentes",
-    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R)."
+    "text": "Fuentes\n\nLos datos: Henderson HV, Velleman PF. Building multiple regression models interactively. Biometrics. 1981;37:391-411 (mtcars, datos de la revista Motor Trend de 1974, paquete datasets de R).\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\n\nInspirado en el capítulo «tidyverse» de R Notes for Professionals (GoalKicker.com, compilado a partir de la documentación de Stack Overflow; licencia CC BY-SA 3.0), con los comandos actualizados a la versión 2.0 de tidyverse. El texto y los ejemplos son propios."
   },
   {
     "objectID": "articulos/tidyverse-primeros-pasos/index.html#para-seguir-aprendiendo",
     "href": "articulos/tidyverse-primeros-pasos/index.html#para-seguir-aprendiendo",
     "title": "Primeros pasos con tidyverse",
     "section": "Para seguir aprendiendo",
-    "text": "Para seguir aprendiendo\n\n¿Es tu primer contacto con R? Empieza por el nivel básico de la serie: Instalar R y RStudio.\nR for Data Science (2.ª ed.), de los autores de tidyverse, gratis en línea: r4ds.hadley.nz.\nLa web oficial: tidyverse.org.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R.\n\nInspirado en el capítulo «tidyverse» de R Notes for Professionals (GoalKicker.com, compilado a partir de la documentación de Stack Overflow; licencia CC BY-SA 3.0), con los comandos actualizados a la versión 2.0 de tidyverse. El texto y los ejemplos son propios."
+    "text": "Para seguir aprendiendo\n\n¿Es tu primer contacto con R? Empieza por el nivel básico de la serie: Instalar R y RStudio.\nSiguiente píldora: traer tus propios datos desde Excel, con readxl.\n¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el foro de Ciencia de datos con R."
   },
   {
     "objectID": "experiencia.html",

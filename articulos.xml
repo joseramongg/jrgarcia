@@ -10344,11 +10344,16 @@ font-style: inherit;">-- resultado: client (empleados) 14.0 %, misc adult 9.8 %,
 </tbody>
 </table>
 </section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
 <ul>
 <li>Los datos: <a href="https://higgi13425.github.io/medicaldata/">paquete medicaldata</a> y la descripción de <code>covid_testing</code> (<code>?medicaldata::covid_testing</code>).</li>
 <li>Documentación de DuckDB sobre las <a href="https://duckdb.org/docs/stable/sql/functions/window_functions">funciones ventana</a> y la cláusula <code>WINDOW</code>.</li>
+</ul>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
 <li><strong>Fin de la serie.</strong> Con esto se cierra el recorrido de SQL. Para repasarlo en orden, las <a href="../../rutas.html">rutas de aprendizaje</a>; para el análisis estadístico de datos como estos, la serie de <a href="../../articulos.html#r">Medicina y Bioestadística</a> en la pestaña de R.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
@@ -11122,10 +11127,15 @@ font-style: inherit;">-- ERROR:  permission denied for table ventas</span></span
 </tbody>
 </table>
 </section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Documentación de PostgreSQL: <a href="https://www.postgresql.org/docs/current/user-manag.html">roles y privilegios</a> y <a href="https://www.postgresql.org/docs/current/backup-dump.html">copias de seguridad</a>.</li>
+</ul>
+</section>
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Documentación de PostgreSQL: <a href="https://www.postgresql.org/docs/current/user-manag.html">roles y privilegios</a> y <a href="https://www.postgresql.org/docs/current/backup-dump.html">copias de seguridad</a>.</li>
 <li><strong>Siguiente píldora:</strong> todo junto, en el <a href="../sql-proyecto-final/">Proyecto final: de un caso real al informe con R</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
@@ -12218,10 +12228,15 @@ font-style: inherit;">-- ERROR:  No existe la tienda 99</span></span></code></pr
 </tbody>
 </table>
 </section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Documentación de PostgreSQL: <a href="https://www.postgresql.org/docs/current/plpgsql.html">PL/pgSQL</a> y <a href="https://www.postgresql.org/docs/current/plpgsql-trigger.html">triggers</a>.</li>
+</ul>
+</section>
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Documentación de PostgreSQL: <a href="https://www.postgresql.org/docs/current/plpgsql.html">PL/pgSQL</a> y <a href="https://www.postgresql.org/docs/current/plpgsql-trigger.html">triggers</a>.</li>
 <li><strong>Siguiente píldora:</strong> quién puede hacer qué, y cómo no perder nunca los datos, en <a href="../sql-roles-copias/">Roles, permisos y copias de seguridad</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
@@ -13391,10 +13406,15 @@ font-style: inherit;">-- ¿qué mensaje sale?</span></span></code></pre></div></
 </tbody>
 </table>
 </section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Documentación de PostgreSQL, capítulo 13 (control de concurrencia): <a href="https://www.postgresql.org/docs/current/mvcc.html">postgresql.org/docs/current/mvcc.html</a>.</li>
+</ul>
+</section>
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Documentación de PostgreSQL, capítulo 13 (control de concurrencia): <a href="https://www.postgresql.org/docs/current/mvcc.html">postgresql.org/docs/current/mvcc.html</a>.</li>
 <li><strong>Siguiente píldora:</strong> programar dentro de la base de datos, en <a href="../sql-plpgsql/">Funciones y triggers en PL/pgSQL</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
@@ -14201,10 +14221,15 @@ font-style: inherit;">-- resultado: 5 filas; la de Salado es la Empanada de zamb
 </table>
 <p>En PostgreSQL existen los mismos conceptos con otros nombres: <code>jsonb</code>, <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>jsonb_array_elements()</code> y <code>LATERAL</code>.</p>
 </section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Documentación de DuckDB sobre listas y JSON: <a href="https://duckdb.org/docs/stable/sql/functions/list">duckdb.org/docs/stable/sql/functions/list</a> y <a href="https://duckdb.org/docs/stable/data/json/overview">duckdb.org/docs/stable/data/json/overview</a>.</li>
+</ul>
+</section>
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Documentación de DuckDB sobre listas y JSON: <a href="https://duckdb.org/docs/stable/sql/functions/list">duckdb.org/docs/stable/sql/functions/list</a> y <a href="https://duckdb.org/docs/stable/data/json/overview">duckdb.org/docs/stable/data/json/overview</a>.</li>
 <li><strong>Siguiente píldora:</strong> qué pasa cuando dos personas modifican los mismos datos a la vez, en <a href="../sql-concurrencia/">Concurrencia: niveles de aislamiento y bloqueos</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
@@ -15331,10 +15356,15 @@ font-style: inherit;">-- resultado: 1462 socios, 199 repiten (13.6 %)</span></sp
 </tbody>
 </table>
 </section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Documentación de DuckDB sobre <code>FILTER</code> y las funciones ventana: <a href="https://duckdb.org/docs/stable/sql/query_syntax/filter">duckdb.org/docs/sql/query_syntax/filter</a>.</li>
+</ul>
+</section>
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Documentación de DuckDB sobre <code>FILTER</code> y las funciones ventana: <a href="https://duckdb.org/docs/stable/sql/query_syntax/filter">duckdb.org/docs/sql/query_syntax/filter</a>.</li>
 <li><strong>Siguiente píldora:</strong> datos que no caben en una celda, en <a href="../sql-lateral-json/">LATERAL, listas y JSON</a>.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/sql.html">foro de SQL con DuckDB</a>.</li>
 </ul>
