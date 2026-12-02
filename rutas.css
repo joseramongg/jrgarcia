@@ -5,3 +5,7 @@ body.quarto-dark .pil-sql { --c: #2bb559; --tinta: #8de0a9; --suave: #102c19; --
 .pil-panel ol { margin-bottom: .4rem; }
 .pil-panel li { margin: .15rem 0; }
 .ruta-pendiente { color: var(--bs-secondary-color); }
+.pil-forth { --c: #b45309; --tinta: #8a3f06; --suave: #ffddb8; --linea: #ffc78a; }
+.pil-spice { --c: #be185d; --tinta: #9d174d; --suave: #ffb8d8; --linea: #ff8abe; }
+body.quarto-dark .pil-forth { --c: #e8913f; --tinta: #f6c493; --suave: #45382a; --linea: #674b2f; }
+body.quarto-dark .pil-spice { --c: #ec5f99; --tinta: #f8a9ca; --suave: #463137; --linea: #693b4b; }
