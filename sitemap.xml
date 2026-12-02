@@ -261,12 +261,20 @@
     <lastmod>2026-12-01T22:01:00.231Z</lastmod>
   </url>
   <url>
+    <loc>https://jrgarcia.es/foro/forth/regulador-crepuscular.html</loc>
+    <lastmod>2026-12-02T05:46:08.945Z</lastmod>
+  </url>
+  <url>
     <loc>https://jrgarcia.es/foro/forth/por-dentro.html</loc>
     <lastmod>2026-12-01T22:01:00.231Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/mecrisp.html</loc>
-    <lastmod>2026-12-01T22:01:00.232Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth/multitarea.html</loc>
+    <lastmod>2026-12-02T05:46:12.960Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/maquinas-estados.html</loc>
+    <lastmod>2026-12-02T05:29:13.836Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth/la-pila-y-un-reto.html</loc>
@@ -285,284 +293,316 @@
     <lastmod>2026-12-01T22:01:00.230Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/dobles-formato.html</loc>
-    <lastmod>2026-12-01T22:01:00.230Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth/errores.html</loc>
+    <lastmod>2026-12-01T22:11:00.464Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/definir-palabras.html</loc>
+    <loc>https://jrgarcia.es/foro/forth/doer-make.html</loc>
+    <lastmod>2026-12-02T05:29:12.176Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/diccionario.html</loc>
     <lastmod>2026-12-01T22:01:00.231Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/create-does.html</loc>
-    <lastmod>2026-12-01T22:01:00.230Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth/decisiones-if.html</loc>
+    <lastmod>2026-12-01T22:01:00.231Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/consumo-bateria.html</loc>
+    <lastmod>2026-12-02T05:46:10.068Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/collapseos.html</loc>
+    <lastmod>2026-12-02T05:54:39.643Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/collapseos-autoalojamiento.html</loc>
+    <lastmod>2026-12-02T05:54:41.952Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth/bucles.html</loc>
     <lastmod>2026-12-01T22:01:00.232Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth.html</loc>
-    <lastmod>2026-11-29T11:11:03.732Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth/analizar.html</loc>
+    <lastmod>2026-12-02T05:29:11.033Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/formacion.html</loc>
-    <lastmod>2026-11-29T08:05:51.000Z</lastmod>
+    <loc>https://jrgarcia.es/foro.html</loc>
+    <lastmod>2026-11-29T19:25:38.310Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/docencia.html</loc>
-    <lastmod>2026-11-28T09:03:31.000Z</lastmod>
+    <loc>https://jrgarcia.es/experiencia.html</loc>
+    <lastmod>2026-11-28T09:02:46.000Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-vistas-indices/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/tidyverse-primeros-pasos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.913Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-ventanas-lag-acumulados/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-ventanas-rankings/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.913Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/sql-subconsultas-cte/index.html</loc>
     <lastmod>2026-12-01T18:18:52.912Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-rollup-pivot/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-roles-copias/index.html</loc>
     <lastmod>2026-12-01T18:18:52.912Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-rendimiento/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-proyecto-final/index.html</loc>
     <lastmod>2026-12-01T18:18:52.912Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-primeros-pasos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-postgresql/index.html</loc>
     <lastmod>2026-12-01T18:18:52.911Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-plpgsql/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-patrones/index.html</loc>
     <lastmod>2026-12-01T18:18:52.911Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-null/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-normalizacion/index.html</loc>
     <lastmod>2026-12-01T18:18:52.910Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-modificar-datos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-lateral-json/index.html</loc>
     <lastmod>2026-12-01T18:18:52.910Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-join/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-filtrar-ordenar/index.html</loc>
     <lastmod>2026-12-01T18:18:52.910Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-fechas-texto/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-embudos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.905Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-desde-r/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-cte-recursivas/index.html</loc>
     <lastmod>2026-12-01T18:18:52.904Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-crear-tablas/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-concurrencia/index.html</loc>
     <lastmod>2026-12-01T18:18:52.904Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-cohortes/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-agrupar/index.html</loc>
     <lastmod>2026-12-01T18:18:52.904Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-zona-segura/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-xspice-digital/index.html</loc>
+    <lastmod>2026-12-01T19:00:53.188Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/spice-transistor/index.html</loc>
     <lastmod>2026-12-01T19:34:32.025Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-vdmos/index.html</loc>
-    <lastmod>2026-12-01T19:34:32.025Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/spice-thevenin/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-temperatura/index.html</loc>
     <lastmod>2026-12-01T19:34:32.024Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-subcircuitos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-serie-paralelo/index.html</loc>
     <lastmod>2026-12-01T19:34:32.024Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-sensibilidad/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-ruido/index.html</loc>
     <lastmod>2026-12-01T19:34:32.024Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-resonancia/index.html</loc>
-    <lastmod>2026-12-01T19:34:32.024Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/spice-primeros-pasos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-rectificador/index.html</loc>
     <lastmod>2026-12-01T19:34:32.023Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-polos-ceros/index.html</loc>
-    <lastmod>2026-12-01T19:00:17.663Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/spice-potencia/index.html</loc>
+    <lastmod>2026-12-01T19:34:32.023Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-mosfet/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-operacional/index.html</loc>
+    <lastmod>2026-12-01T19:34:32.023Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/spice-montecarlo/index.html</loc>
     <lastmod>2026-12-01T19:34:32.022Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-led/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-interruptores/index.html</loc>
     <lastmod>2026-12-01T19:34:32.022Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-fuentes-b/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-fourier/index.html</loc>
     <lastmod>2026-12-01T19:34:32.022Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-filtros/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-divisor/index.html</loc>
     <lastmod>2026-12-01T19:34:32.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-corrientes/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-condensador/index.html</loc>
     <lastmod>2026-12-01T19:34:32.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-buck/index.html</loc>
-    <lastmod>2026-12-01T19:01:15.907Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/spice-amplificador/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-bobinas/index.html</loc>
     <lastmod>2026-12-01T19:34:32.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/readxl-primeros-pasos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-alterna/index.html</loc>
+    <lastmod>2026-12-01T19:34:32.015Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-vectores/index.html</loc>
     <lastmod>2026-12-01T18:18:52.901Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-tidyr/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-tidymodels/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.828Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-texto-factores/index.html</loc>
     <lastmod>2026-12-01T18:18:52.900Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-tidy-eval/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-rendimiento/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.827Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-purrr/index.html</loc>
     <lastmod>2026-12-01T18:18:52.900Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-testthat-paquete/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.900Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-quarto/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.900Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-proyecto-final/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.899Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-paralelo/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.825Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-no-supervisado/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.825Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-listas-matrices/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-plotly/index.html</loc>
     <lastmod>2026-12-01T18:11:05.663Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-importar-exportar/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.821Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-objetos-por-dentro/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.825Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-git-renv/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-modelos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.899Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-familia-apply/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-instalar-rstudio/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.899Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-graficos-base/index.html</loc>
     <lastmod>2026-12-01T18:11:05.663Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-errores-condiciones/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-funciones/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.898Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-expresiones-regulares/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.819Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-entornos-clausuras/index.html</loc>
     <lastmod>2026-11-30T18:14:33.817Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-elegir-elementos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-dplyr-a-fondo/index.html</loc>
     <lastmod>2026-12-01T18:18:52.887Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-depurar/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.816Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-condiciones-bucles/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-data-frames/index.html</loc>
     <lastmod>2026-12-01T18:18:52.887Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/neoerp/index.html</loc>
-    <lastmod>2026-12-01T18:08:01.584Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-clases-s3-s4/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.815Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-regresion-logistica/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-tabla-1/index.html</loc>
     <lastmod>2026-11-30T18:14:33.824Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-protocolo/index.html</loc>
-    <lastmod>2026-12-01T18:11:05.664Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/med-pruebas-diagnosticas/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.824Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-poster/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-potencia-tamano/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.824Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/med-metaanalisis/index.html</loc>
     <lastmod>2026-11-30T18:14:33.823Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-medidas-efecto/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-kaplan-meier/index.html</loc>
     <lastmod>2026-11-30T18:14:33.823Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-intervalo-confianza/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.823Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/med-ensayo-clinico/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.822Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/med-datos-clinicos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-guia-consulta/index.html</loc>
     <lastmod>2026-11-30T18:14:54.869Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/lubridate-primeros-pasos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-elegir-test/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.822Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/med-cox/index.html</loc>
+    <lastmod>2026-11-30T18:15:47.625Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/ley-antifraude/index.html</loc>
+    <lastmod>2026-12-01T18:08:01.582Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/ggplot2-un-paso-mas/index.html</loc>
     <lastmod>2026-12-01T18:18:52.886Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/gt-primeros-pasos/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.886Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-textos/index.html</loc>
+    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-traza/index.html</loc>
-    <lastmod>2026-12-01T21:57:35.190Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-termometro/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-tablas-decision/index.html</loc>
     <lastmod>2026-12-01T22:01:00.221Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-romanos/index.html</loc>
-    <lastmod>2026-12-01T22:00:51.326Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-regulador-crepuscular/index.html</loc>
+    <lastmod>2026-12-02T05:33:29.448Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-por-dentro/index.html</loc>
-    <lastmod>2026-12-01T22:01:00.221Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-primeros-pasos/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.885Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-pilas-tareas/index.html</loc>
+    <lastmod>2026-12-02T05:25:51.099Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-memoria/index.html</loc>
     <lastmod>2026-12-01T22:01:08.864Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-malabares-pila/index.html</loc>
-    <lastmod>2026-12-01T22:01:08.863Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-maquinas-estados/index.html</loc>
+    <lastmod>2026-12-02T05:25:37.684Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-immediate/index.html</loc>
-    <lastmod>2026-12-01T22:01:08.864Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-instalar-gforth/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.885Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-ficheros/index.html</loc>
-    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-formulas/index.html</loc>
+    <lastmod>2026-12-01T21:59:01.444Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-estilo/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-factorizar/index.html</loc>
     <lastmod>2026-12-01T22:01:00.221Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-estandar/index.html</loc>
+    <lastmod>2026-12-02T05:20:41.853Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-ensamblador/index.html</loc>
+    <lastmod>2026-12-02T05:37:35.302Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-dobles-formato/index.html</loc>
@@ -577,8 +617,20 @@
     <lastmod>2026-12-01T22:01:00.220Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-bucles/index.html</loc>
-    <lastmod>2026-12-01T22:01:00.219Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-coma-fija/index.html</loc>
+    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-collapseos-bloques/index.html</loc>
+    <lastmod>2026-12-02T05:50:46.489Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-catch-throw/index.html</loc>
+    <lastmod>2026-12-02T05:19:31.465Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-bits/index.html</loc>
+    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/est-teorema-central/index.html</loc>
@@ -637,12 +689,24 @@
     <lastmod>2026-12-01T18:11:05.664Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-bits/index.html</loc>
-    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-analizar/index.html</loc>
+    <lastmod>2026-12-02T05:22:06.348Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-coma-fija/index.html</loc>
-    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-bucles/index.html</loc>
+    <lastmod>2026-12-01T22:01:00.219Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-collapseos-autoalojamiento/index.html</loc>
+    <lastmod>2026-12-02T05:53:09.755Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-collapseos/index.html</loc>
+    <lastmod>2026-12-02T05:48:17.389Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-consumo-bateria/index.html</loc>
+    <lastmod>2026-12-02T05:34:57.217Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-decisiones/index.html</loc>
@@ -653,288 +717,320 @@
     <lastmod>2026-12-01T22:01:00.220Z</lastmod>
   </url>
   <url>
+    <loc>https://jrgarcia.es/articulos/forth-doer-make/index.html</loc>
+    <lastmod>2026-12-02T05:23:30.591Z</lastmod>
+  </url>
+  <url>
     <loc>https://jrgarcia.es/articulos/forth-errores/index.html</loc>
     <lastmod>2026-12-01T22:09:54.900Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-factorizar/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-estilo/index.html</loc>
     <lastmod>2026-12-01T22:01:00.221Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-formulas/index.html</loc>
-    <lastmod>2026-12-01T21:59:01.444Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-ficheros/index.html</loc>
+    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-instalar-gforth/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.885Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-immediate/index.html</loc>
+    <lastmod>2026-12-01T22:01:08.864Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-malabares-pila/index.html</loc>
+    <lastmod>2026-12-01T22:01:08.863Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-mecrisp/index.html</loc>
     <lastmod>2026-12-01T22:01:00.221Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-pilas-tareas/index.html</loc>
-    <lastmod>2026-12-01T22:00:10.529Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-multitarea/index.html</loc>
+    <lastmod>2026-12-02T05:48:27.761Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-primeros-pasos/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.885Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-tablas-decision/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-por-dentro/index.html</loc>
     <lastmod>2026-12-01T22:01:00.221Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-textos/index.html</loc>
-    <lastmod>2026-12-01T22:01:00.220Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-pwm-adc/index.html</loc>
+    <lastmod>2026-12-02T05:31:34.552Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/ggplot2-un-paso-mas/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-romanos/index.html</loc>
+    <lastmod>2026-12-02T05:25:51.099Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-termometro/index.html</loc>
+    <lastmod>2026-12-02T05:39:45.809Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-traza/index.html</loc>
+    <lastmod>2026-12-01T21:57:35.190Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/gt-primeros-pasos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.886Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/ley-antifraude/index.html</loc>
-    <lastmod>2026-12-01T18:08:01.582Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/lubridate-primeros-pasos/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.886Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-cox/index.html</loc>
-    <lastmod>2026-11-30T18:15:47.625Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/med-elegir-test/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.822Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/med-guia-consulta/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-datos-clinicos/index.html</loc>
     <lastmod>2026-11-30T18:14:54.869Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-kaplan-meier/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-ensayo-clinico/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.822Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/med-intervalo-confianza/index.html</loc>
     <lastmod>2026-11-30T18:14:33.823Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-metaanalisis/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-medidas-efecto/index.html</loc>
     <lastmod>2026-11-30T18:14:33.823Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-potencia-tamano/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/med-poster/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.823Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/med-protocolo/index.html</loc>
+    <lastmod>2026-12-01T18:11:05.664Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/med-regresion-logistica/index.html</loc>
     <lastmod>2026-11-30T18:14:33.824Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-pruebas-diagnosticas/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.824Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/neoerp/index.html</loc>
+    <lastmod>2026-12-01T18:08:01.584Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/med-tabla-1/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.824Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-clases-s3-s4/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.815Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-data-frames/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-condiciones-bucles/index.html</loc>
     <lastmod>2026-12-01T18:18:52.887Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-dplyr-a-fondo/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-depurar/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.816Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-elegir-elementos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.887Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-entornos-clausuras/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-errores-condiciones/index.html</loc>
     <lastmod>2026-11-30T18:14:33.817Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-expresiones-regulares/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.819Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-funciones/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.898Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-graficos-base/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-familia-apply/index.html</loc>
     <lastmod>2026-12-01T18:11:05.663Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-instalar-rstudio/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-git-renv/index.html</loc>
     <lastmod>2026-12-01T18:18:52.899Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-modelos/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.899Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-importar-exportar/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.821Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-objetos-por-dentro/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-listas-matrices/index.html</loc>
+    <lastmod>2026-12-01T18:11:05.663Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-no-supervisado/index.html</loc>
     <lastmod>2026-11-30T18:14:33.825Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-plotly/index.html</loc>
-    <lastmod>2026-12-01T18:11:05.663Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-paralelo/index.html</loc>
+    <lastmod>2026-11-30T18:14:33.825Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-purrr/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-proyecto-final/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.899Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/r-quarto/index.html</loc>
     <lastmod>2026-12-01T18:18:52.900Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-rendimiento/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.827Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/r-texto-factores/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-testthat-paquete/index.html</loc>
     <lastmod>2026-12-01T18:18:52.900Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-tidymodels/index.html</loc>
-    <lastmod>2026-11-30T18:14:33.828Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/r-tidy-eval/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.900Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/r-vectores/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/r-tidyr/index.html</loc>
+    <lastmod>2026-12-01T18:18:52.900Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/readxl-primeros-pasos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.901Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-alterna/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-amplificador/index.html</loc>
     <lastmod>2026-12-01T19:34:32.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-bobinas/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-buck/index.html</loc>
+    <lastmod>2026-12-01T19:01:15.907Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/spice-corrientes/index.html</loc>
     <lastmod>2026-12-01T19:34:32.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-condensador/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-filtros/index.html</loc>
     <lastmod>2026-12-01T19:34:32.015Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-divisor/index.html</loc>
-    <lastmod>2026-12-01T19:34:32.015Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/spice-fourier/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-fuentes-b/index.html</loc>
     <lastmod>2026-12-01T19:34:32.022Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-interruptores/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-led/index.html</loc>
     <lastmod>2026-12-01T19:34:32.022Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-montecarlo/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-mosfet/index.html</loc>
     <lastmod>2026-12-01T19:34:32.022Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-operacional/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-polos-ceros/index.html</loc>
+    <lastmod>2026-12-01T19:00:17.663Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/spice-primeros-pasos/index.html</loc>
     <lastmod>2026-12-01T19:34:32.023Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-potencia/index.html</loc>
-    <lastmod>2026-12-01T19:34:32.023Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/spice-rectificador/index.html</loc>
-    <lastmod>2026-12-01T19:34:32.023Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/spice-ruido/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-resonancia/index.html</loc>
     <lastmod>2026-12-01T19:34:32.024Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-serie-paralelo/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-sensibilidad/index.html</loc>
     <lastmod>2026-12-01T19:34:32.024Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-temperatura/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-subcircuitos/index.html</loc>
     <lastmod>2026-12-01T19:34:32.024Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-transistor/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/spice-thevenin/index.html</loc>
+    <lastmod>2026-12-01T19:34:32.024Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/spice-vdmos/index.html</loc>
     <lastmod>2026-12-01T19:34:32.025Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/spice-xspice-digital/index.html</loc>
-    <lastmod>2026-12-01T19:00:53.188Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/spice-zona-segura/index.html</loc>
+    <lastmod>2026-12-01T19:34:32.025Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-agrupar/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-cohortes/index.html</loc>
     <lastmod>2026-12-01T18:18:52.904Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-concurrencia/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-crear-tablas/index.html</loc>
     <lastmod>2026-12-01T18:18:52.904Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-cte-recursivas/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-desde-r/index.html</loc>
     <lastmod>2026-12-01T18:18:52.904Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-embudos/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-fechas-texto/index.html</loc>
     <lastmod>2026-12-01T18:18:52.905Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-filtrar-ordenar/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-join/index.html</loc>
     <lastmod>2026-12-01T18:18:52.910Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-lateral-json/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-modificar-datos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.910Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-normalizacion/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-null/index.html</loc>
     <lastmod>2026-12-01T18:18:52.910Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-patrones/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-plpgsql/index.html</loc>
     <lastmod>2026-12-01T18:18:52.911Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-postgresql/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-primeros-pasos/index.html</loc>
     <lastmod>2026-12-01T18:18:52.911Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-proyecto-final/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-rendimiento/index.html</loc>
     <lastmod>2026-12-01T18:18:52.912Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-roles-copias/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-rollup-pivot/index.html</loc>
     <lastmod>2026-12-01T18:18:52.912Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-subconsultas-cte/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-ventanas-lag-acumulados/index.html</loc>
     <lastmod>2026-12-01T18:18:52.912Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/sql-ventanas-rankings/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/sql-vistas-indices/index.html</loc>
     <lastmod>2026-12-01T18:18:52.913Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/tidyverse-primeros-pasos/index.html</loc>
-    <lastmod>2026-12-01T18:18:52.913Z</lastmod>
+    <loc>https://jrgarcia.es/docencia.html</loc>
+    <lastmod>2026-11-28T09:03:31.000Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/experiencia.html</loc>
-    <lastmod>2026-11-28T09:02:46.000Z</lastmod>
+    <loc>https://jrgarcia.es/formacion.html</loc>
+    <lastmod>2026-11-29T08:05:51.000Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro.html</loc>
-    <lastmod>2026-11-29T19:25:38.310Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth.html</loc>
+    <lastmod>2026-11-29T11:11:03.732Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth/bits-registros.html</loc>
     <lastmod>2026-12-01T22:01:00.231Z</lastmod>
   </url>
   <url>
+    <loc>https://jrgarcia.es/foro/forth/catch-throw.html</loc>
+    <lastmod>2026-12-02T05:29:08.717Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/collapseos-bloques.html</loc>
+    <lastmod>2026-12-02T05:54:40.872Z</lastmod>
+  </url>
+  <url>
     <loc>https://jrgarcia.es/foro/forth/coma-fija.html</loc>
     <lastmod>2026-12-01T22:01:00.231Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/decisiones-if.html</loc>
+    <loc>https://jrgarcia.es/foro/forth/create-does.html</loc>
+    <lastmod>2026-12-01T22:01:00.230Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/definir-palabras.html</loc>
     <lastmod>2026-12-01T22:01:00.231Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/diccionario.html</loc>
-    <lastmod>2026-12-01T22:01:00.231Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth/dobles-formato.html</loc>
+    <lastmod>2026-12-01T22:01:00.230Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/foro/forth/errores.html</loc>
-    <lastmod>2026-12-01T22:11:00.464Z</lastmod>
+    <loc>https://jrgarcia.es/foro/forth/ensamblador.html</loc>
+    <lastmod>2026-12-02T05:46:11.297Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/estandar.html</loc>
+    <lastmod>2026-12-02T05:29:09.959Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth/factorizar.html</loc>
@@ -953,8 +1049,16 @@
     <lastmod>2026-11-29T13:55:03.563Z</lastmod>
   </url>
   <url>
+    <loc>https://jrgarcia.es/foro/forth/mecrisp.html</loc>
+    <lastmod>2026-12-01T22:01:00.232Z</lastmod>
+  </url>
+  <url>
     <loc>https://jrgarcia.es/foro/forth/pilas-tareas.html</loc>
     <lastmod>2026-12-01T22:11:03.197Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/foro/forth/pwm-adc.html</loc>
+    <lastmod>2026-12-02T05:46:07.508Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/foro/forth/romanos.html</loc>
