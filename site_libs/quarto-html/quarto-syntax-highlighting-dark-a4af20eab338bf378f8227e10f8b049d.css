@@ -1,22 +1,22 @@
 /* quarto syntax highlight colors */
 :root {
-  --quarto-hl-al-color: #de6262;
+  --quarto-hl-al-color: #3ecf8e;
   --quarto-hl-an-color: #c2a680;
   --quarto-hl-at-color: #ede0ce;
   --quarto-hl-bn-color: #ebb626;
-  --quarto-hl-bu-color: #de6262;
+  --quarto-hl-bu-color: #3ecf8e;
   --quarto-hl-ch-color: #ebb626;
   --quarto-hl-co-color: #c2a680;
   --quarto-hl-cv-color: #c2a680;
-  --quarto-hl-cn-color: #de6262;
+  --quarto-hl-cn-color: #3ecf8e;
   --quarto-hl-cf-color: #39b81f;
   --quarto-hl-dt-color: #39b81f;
   --quarto-hl-dv-color: #ebb626;
   --quarto-hl-do-color: #c2a680;
-  --quarto-hl-er-color: #de6262;
+  --quarto-hl-er-color: #3ecf8e;
   --quarto-hl-ex-color: #39b81f;
   --quarto-hl-fl-color: #ebb626;
-  --quarto-hl-fu-color: #de6262;
+  --quarto-hl-fu-color: #3ecf8e;
   --quarto-hl-im-color: #39b81f;
   --quarto-hl-in-color: #c2a680;
   --quarto-hl-kw-color: #39b81f;
@@ -24,7 +24,7 @@
   --quarto-hl-ot-color: #ede0ce;
   --quarto-hl-pp-color: #39b81f;
   --quarto-hl-re-color: #ede0ce;
-  --quarto-hl-sc-color: #de6262;
+  --quarto-hl-sc-color: #3ecf8e;
   --quarto-hl-ss-color: #ebb626;
   --quarto-hl-st-color: #ebb626;
   --quarto-hl-va-color: #ede0ce;
@@ -62,7 +62,7 @@ code span {
 
 /* Alert */
 code span.al {
-  color: #de6262;
+  color: #3ecf8e;
   font-style: inherit;
 }
 
@@ -86,7 +86,7 @@ code span.bn {
 
 /* BuiltIn */
 code span.bu {
-  color: #de6262;
+  color: #3ecf8e;
   font-style: inherit;
 }
 
@@ -104,7 +104,7 @@ code span.ch {
 
 /* Constant */
 code span.cn {
-  color: #de6262;
+  color: #3ecf8e;
   font-style: inherit;
 }
 
@@ -140,7 +140,7 @@ code span.dv {
 
 /* Error */
 code span.er {
-  color: #de6262;
+  color: #3ecf8e;
   font-style: inherit;
 }
 
@@ -158,7 +158,7 @@ code span.fl {
 
 /* Function */
 code span.fu {
-  color: #de6262;
+  color: #3ecf8e;
   font-style: inherit;
 }
 
@@ -206,7 +206,7 @@ code span.re {
 
 /* SpecialChar */
 code span.sc {
-  color: #de6262;
+  color: #3ecf8e;
   font-style: inherit;
 }
 
@@ -244,4 +244,4 @@ code span.wa {
   content: "</";
 }
 
-/*# sourceMappingURL=e2b6fab39876e14beb2d7540579e735e.css.map */
+/*# sourceMappingURL=8f34b3fccaf04de3b78c9c584d79c46b.css.map */
