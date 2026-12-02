@@ -1,11 +1,17 @@
-/* rutas.css — página de rutas de aprendizaje (usa las pestañas de inicio.css) */
+/* rutas.css — Sumario e Itinerarios (usan las pestañas de inicio.css) */
 .pil-sql { --c: #0e7c32; --tinta: #0a5724; --suave: #c4f3d3; --linea: #9eebb7; }
 body.quarto-dark .pil-sql { --c: #2bb559; --tinta: #8de0a9; --suave: #102c19; --linea: #1d4b2c; }
-.pil-panel h4 { color: var(--tinta); margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
-.pil-panel ol { margin-bottom: .4rem; }
-.pil-panel li { margin: .15rem 0; }
-.ruta-pendiente { color: var(--bs-secondary-color); }
 .pil-forth { --c: #b45309; --tinta: #8a3f06; --suave: #ffddb8; --linea: #ffc78a; }
 .pil-spice { --c: #be185d; --tinta: #9d174d; --suave: #ffb8d8; --linea: #ff8abe; }
 body.quarto-dark .pil-forth { --c: #e8913f; --tinta: #f6c493; --suave: #45382a; --linea: #674b2f; }
 body.quarto-dark .pil-spice { --c: #ec5f99; --tinta: #f8a9ca; --suave: #463137; --linea: #693b4b; }
+/* Niveles de los itinerarios: verde, ámbar y rojo */
+.niv-basico     { --c: #0e7c32; --tinta: #0a5724; --suave: #c4f3d3; --linea: #9eebb7; }
+.niv-intermedio { --c: #b45309; --tinta: #8a3f06; --suave: #ffddb8; --linea: #ffc78a; }
+.niv-avanzado   { --c: #b91c1c; --tinta: #8f1515; --suave: #ffc9c9; --linea: #ff9d9d; }
+body.quarto-dark .niv-basico     { --c: #2bb559; --tinta: #8de0a9; --suave: #2b3d2e; --linea: #2b5637; }
+body.quarto-dark .niv-intermedio { --c: #e8913f; --tinta: #f6c493; --suave: #45382a; --linea: #674b2f; }
+body.quarto-dark .niv-avanzado   { --c: #ec6060; --tinta: #f8b0b0; --suave: #463131; --linea: #693b3b; }
+.pil-panel h4 { color: var(--tinta); margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.pil-panel ol { margin-bottom: .4rem; }
+.pil-panel li { margin: .15rem 0; }

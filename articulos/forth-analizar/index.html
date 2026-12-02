@@ -351,22 +351,6 @@ ul.task-list li input[type="checkbox"] {
   .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
 
 
-  /* Apartado «Sumario»: índice plegable de las rutas de aprendizaje (lo genera herramientas/rutas.py) */
-  .ml-temas, .ml-temas details { margin: 0; padding: 0; border: 0; }
-  .ml-temas { border-bottom: 1px solid var(--ml-linea) !important; }
-  .ml-temas summary { cursor: pointer; list-style: none; color: var(--ml-texto); margin: 0; display: flex; gap: .15rem; }
-  .ml-temas summary::-webkit-details-marker { display: none; }
-  .ml-temas summary::before { content: "▸"; flex: none; width: 1em; text-align: center; color: var(--ml-azul); transition: transform .15s; }
-  .ml-temas details[open] > summary::before, .ml-temas[open] > summary::before { transform: rotate(90deg); }
-  .ml-temas > summary { padding: .6rem 1.25rem .6rem 1rem; font-size: .95rem; }
-  .ml-temas > summary:hover, .ml-tema > summary:hover, .ml-apartado > summary:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-tema > summary { padding: .4rem 1.25rem .4rem 1.9rem; font-weight: 600; font-size: .9rem; }
-  .ml-apartado > summary { padding: .3rem 1rem .3rem 2.6rem; font-size: .84rem; color: var(--ml-texto-suave); }
-  .ml-apartado ol { margin: 0 0 .3rem; padding: 0 .8rem 0 4.4rem; font-size: .82rem; line-height: 1.3; }
-  .ml-apartado li { margin: .2rem 0; }
-  .ml-nav .ml-apartado a { display: inline; padding: 0; border: 0; color: var(--ml-texto); }
-  .ml-nav .ml-apartado a:hover { background: none; text-decoration: underline; }
-  .ml-nav .ml-apartado a.actual { font-weight: 700; color: var(--ml-activo-texto); }
 
   .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
   .ml-social a { color: var(--ml-texto); }
@@ -399,252 +383,8 @@ ul.task-list li input[type="checkbox"] {
   <nav class="ml-nav">
     <a class="no-external" href="index.html" data-ruta="index.html">Inicio</a>
     <a class="no-external" href="articulos.html" data-ruta="articulos.html">Artículos</a>
-<!-- TEMAS: generado por herramientas/rutas.py; no editar a mano -->
-<details class="ml-temas">
-  <summary>Sumario</summary>
-  <details class="ml-tema ml-r"><summary>R de cero a avanzado</summary>
-    <details class="ml-apartado"><summary>1. Primeros pasos (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/r-instalar-rstudio/" data-ruta="articulos/r-instalar-rstudio/">Instalar R y RStudio: tu primer script</a></li>
-      <li><a class="no-external" href="articulos/r-vectores/" data-ruta="articulos/r-vectores/">Vectores y tipos de datos</a></li>
-      <li><a class="no-external" href="articulos/r-elegir-elementos/" data-ruta="articulos/r-elegir-elementos/">Elegir elementos: [, [[ y $</a></li>
-      <li><a class="no-external" href="articulos/r-data-frames/" data-ruta="articulos/r-data-frames/">Data frames: tablas de datos</a></li>
-      <li><a class="no-external" href="articulos/r-listas-matrices/" data-ruta="articulos/r-listas-matrices/">Listas y matrices</a></li>
-      <li><a class="no-external" href="articulos/r-condiciones-bucles/" data-ruta="articulos/r-condiciones-bucles/">Condiciones y bucles</a></li>
-      <li><a class="no-external" href="articulos/r-funciones/" data-ruta="articulos/r-funciones/">Funciones propias</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>2. Datos y gráficos (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/tidyverse-primeros-pasos/" data-ruta="articulos/tidyverse-primeros-pasos/">Primeros pasos con tidyverse</a></li>
-      <li><a class="no-external" href="articulos/readxl-primeros-pasos/" data-ruta="articulos/readxl-primeros-pasos/">Leer ficheros Excel con readxl</a></li>
-      <li><a class="no-external" href="articulos/r-importar-exportar/" data-ruta="articulos/r-importar-exportar/">Importar y exportar datos: CSV, RDS y Excel</a></li>
-      <li><a class="no-external" href="articulos/r-graficos-base/" data-ruta="articulos/r-graficos-base/">Gráficos con R base</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>3. Manejo de datos (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/r-dplyr-a-fondo/" data-ruta="articulos/r-dplyr-a-fondo/">dplyr a fondo: contar, resumir y unir tablas</a></li>
-      <li><a class="no-external" href="articulos/r-tidyr/" data-ruta="articulos/r-tidyr/">tidyr: cambiar la forma de una tabla</a></li>
-      <li><a class="no-external" href="articulos/lubridate-primeros-pasos/" data-ruta="articulos/lubridate-primeros-pasos/">Trabajar con fechas con lubridate</a></li>
-      <li><a class="no-external" href="articulos/r-texto-factores/" data-ruta="articulos/r-texto-factores/">Texto y factores: stringr y forcats</a></li>
-      <li><a class="no-external" href="articulos/r-expresiones-regulares/" data-ruta="articulos/r-expresiones-regulares/">Expresiones regulares</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>4. Visualización y programación funcional (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/ggplot2-un-paso-mas/" data-ruta="articulos/ggplot2-un-paso-mas/">Gráficos con ggplot2: un paso más</a></li>
-      <li><a class="no-external" href="articulos/r-plotly/" data-ruta="articulos/r-plotly/">Gráficos interactivos con plotly</a></li>
-      <li><a class="no-external" href="articulos/r-familia-apply/" data-ruta="articulos/r-familia-apply/">La familia apply: apply, lapply, sapply y tapply</a></li>
-      <li><a class="no-external" href="articulos/r-purrr/" data-ruta="articulos/r-purrr/">purrr: repetir sin bucles</a></li>
-      <li><a class="no-external" href="articulos/r-errores-condiciones/" data-ruta="articulos/r-errores-condiciones/">Errores y condiciones: stop, warning y tryCatch</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>5. Comunicar resultados (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/gt-primeros-pasos/" data-ruta="articulos/gt-primeros-pasos/">Tablas para informes con gt</a></li>
-      <li><a class="no-external" href="articulos/r-quarto/" data-ruta="articulos/r-quarto/">Informes con Quarto</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>6. Programar como un profesional (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/r-tidy-eval/" data-ruta="articulos/r-tidy-eval/">Funciones con tidyverse: las llaves dobles</a></li>
-      <li><a class="no-external" href="articulos/r-objetos-por-dentro/" data-ruta="articulos/r-objetos-por-dentro/">Objetos por dentro: atributos, coma flotante y copia al modificar</a></li>
-      <li><a class="no-external" href="articulos/r-entornos-clausuras/" data-ruta="articulos/r-entornos-clausuras/">Entornos, ámbito léxico y clausuras</a></li>
-      <li><a class="no-external" href="articulos/r-clases-s3-s4/" data-ruta="articulos/r-clases-s3-s4/">Clases y métodos S3 y S4</a></li>
-      <li><a class="no-external" href="articulos/r-depurar/" data-ruta="articulos/r-depurar/">Depurar código</a></li>
-      <li><a class="no-external" href="articulos/r-git-renv/" data-ruta="articulos/r-git-renv/">Proyectos reproducibles: git y renv</a></li>
-      <li><a class="no-external" href="articulos/r-testthat-paquete/" data-ruta="articulos/r-testthat-paquete/">Pruebas con testthat y tu primer paquete</a></li>
-      <li><a class="no-external" href="articulos/r-rendimiento/" data-ruta="articulos/r-rendimiento/">Rendimiento: medir, vectorizar y data.table</a></li>
-      <li><a class="no-external" href="articulos/r-paralelo/" data-ruta="articulos/r-paralelo/">Cálculo en paralelo</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>7. Grandes datos y modelos (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/duckdb-primeros-pasos/" data-ruta="articulos/duckdb-primeros-pasos/">SQL dentro de R con duckdb</a></li>
-      <li><a class="no-external" href="articulos/r-modelos/" data-ruta="articulos/r-modelos/">Modelos con lm, glm y broom</a></li>
-      <li><a class="no-external" href="articulos/r-no-supervisado/" data-ruta="articulos/r-no-supervisado/">Aprendizaje no supervisado: k-medias y PCA</a></li>
-      <li><a class="no-external" href="articulos/r-tidymodels/" data-ruta="articulos/r-tidymodels/">Aprendizaje supervisado con tidymodels</a></li>
-      <li><a class="no-external" href="articulos/r-proyecto-final/" data-ruta="articulos/r-proyecto-final/">Proyecto final: un análisis de principio a fin</a></li>
-    </ol></details>
-  </details>
-  <details class="ml-tema ml-estadistica"><summary>Estadística y bioestadística</summary>
-    <details class="ml-apartado"><summary>1. Fundamentos</summary><ol>
-      <li><a class="no-external" href="articulos/est-poblacion-muestra/" data-ruta="articulos/est-poblacion-muestra/">Población, muestra y tipos de variables</a></li>
-      <li><a class="no-external" href="articulos/est-descriptiva/" data-ruta="articulos/est-descriptiva/">Media, mediana, desviación típica y cuartiles</a></li>
-      <li><a class="no-external" href="articulos/est-frecuencias-graficos/" data-ruta="articulos/est-frecuencias-graficos/">Tablas de frecuencias, histogramas y diagramas de caja</a></li>
-      <li><a class="no-external" href="articulos/est-probabilidad/" data-ruta="articulos/est-probabilidad/">Probabilidad con R: simular, ley de los grandes números y Bayes</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>2. Inferencia</summary><ol>
-      <li><a class="no-external" href="articulos/est-distribuciones/" data-ruta="articulos/est-distribuciones/">Distribuciones: binomial, Poisson y normal</a></li>
-      <li><a class="no-external" href="articulos/est-teorema-central/" data-ruta="articulos/est-teorema-central/">Muestreo y teorema central del límite</a></li>
-      <li><a class="no-external" href="articulos/est-intervalos-confianza/" data-ruta="articulos/est-intervalos-confianza/">Intervalos de confianza para medias y proporciones</a></li>
-      <li><a class="no-external" href="articulos/est-contraste-hipotesis/" data-ruta="articulos/est-contraste-hipotesis/">Contraste de hipótesis paso a paso</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>3. Modelos</summary><ol>
-      <li><a class="no-external" href="articulos/est-anova/" data-ruta="articulos/est-anova/">ANOVA de una vía y comparaciones múltiples</a></li>
-      <li><a class="no-external" href="articulos/est-regresion-simple/" data-ruta="articulos/est-regresion-simple/">Correlación y regresión lineal simple</a></li>
-      <li><a class="no-external" href="articulos/est-regresion-multiple/" data-ruta="articulos/est-regresion-multiple/">Regresión lineal múltiple y diagnóstico del modelo</a></li>
-      <li><a class="no-external" href="articulos/est-bootstrap/" data-ruta="articulos/est-bootstrap/">Bootstrap y pruebas de permutación: inferencia sin fórmulas</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>4. Medicina: del protocolo a los datos</summary><ol>
-      <li><a class="no-external" href="articulos/med-ensayo-clinico/" data-ruta="articulos/med-ensayo-clinico/">Del ensayo clínico al resultado en 30 líneas de R</a></li>
-      <li><a class="no-external" href="articulos/med-protocolo/" data-ruta="articulos/med-protocolo/">De la pregunta clínica al proyecto de investigación</a></li>
-      <li><a class="no-external" href="articulos/med-datos-clinicos/" data-ruta="articulos/med-datos-clinicos/">De la hoja de Excel del hospital a datos limpios y seudonimizados</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>5. Medicina: describir y comparar</summary><ol>
-      <li><a class="no-external" href="articulos/med-tabla-1/" data-ruta="articulos/med-tabla-1/">La Tabla 1 en diez minutos con gtsummary</a></li>
-      <li><a class="no-external" href="articulos/med-intervalo-confianza/" data-ruta="articulos/med-intervalo-confianza/">Intervalo de confianza y p-valor: significación frente a relevancia clínica</a></li>
-      <li><a class="no-external" href="articulos/med-potencia-tamano/" data-ruta="articulos/med-potencia-tamano/">Errores tipo I y II, potencia y tamaño muestral</a></li>
-      <li><a class="no-external" href="articulos/med-elegir-test/" data-ruta="articulos/med-elegir-test/">Elegir el test: t de Student, Wilcoxon, chi² y Fisher</a></li>
-      <li><a class="no-external" href="articulos/med-medidas-efecto/" data-ruta="articulos/med-medidas-efecto/">Tipos de estudio y medidas de efecto: RR, OR, RAR y NNT</a></li>
-      <li><a class="no-external" href="articulos/med-pruebas-diagnosticas/" data-ruta="articulos/med-pruebas-diagnosticas/">Pruebas diagnósticas: sensibilidad, valores predictivos y curva ROC</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>6. Medicina: modelos y síntesis</summary><ol>
-      <li><a class="no-external" href="articulos/med-regresion-logistica/" data-ruta="articulos/med-regresion-logistica/">Regresión logística: OR ajustadas y confusión</a></li>
-      <li><a class="no-external" href="articulos/med-kaplan-meier/" data-ruta="articulos/med-kaplan-meier/">Supervivencia: Kaplan-Meier y log-rank</a></li>
-      <li><a class="no-external" href="articulos/med-cox/" data-ruta="articulos/med-cox/">Regresión de Cox y hazard ratio</a></li>
-      <li><a class="no-external" href="articulos/med-metaanalisis/" data-ruta="articulos/med-metaanalisis/">Metaanálisis y forest plot</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>7. Medicina: comunicar y consultar</summary><ol>
-      <li><a class="no-external" href="articulos/med-poster/" data-ruta="articulos/med-poster/">El póster médico con Quarto</a></li>
-      <li><a class="no-external" href="articulos/med-guia-consulta/" data-ruta="articulos/med-guia-consulta/">Guía de consulta: qué análisis hacer según la pregunta clínica</a></li>
-    </ol></details>
-  </details>
-  <details class="ml-tema ml-sql"><summary>SQL</summary>
-    <details class="ml-apartado"><summary>1. Consultar y resumir</summary><ol>
-      <li><a class="no-external" href="articulos/sql-primeros-pasos/" data-ruta="articulos/sql-primeros-pasos/">Primeros pasos con SQL y DuckDB</a></li>
-      <li><a class="no-external" href="articulos/sql-filtrar-ordenar/" data-ruta="articulos/sql-filtrar-ordenar/">Filtrar y ordenar con WHERE y ORDER BY</a></li>
-      <li><a class="no-external" href="articulos/sql-null/" data-ruta="articulos/sql-null/">NULL: el dato que falta</a></li>
-      <li><a class="no-external" href="articulos/sql-agrupar/" data-ruta="articulos/sql-agrupar/">Resumir datos con GROUP BY y HAVING</a></li>
-      <li><a class="no-external" href="articulos/sql-join/" data-ruta="articulos/sql-join/">Unir tablas con JOIN</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>2. Consultas compuestas y ventanas</summary><ol>
-      <li><a class="no-external" href="articulos/sql-subconsultas-cte/" data-ruta="articulos/sql-subconsultas-cte/">Subconsultas, CTE y CASE</a></li>
-      <li><a class="no-external" href="articulos/sql-fechas-texto/" data-ruta="articulos/sql-fechas-texto/">Fechas y texto en SQL</a></li>
-      <li><a class="no-external" href="articulos/sql-ventanas-rankings/" data-ruta="articulos/sql-ventanas-rankings/">Funciones ventana: rankings y porcentajes</a></li>
-      <li><a class="no-external" href="articulos/sql-ventanas-lag-acumulados/" data-ruta="articulos/sql-ventanas-lag-acumulados/">Ventanas: LAG, acumulados y medias móviles</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>3. Crear, modificar y diseñar</summary><ol>
-      <li><a class="no-external" href="articulos/sql-crear-tablas/" data-ruta="articulos/sql-crear-tablas/">Crear tablas y restricciones</a></li>
-      <li><a class="no-external" href="articulos/sql-modificar-datos/" data-ruta="articulos/sql-modificar-datos/">INSERT, UPDATE, DELETE y transacciones</a></li>
-      <li><a class="no-external" href="articulos/sql-normalizacion/" data-ruta="articulos/sql-normalizacion/">Diseñar una base de datos: normalización</a></li>
-      <li><a class="no-external" href="articulos/sql-vistas-indices/" data-ruta="articulos/sql-vistas-indices/">Vistas, índices y EXPLAIN</a></li>
-      <li><a class="no-external" href="articulos/sql-desde-r/" data-ruta="articulos/sql-desde-r/">SQL desde R: DBI y dbplyr</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>4. SQL analítico avanzado</summary><ol>
-      <li><a class="no-external" href="articulos/sql-cte-recursivas/" data-ruta="articulos/sql-cte-recursivas/">CTE recursivas: jerarquías y calendarios</a></li>
-      <li><a class="no-external" href="articulos/sql-rollup-pivot/" data-ruta="articulos/sql-rollup-pivot/">Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT</a></li>
-      <li><a class="no-external" href="articulos/sql-patrones/" data-ruta="articulos/sql-patrones/">Patrones: top-N, duplicados, huecos e islas</a></li>
-      <li><a class="no-external" href="articulos/sql-cohortes/" data-ruta="articulos/sql-cohortes/">Cohortes y retención</a></li>
-      <li><a class="no-external" href="articulos/sql-embudos/" data-ruta="articulos/sql-embudos/">Embudos de conversión</a></li>
-      <li><a class="no-external" href="articulos/sql-lateral-json/" data-ruta="articulos/sql-lateral-json/">LATERAL, listas y JSON</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>5. PostgreSQL y rendimiento</summary><ol>
-      <li><a class="no-external" href="articulos/sql-postgresql/" data-ruta="articulos/sql-postgresql/">Del DuckDB de la serie a PostgreSQL</a></li>
-      <li><a class="no-external" href="articulos/sql-rendimiento/" data-ruta="articulos/sql-rendimiento/">Rendimiento: por qué una consulta es lenta</a></li>
-      <li><a class="no-external" href="articulos/sql-concurrencia/" data-ruta="articulos/sql-concurrencia/">Concurrencia: niveles de aislamiento y bloqueos</a></li>
-      <li><a class="no-external" href="articulos/sql-plpgsql/" data-ruta="articulos/sql-plpgsql/">Funciones y triggers en PL/pgSQL</a></li>
-      <li><a class="no-external" href="articulos/sql-roles-copias/" data-ruta="articulos/sql-roles-copias/">Roles, permisos y copias de seguridad</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>6. Proyecto final</summary><ol>
-      <li><a class="no-external" href="articulos/sql-proyecto-final/" data-ruta="articulos/sql-proyecto-final/">Proyecto final: de un caso real al informe con R</a></li>
-    </ol></details>
-  </details>
-  <details class="ml-tema ml-forth"><summary>Forth</summary>
-    <details class="ml-apartado"><summary>1. Primeros pasos (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-primeros-pasos/" data-ruta="articulos/forth-primeros-pasos/">Forth: un lenguaje pequeño con mucha potencia</a></li>
-      <li><a class="no-external" href="articulos/forth-instalar-gforth/" data-ruta="articulos/forth-instalar-gforth/">Instalar gforth y primera sesión</a></li>
-      <li><a class="no-external" href="articulos/forth-malabares-pila/" data-ruta="articulos/forth-malabares-pila/">Malabares con la pila</a></li>
-      <li><a class="no-external" href="articulos/forth-traza/" data-ruta="articulos/forth-traza/">La pila paso a paso</a></li>
-      <li><a class="no-external" href="articulos/forth-definir-palabras/" data-ruta="articulos/forth-definir-palabras/">Definir palabras en Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-errores/" data-ruta="articulos/forth-errores/">Los errores de gforth y cómo leerlos</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>2. Programar con la pila (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-decisiones/" data-ruta="articulos/forth-decisiones/">Decisiones con if en Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-bucles/" data-ruta="articulos/forth-bucles/">Bucles en Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-memoria/" data-ruta="articulos/forth-memoria/">Variables, constantes y memoria en Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-formulas/" data-ruta="articulos/forth-formulas/">Taller: fórmulas de electrónica en Forth</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>3. Números y textos (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-bits/" data-ruta="articulos/forth-bits/">Bits y registros en Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-coma-fija/" data-ruta="articulos/forth-coma-fija/">Coma fija y la pila de retorno</a></li>
-      <li><a class="no-external" href="articulos/forth-dobles-formato/" data-ruta="articulos/forth-dobles-formato/">Números dobles y salida con formato</a></li>
-      <li><a class="no-external" href="articulos/forth-textos/" data-ruta="articulos/forth-textos/">Textos y cadenas en Forth</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>4. Ampliar el lenguaje (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-diccionario/" data-ruta="articulos/forth-diccionario/">El diccionario, ' y execute</a></li>
-      <li><a class="no-external" href="articulos/forth-ficheros/" data-ruta="articulos/forth-ficheros/">Ficheros y bloques</a></li>
-      <li><a class="no-external" href="articulos/forth-create-does/" data-ruta="articulos/forth-create-does/">create … does&gt;: palabras que crean palabras</a></li>
-      <li><a class="no-external" href="articulos/forth-immediate/" data-ruta="articulos/forth-immediate/">immediate: ampliar el compilador</a></li>
-      <li><a class="no-external" href="articulos/forth-pilas-tareas/" data-ruta="articulos/forth-pilas-tareas/">Proyecto: pilas de tareas en consola</a></li>
-      <li><a class="no-external" href="articulos/forth-catch-throw/" data-ruta="articulos/forth-catch-throw/">catch y throw: errores bajo control</a></li>
-      <li><a class="no-external" href="articulos/forth-estandar/" data-ruta="articulos/forth-estandar/">Forth estándar y dialectos</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>5. Diseñar programas (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-analizar/" data-ruta="articulos/forth-analizar/">Analizar antes de programar</a></li>
-      <li><a class="no-external" href="articulos/forth-romanos/" data-ruta="articulos/forth-romanos/">Un ejemplo completo: números romanos</a></li>
-      <li><a class="no-external" href="articulos/forth-doer-make/" data-ruta="articulos/forth-doer-make/">Estado y la técnica DOER/MAKE</a></li>
-      <li><a class="no-external" href="articulos/forth-maquinas-estados/" data-ruta="articulos/forth-maquinas-estados/">Máquinas de estados: un pulsador sin rebotes</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>6. Pensar en Forth (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-factorizar/" data-ruta="articulos/forth-factorizar/">Pensar en Forth: descomponer y factorizar</a></li>
-      <li><a class="no-external" href="articulos/forth-estilo/" data-ruta="articulos/forth-estilo/">Estilo y nombres en Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-tablas-decision/" data-ruta="articulos/forth-tablas-decision/">Menos if: tablas de decisión</a></li>
-      <li><a class="no-external" href="articulos/forth-por-dentro/" data-ruta="articulos/forth-por-dentro/">Cómo se construye un Forth</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>7. Microcontroladores (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-mecrisp/" data-ruta="articulos/forth-mecrisp/">Mecrisp en la Blue Pill: el primer LED</a></li>
-      <li><a class="no-external" href="articulos/forth-termometro/" data-ruta="articulos/forth-termometro/">Proyecto: un termómetro registrador</a></li>
-      <li><a class="no-external" href="articulos/forth-pwm-adc/" data-ruta="articulos/forth-pwm-adc/">PWM y ADC con Mecrisp</a></li>
-      <li><a class="no-external" href="articulos/forth-regulador-crepuscular/" data-ruta="articulos/forth-regulador-crepuscular/">Regulador de luz y luz crepuscular</a></li>
-      <li><a class="no-external" href="articulos/forth-consumo-bateria/" data-ruta="articulos/forth-consumo-bateria/">Medidor de consumo USB y monitor de batería</a></li>
-      <li><a class="no-external" href="articulos/forth-ensamblador/" data-ruta="articulos/forth-ensamblador/">Ensamblador dentro de Forth</a></li>
-      <li><a class="no-external" href="articulos/forth-multitarea/" data-ruta="articulos/forth-multitarea/">Multitarea e interrupciones</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>8. Collapse OS (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/forth-collapseos/" data-ruta="articulos/forth-collapseos/">Collapse OS (1): qué es y su máquina virtual</a></li>
-      <li><a class="no-external" href="articulos/forth-collapseos-bloques/" data-ruta="articulos/forth-collapseos-bloques/">Collapse OS (2): bloques y editor</a></li>
-      <li><a class="no-external" href="articulos/forth-collapseos-autoalojamiento/" data-ruta="articulos/forth-collapseos-autoalojamiento/">Collapse OS (3): autoalojamiento</a></li>
-    </ol></details>
-  </details>
-  <details class="ml-tema ml-spice"><summary>SPICE</summary>
-    <details class="ml-apartado"><summary>1. Primeros circuitos (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-primeros-pasos/" data-ruta="articulos/spice-primeros-pasos/">Primeros pasos con ngspice</a></li>
-      <li><a class="no-external" href="articulos/spice-serie-paralelo/" data-ruta="articulos/spice-serie-paralelo/">Resistencias en serie y en paralelo</a></li>
-      <li><a class="no-external" href="articulos/spice-divisor/" data-ruta="articulos/spice-divisor/">El divisor de tensión</a></li>
-      <li><a class="no-external" href="articulos/spice-led/" data-ruta="articulos/spice-led/">El LED y su resistencia</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>2. Componentes y energía (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-condensador/" data-ruta="articulos/spice-condensador/">El condensador: carga y tiempo</a></li>
-      <li><a class="no-external" href="articulos/spice-rectificador/" data-ruta="articulos/spice-rectificador/">El diodo y el rectificador</a></li>
-      <li><a class="no-external" href="articulos/spice-potencia/" data-ruta="articulos/spice-potencia/">Potencia y energía</a></li>
-      <li><a class="no-external" href="articulos/spice-interruptores/" data-ruta="articulos/spice-interruptores/">Interruptores y lógica</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>3. Simular con cuidado (básico)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-temperatura/" data-ruta="articulos/spice-temperatura/">La temperatura en ngspice</a></li>
-      <li><a class="no-external" href="articulos/spice-corrientes/" data-ruta="articulos/spice-corrientes/">La corriente de cada componente</a></li>
-      <li><a class="no-external" href="articulos/spice-zona-segura/" data-ruta="articulos/spice-zona-segura/">La zona segura: avisos SOA</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>4. Redes y corriente alterna (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-thevenin/" data-ruta="articulos/spice-thevenin/">Redes y el teorema de Thévenin</a></li>
-      <li><a class="no-external" href="articulos/spice-bobinas/" data-ruta="articulos/spice-bobinas/">Bobinas y transitorios RL</a></li>
-      <li><a class="no-external" href="articulos/spice-alterna/" data-ruta="articulos/spice-alterna/">Corriente alterna con .ac</a></li>
-      <li><a class="no-external" href="articulos/spice-filtros/" data-ruta="articulos/spice-filtros/">Filtros RC y diagrama de Bode</a></li>
-      <li><a class="no-external" href="articulos/spice-resonancia/" data-ruta="articulos/spice-resonancia/">Resonancia RLC</a></li>
-      <li><a class="no-external" href="articulos/spice-fourier/" data-ruta="articulos/spice-fourier/">Fourier: señales y armónicos</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>5. Análisis especiales (intermedio)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-fuentes-b/" data-ruta="articulos/spice-fuentes-b/">Fuentes de comportamiento: circuitos con fórmulas</a></li>
-      <li><a class="no-external" href="articulos/spice-sensibilidad/" data-ruta="articulos/spice-sensibilidad/">Sensibilidad: qué componente importa</a></li>
-      <li><a class="no-external" href="articulos/spice-ruido/" data-ruta="articulos/spice-ruido/">Ruido: el soplido de las resistencias</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>6. Semiconductores (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-transistor/" data-ruta="articulos/spice-transistor/">El transistor como interruptor</a></li>
-      <li><a class="no-external" href="articulos/spice-amplificador/" data-ruta="articulos/spice-amplificador/">Amplificador con transistor</a></li>
-      <li><a class="no-external" href="articulos/spice-mosfet/" data-ruta="articulos/spice-mosfet/">MOSFET: el interruptor de potencia</a></li>
-      <li><a class="no-external" href="articulos/spice-operacional/" data-ruta="articulos/spice-operacional/">El amplificador operacional</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>7. Diseño y fiabilidad (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-subcircuitos/" data-ruta="articulos/spice-subcircuitos/">Subcircuitos y parámetros</a></li>
-      <li><a class="no-external" href="articulos/spice-montecarlo/" data-ruta="articulos/spice-montecarlo/">Tolerancias y Monte Carlo</a></li>
-      <li><a class="no-external" href="articulos/spice-polos-ceros/" data-ruta="articulos/spice-polos-ceros/">Polos y ceros: ¿oscilará mi circuito?</a></li>
-    </ol></details>
-    <details class="ml-apartado"><summary>8. Potencia, digital y proyecto (avanzado)</summary><ol>
-      <li><a class="no-external" href="articulos/spice-vdmos/" data-ruta="articulos/spice-vdmos/">MOSFET de potencia y calor: el modelo VDMOS</a></li>
-      <li><a class="no-external" href="articulos/spice-xspice-digital/" data-ruta="articulos/spice-xspice-digital/">Simulación mixta: lo digital con XSPICE</a></li>
-      <li><a class="no-external" href="articulos/spice-buck/" data-ruta="articulos/spice-buck/">Proyecto: una fuente conmutada buck</a></li>
-    </ol></details>
-  </details>
-</details>
-<!-- /TEMAS -->
+    <a class="no-external" href="sumario.html" data-ruta="sumario.html">Sumario</a>
+    <a class="no-external" href="itinerarios.html" data-ruta="itinerarios.html">Itinerarios</a>
     <a class="no-external" href="foro.html" data-ruta="foro.html">Foro</a>
     <a class="no-external" href="trayectoria.html" data-ruta="trayectoria.html">Trayectoria</a>
   </nav>
@@ -686,13 +426,6 @@ ul.task-list li input[type="checkbox"] {
       // Experiencia, Formación y Docencia cuelgan de Trayectoria
       var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
       if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Sumario: abre el tema y el apartado del artículo actual y lo resalta
-    document.querySelectorAll('.ml-temas a').forEach(function (a) {
-      if (a.href.replace(/index\.html$/, '') === actual) {
-        a.classList.add('actual');
-        for (var d = a.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
-      }
     });
     // Cierra con Escape
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
@@ -966,7 +699,7 @@ cr 150 prueba 218 prueba 228 prueba 1200 prueba
 </div>
 </div>
 </div>
-<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth/analizar.html">tema del foro</a>.</p>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth.html">foro</a>.</p>
 </section>
 <section id="chuleta" class="level2">
 <h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
