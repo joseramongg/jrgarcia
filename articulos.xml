@@ -5476,6 +5476,285 @@ create resistencias  4000 , 0 , 1000 , 0 , 220 ,
   <media:content url="https://jrgarcia.es/articulos/forth-catch-throw/grafico.png" medium="image" type="image/png" height="58" width="144"/>
 </item>
 <item>
+  <title>Simulating with SPICE y A SPICE Cookbook</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/libros-spice-intusoft/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
+  body.quarto-dark {
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/libros-spice-intusoft/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/libros-spice-intusoft/libros.webp" class="img-fluid figure-img" alt="Fotografía de los dos libros, uno encima del otro: A SPICE Cookbook, con una portada clara en la que aparecen dos botes de cristal llenos de componentes electrónicos, y Simulating with SPICE, con una portada negra y unas válvulas de vacío encendidas." width="560"></p>
+<figcaption>Mis ejemplares de <em>A SPICE Cookbook</em> (Karl-Heinz Müller, 1991) y <em>Simulating with SPICE</em> (Lawrence G. Meares y Charles E. Hymowitz, 1988), los dos de Intusoft.</figcaption>
+</figure>
+</div>
+<p>Hay libros que se leen y libros que se <strong>usan</strong>. Estos dos son de los segundos. Llegaron a mis manos unos años después de mis estudios de <strong>Ingeniería Técnica Industrial</strong> y fueron mi puerta de entrada a la <strong>simulación electrónica con SPICE</strong>: con <em>Simulating with SPICE</em> aprendí cómo se le habla al simulador y cómo se interpreta lo que responde; con <em>A SPICE Cookbook</em>, a llevarlo a circuitos reales, receta a receta.</p>
+<p>Han pasado más de treinta años y siguen en mi mesa. Hoy simulo con <strong>ngspice</strong>, y cuando un circuito se resiste, un modelo no se comporta o no sé cómo plantear un análisis, sigo abriendo estos dos libros.</p>
+<section id="intusoft" class="level2">
+<h2 class="anchored" data-anchor-id="intusoft">Intusoft</h2>
+<p><strong>Intusoft</strong>, una pequeña empresa de San Pedro (California), fue una de las que en los años ochenta llevaron SPICE, nacido en la Universidad de California en Berkeley, al <strong>ordenador personal</strong>. Su simulador IS_SPICE, que con los años se convirtió en IsSpice4 e ICAP/4, venía acompañado de algo que valía tanto como el programa: buenos libros y un boletín gratuito, publicado durante casi treinta años, lleno de notas de aplicación con sus circuitos completos. Todavía puede descargarse de su web.</p>
+</section>
+<section id="simulating-with-spice-1988" class="level2">
+<h2 class="anchored" data-anchor-id="simulating-with-spice-1988">Simulating with SPICE (1988)</h2>
+<p>Lawrence G. Meares y Charles E. Hymowitz lo publicaron en <strong>octubre de 1988</strong>. No es el manual de un programa comercial, sino un libro sobre <strong>SPICE</strong>: está escrito para SPICE2G.6, el SPICE clásico de Berkeley, y lo que explica vale para cualquier simulador de su familia, ngspice incluido.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/libros-spice-intusoft/boletin-1988.png" class="img-fluid figure-img" alt="Cabecera del boletín de Intusoft de octubre de 1988 con el artículo que anuncia que el libro Simulating with SPICE empieza a distribuirse el 21 de octubre." width="440"></p>
+<figcaption>El boletín de Intusoft de octubre de 1988 anunciaba el libro: <em>«our new book, Simulating With Spice, begins shipping on October 21»</em>.</figcaption>
+</figure>
+</div>
+<p>Va de lo básico a lo profundo en seis partes: un tutorial para principiantes, la guía completa de la sintaxis, cómo calcula SPICE por dentro (y cuándo desconfiar de sus resultados), técnicas avanzadas de modelado, notas de aplicación con circuitos completos y circuitos de prueba para comparar simuladores.</p>
+</section>
+<section id="a-spice-cookbook-1991" class="level2">
+<h2 class="anchored" data-anchor-id="a-spice-cookbook-1991">A SPICE Cookbook (1991)</h2>
+<p>Si el anterior es la gramática, el de <strong>Karl-Heinz Müller</strong> es el recetario. Intusoft lo presentó en <strong>agosto de 1991</strong>: más de <strong>cien ejemplos prácticos</strong>, cada uno con su explicación técnica, sus ecuaciones, el esquema, el <em>netlist</em> y las gráficas del resultado. Recorre amplificadores, osciladores, filtros, fuentes de alimentación, lógica digital, cálculo analógico, sistemas de control y alta frecuencia.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/libros-spice-intusoft/boletin-1991.png" class="img-fluid figure-img" alt="Cabecera del boletín de Intusoft de agosto de 1991 y el artículo A SPICE Cookbook Debuts, que presenta el libro con más de cien ejemplos prácticos." width="440"></p>
+<figcaption>El boletín de agosto de 1991 lo presentaba con <em>«over 100 practical examples»</em>.</figcaption>
+</figure>
+</div>
+<p>Su gran acierto son los apartados <strong><em>Circuit Specifics</em></strong>: en cada receta, Müller cuenta los trucos que necesitó y los problemas que encontró (condiciones iniciales, convergencia, trampas de la sintaxis, modelado). Es como tener al lado a un ingeniero con experiencia.</p>
+</section>
+<section id="por-qué-no-han-envejecido" class="level2">
+<h2 class="anchored" data-anchor-id="por-qué-no-han-envejecido">Por qué no han envejecido</h2>
+<p>Las pantallas y los ordenadores de los que hablan son historia, pero lo que enseñan no: a <strong>pensar en netlist</strong>, a entender <strong>por qué un simulador se equivoca</strong> y a <strong>construir modelos</strong> con fuentes dependientes y subcircuitos cuando el que necesitas no existe. Y su lenguaje sigue funcionando. Este rectificador, escrito al estilo de aquellos libros, en mayúsculas y con la sintaxis de SPICE2, lo ejecuta el ngspice de hoy sin cambiar una coma:</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span></span>
+<span id="cb1-2"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">RECTIFICADOR DE MEDIA ONDA CON CONDENSADOR DE FILTRO</span></span>
+<span id="cb1-3"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">VIN 1 0 SIN(0 10 50)</span></span>
+<span id="cb1-4"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">D1 1 2 DMOD</span></span>
+<span id="cb1-5"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">C1 2 0 100U</span></span>
+<span id="cb1-6"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">RL 2 0 1K</span></span>
+<span id="cb1-7"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">.MODEL DMOD D(IS=1E-14 RS=0.1)</span></span>
+<span id="cb1-8"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">.TRAN 0.1M 60M</span></span>
+<span id="cb1-9"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">.END</span></span>
+<span id="cb1-10"><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">plot =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"v(1)"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"v(2)"</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">titulo =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Rectificador de media onda con filtro"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Tensión (V)"</span>)</span></code></pre></div></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/libros-spice-intusoft/index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Simulación del rectificador: la tensión de entrada es una senoide de 10 voltios de pico y la de salida se queda cerca de 9 voltios, con un pequeño rizado que baja hasta unos 7,7 voltios entre pico y pico." width="1050"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>La salida (<code>v(2)</code>) se queda cerca del pico de la entrada y baja un poco entre ciclo y ciclo mientras el condensador alimenta la carga: es el <strong>rizado</strong>, que se explica en la píldora <a href="../spice-rectificador/">El diodo y el rectificador</a>.</p>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Lawrence G. Meares y Charles E. Hymowitz, <em>Simulating with SPICE</em>, Intusoft, San Pedro (California), 1988. ISBN 0-923345-00-0.</li>
+<li>Karl-Heinz Müller, <em>A SPICE Cookbook</em>, Intusoft, San Pedro (California), 1991.</li>
+<li>Intusoft, <em>Intusoft Newsletter</em>, octubre de 1988 y agosto de 1991, en <a href="http://www.intusoft.com/newsletters.htm">intusoft.com/newsletters.htm</a>. Las imágenes de los boletines se reproducen como cita, © Intusoft.</li>
+<li>Holger Vogt y otros, <em>Ngspice User’s Manual</em>, versión 45 o posterior, <a href="https://ngspice.sourceforge.io/docs.html">ngspice.sourceforge.io</a>.</li>
+<li>Fotografía de los libros: del autor.</li>
+</ul>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li>La serie de <a href="../../articulos.html#spice">electrónica con SPICE</a>, de cero a avanzado, con todos los circuitos ejecutables.</li>
+<li><a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>: instalarlo y simular el primer circuito.</li>
+<li>¿Conoces estos libros o tienes otro de cabecera? Cuéntalo en el <a href="../../foro/general.html">foro General</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>general</category>
+  <category>spice</category>
+  <guid>https://jrgarcia.es/articulos/libros-spice-intusoft/</guid>
+  <pubDate>Tue, 01 Dec 2026 23:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/libros-spice-intusoft/libros.webp" medium="image" type="image/webp"/>
+</item>
+<item>
   <title>Simulación mixta: lo digital con XSPICE</title>
   <dc:creator>José Ramón García</dc:creator>
   <link>https://jrgarcia.es/articulos/spice-xspice-digital/</link>
@@ -9946,658 +10225,6 @@ font-style: inherit;">"v(cc)"</span>))</span></code></pre></div></div>
   <guid>https://jrgarcia.es/articulos/spice-fuentes-b/</guid>
   <pubDate>Tue, 01 Dec 2026 19:03:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/spice-fuentes-b/grafico.png" medium="image" type="image/png" height="87" width="144"/>
-</item>
-<item>
-  <title>La zona segura: avisos SOA</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/spice-zona-segura/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.30);
-    --ml-hover: rgba(39,128,227,.16);
-    --ml-activo: rgba(39,128,227,.28);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
-  body.quarto-dark {
-    --ml-azul: #EBB626;
-    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
-    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
-    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-zona-segura/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      // Experiencia, Formación y Docencia cuelgan de Trayectoria
-      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>En la mesa del taller, un LED sin resistencia se nota enseguida: brilla un instante y huele a quemado. En el simulador, no: ngspice calcula <strong>135 mA</strong> en un LED que aguanta 30 y te da el número sin pestañear. Los componentes simulados no se rompen. Por eso ngspice tiene una función que pocos conocen: la comprobación de la <strong>zona de funcionamiento seguro</strong> (<em>Safe Operating Area</em>, SOA). Le das los límites de la hoja de datos y te avisa cuando un componente los supera.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Elemento</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>.options warn=1</code></td>
-<td>Activar los avisos de zona segura</td>
-</tr>
-<tr class="even">
-<td><code>id_max</code>, <code>pd_max</code>, <code>bv_max</code></td>
-<td>Límites de un diodo: corriente, potencia y tensión inversa</td>
-</tr>
-<tr class="odd">
-<td><code>vce_max</code>, <code>ic_max</code>, <code>pd_max</code></td>
-<td>Límites de un transistor bipolar</td>
-</tr>
-<tr class="even">
-<td><code>.options maxwarns=2</code></td>
-<td>Cuántos avisos de cada tipo mostrar (5 por defecto)</td>
-</tr>
-<tr class="odd">
-<td><code>rth0</code>, <code>tnom</code></td>
-<td>Reducir la potencia admisible cuando sube la temperatura</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página. Los circuitos con un análisis en el tiempo (<code>tran</code>), en frecuencia (<code>ac</code>) o un barrido (<code>dc</code>) llevan <code>plot = …</code>: <strong>el gráfico de las ondas sale en el panel <em>Plots</em> de RStudio</strong>. Para experimentar, cambia los valores del circuito o las señales que se dibujan.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">source</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div></div>
-<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="un-led-con-la-resistencia-equivocada" class="level2">
-<h2 class="anchored" data-anchor-id="un-led-con-la-resistencia-equivocada">1. Un LED con la resistencia equivocada</h2>
-<p>El LED rojo de <a href="../spice-led/">El LED y su resistencia</a>, ahora con sus límites en el modelo: 30 mA, 75 mW y 5 V en inversa (valores típicos de la hoja de datos de un LED de 5 mm). Y una resistencia de 47 Ω donde hacían falta 330:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-zona-segura/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 9 voltios, resistencia R1 de 47 ohmios entre los nudos 1 y 2, y LED rojo D1 entre el nudo 2 y masa." width="302"></p>
-</figure>
-</div>
-<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-zona-segura/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «La zona segura: avisos SOA»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="417"></p>
-</figure>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb2-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">led con resistencia demasiado pequena</span></span>
-<span id="cb2-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.options warn=1</span></span>
-<span id="cb2-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 9</span></span>
-<span id="cb2-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 47</span></span>
-<span id="cb2-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">d1 2 0 led_rojo</span></span>
-<span id="cb2-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model led_rojo d(is=1e-19 n=1.8 rs=5 id_max=30m pd_max=75m bv_max=5)</span></span>
-<span id="cb2-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb2-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb2-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let corriente = -i(v1)*1000</span></span>
-<span id="cb2-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print v(2) corriente</span></span>
-<span id="cb2-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb2-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb2-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb2-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Instance: d1 Model: led_rojo Id=0.1357 A at Vd=2.622 V has exceeded Id_max=0.03 A</span></span>
-<span id="cb2-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Instance: d1 Model: led_rojo Pd=0.3559 W at Vd=2.622 V has exceeded Pd_max=0.075 W</span></span>
-<span id="cb2-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v(2) = 2.622313e+00</span></span>
-<span id="cb2-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; corriente = 1.356955e+02</span></span></code></pre></div></div>
-</div>
-<p>Dos avisos antes del resultado: la corriente (0,136 A) supera <code>Id_max</code> y la potencia (0,356 W) supera <code>Pd_max</code>, casi cinco veces lo que aguanta. Con 330 Ω, la corriente baja a 21 mA y los avisos desaparecen.</p>
-<p>Los límites son <strong>parámetros del modelo</strong>. Si no los escribes, valen infinito y no hay avisos: por eso nunca los habías visto.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La idea clave
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><code>.options warn=1</code> + los límites de la hoja de datos en el <code>.model</code> = un simulador que te avisa como lo haría el olor a quemado. La comprobación se hace en los análisis <code>op</code>, <code>dc</code> y <code>tran</code> (en cada paso de tiempo).</p>
-</div>
-</div>
-</section>
-<section id="en-el-tiempo-la-tensión-inversa" class="level2">
-<h2 class="anchored" data-anchor-id="en-el-tiempo-la-tensión-inversa">2. En el tiempo: la tensión inversa</h2>
-<p>Ahora la resistencia es la buena (330 Ω), pero el LED está conectado a <strong>alterna</strong> de 9 V de pico. Medio ciclo conduce sin problemas; el otro medio, el LED queda polarizado al revés:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb3-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">led en alterna</span></span>
-<span id="cb3-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.options warn=1 maxwarns=2</span></span>
-<span id="cb3-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 sin(0 9 50)</span></span>
-<span id="cb3-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 330</span></span>
-<span id="cb3-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">d1 2 0 led_rojo</span></span>
-<span id="cb3-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model led_rojo d(is=1e-19 n=1.8 rs=5 id_max=30m pd_max=75m bv_max=5)</span></span>
-<span id="cb3-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb3-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">tran 0.1m 20m</span></span>
-<span id="cb3-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb3-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb3-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(2)"</span>)</span>
-<span id="cb3-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Instance: d1 Model: led_rojo Time: 0.011928 Vd=-5.124 V has exceeded Bv_max=5 V</span></span>
-<span id="cb3-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Instance: d1 Model: led_rojo Time: 0.012028 Vd=-5.354 V has exceeded Bv_max=5 V</span></span></code></pre></div></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-zona-segura/index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>A los 11,9 ms, la tensión inversa pasa de los 5 V que aguanta un LED. En un transitorio el aviso dice <strong>en qué instante</strong> ocurre; <code>maxwarns=2</code> limita la lista a dos avisos de cada tipo (si no, uno por cada paso de tiempo). La solución real: un diodo normal en antiparalelo con el LED.</p>
-</section>
-<section id="un-transistor-que-se-calienta" class="level2">
-<h2 class="anchored" data-anchor-id="un-transistor-que-se-calienta">3. Un transistor que se calienta</h2>
-<p>Un transistor de potencia (parecido a un BD139: 80 V, 1,5 A y 1,25 W sin disipador) que enciende una carga de 15 Ω. Con una resistencia de base de 2,2 kΩ:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb4-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">transistor que se calienta</span></span>
-<span id="cb4-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.options warn=1 savecurrents</span></span>
-<span id="cb4-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vcc 3 0 dc 12</span></span>
-<span id="cb4-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">rc 3 2 15</span></span>
-<span id="cb4-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vb 1 0 dc 5</span></span>
-<span id="cb4-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">rb 1 4 2.2k</span></span>
-<span id="cb4-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">q1 2 4 0 qbd139</span></span>
-<span id="cb4-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model qbd139 npn(is=1e-13 bf=100 vce_max=80 ic_max=1.5 pd_max=1.25)</span></span>
-<span id="cb4-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb4-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb4-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let pot = v(2)*@q1[ic] + v(4)*@q1[ib]</span></span>
-<span id="cb4-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print @q1[ic] v(2) pot</span></span>
-<span id="cb4-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb4-15"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb4-16"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb4-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Instance: q1 Model: qbd139 Pd=1.765 W has exceeded Pd_max=1.25 W</span></span>
-<span id="cb4-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt;         at Vce=9.09 V, Ib=0.00194 A, and Ic=0.194 A</span></span>
-<span id="cb4-19"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; @q1[ic] = 1.940084e-01</span></span>
-<span id="cb4-20"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v(2) = 9.089874e+00</span></span>
-<span id="cb4-21"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; pot = 1.764932e+00</span></span></code></pre></div></div>
-</div>
-<p>La corriente (0,19 A) está muy lejos de 1,5 A, pero el transistor <strong>se queda a medias</strong>: entre colector y emisor quedan 9,1 V, y 9,1 V × 0,19 A son 1,76 W. Demasiado. Con más corriente de base (una <code>rb</code> de 470 Ω), el transistor se <strong>satura</strong>: la tensión cae a 0,17 V, la corriente sube a 0,79 A y la potencia baja a 0,14 W. Es la razón por la que un transistor que hace de interruptor debe ir siempre saturado, como vimos en <a href="../spice-transistor/">El transistor como interruptor</a>.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Error frecuente
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Mirar solo la corriente máxima. Un transistor puede quemarse muy por debajo de su <code>ic_max</code> si trabaja en la zona intermedia, con mucha tensión <strong>y</strong> mucha corriente a la vez. Lo que mata es la <strong>potencia</strong>.</p>
-</div>
-</div>
-</section>
-<section id="cuando-hace-calor-aguanta-menos" class="level2">
-<h2 class="anchored" data-anchor-id="cuando-hace-calor-aguanta-menos">4. Cuando hace calor, aguanta menos</h2>
-<p>La potencia máxima de la hoja de datos suele darse a 25 °C. Si el componente está más caliente, aguanta menos. ngspice lo calcula si le das la resistencia térmica <code>rth0</code> (grados por vatio) y la temperatura de referencia <code>tnom</code>:</p>
-<p>pd_max real = pd_max − (temperatura − tnom) / rth0</p>
-<p>Un LED de 150 mW con una resistencia térmica de 1000 °C/W, a 100 °C (con <code>.temp</code>, de <a href="../spice-temperatura/">la píldora de temperatura</a>):</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb5-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">potencia admisible y temperatura</span></span>
-<span id="cb5-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.options warn=1</span></span>
-<span id="cb5-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.temp 100</span></span>
-<span id="cb5-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 9</span></span>
-<span id="cb5-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 150</span></span>
-<span id="cb5-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">d1 2 0 led_rojo</span></span>
-<span id="cb5-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model led_rojo d(is=1e-19 n=1.8 rs=5 id_max=100m pd_max=150m rth0=1000 tnom=25)</span></span>
-<span id="cb5-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb5-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb5-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let pled = v(2)*(-i(v1))</span></span>
-<span id="cb5-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print pled</span></span>
-<span id="cb5-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb5-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb5-15"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb5-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; Instance: d1 Model: led_rojo Pd=0.102 W at Vd=2.276 V and Te=100 C has exceeded Pd_max=0.075 W</span></span>
-<span id="cb5-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; pled = 1.020184e-01</span></span></code></pre></div></div>
-</div>
-<p>El LED disipa 0,10 W. A 25 °C no habría aviso (el límite es 0,15 W), pero a 100 °C el límite baja a 0,15 − 75 / 1000 = <strong>0,075 W</strong>, y ngspice avisa.</p>
-</section>
-<section id="practica" class="level2">
-<h2 class="anchored" data-anchor-id="practica">Practica</h2>
-<p>Prueba el transistor del apartado 3 con distintas resistencias de base: 4,7 kΩ, 1 kΩ y 470 Ω. ¿Con cuáles salta el aviso? ¿Con cuál disipa más?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb6-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">transistor que se calienta</span></span>
-<span id="cb6-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.options warn=1 savecurrents</span></span>
-<span id="cb6-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vcc 3 0 dc 12</span></span>
-<span id="cb6-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">rc 3 2 15</span></span>
-<span id="cb6-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vb 1 0 dc 5</span></span>
-<span id="cb6-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">rb 1 4 1k</span></span>
-<span id="cb6-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">q1 2 4 0 qbd139</span></span>
-<span id="cb6-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model qbd139 npn(is=1e-13 bf=100 vce_max=80 ic_max=1.5 pd_max=1.25)</span></span>
-<span id="cb6-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb6-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb6-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let pot = v(2)*@q1[ic] + v(4)*@q1[ib]</span></span>
-<span id="cb6-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print @q1[ic] v(2) pot</span></span>
-<span id="cb6-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb6-15"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb6-16"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Pista
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La potencia es máxima cuando el transistor deja caer <strong>la mitad</strong> de la tensión (unos 6 V): con 1 kΩ está muy cerca de ese punto peor, alrededor de 2,4 W. Con 4,7 kΩ conduce poco y disipa menos de 1,25 W; con 470 Ω está saturado y apenas se calienta.</p>
-</div>
-</div>
-</div>
-<p>Deja tus resultados en las respuestas. ¿Qué potencia tendría que aguantar el transistor para trabajar a medias sin aviso? 🙂</p>
-<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice.html">foro</a>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Activar los avisos</td>
-<td><code>.options warn=1</code></td>
-</tr>
-<tr class="even">
-<td>Límites de un diodo o LED</td>
-<td><code>.model d1 d(… id_max=30m pd_max=75m bv_max=5)</code></td>
-</tr>
-<tr class="odd">
-<td>Límites de un transistor</td>
-<td><code>.model q1 npn(… vce_max=80 ic_max=1.5 pd_max=1.25)</code></td>
-</tr>
-<tr class="even">
-<td>Límite de tensión de una resistencia o condensador</td>
-<td><code>bv_max=…</code> en su <code>.model</code></td>
-</tr>
-<tr class="odd">
-<td>Menos avisos repetidos</td>
-<td><code>.options maxwarns=2</code></td>
-</tr>
-<tr class="even">
-<td>Potencia que baja con el calor</td>
-<td><code>rth0=1000 tnom=25</code> en el <code>.model</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fuentes" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
-<ul>
-<li>Vogt H, Atkinson G, Warning D, Nenzi P. <em>Ngspice User’s Manual</em>, versión 47+ (15 de noviembre de 2026), apartado 11.5 («Safe Operating Area (SOA) warning messages»): parámetros de resistencias, condensadores, diodos, bipolares y MOSFET, y fórmula de reducción de la potencia con <code>rth0</code> y <code>tnom</code>. Licencia CC BY-SA 4.0: <a href="https://ngspice.sourceforge.io/docs.html">ngspice.sourceforge.io/docs.html</a>.</li>
-<li>Los límites del LED y del transistor son valores típicos de hojas de datos (LED rojo de 5 mm, transistor de potencia del tipo BD139), solo para la píldora.</li>
-</ul>
-<p><em>Texto y ejemplos propios, comprobados con ngspice 45.2; la sintaxis y los conceptos siguen el manual citado.</em></p>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><strong>Siguiente píldora:</strong> empezamos el nivel intermedio reduciendo cualquier circuito a una pila y una resistencia, en <a href="../spice-thevenin/">Redes y el teorema de Thévenin</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SPICE</category>
-  <category>ngspice</category>
-  <category>electrónica</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/spice-zona-segura/</guid>
-  <pubDate>Tue, 01 Dec 2026 19:02:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/spice-zona-segura/grafico.png" medium="image" type="image/png" height="87" width="144"/>
 </item>
 </channel>
 </rss>
