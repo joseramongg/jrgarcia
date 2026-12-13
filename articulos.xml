@@ -10,7 +10,1170 @@
 <atom:link href="https://jrgarcia.es/articulos.xml" rel="self" type="application/rss+xml"/>
 <description>Píldoras gratuitas para aprender desde cero R, estadística y bioestadística, SQL, Forth y electrónica con SPICE, con código que se ejecuta de verdad. Web de José Ramón García.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Wed, 02 Dec 2026 11:02:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 11:02:00 GMT</lastBuildDate>
+<item>
+  <title>Tu propio Forth: la máquina de Kim Harris</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-harris-maquina/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
+  body.quarto-dark {
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-harris-maquina/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>El corazón del curso de Kim Harris son unas láminas que presentan la <strong>máquina virtual</strong> de Forth (los registros IP y W, el ciclo <code>NEXT</code>) y una animación de doce hojas que ejecuta <code>8*</code> paso a paso. En <a href="../forth-por-dentro/">cómo se construye un Forth</a> hicimos un intérprete de juguete. Hoy vamos más lejos: construimos <strong>la máquina de Harris tal cual</strong>, con sus mismos nombres y campos, y le ponemos encima un intérprete de texto y un compilador. Al terminar tendrás un Forth pequeño, pero completo, escrito por ti.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pieza</th>
+<th>Harris</th>
+<th>En una frase</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ip</code></td>
+<td>IP</td>
+<td>Puntero de instrucción: por dónde va el hilo</td>
+</tr>
+<tr class="even">
+<td><code>w</code></td>
+<td>W</td>
+<td>Registro de palabra: cuál se está ejecutando</td>
+</tr>
+<tr class="odd">
+<td><code>next</code></td>
+<td><code>NEXT</code></td>
+<td>Lee la celda siguiente del hilo y la ejecuta</td>
+</tr>
+<tr class="even">
+<td><code>docol</code></td>
+<td><code>run:</code></td>
+<td>Entra en una palabra de dos puntos (anida)</td>
+</tr>
+<tr class="odd">
+<td><code>(exit)</code></td>
+<td><code>;S</code></td>
+<td>Sale de ella (desanida)</td>
+</tr>
+<tr class="even">
+<td><code>vm{ … }vm</code></td>
+<td><code>INTERPRET</code></td>
+<td>El intérprete de texto de nuestra máquina</td>
+</tr>
+</tbody>
+</table>
+<p>El código completo está en cuatro ficheros, para descargar y cargar en gforth con <code>include maquina.fs</code>: <a href="maquina.fs"><code>maquina.fs</code></a>, <a href="nucleo.fs"><code>nucleo.fs</code></a>, <a href="interprete.fs"><code>interprete.fs</code></a> y <a href="does.fs"><code>does.fs</code></a>.</p>
+</section>
+<section id="cuatro-campos-y-dos-registros" class="level2">
+<h2 class="anchored" data-anchor-id="cuatro-campos-y-dos-registros">1. Cuatro campos y dos registros</h2>
+<p>Cada palabra de la máquina tiene los cuatro campos que dibuja Harris: <strong>nf</strong> (nombre), <strong>lf</strong> (enlace con la anterior), <strong>cf</strong> (código) y <strong>pf</strong> (parámetros). Aquí el cf no guarda código máquina, sino el <em>xt</em> de una palabra de gforth que hace su papel: <strong>gforth es el procesador</strong>. Los registros son dos variables y la pila de retorno es una matriz, para poder mirarla:</p>
+<pre class="forth"><code>variable ip                      \ puntero de instrucción
+variable w                       \ registro de palabra: el cf de la que se ejecuta
+create rpila 64 cells allot      \ la pila de retorno de la máquina
+variable rp   rpila rp !
+: rpush ( x -- )  rp @ !  cell rp +! ;
+: rpop ( -- x )  cell negate rp +!  rp @ @ ;</code></pre>
+</section>
+<section id="next-run-y-s" class="level2">
+<h2 class="anchored" data-anchor-id="next-run-y-s">2. <code>NEXT</code>, <code>run:</code> y <code>;S</code></h2>
+<p><code>NEXT</code> es la lámina de Harris línea a línea: (1) cargar en W lo que apunta IP; (2) avanzar IP una celda; (3) saltar al código de W.</p>
+<pre class="forth"><code>: next ( -- )
+  ip @ @ w !            \ (1)
+  cell ip +!            \ (2)
+  w @ @ execute ;       \ (3)</code></pre>
+<p>Una palabra de dos puntos tiene en su cf la rutina <code>run:</code>, que <strong>anida</strong>: guarda IP en la pila de retorno y lo apunta a su propio hilo. Al final del hilo, <code>;S</code> <strong>desanida</strong>:</p>
+<pre class="forth"><code>: docol ( -- )  ip @ rpush  w @ cell+ ip ! ;   \ run:
+: (exit) ( -- )  rpop ip ! ;                   \ ;S</code></pre>
+<p>Las <strong>primitivas</strong> (<code>dup</code>, <code>+</code>…) tienen en su cf directamente su código. Con eso ya podemos escribir hilos a mano, celda a celda, como los dibuja Harris:</p>
+<pre class="forth"><code>include nucleo.fs  ok
+dos-puntos 2*  hilo, dup  hilo, +  fin,  ok
+dos-puntos 8*  hilo, 2*  hilo, 2*  hilo, 2*  fin,  ok
+7 cf' 8* ejecuta . 56  ok</code></pre>
+</section>
+<section id="la-animación-de-harris-en-texto" class="level2">
+<h2 class="anchored" data-anchor-id="la-animación-de-harris-en-texto">3. La animación de Harris, en texto</h2>
+<p><code>traza?</code> hace que cada <code>NEXT</code> escriba una línea: la palabra que se ejecuta, sangrada según la profundidad de la pila de retorno, y la pila de datos <strong>antes</strong> de ejecutarla:</p>
+<pre class="forth"><code>-1 traza? !  0 pasos !  ok
+7 cf' 8* ejecuta  0 traza? !  .
+8*              &lt;1&gt; 7
+  2*            &lt;1&gt; 7
+    dup         &lt;1&gt; 7
+    +           &lt;2&gt; 7 7
+    exit        &lt;1&gt; 14
+  2*            &lt;1&gt; 14
+    dup         &lt;1&gt; 14
+    +           &lt;2&gt; 14 14
+    exit        &lt;1&gt; 28
+  2*            &lt;1&gt; 28
+    dup         &lt;1&gt; 28
+    +           &lt;2&gt; 28 28
+    exit        &lt;1&gt; 56
+  exit          &lt;1&gt; 56
+alto            &lt;1&gt; 56 56  ok
+cr ." pasos de NEXT: " pasos ?
+pasos de NEXT: 15  ok</code></pre>
+<p>Cada <code>2*</code> anida (la sangría crece), ejecuta dos primitivas y desanida con <code>exit</code>. Son 15 <code>NEXT</code> para multiplicar por 8. Harris dedica una hoja entera a preguntarse <strong>por qué este intérprete es rápido a pesar de todo</strong>: cada paso es poquísimo trabajo.</p>
+</section>
+<section id="un-intérprete-de-texto-y-un-compilador" class="level2">
+<h2 class="anchored" data-anchor-id="un-intérprete-de-texto-y-un-compilador">4. Un intérprete de texto y un compilador</h2>
+<p>Escribir hilos a mano es incómodo. El <strong>intérprete de texto</strong> lee una palabra, la busca en el diccionario y, según el estado, la ejecuta o la compila. Si no la encuentra, intenta leerla como número. <code>:</code> y <code>;</code> son palabras de la máquina más, escritas como primitivas: el compilador está hecho de palabras. Lo que va entre <code>vm{</code> y <code>}vm</code> lo interpreta nuestra máquina, no gforth:</p>
+<pre class="forth"><code>include maquina.fs  ok
+vm{ : 2* dup + ;  : 8* 2* 2* 2* ; }vm  ok
+vm{ 7 8* . }vm 56  ok
+vm{ : signo dup 0&lt; if drop -1 else 0= if 0 else 1 then then ; }vm  ok
+vm{ -3 signo .  0 signo .  9 signo . }vm -1 0 1  ok</code></pre>
+<p><code>if</code> deja en la pila de datos la dirección del salto pendiente, y <code>then</code> la rellena: el compilador usa la pila mientras compila. <code>.hilo</code> enseña lo compilado; los saltos se ven como celdas que hay que avanzar:</p>
+<pre class="forth"><code>.hilo signo dup 0&lt; 0branch +6 drop (lit) -1 branch +10 0= 0branch +5 (lit) 0 branch +3 (lit) 1 exit ok</code></pre>
+<p>Como en fig-FORTH, <code>:</code> <strong>oculta</strong> la palabra mientras se define (el <em>smudge</em>). Así puedes redefinir una palabra usando la versión anterior:</p>
+<pre class="forth"><code>vm{ : 2* 2* 2* ;  3 2* . }vm 12  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un Forth son dos bucles. El <strong>interno</strong>, <code>NEXT</code>, recorre hilos de direcciones. El <strong>externo</strong>, el intérprete de texto, lee palabras y las ejecuta o las compila. Todo lo demás, incluido el compilador, son palabras.</p>
+</div>
+</div>
+</section>
+<section id="builds-does-y-la-flecha-verde" class="level2">
+<h2 class="anchored" data-anchor-id="builds-does-y-la-flecha-verde">5. <code>&lt;BUILDS DOES&gt;</code> y la «flecha verde»</h2>
+<p>En una lámina de Harris hay una flecha que va de la palabra creada (<code>X</code>) al código que sigue a <code>DOES&gt;</code>. En la pizarra se pintó de verde, y en los apuntes quedó como <strong>la misteriosa «flecha verde»</strong>. La explica la última hoja de notas: <code>&lt;BUILDS</code> reserva una celda al principio del pf, <code>DOES&gt;</code> guarda allí la dirección de su código, y el cf del miembro apunta a <code>dodoes</code>, que sigue esa flecha:</p>
+<pre class="forth"><code>: dodoes ( -- dir )
+  w @ cell+ cell+                 \ la dirección de los datos (detrás de la flecha)
+  ip @ rpush                      \ anida, como run:
+  w @ cell+ @ ip ! ;              \ y sigue por el código de detrás de DOES&gt;</code></pre>
+<pre class="forth"><code>vm{ : constante &lt;builds , does&gt; @ ; }vm  ok
+vm{ 5 constante cinco  cinco . }vm 5  ok
+vm{ : variable2 &lt;builds , does&gt; ; }vm  ok
+vm{ 3 variable2 y  y @ .  8 y !  y @ . }vm 3 8  ok</code></pre>
+<p><code>variable2</code> es la <code>VARIABLE</code> de fig-FORTH, la que tenía valor inicial.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-harris-maquina/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Traza de 7 8* en la máquina de Harris: cada 2* anida un nivel, ejecuta dup y más, y desanida con exit; la pila de datos pasa de 7 a 14, 28 y 56 en 15 pasos de NEXT."></p>
+</figure>
+</div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Añade a la máquina <code>begin … until</code>. Escribe en gforth <code>(begin)</code>, que solo deja <code>here</code>, y <code>(until)</code>, que compila un <code>0branch</code> con esa dirección. Conviértelas en primitivas inmediatas y prueba:</p>
+<pre class="forth"><code>vm{ : cuenta 5 begin dup . 1 - dup 0= until drop ;  cuenta }vm 5 4 3 2 1  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>: (until) cf-0branch , , ;</code> compila el salto y la dirección que dejó <code>begin</code>. Después, <code>' (begin) primitiva begin inmediata</code> y lo mismo con <code>until</code>. Mira cómo están hechos <code>(if)</code> y <code>(then)</code> en <code>interprete.fs</code>.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth.html">foro</a>.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lámina de Harris</th>
+<th>Fichero</th>
+<th>Palabras</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Registros y <code>NEXT</code></td>
+<td><code>nucleo.fs</code></td>
+<td><code>ip</code>, <code>w</code>, <code>rp</code>, <code>next</code>, <code>ejecuta</code>, <code>traza?</code></td>
+</tr>
+<tr class="even">
+<td><code>run:</code> y <code>;S</code></td>
+<td><code>nucleo.fs</code></td>
+<td><code>docol</code>, <code>(exit)</code></td>
+</tr>
+<tr class="odd">
+<td>Escribir hilos a mano</td>
+<td><code>nucleo.fs</code></td>
+<td><code>dos-puntos</code>, <code>hilo,</code>, <code>fin,</code>, <code>cf'</code></td>
+</tr>
+<tr class="even">
+<td>Intérprete de texto</td>
+<td><code>interprete.fs</code></td>
+<td><code>busca</code>, <code>numero?</code>, <code>vm{ … }vm</code></td>
+</tr>
+<tr class="odd">
+<td>Compilador</td>
+<td><code>interprete.fs</code></td>
+<td><code>:</code>, <code>;</code>, <code>if</code>, <code>else</code>, <code>then</code>, <code>immediate</code>, <code>.hilo</code></td>
+</tr>
+<tr class="even">
+<td><code>&lt;BUILDS DOES&gt;</code></td>
+<td><code>does.fs</code></td>
+<td><code>dodoes</code>, <code>&lt;builds</code>, <code>does&gt;</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Kim Harris, curso de Forth en el SLAC (junio de 1980): láminas I4 (registros, <code>NEXT</code>, <code>run:</code>, <code>;S</code>), I5 (ejecución de <code>8*</code>), D3 (la flecha verde) y la hoja «La chapuza de FIG FORTH para <code>&lt;BUILDS DOES&gt;</code>».</li>
+<li><em>Moving Forth</em>, de Brad Rodriguez, sobre los modelos de enhebrado: <a href="https://www.bradrodriguez.com/papers/moving1.htm">bradrodriguez.com/papers/moving1.htm</a>.</li>
+<li>Todas las salidas son de gforth 0.7.3.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth» (fase 26).</em></p>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li>Con esta píldora se cierra la serie de Forth. Si quieres ver cómo se construye un Forth de verdad que se compila a sí mismo, vuelve a <a href="../forth-collapseos/">Collapse OS</a>, o empieza otra vez por la <a href="../forth-primeros-pasos/">presentación de Forth</a>.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>fig-FORTH</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-harris-maquina/</guid>
+  <pubDate>Sun, 13 Dec 2026 11:02:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-harris-maquina/grafico.png" medium="image" type="image/png" height="78" width="144"/>
+</item>
+<item>
+  <title>Palabras definidoras a la manera de Harris</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-harris-definidoras/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
+  body.quarto-dark {
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-harris-definidoras/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>Kim Harris presentaba las palabras definidoras con un subtítulo provocador: <strong>«o cómo escribir un compilador en 25 palabras o menos»</strong>. Una palabra definidora es un pequeño compilador: crea una familia de palabras que se comportan igual. En la <a href="../forth-create-does/">píldora de <code>create … does&gt;</code></a> aprendiste a usarlas; hoy pasamos a gforth los ejemplos de Harris y terminamos con algo más ambicioso: <strong>una estructura de control nueva</strong>.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Herramienta</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>create … does&gt;</code></td>
+<td>El <code>&lt;BUILDS … DOES&gt;</code> de fig-FORTH</td>
+</tr>
+<tr class="even">
+<td><code>u&lt;</code></td>
+<td>Comparar sin signo: descarta a la vez índices grandes y negativos</td>
+</tr>
+<tr class="odd">
+<td><code>'</code> · <code>,</code> · <code>execute</code></td>
+<td>Guardar palabras en una tabla y ejecutarlas</td>
+</tr>
+<tr class="even">
+<td><code>postpone</code> · <code>immediate</code></td>
+<td>Escribir palabras que compilan</td>
+</tr>
+<tr class="odd">
+<td><code>cs-roll</code></td>
+<td>Reordenar la pila de control del compilador</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="las-tres-fases-en-el-tiempo" class="level2">
+<h2 class="anchored" data-anchor-id="las-tres-fases-en-el-tiempo">1. Las tres fases en el tiempo</h2>
+<p>La lámina favorita de Harris sobre este tema distingue <strong>tres momentos</strong>:</p>
+<ol type="1">
+<li>Se <strong>compila</strong> la palabra definidora: <code>: cvector create allot does&gt; + ;</code></li>
+<li>Se <strong>ejecuta</strong> la definidora y nace un miembro: <code>5 cvector line</code>. Corre lo que hay entre <code>create</code> y <code>does&gt;</code>.</li>
+<li>Se <strong>ejecuta el miembro</strong>: <code>3 line</code>. Corre lo que hay después de <code>does&gt;</code>.</li>
+</ol>
+<p>Si al leer una palabra definidora sabes decir en qué momento se ejecuta cada trozo, la entiendes. El array de bytes de Harris:</p>
+<pre class="forth"><code>: cvector ( n "nombre" -- )  create allot  does&gt; + ;  ok
+5 cvector line  ok
+: fill-line   5 0 do  65 i +  i line c!  loop ;  ok
+: print-line  5 0 do  i line c@ emit space  loop ;  ok
+fill-line print-line A B C D E  ok</code></pre>
+</section>
+<section id="variantes-cambiar-una-sola-fase" class="level2">
+<h2 class="anchored" data-anchor-id="variantes-cambiar-una-sola-fase">2. Variantes: cambiar una sola fase</h2>
+<p>Para <strong>comprobar el rango</strong> en cada uso hay que guardar el tamaño al crear el miembro (fase 2) y mirarlo al usarlo (fase 3). Harris usa <code>u&lt;</code>: vistos sin signo, los índices negativos son números enormes, así que un solo <code>if</code> descarta los dos casos:</p>
+<pre class="forth"><code>: cvector-r ( n "nombre" -- )  create dup , allot
+  does&gt; ( i dir -- dir' )  2dup @ u&lt; if  + cell+  else  @ . . ." Error de rango" abort  then ;  ok
+5 cvector-r lr  ok
+65 2 lr c!  2 lr c@ . 65  ok
+7 lr 5 7 Error de rango
+:4: Aborted
+7 &gt;&gt;&gt;lr&lt;&lt;&lt;</code></pre>
+<p><code>abort</code> interrumpe todo y vacía la pila, como cualquier error de gforth (lo viste en <a href="../forth-errores/">los errores de gforth</a>).</p>
+<p>El ejercicio de una de sus hojas amarillas, <code>based.</code>, crea palabras que escriben en una base fija <strong>sin cambiar</strong> la base vigente:</p>
+<pre class="forth"><code>: based. ( base "nombre" -- )  create ,
+  does&gt; ( n dir -- )  @  base @ &gt;r  base !  .  r&gt; base ! ;  ok
+16 based. h.   2 based. b.  ok
+255 h.  5 b.  255 . FF 101 255  ok</code></pre>
+</section>
+<section id="un-vector-de-ejecución-y-un-truco-que-ya-no-funciona" class="level2">
+<h2 class="anchored" data-anchor-id="un-vector-de-ejecución-y-un-truco-que-ya-no-funciona">3. Un vector de ejecución, y un truco que ya no funciona</h2>
+<p><code>case:</code> elige una palabra por su número. Harris la escribía con un truco de fig-FORTH: después de <code>&lt;BUILDS</code>, la palabra <code>]</code> ponía el sistema a compilar y los nombres que seguían quedaban guardados como una lista de direcciones. <strong>En gforth ese truco hace caer el programa</strong>, porque lo que compila gforth no es una lista de palabras (lo viste en la <a href="../forth-harris-leer/">píldora anterior</a>). Hay que guardar cada palabra a mano, con <code>'</code> y <code>,</code>:</p>
+<pre class="forth"><code>: 0pet ." PERRO " ;  : 1pet ." GATO " ;  : 2pet ." RATA " ;  : 3pet ." SERPIENTE " ;  ok
+: case: ( "nombre" -- )  create  does&gt; ( n dir -- )  swap cells + @ execute ;  ok
+case: animal  ' 0pet , ' 1pet , ' 2pet , ' 3pet ,  ok
+0 animal 1 animal 3 animal PERRO GATO SERPIENTE  ok</code></pre>
+</section>
+<section id="una-estructura-de-control-nueva-el-bucle-con-varias-salidas" class="level2">
+<h2 class="anchored" data-anchor-id="una-estructura-de-control-nueva-el-bucle-con-varias-salidas">4. Una estructura de control nueva: el bucle con varias salidas</h2>
+<p>El único ejercicio resuelto del curso de Harris es un listado impreso con <strong>un bucle con varias salidas</strong>. <code>commence</code> marca el principio; cada <code>&amp;while</code> es una salida si la bandera es falsa; <code>cycle</code> vuelve al principio y resuelve <strong>todas</strong> las salidas a la vez. Forth no lo trae, y se escribe en cinco líneas.</p>
+<p>En gforth, las estructuras de control se construyen con <code>postpone</code> (ya lo usaste en <a href="../forth-immediate/"><code>immediate</code></a>) y con la <strong>pila de control</strong> del compilador: <code>begin</code> deja un destino, cada <code>if</code> deja un origen y <code>cs-roll</code> los reordena. Contamos las salidas en una variable:</p>
+<pre class="forth"><code>variable salidas  ok
+: commence ( -- )  postpone begin  0 salidas ! ; immediate  ok
+: &amp;while ( f -- )  postpone if  1 salidas +! ; immediate  ok
+: cycle ( -- )  salidas @ cs-roll  postpone again
+  salidas @ 0 ?do  postpone then  loop ; immediate  ok
+: multi-test  commence  dup . 1 - dup &amp;while
+  dup . 1 - dup &amp;while  dup . 1 - dup &amp;while  cr  cycle drop ;  ok
+10 multi-test 10 9 8
+7 6 5
+4 3 2
+1  ok</code></pre>
+<p>Es la misma salida que el listado de Harris. <code>cycle</code> trae arriba el destino de <code>commence</code>, que está debajo de todos los orígenes; compila el salto hacia atrás (<code>again</code>) y cierra con <code>then</code> cada salida, que así salta detrás del bucle. Mira lo que ha compilado:</p>
+<pre class="forth"><code>see multi-test
+: multi-test
+  BEGIN  dup . 1 - dup
+  WHILE  dup . 1 - dup
+  WHILE  dup . 1 - dup
+  WHILE  cr
+  REPEAT
+  THEN
+  THEN
+  drop ; ok</code></pre>
+<p>gforth no sabe que existe <code>cycle</code> y lo descompila con lo que conoce: un <code>begin … while … repeat</code> con tres <code>while</code> y un <code>then</code> por cada salida de más.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Una palabra definidora y una estructura de control son lo mismo visto de dos lados: <strong>palabras que trabajan mientras se compila</strong>. Forth no tiene un compilador cerrado, sino uno hecho de palabras, y puedes añadirle las tuyas.</p>
+</div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-harris-definidoras/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Las tres fases de una palabra definidora: compilar cvector, ejecutar 5 cvector line para crear el miembro y ejecutar 3 line, con el trozo de código que corre en cada fase."></p>
+</figure>
+</div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Escribe la segunda mitad del listado de Harris: una <strong>secuencia</strong> con varias salidas, sin repetición. <code>secuencia</code> empieza, <code>&amp;if</code> es una salida y <code>fin</code> las cierra todas:</p>
+<pre class="forth"><code>: seq-test secuencia dup . 1 - dup &amp;if dup . 1 - dup &amp;if dup . 1 - dup &amp;if dup . fin drop ;
+10 seq-test 10 9 8 7  ok
+2 seq-test 2 1  ok
+0 seq-test 0 -1 -2 -3  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>secuencia</code> no compila nada: solo pone <code>salidas</code> a 0 (y es <code>immediate</code>). <code>&amp;if</code> puede ser <code>postpone &amp;while</code>. <code>fin</code> es la última línea de <code>cycle</code>, sin traer el destino ni compilar el salto hacia atrás.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth.html">foro</a>.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Harris (fig-FORTH)</th>
+<th>gforth</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;BUILDS … DOES&gt;</code></td>
+<td><code>create … does&gt;</code></td>
+<td>palabra definidora</td>
+</tr>
+<tr class="even">
+<td><code>&lt;BUILDS DUP , ALLOT</code></td>
+<td><code>create dup , allot</code></td>
+<td>guarda el tamaño y reserva</td>
+</tr>
+<tr class="odd">
+<td><code>2DUP @ U&lt;</code></td>
+<td><code>2dup @ u&lt;</code></td>
+<td>control de rango con un solo <code>if</code></td>
+</tr>
+<tr class="even">
+<td><code>&lt;BUILDS ] SMUDGE</code></td>
+<td><code>create</code> + <code>' palabra ,</code></td>
+<td>tabla de palabras</td>
+</tr>
+<tr class="odd">
+<td><code>COMPILE 0BRANCH</code></td>
+<td><code>postpone if</code></td>
+<td>compilar un salto</td>
+</tr>
+<tr class="even">
+<td>marca 0 en la pila</td>
+<td><code>cs-roll</code> y una cuenta</td>
+<td>reordenar orígenes y destinos</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Kim Harris, curso de Forth en el SLAC (junio de 1980): láminas D1-D8 de palabras definidoras, la hoja de <code>BASED.</code> y el listado PS-E6 (bucle con varias salidas).</li>
+<li>Estándar Forth 2012, palabras <code>CS-ROLL</code> y <code>POSTPONE</code>: <a href="https://forth-standard.org/">forth-standard.org</a>.</li>
+<li>Todas las salidas son de gforth 0.7.3.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth» (fase 25).</em></p>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><strong>Siguiente píldora:</strong> <a href="../forth-harris-maquina/">tu propio Forth con la máquina de Harris</a>, con su <code>NEXT</code>, su intérprete y su compilador.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>fig-FORTH</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-harris-definidoras/</guid>
+  <pubDate>Sun, 13 Dec 2026 11:01:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-harris-definidoras/grafico.png" medium="image" type="image/png" height="41" width="144"/>
+</item>
+<item>
+  <title>Leer a Kim Harris: del fig-FORTH de 1980 al gforth de hoy</title>
+  <dc:creator>José Ramón García</dc:creator>
+  <link>https://jrgarcia.es/articulos/forth-harris-leer/</link>
+  <description><![CDATA[ 
+
+<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
+<style>
+  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
+     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
+  :root {
+    --ml-ancho: 16rem; --ml-azul: #268BD4;
+    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
+    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
+    --ml-texto-suave: #5A6570;      /* cita y pie */
+    --ml-linea: rgba(39,128,227,.30);
+    --ml-hover: rgba(39,128,227,.16);
+    --ml-activo: rgba(39,128,227,.28);
+    --ml-activo-texto: #0F4C81;
+    --ml-aro: #268BD4;
+  }
+  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
+  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
+  body.quarto-dark {
+    --ml-azul: #EBB626;
+    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
+    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
+    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
+  }
+
+  /* Botón ☰ fijo arriba a la izquierda */
+  .ml-boton {
+    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
+    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 1.5rem; line-height: 1;
+    color: var(--ml-azul); background: transparent;
+    transition: background .2s, color .2s, left .3s ease;
+  }
+  .ml-boton:hover { background: rgba(38,139,212,.12); }
+  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
+
+  /* Hueco para el botón junto al título de la barra superior */
+  .navbar .navbar-container { padding-left: 3.4rem !important; }
+
+  /* Panel */
+  .ml-panel {
+    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
+    width: var(--ml-ancho); overflow-y: auto;
+    background: var(--ml-fondo); color: var(--ml-texto);
+    border-right: 1px solid var(--ml-linea);
+    font-size: .95rem;
+    transform: translateX(-100%); transition: transform .3s ease;
+  }
+  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
+
+  /* Velo detrás del panel */
+  .ml-velo {
+    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
+    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
+  }
+  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
+
+  .ml-item { padding: 1rem 1.25rem; }
+  .ml-logo { text-align: center; padding-top: 1.5rem; }
+  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
+  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
+
+  .ml-nav { border-top: 1px solid var(--ml-linea); }
+  .ml-nav a {
+    display: block; padding: .6rem 1.25rem; text-decoration: none;
+    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
+    transition: background .15s, color .15s;
+  }
+  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
+  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
+
+
+
+  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
+  .ml-social a { color: var(--ml-texto); }
+  .ml-social a:hover { color: var(--ml-azul); }
+  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
+  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
+     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
+     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
+  @media (min-width: 992px) {
+    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
+    html.ml-fija .ml-boton,
+    html.ml-fija .ml-velo { display: none !important; }
+    html.ml-fija body { padding-left: var(--ml-ancho); }
+    html.ml-fija #quarto-header { left: var(--ml-ancho); }
+    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
+  }
+</style>
+
+
+<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
+
+
+<div class="ml-panel" aria-label="Menú principal">
+  <div class="ml-item ml-logo">
+    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/forth-harris-leer/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
+  </div>
+  <div class="ml-item">
+    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
+  </div>
+  
+  <div class="ml-item">
+    <div class="ml-social">
+      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
+      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
+    </div>
+    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
+  </div>
+</div><!-- /ml-panel -->
+
+<script>
+  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
+  var MODO_FIJO = true;
+  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
+
+  (function () {
+    var toggle = document.getElementById('ml-toggle');
+    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
+    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
+    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
+    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
+    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
+    var meta = document.querySelector('meta[name="quarto:offset"]');
+    var base = meta ? meta.getAttribute('content') : './';
+    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
+      a.setAttribute('href', base + a.getAttribute('data-ruta'));
+    });
+    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
+      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
+    });
+    // Marca la página actual en el menú
+    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
+    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
+      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
+      // Experiencia, Formación y Docencia cuelgan de Trayectoria
+      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
+      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
+    });
+    // Cierra con Escape
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
+  })();
+</script>
+
+
+
+
+<p>En junio de 1980, <strong>Kim Harris</strong> dio un curso de Forth en el SLAC, el acelerador de partículas de Stanford. Los apuntes, 161 hojas a mano, explican cómo está <strong>construido</strong> Forth por dentro: el diccionario, el intérprete, el compilador, los vocabularios y las palabras que crean palabras. Todo con <strong>fig-FORTH</strong>, el Forth libre del <em>Forth Interest Group</em> del que salieron casi todos los Forth de los ochenta.</p>
+<p>Sus ideas siguen valiendo, pero el lenguaje ha cambiado. En esta píldora aprendemos a leer un texto clásico de Forth con gforth delante, con una regla: <strong>no te creas nada hasta comprobarlo en la máquina</strong>. Es la primera de tres píldoras sobre el curso de Harris.</p>
+<section id="lo-que-vamos-a-usar" class="level2">
+<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Herramienta</th>
+<th>Para qué</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>1 cells .</code></td>
+<td>Cuántos bytes tiene una celda</td>
+</tr>
+<tr class="even">
+<td><code>see</code></td>
+<td>Ver cómo guardó gforth una definición</td>
+</tr>
+<tr class="odd">
+<td><code>'</code> · <code>&gt;body</code></td>
+<td>Llegar al campo de parámetros de una palabra</td>
+</tr>
+<tr class="even">
+<td><code>vocabulary</code> · <code>also</code> · <code>previous</code> · <code>order</code></td>
+<td>Los vocabularios de Harris en gforth</td>
+</tr>
+<tr class="odd">
+<td><code>open-blocks</code> · <code>block</code> · <code>update</code> · <code>flush</code></td>
+<td>Guardar datos en los bloques del disco</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tres-cambios-que-lo-explican-casi-todo" class="level2">
+<h2 class="anchored" data-anchor-id="tres-cambios-que-lo-explican-casi-todo">1. Tres cambios que lo explican casi todo</h2>
+<p><strong>Los nombres.</strong> Las normas de 1983 y 1994 renombraron palabras. Al leer a Harris encontrarás <code>MINUS</code> (hoy <code>negate</code>), <code>-DUP</code> (<code>?dup</code>), <code>ENDIF</code> (<code>then</code>, aunque gforth acepta los dos), <code>END</code> (<code>until</code>) y <code>&lt;BUILDS</code> (<code>create</code>). Una definición de fig-FORTH como <code>: ABS DUP 0&lt; IF MINUS ENDIF ;</code> se escribe hoy así:</p>
+<pre class="forth"><code>: valor-abs ( n -- u )  dup 0&lt; if negate then ;  ok
+-4 valor-abs . 4  ok</code></pre>
+<p><strong>La celda.</strong> En las máquinas de 1980 una celda eran 2 bytes, y Harris escribe <code>2 IP +!</code> para avanzar una. En tu ordenador son 8:</p>
+<pre class="forth"><code>1 cells .  1 chars . 8 1  ok</code></pre>
+<p>Por eso el código de hoy escribe <code>cell+</code> o <code>1 cells</code>, nunca un 2 fijo.</p>
+<p><strong>Verdadero.</strong> En fig-FORTH, verdadero era <strong>1</strong>. Desde Forth-83 es <strong>−1</strong>, todos los bits a uno. Lo verás en la píldora de <a href="../forth-bits/">bits y registros</a>, y aquí en la sección 4.</p>
+</section>
+<section id="el-diccionario-que-dibuja-harris" class="level2">
+<h2 class="anchored" data-anchor-id="el-diccionario-que-dibuja-harris">2. El diccionario que dibuja Harris</h2>
+<p>Harris dibuja cada palabra con cuatro campos: <strong>nf</strong> (nombre), <strong>lf</strong> (enlace con la anterior), <strong>cf</strong> (campo de código) y <strong>pf</strong> (campo de parámetros). gforth también los tiene, a su manera. En una variable, el pf <strong>es</strong> la variable:</p>
+<pre class="forth"><code>variable x  42 x !  ok
+' x &gt;body x = . -1  ok</code></pre>
+<p>En una palabra de dos puntos, el pf guarda el <strong>hilo</strong>, la lista de lo que hay que ejecutar. <code>see</code> lo traduce a nombres:</p>
+<pre class="forth"><code>: 2* dup + ;  ok
+: 8* 2* 2* 2* ;  ok
+see 8*
+: 8*
+  2* 2* 2* ; ok</code></pre>
+<p>En los dibujos de Harris, el hilo de <code>8*</code> contiene tres veces la dirección de <code>2*</code>. ¿Pasa lo mismo en gforth?</p>
+<pre class="forth"><code>' 8* &gt;body @  ' 2* =  . 0  ok</code></pre>
+<p>No: gforth guarda en el hilo la dirección del <strong>código</strong> que hay que ejecutar, no la de la palabra. Es el código enhebrado <strong>directo</strong>; el de Harris es el <strong>indirecto</strong>, con un paso más. La idea es la misma, como viste en <a href="../forth-por-dentro/">cómo se construye un Forth</a>, y en la tercera píldora de la serie construimos la máquina de Harris tal cual.</p>
+</section>
+<section id="vocabularios" class="level2">
+<h2 class="anchored" data-anchor-id="vocabularios">3. Vocabularios</h2>
+<p>Un vocabulario da a los nombres un <strong>ámbito</strong>, como una carpeta a los ficheros: dos palabras pueden llamarse igual si están en vocabularios distintos. gforth conserva la palabra <code>vocabulary</code> de fig-FORTH:</p>
+<pre class="forth"><code>vocabulary ensamblador  vocabulary editor  ok
+ensamblador definitions  : nop ." nop del ensamblador " ;  ok
+editor definitions       : nop ." nop del editor " ;  ok
+forth definitions  ok
+also ensamblador nop previous nop del ensamblador  ok
+also editor nop previous nop del editor  ok</code></pre>
+<p>Harris tenía dos variables: <code>CONTEXT</code>, dónde se busca, y <code>CURRENT</code>, dónde se añade lo nuevo. En gforth son el <strong>orden de búsqueda</strong>, que montas con <code>also</code> y <code>previous</code>, y el vocabulario de <strong>definiciones</strong>. <code>order</code> enseña los dos:</p>
+<pre class="forth"><code>also editor order previous editor Forth Forth Root     Forth  ok</code></pre>
+<p>Primero el orden de búsqueda (<code>editor</code>, <code>Forth</code>…) y, al final, dónde se definen las palabras nuevas (<code>Forth</code>).</p>
+</section>
+<section id="una-comparación-que-desborda" class="level2">
+<h2 class="anchored" data-anchor-id="una-comparación-que-desborda">4. Una comparación que desborda</h2>
+<p>Entre las notas de Harris hay una hoja titulada <strong>CORRECCIONES</strong> con un <code>&lt;</code> «revisado que funciona». El fallo es real: comparar restando y mirando el signo parece correcto, pero la resta puede no caber en una celda.</p>
+<pre class="forth"><code>-1 1 rshift constant max-n     \ el mayor número con signo  ok
+: &lt;mal ( n1 n2 -- f )  - 0&lt; ;  ok
+max-n -1 &lt;mal .   max-n -1 &lt; . -1 0  ok</code></pre>
+<p><code>&lt;mal</code> dice que el número más grande es menor que −1. La solución de Harris mira primero si los signos son distintos (<code>2dup xor 0&lt;</code>). Si lo son, basta el signo del primero; si son iguales, la resta no desborda:</p>
+<pre class="forth"><code>: &lt;h ( n1 n2 -- f )  2dup xor 0&lt; if drop else - then 0&lt; ;  ok
+max-n -1 &lt;h .  -1 max-n &lt;h .  3 5 &lt;h .  5 3 &lt;h . 0 -1 -1 0  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>La idea clave
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un texto clásico de Forth se lee con el intérprete abierto. Cuando gforth no hace lo que dice el libro, casi siempre es por una de estas tres causas: un <strong>nombre</strong> que cambió, el <strong>tamaño de la celda</strong> o el valor de <strong>verdadero</strong>.</p>
+</div>
+</div>
+</section>
+<section id="un-array-guardado-en-el-disco" class="level2">
+<h2 class="anchored" data-anchor-id="un-array-guardado-en-el-disco">5. Un array guardado en el disco</h2>
+<p>En la clase del 29 de junio, Harris construyó un <strong>array virtual</strong>: no está en memoria, sino en los bloques del disco, y cada elemento se pide con <code>block</code>. Es la idea de la memoria virtual en tres líneas, y funciona igual en gforth (los bloques los vimos en <a href="../forth-ficheros/">ficheros y bloques</a>):</p>
+<pre class="forth"><code>s" harris.fb" open-blocks  ok
+20 constant #start                       \ primer bloque del array  ok
+: element ( i -- dir )  cells 1024 /mod #start +  block +  update ;  ok
+: init-array  500 0 do  i i element !  loop ;  ok
+: .array ( n -- )  0 do  cr i . space  i element ?  loop ;  ok
+init-array  3 .array  499 element ?  flush
+0  0
+1  1
+2  2 499  ok</code></pre>
+<p><code>element</code> divide la posición en bytes entre 1024: el cociente dice <strong>qué bloque</strong> y el resto, <strong>dónde</strong> dentro de él. <code>update</code> marca el bloque como modificado para que <code>flush</code> lo guarde. Los 500 números ocupan cuatro bloques, y siguen ahí cuando cierras gforth.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://jrgarcia.es/articulos/forth-harris-leer/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tabla de equivalencias entre fig-FORTH y gforth: MINUS es negate, -DUP es ?dup, ENDIF es then, END es until, BUILDS es create, S->D es s>d, verdadero pasa de 1 a menos 1 y la celda de 2 a 8 bytes."></p>
+</figure>
+</div>
+</section>
+<section id="practica" class="level2">
+<h2 class="anchored" data-anchor-id="practica">Practica</h2>
+<p>Harris convierte el array en un <strong>fichero</strong>: la celda 0 cuenta los elementos guardados. Escribe <code>put ( n -- )</code>, que añada un número al final, y <code>ver</code>, que los enseñe con su posición:</p>
+<pre class="forth"><code>: available ( -- dir )  #start block update ;
+0 available !
+33 put  44 put  55 put  ver
+1 33
+2 44
+3 55  ok</code></pre>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><code>put</code> suma 1 al contador con <code>1 available +!</code> y guarda el número en la posición que dice el contador: <code>available @ element !</code>. <code>ver</code> es un bucle <code>do</code> de 1 hasta el contador más uno. No llames <code>see</code> a <code>ver</code>: <code>see</code> ya existe en gforth.</p>
+</div>
+</div>
+</div>
+<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/forth.html">foro</a>.</p>
+</section>
+<section id="chuleta" class="level2">
+<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>fig-FORTH (Harris, 1980)</th>
+<th>gforth</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>MINUS</code> · <code>-DUP</code> · <code>S-&gt;D</code></td>
+<td><code>negate</code> · <code>?dup</code> · <code>s&gt;d</code></td>
+</tr>
+<tr class="even">
+<td><code>ENDIF</code> · <code>END</code></td>
+<td><code>then</code> · <code>until</code></td>
+</tr>
+<tr class="odd">
+<td><code>&lt;BUILDS … DOES&gt;</code></td>
+<td><code>create … does&gt;</code></td>
+</tr>
+<tr class="even">
+<td><code>3 VARIABLE X</code></td>
+<td><code>variable x  3 x !</code></td>
+</tr>
+<tr class="odd">
+<td>verdadero = 1</td>
+<td>verdadero = −1</td>
+</tr>
+<tr class="even">
+<td>celda de 2 bytes</td>
+<td><code>1 cells</code> (8 bytes)</td>
+</tr>
+<tr class="odd">
+<td><code>CONTEXT</code> · <code>CURRENT</code></td>
+<td>orden de búsqueda (<code>also</code>, <code>previous</code>) · <code>definitions</code></td>
+</tr>
+<tr class="even">
+<td><code>?VOC</code></td>
+<td><code>order</code></td>
+</tr>
+<tr class="odd">
+<td><code>FORGET</code></td>
+<td><code>marker</code> (gforth 0.7.3 no tiene <code>forget</code>)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fuentes" class="level2">
+<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
+<ul>
+<li>Kim Harris, curso de Forth en el SLAC (junio de 1980), apuntes manuscritos de A. Korsak: hojas de vocabularios, correcciones y notas de clase del 29/6.</li>
+<li><em>fig-FORTH Installation Manual</em>, Forth Interest Group (1980).</li>
+<li>Estándar Forth 2012: <a href="https://forth-standard.org/">forth-standard.org</a>.</li>
+<li>Todas las salidas son de gforth 0.7.3.</li>
+</ul>
+<p><em>Basado en mi curso «Forth con gforth» (fase 24).</em></p>
+</section>
+<section id="para-seguir-aprendiendo" class="level2">
+<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
+<ul>
+<li><strong>Siguiente píldora:</strong> las <a href="../forth-harris-definidoras/">palabras definidoras a la manera de Harris</a>, y una estructura de control que no trae Forth.</li>
+<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Forth</category>
+  <category>gforth</category>
+  <category>fig-FORTH</category>
+  <category>píldoras formativas</category>
+  <guid>https://jrgarcia.es/articulos/forth-harris-leer/</guid>
+  <pubDate>Sun, 13 Dec 2026 11:00:00 GMT</pubDate>
+  <media:content url="https://jrgarcia.es/articulos/forth-harris-leer/grafico.png" medium="image" type="image/png" height="72" width="144"/>
+</item>
 <item>
   <title>Collapse OS (3): autoalojamiento</title>
   <dc:creator>José Ramón García</dc:creator>
@@ -447,7 +1610,7 @@ Dumping xcomp image to os.bin offsets 344a-4d30</code></pre>
 <section id="para-seguir-aprendiendo" class="level2">
 <h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
 <ul>
-<li>Con esta píldora se cierra la serie de Forth, de cero a avanzado: de <code>2 3 + .</code> a un sistema operativo que se compila a sí mismo. Vuelve al principio con la <a href="../forth-primeros-pasos/">presentación de Forth</a>, o cuéntanos tu proyecto en el foro.</li>
+<li><strong>Siguiente píldora:</strong> volvemos a 1980 para mirar Forth por dentro con un curso clásico: <a href="../forth-harris-leer/">leer a Kim Harris</a>, del fig-FORTH al gforth de hoy.</li>
 <li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/forth.html">foro de Programación en Forth</a>.</li>
 </ul>
 
@@ -1985,6 +3148,19 @@ CODE DOBLE 0 &lt;X+&gt; ASL, 1 &lt;X+&gt; ROL, ;CODE
 <p>Escribe en Forth primero y mide. Si un bucle es de verdad demasiado lento, pasa a ensamblador <strong>solo</strong> la palabra más interna, la que se ejecuta millones de veces. Todo lo demás sigue siendo Forth, legible y fácil de probar.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Así lo explicaba Kim Harris
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kim Harris ya enseñaba en 1980 el ensamblador dentro de Forth, para polyFORTH en el LSI-11: los operandos van <strong>antes</strong> del mnemónico, y <code>NEXT</code> es una macro de dos instrucciones del PDP-11.</p>
+</div>
+</div>
 </section>
 <section id="practica" class="level2">
 <h2 class="anchored" data-anchor-id="practica">Practica</h2>
@@ -1996,7 +3172,7 @@ CODE DOBLE 0 &lt;X+&gt; ASL, 1 &lt;X+&gt; ROL, ;CODE
 2000 MITAD .
 1000 ok</code></pre>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2005,7 +3181,7 @@ CODE DOBLE 0 &lt;X+&gt; ASL, 1 &lt;X+&gt; ROL, ;CODE
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Es <code>DOBLE</code> al revés: hay que desplazar a la <strong>derecha</strong>, y empezando por el byte <strong>alto</strong>, para que el bit que sale de él entre en el bajo. El 6502 tiene <code>LSR</code> (desplaza a la derecha y deja el bit que sale en el acarreo) y <code>ROR</code> (desplaza a la derecha metiendo el acarreo por arriba). Las dos admiten el modo <code>&lt;X+&gt;</code>.</p>
 </div>
@@ -4979,6 +6155,19 @@ $FF .
 <p>Cuando dudes entre dos palabras, mira si está en <a href="https://forth-standard.org/">forth-standard.org</a>. Si lo está, úsala; si no, escóndela detrás de una palabra tuya. Así, cambiar de sistema es cambiar un fichero pequeño, no buscar por todo el programa.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Así lo explicaba Kim Harris
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de las normas estaba <strong>fig-FORTH</strong>, el Forth libre de 1980 que enseñaba Kim Harris. Verdadero valía 1, la celda era de 2 bytes y muchas palabras tenían otro nombre (<code>MINUS</code>, <code>-DUP</code>, <code>&lt;BUILDS</code>). La tabla completa, en <a href="../forth-harris-leer/">leer a Kim Harris</a>.</p>
+</div>
+</div>
 </section>
 <section id="practica" class="level2">
 <h2 class="anchored" data-anchor-id="practica">Practica</h2>
@@ -4991,7 +6180,7 @@ $FF .
 <pre><code>5000 50 MW2 .
 250 ok</code></pre>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -5000,7 +6189,7 @@ $FF .
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>5000 · 50 son 250 000, que no cabe en 16 bits (el máximo es 65 535): se queda en 250 000 − 3 · 65 536 = 53 392, y entre 1000 da 53. Reparte la división de 1000 en dos partes, una antes de multiplicar (entre 10) y otra después (entre 100), para que el producto nunca se pase. Comprueba también 3300 mV y 20 mA (son 66 mW).</p>
 </div>
@@ -8265,1966 +9454,6 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
   <guid>https://jrgarcia.es/articulos/spice-polos-ceros/</guid>
   <pubDate>Tue, 01 Dec 2026 19:06:00 GMT</pubDate>
   <media:content url="https://jrgarcia.es/articulos/spice-polos-ceros/grafico.png" medium="image" type="image/png" height="87" width="144"/>
-</item>
-<item>
-  <title>Ruido: el soplido de las resistencias</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/spice-ruido/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.30);
-    --ml-hover: rgba(39,128,227,.16);
-    --ml-activo: rgba(39,128,227,.28);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
-  body.quarto-dark {
-    --ml-azul: #EBB626;
-    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
-    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
-    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-ruido/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      // Experiencia, Formación y Docencia cuelgan de Trayectoria
-      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Sube el volumen de un amplificador sin nada conectado y oirás un <strong>soplido</strong>. Una parte viene de las propias resistencias: los electrones de cualquier conductor se agitan con el calor, y esa agitación es una tensión diminuta y aleatoria. Se llama <strong>ruido térmico</strong> (o de Johnson), y pone el límite a la señal más débil que se puede amplificar. ngspice lo calcula con el análisis <code>noise</code>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Elemento</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>noise v(2) v1 dec 20 10 100meg</code></td>
-<td>Analizar el ruido en el nudo 2, de 10 Hz a 100 MHz</td>
-</tr>
-<tr class="even">
-<td><code>onoise_spectrum</code></td>
-<td>Densidad de ruido a la salida, en V/√Hz, frecuencia a frecuencia</td>
-</tr>
-<tr class="odd">
-<td><code>onoise_total</code></td>
-<td>Ruido total a la salida, en V, sumado en toda la banda</td>
-</tr>
-<tr class="even">
-<td><code>setplot noise1</code></td>
-<td>Pasar a los resultados frecuencia a frecuencia</td>
-</tr>
-<tr class="odd">
-<td><code>boltz</code></td>
-<td>La constante de Boltzmann, ya definida en ngspice</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página. Los circuitos con un análisis en frecuencia llevan <code>plot = …</code>: <strong>el gráfico sale en el panel <em>Plots</em> de RStudio</strong>. Para experimentar, cambia los valores del circuito.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">source</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div></div>
-<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="el-ruido-de-una-resistencia" class="level2">
-<h2 class="anchored" data-anchor-id="el-ruido-de-una-resistencia">1. El ruido de una resistencia</h2>
-<p>El análisis <code>noise</code> necesita dos cosas: <strong>dónde</strong> mirar (la salida, <code>v(2)</code>) y <strong>qué fuente</strong> es la entrada (<code>v1</code>), para poder calcular también el ruido equivalente a la entrada. Una resistencia de 10 kΩ sola, a 1 kHz:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb2-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">ruido de una resistencia</span></span>
-<span id="cb2-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 0 ac 1</span></span>
-<span id="cb2-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 10k</span></span>
-<span id="cb2-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb2-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">noise v(2) v1 lin 1 1k 1k</span></span>
-<span id="cb2-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">setplot noise1</span></span>
-<span id="cb2-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print onoise_spectrum</span></span>
-<span id="cb2-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let teoria = sqrt(4 * boltz * (27 + 273.15) * 10k)</span></span>
-<span id="cb2-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print teoria</span></span>
-<span id="cb2-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb2-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb2-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb2-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; onoise_spectrum = 1.287481e-08</span></span>
-<span id="cb2-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; teoria = 1.287481e-08</span></span></code></pre></div></div>
-</div>
-<p><strong>12,9 nV/√Hz</strong>. La unidad es rara a primera vista: el ruido está repartido por <strong>todas</strong> las frecuencias, así que se da «por cada hercio de ancho de banda». Y coincide exactamente con la fórmula que dedujeron Johnson y Nyquist en 1928:</p>
-<p>ruido = √(4 · k · T · R)</p>
-<p>con k la constante de Boltzmann (<code>boltz</code> en ngspice), T la temperatura en kelvin (27 °C son 300,15 K) y R la resistencia. Más resistencia o más calor, más ruido.</p>
-</section>
-<section id="dos-resultados-espectro-y-total" class="level2">
-<h2 class="anchored" data-anchor-id="dos-resultados-espectro-y-total">2. Dos resultados: espectro y total</h2>
-<p><code>noise</code> crea <strong>dos</strong> conjuntos de resultados:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Conjunto</th>
-<th>Contiene</th>
-<th>Unidades</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>noise1</code></td>
-<td><code>onoise_spectrum</code> e <code>inoise_spectrum</code>, frecuencia a frecuencia</td>
-<td>V/√Hz</td>
-</tr>
-<tr class="even">
-<td><code>noise2</code></td>
-<td><code>onoise_total</code> e <code>inoise_total</code>, sumados en toda la banda</td>
-<td>V</td>
-</tr>
-</tbody>
-</table>
-<p>El ruido «total» es el que verías con un osciloscopio: depende de <strong>cuánta banda</strong> dejas pasar. Una resistencia sola deja pasar todas las frecuencias (y su ruido total crecería sin límite); en la realidad siempre hay un condensador que lo frena. El filtro RC de <a href="../spice-filtros/">Filtros RC y diagrama de Bode</a>, con 10 kΩ y 1 nF:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-ruido/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: fuente de alterna V1 de 1 voltio, resistencia R1 de 10 kiloohmios entre los nudos 1 y 2, y condensador C1 de 1 nanofaradio entre el nudo 2 y masa." width="302"></p>
-</figure>
-</div>
-<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-ruido/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Ruido: el soplido de las resistencias»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="506"></p>
-</figure>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb3-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">ruido de un filtro rc</span></span>
-<span id="cb3-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 0 ac 1</span></span>
-<span id="cb3-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 10k</span></span>
-<span id="cb3-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">c1 2 0 1n</span></span>
-<span id="cb3-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb3-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">noise v(2) v1 dec 20 10 100meg</span></span>
-<span id="cb3-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print onoise_total</span></span>
-<span id="cb3-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let teoria = sqrt(boltz * (27 + 273.15) / 1n)</span></span>
-<span id="cb3-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print teoria</span></span>
-<span id="cb3-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">setplot noise1</span></span>
-<span id="cb3-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb3-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb3-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"onoise_spectrum*1e9"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Densidad de ruido (nV/√Hz)"</span>)</span>
-<span id="cb3-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; onoise_total = 2.034613e-06</span></span>
-<span id="cb3-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; teoria = 2.035686e-06</span></span></code></pre></div></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-ruido/index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>El espectro es plano (12,9 nV/√Hz) hasta la frecuencia de corte del filtro (16 kHz) y después cae. El ruido total es <strong>2,03 µV</strong>, y coincide con una fórmula sorprendente: √(kT/C). <strong>La resistencia no aparece.</strong> (El gráfico se dibuja desde <code>noise1</code> porque es el último conjunto que activamos con <code>setplot</code>.)</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La idea clave
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>En un filtro RC, una resistencia mayor hace más ruido, pero también estrecha la banda en la misma proporción. Las dos cosas se compensan, y el ruido total solo depende del condensador: √(kT/C). Es el famoso «ruido kT/C» de los circuitos que muestrean una señal sobre un condensador, como los convertidores analógico-digitales.</p>
-</div>
-</div>
-</section>
-<section id="más-frío-menos-ruido" class="level2">
-<h2 class="anchored" data-anchor-id="más-frío-menos-ruido">3. Más frío, menos ruido</h2>
-<p>El ruido térmico depende de la temperatura. Los receptores de los radiotelescopios se enfrían con nitrógeno o helio líquido justo por eso. La resistencia del apartado 1, a −196 °C (nitrógeno líquido), con el <code>.temp</code> de <a href="../spice-temperatura/">La temperatura en ngspice</a>:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb4-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">en frio</span></span>
-<span id="cb4-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.temp -196</span></span>
-<span id="cb4-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 0 ac 1</span></span>
-<span id="cb4-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 10k</span></span>
-<span id="cb4-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb4-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">noise v(2) v1 lin 1 1k 1k</span></span>
-<span id="cb4-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">setplot noise1</span></span>
-<span id="cb4-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print onoise_spectrum</span></span>
-<span id="cb4-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb4-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb4-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb4-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; onoise_spectrum = 6.527389e-09</span></span></code></pre></div></div>
-</div>
-<p>6,5 nV/√Hz: la mitad, porque 77 K es una cuarta parte de 300 K, y el ruido va con la raíz cuadrada.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Error frecuente
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Usar <code>meas</code> con los resultados de <code>noise</code>. No funciona: <code>meas</code> solo trabaja con <code>tran</code>, <code>ac</code>, <code>dc</code> y <code>sp</code>, y ngspice responde «<em>measure limited to tran, dc, sp, or ac analysis</em>». Usa <code>print</code>, o guarda los datos con <code>wrdata</code> y analízalos en R. Otro detalle del manual: el análisis de ruido no es compatible con el resolvedor de matrices KLU; ngspice usa por defecto el otro (Sparse), así que normalmente no notarás nada.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Novedad de ngspice 47
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Hasta ahora, los modelos XSPICE (los «code models», como los de la <a href="../spice-xspice-digital/">simulación mixta</a>) no generaban ruido en este análisis. ngspice 47 añade el ruido de pequeña señal a esos modelos (el manual lo explica en su apartado 24.8 y trae un amplificador de transconductancia con ruido como ejemplo, en el 8.2.36). En ngspice 42 ya se había añadido para los modelos Verilog-A.</p>
-</div>
-</div>
-</section>
-<section id="practica" class="level2">
-<h2 class="anchored" data-anchor-id="practica">Practica</h2>
-<p>Comprueba tú mismo que la resistencia no influye en el ruido total de un filtro RC: repite el análisis con 1 kΩ y con 100 kΩ (el mismo condensador de 1 nF). Amplía el rango a <code>dec 20 1 1g</code> para que entre bien toda la banda. ¿Qué cambia en el espectro y qué no cambia en el total?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb5-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">ruido de otro filtro rc</span></span>
-<span id="cb5-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 0 ac 1</span></span>
-<span id="cb5-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 100k</span></span>
-<span id="cb5-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">c1 2 0 1n</span></span>
-<span id="cb5-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb5-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">noise v(2) v1 dec 20 1 1g</span></span>
-<span id="cb5-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print onoise_total</span></span>
-<span id="cb5-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">setplot noise1</span></span>
-<span id="cb5-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb5-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb5-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"onoise_spectrum*1e9"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Densidad de ruido (nV/√Hz)"</span>)</span></code></pre></div></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Pista
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Con 100 kΩ, el espectro empieza más alto (unos 41 nV/√Hz, √10 veces más) pero cae antes (la frecuencia de corte baja a 1,6 kHz). Con 1 kΩ empieza más bajo (4,1 nV/√Hz) y llega hasta 160 kHz. El total sale en los tres casos 2,03 µV.</p>
-</div>
-</div>
-</div>
-<p>Deja tus resultados en las respuestas. ¿Cómo bajarías el ruido total del filtro? 🙂</p>
-<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice.html">foro</a>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Analizar el ruido</td>
-<td><code>noise v(2) v1 dec 20 10 100meg</code></td>
-</tr>
-<tr class="even">
-<td>Densidad a cada frecuencia</td>
-<td><code>setplot noise1</code> y <code>onoise_spectrum</code></td>
-</tr>
-<tr class="odd">
-<td>Ruido total</td>
-<td><code>print onoise_total</code> (en <code>noise2</code>)</td>
-</tr>
-<tr class="even">
-<td>Ruido referido a la entrada</td>
-<td><code>inoise_spectrum</code>, <code>inoise_total</code></td>
-</tr>
-<tr class="odd">
-<td>En V²/Hz en lugar de V/√Hz</td>
-<td><code>set sqrnoise</code> antes del análisis</td>
-</tr>
-<tr class="even">
-<td>Ruido de una resistencia</td>
-<td>√(4 · k · T · R)</td>
-</tr>
-<tr class="odd">
-<td>Ruido total de un RC</td>
-<td>√(k · T / C)</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fuentes" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
-<ul>
-<li>Vogt H, Atkinson G, Warning D, Nenzi P. <em>Ngspice User’s Manual</em>, versión 47+ (15 de noviembre de 2026), apartados 1.2.7 («Noise Analysis»), 11.3.4 (<code>.NOISE</code>, con los conjuntos <code>noise1</code> y <code>noise2</code>, <code>sqrnoise</code> y la incompatibilidad con KLU) 24.8 (ruido en los code models) y 8.2.36 (OTA con ruido de pequeña señal). Licencia CC BY-SA 4.0: <a href="https://ngspice.sourceforge.io/docs.html">ngspice.sourceforge.io/docs.html</a>.</li>
-<li>Fichero de novedades de ngspice (NEWS), versiones 42 y 47: <a href="https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/NEWS">sourceforge.net/p/ngspice/ngspice/ci/master/tree/NEWS</a>.</li>
-<li>Johnson JB. Thermal agitation of electricity in conductors. <em>Physical Review</em>. 1928;32:97-109.</li>
-<li>Nyquist H. Thermal agitation of electric charge in conductors. <em>Physical Review</em>. 1928;32:110-113.</li>
-</ul>
-<p><em>Texto y ejemplos propios, comprobados con ngspice 45.2; la sintaxis y los conceptos siguen el manual citado.</em></p>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><strong>Siguiente píldora:</strong> empezamos el nivel avanzado con el transistor, en <a href="../spice-transistor/">El transistor como interruptor</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SPICE</category>
-  <category>ngspice</category>
-  <category>electrónica</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/spice-ruido/</guid>
-  <pubDate>Tue, 01 Dec 2026 19:05:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/spice-ruido/grafico.png" medium="image" type="image/png" height="87" width="144"/>
-</item>
-<item>
-  <title>Sensibilidad: qué componente importa</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/spice-sensibilidad/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.30);
-    --ml-hover: rgba(39,128,227,.16);
-    --ml-activo: rgba(39,128,227,.28);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
-  body.quarto-dark {
-    --ml-azul: #EBB626;
-    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
-    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
-    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-sensibilidad/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      // Experiencia, Formación y Docencia cuelgan de Trayectoria
-      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>Las resistencias tienen tolerancia: una de 10 kΩ al 5 % puede valer cualquier cosa entre 9,5 y 10,5 kΩ. ¿Afecta eso al circuito? Depende de <strong>cuál</strong> sea. Algunos componentes mueven mucho la salida y otros casi nada, y saber cuáles son te dice dónde poner las resistencias de precisión y dónde basta con las baratas. ngspice lo calcula de una vez con el análisis de <strong>sensibilidad</strong>, <code>sens</code>.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Elemento</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>sens v(2)</code></td>
-<td>Sensibilidad de la tensión del nudo 2 a todos los componentes</td>
-</tr>
-<tr class="even">
-<td><code>sens v(2) r? v1</code></td>
-<td>Solo a los componentes que coincidan con los filtros</td>
-</tr>
-<tr class="odd">
-<td><code>q1:bf</code></td>
-<td>Un parámetro del modelo de un transistor (aquí, su beta)</td>
-</tr>
-<tr class="even">
-<td><code>sens v(2) r1 c1 ac lin 1 1k 1k</code></td>
-<td>Sensibilidad en alterna, a una frecuencia</td>
-</tr>
-<tr class="odd">
-<td><code>op1.v(2)</code></td>
-<td>Un resultado de un análisis anterior</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página. Para experimentar, cambia los valores del circuito.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">source</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div></div>
-<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="un-divisor-de-tensión" class="level2">
-<h2 class="anchored" data-anchor-id="un-divisor-de-tensión">1. Un divisor de tensión</h2>
-<p>El divisor de <a href="../spice-divisor/">El divisor de tensión</a>: 9 V, 10 kΩ arriba y 4,7 kΩ abajo. ¿Cuánto cambia la salida si cambia cada pieza?</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb2-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">divisor de tension</span></span>
-<span id="cb2-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 9</span></span>
-<span id="cb2-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 10k</span></span>
-<span id="cb2-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r2 2 0 4.7k</span></span>
-<span id="cb2-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb2-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb2-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print v(2)</span></span>
-<span id="cb2-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sens v(2) r? v1</span></span>
-<span id="cb2-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print all</span></span>
-<span id="cb2-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb2-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb2-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb2-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v(2) = 2.877551e+00</span></span>
-<span id="cb2-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; r1 = -1.95752e-04</span></span>
-<span id="cb2-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; r2 = 4.164927e-04</span></span>
-<span id="cb2-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v1 = 3.197279e-01</span></span></code></pre></div></div>
-</div>
-<p><code>sens</code> hace lo que harías tú a mano: cambia <strong>un poco</strong> cada componente, uno a uno, y mira cuánto se mueve la salida. El resultado está en <strong>voltios por unidad</strong> del componente:</p>
-<ul>
-<li><code>r1 = −1,96 · 10⁻⁴</code>: cada ohmio de más en R1 <strong>baja</strong> la salida 0,2 mV.</li>
-<li><code>r2 = +4,16 · 10⁻⁴</code>: cada ohmio de más en R2 la <strong>sube</strong> 0,4 mV.</li>
-<li><code>v1 = 0,32</code>: cada voltio de más en la pila sube la salida 0,32 V (la relación del divisor).</li>
-</ul>
-<p><code>r? v1</code> son <strong>filtros</strong>: <code>?</code> vale por un carácter cualquiera, así que <code>r?</code> elige r1 y r2. Sin filtros, <code>sens</code> lista <strong>todos</strong> los parámetros de todos los componentes (decenas de líneas con coeficientes de temperatura, de ruido…, casi todos a cero).</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Novedad de ngspice 44
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Los filtros con comodines (<code>*</code> para cualquier texto, <code>?</code> para un carácter) llegaron en ngspice 44 (diciembre de 2024). En versiones anteriores, <code>sens</code> siempre lo calcula y lo muestra todo.</p>
-</div>
-</div>
-</section>
-<section id="en-porcentaje-que-se-entiende-mejor" class="level2">
-<h2 class="anchored" data-anchor-id="en-porcentaje-que-se-entiende-mejor">2. En porcentaje, que se entiende mejor</h2>
-<p>«0,2 mV por ohmio» no dice mucho: un ohmio es casi nada en 10 kΩ y bastante en 47 Ω. Lo útil es la <strong>sensibilidad relativa</strong>: si el componente cambia un 1 %, ¿qué porcentaje cambia la salida? Se obtiene multiplicando por el valor del componente y dividiendo por la salida. Como <code>sens</code> crea un conjunto de resultados nuevo, la tensión del <code>op</code> se pide por su nombre completo, <code>op1.v(2)</code>:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb3-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sensibilidad relativa</span></span>
-<span id="cb3-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 9</span></span>
-<span id="cb3-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 10k</span></span>
-<span id="cb3-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r2 2 0 4.7k</span></span>
-<span id="cb3-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb3-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb3-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sens v(2) r? v1</span></span>
-<span id="cb3-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_r1 = r1 * 10k / op1.v(2)</span></span>
-<span id="cb3-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_r2 = r2 * 4.7k / op1.v(2)</span></span>
-<span id="cb3-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_v1 = v1 * 9 / op1.v(2)</span></span>
-<span id="cb3-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print s_r1 s_r2 s_v1</span></span>
-<span id="cb3-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb3-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb3-15"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb3-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; s_r1 = -6.80271e-01</span></span>
-<span id="cb3-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; s_r2 = 6.802714e-01</span></span>
-<span id="cb3-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; s_v1 = 1.000000e+00</span></span></code></pre></div></div>
-</div>
-<p>Si R1 sube un 1 %, la salida baja un 0,68 %; si sube R2, sube un 0,68 %. Las dos pesan <strong>igual</strong> (en un divisor siempre es así). Y la pila, 1 a 1: un 1 % más de pila, un 1 % más de salida.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La idea clave
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Sensibilidad relativa = sensibilidad × valor del componente / salida. Un 1 significa «lo que cambie el componente, cambia la salida». Un 0,01 significa que da igual. Es la forma de ordenar los componentes de más a menos importantes.</p>
-</div>
-</div>
-</section>
-<section id="un-transistor-importa-la-beta" class="level2">
-<h2 class="anchored" data-anchor-id="un-transistor-importa-la-beta">3. Un transistor: ¿importa la beta?</h2>
-<p>La beta (la ganancia de corriente) de un transistor varía muchísimo de una unidad a otra: un 2N2222 puede tener 100 o 300. ¿Es un problema? Depende de cómo esté polarizado. Este es el circuito típico con un divisor en la base y una resistencia de emisor:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-sensibilidad/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: transistor NPN Q1 2N2222; su base va al nudo 2, punto medio de un divisor con R1 de 47 kiloohmios hacia la alimentación de 12 voltios y R2 de 10 kiloohmios hacia masa; el colector, nudo 3, va a la alimentación por RC de 4,7 kiloohmios, y el emisor, nudo 4, a masa por RE de 1 kiloohmio." width="381"></p>
-</figure>
-</div>
-<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-sensibilidad/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Sensibilidad: qué componente importa»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="649"></p>
-</figure>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb4-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">polarizacion de un transistor</span></span>
-<span id="cb4-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vcc 1 0 dc 12</span></span>
-<span id="cb4-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 47k</span></span>
-<span id="cb4-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r2 2 0 10k</span></span>
-<span id="cb4-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">rc 1 3 4.7k</span></span>
-<span id="cb4-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">re 4 0 1k</span></span>
-<span id="cb4-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">q1 3 2 4 q2n2222</span></span>
-<span id="cb4-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 ise=14.34f ne=1.307 br=6.092 rc=1 cjc=7.306p cje=22.01p tf=411.1p tr=46.91n xtb=1.5)</span></span>
-<span id="cb4-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb4-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb4-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sens v(3) r1 r2 rc re q1:bf</span></span>
-<span id="cb4-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_bf = q1:bf * 255.9 / op1.v(3)</span></span>
-<span id="cb4-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_re = re * 1k / op1.v(3)</span></span>
-<span id="cb4-15"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_r2 = r2 * 10k / op1.v(3)</span></span>
-<span id="cb4-16"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print s_bf s_re s_r2</span></span>
-<span id="cb4-17"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb4-18"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb4-19"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb4-20"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; s_bf = -3.73260e-02</span></span>
-<span id="cb4-21"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; s_re = 1.085222e+00</span></span>
-<span id="cb4-22"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; s_r2 = -1.31619e+00</span></span></code></pre></div></div>
-</div>
-<p>Si la beta cambia un 1 %, la tensión de colector cambia solo un <strong>0,04 %</strong>. En cambio, un 1 % en R2 la mueve un 1,3 %, y un 1 % en Re, un 1,1 %. Es decir: con este montaje, <strong>la beta casi no importa</strong>; lo que importa son las resistencias. Por eso se polariza así: el circuito funciona igual con cualquier transistor de la caja.</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-sensibilidad/grafico.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Gráfico de barras horizontales con la sensibilidad relativa de la tensión de colector a cada componente: R1 1,37, R2 -1,32, Rc -1,16, Re 1,09 y beta -0,04, casi invisible."></p>
-</figure>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Error frecuente
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Usar un comodín muy amplio con los parámetros de un modelo, como <code>sens v(3) q1:*</code>. En ngspice 45.2, con ese filtro la beta sale con un valor que no cuadra (9 · 10⁻⁹ en lugar de −8 · 10⁻⁴). Escribe los parámetros por su nombre (<code>q1:bf</code>) y, si un resultado te sorprende, compruébalo a mano: cambia el valor un 1 % y mira cuánto se mueve la salida.</p>
-</div>
-</div>
-</section>
-<section id="en-alterna" class="level2">
-<h2 class="anchored" data-anchor-id="en-alterna">4. En alterna</h2>
-<p><code>sens</code> también funciona en frecuencia, con la misma sintaxis que <code>ac</code>. El filtro RC de <a href="../spice-filtros/">Filtros RC y diagrama de Bode</a>, a 1 kHz (su frecuencia de corte):</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb5-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">filtro rc en alterna</span></span>
-<span id="cb5-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 0 ac 1</span></span>
-<span id="cb5-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 1.59k</span></span>
-<span id="cb5-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">c1 2 0 100n</span></span>
-<span id="cb5-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb5-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sens v(2) r1 c1 ac lin 1 1k 1k</span></span>
-<span id="cb5-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print mag(r1) mag(c1)</span></span>
-<span id="cb5-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb5-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb5-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb5-12"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; mag(r1) = 3.144649e-04</span></span>
-<span id="cb5-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; mag(c1) = 4.999998e+06</span></span></code></pre></div></div>
-</div>
-<p>En alterna los resultados son complejos; <code>mag()</code> da su módulo. Pasados a porcentaje (×1590/0,707 y ×100 n/0,707), los dos dan 0,71: la resistencia y el condensador pesan lo mismo, porque la frecuencia de corte depende de su <strong>producto</strong>, R·C.</p>
-</section>
-<section id="practica" class="level2">
-<h2 class="anchored" data-anchor-id="practica">Practica</h2>
-<p>En el transistor del apartado 3, quita la resistencia de emisor (pon <code>re 4 0 1</code>, casi un cortocircuito). Para que el colector siga hacia la mitad, R2 tiene que bajar a 2,8 kΩ. Calcula otra vez la sensibilidad relativa a la beta y a R2. ¿Qué ha pasado?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb6-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sin resistencia de emisor</span></span>
-<span id="cb6-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vcc 1 0 dc 12</span></span>
-<span id="cb6-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 47k</span></span>
-<span id="cb6-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r2 2 0 2.8k</span></span>
-<span id="cb6-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">rc 1 3 4.7k</span></span>
-<span id="cb6-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">re 4 0 1</span></span>
-<span id="cb6-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">q1 3 2 4 q2n2222</span></span>
-<span id="cb6-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model q2n2222 npn(is=14.34f bf=255.9 vaf=74.03 ikf=0.2847 ise=14.34f ne=1.307 br=6.092 rc=1 cjc=7.306p cje=22.01p tf=411.1p tr=46.91n xtb=1.5)</span></span>
-<span id="cb6-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb6-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">op</span></span>
-<span id="cb6-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print v(3)</span></span>
-<span id="cb6-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">sens v(3) r1 r2 rc re q1:bf</span></span>
-<span id="cb6-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_bf = q1:bf * 255.9 / op1.v(3)</span></span>
-<span id="cb6-15"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">let s_r2 = r2 * 2.8k / op1.v(3)</span></span>
-<span id="cb6-16"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">print s_bf s_r2</span></span>
-<span id="cb6-17"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb6-18"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb6-19"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Pista
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>La sensibilidad a la beta sube a −0,28, unas <strong>7 veces más</strong> que con Re. Pero lo peor es R2: −13,2. Un 1 % de error en R2 mueve el colector un 13 %. Pruébalo: con R2 = 2,75 kΩ el colector sube a 7 V, y con 3 kΩ cae a 0,16 V (el transistor se satura). Sin resistencia de emisor, el circuito depende de todo y no se puede fabricar en serie.</p>
-</div>
-</div>
-</div>
-<p>Deja tus resultados en las respuestas. ¿Qué componentes comprarías al 1 %? 🙂</p>
-<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice.html">foro</a>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Sensibilidad en continua</td>
-<td><code>sens v(2)</code></td>
-</tr>
-<tr class="even">
-<td>Solo algunas piezas</td>
-<td><code>sens v(2) r? v1</code> (ngspice 44 o posterior)</td>
-</tr>
-<tr class="odd">
-<td>Un parámetro del modelo</td>
-<td><code>q1:bf</code></td>
-</tr>
-<tr class="even">
-<td>En alterna</td>
-<td><code>sens v(2) r1 c1 ac lin 1 1k 1k</code> y <code>mag(r1)</code></td>
-</tr>
-<tr class="odd">
-<td>Pasar a porcentaje</td>
-<td><code>let s = r1 * 10k / op1.v(2)</code></td>
-</tr>
-<tr class="even">
-<td>Resultado de un análisis anterior</td>
-<td><code>op1.v(2)</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fuentes" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
-<ul>
-<li>Vogt H, Atkinson G, Warning D, Nenzi P. <em>Ngspice User’s Manual</em>, versión 47+ (15 de noviembre de 2026), apartados 1.2.6 («Sensitivity Analysis») y 11.3.7 (<code>.SENS</code>, con los filtros). Licencia CC BY-SA 4.0: <a href="https://ngspice.sourceforge.io/docs.html">ngspice.sourceforge.io/docs.html</a>.</li>
-<li>Fichero de novedades de ngspice (NEWS), versión 44 (29 de diciembre de 2024): «Enhance sensitivity analysis with an option to choose the parameters to be varied. Shell-style wildcards (“*?“) are supported»: <a href="https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/NEWS">sourceforge.net/p/ngspice/ngspice/ci/master/tree/NEWS</a>.</li>
-<li>Modelo del 2N2222: el mismo de <a href="../spice-amplificador/">Amplificador con transistor</a>.</li>
-</ul>
-<p><em>Texto y ejemplos propios, comprobados con ngspice 45.2; la sintaxis y los conceptos siguen el manual citado.</em></p>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li>La otra cara de la sensibilidad, con todas las tolerancias a la vez, en <a href="../spice-montecarlo/">Tolerancias y Monte Carlo</a>.</li>
-<li><strong>Siguiente píldora:</strong> el ruido que generan las propias resistencias, en <a href="../spice-ruido/">Ruido: el soplido de las resistencias</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SPICE</category>
-  <category>ngspice</category>
-  <category>electrónica</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/spice-sensibilidad/</guid>
-  <pubDate>Tue, 01 Dec 2026 19:04:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/spice-sensibilidad/grafico.png" medium="image" type="image/png" height="87" width="144"/>
-</item>
-<item>
-  <title>Fuentes de comportamiento: circuitos con fórmulas</title>
-  <dc:creator>José Ramón García</dc:creator>
-  <link>https://jrgarcia.es/articulos/spice-fuentes-b/</link>
-  <description><![CDATA[ 
-
-<!-- Menú lateral emergente desde la izquierda (inspirado en el tema Lanyon de la web original) -->
-<style>
-  /* Colores del panel. Fondo: el azul claro de las franjas de Docencia (#E9F2FC).
-     Pruebas anteriores: negro #202020, naranja FSG #E55310, Classic Blue #0F4C81, gris pizarra #2F3A45 */
-  :root {
-    --ml-ancho: 16rem; --ml-azul: #268BD4;
-    --ml-fondo: #BFDDFF;            /* fondo del panel (opción 3 un pelín más clara, 30-nov-2026; antes #E9F2FC) */
-    --ml-texto: #000000;            /* texto y enlaces (negro puro desde el 30-nov-2026; antes #343A40) */
-    --ml-texto-suave: #5A6570;      /* cita y pie */
-    --ml-linea: rgba(39,128,227,.30);
-    --ml-hover: rgba(39,128,227,.16);
-    --ml-activo: rgba(39,128,227,.28);
-    --ml-activo-texto: #0F4C81;
-    --ml-aro: #268BD4;
-  }
-  /* En modo oscuro el panel pasa a una versión oscura para no deslumbrar */
-  /* Colores del tema Yule de RStudio (30-nov-2026; antes azul pizarra #1E2A36 con acento #4AA8F0) */
-  body.quarto-dark {
-    --ml-azul: #EBB626;
-    --ml-fondo: #22211E; --ml-texto: #EDE0CE; --ml-texto-suave: #8C857B;
-    --ml-linea: #3F3D38; --ml-hover: rgba(235,182,38,.08);
-    --ml-activo: #52504B; --ml-activo-texto: #EBB626; --ml-aro: #EBB626;
-  }
-
-  /* Botón ☰ fijo arriba a la izquierda */
-  .ml-boton {
-    position: fixed; top: .55rem; left: .8rem; z-index: 1100;
-    width: 2.6rem; height: 2.6rem; border-radius: .4rem;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; font-size: 1.5rem; line-height: 1;
-    color: var(--ml-azul); background: transparent;
-    transition: background .2s, color .2s, left .3s ease;
-  }
-  .ml-boton:hover { background: rgba(38,139,212,.12); }
-  #ml-toggle:checked ~ .ml-boton { left: calc(var(--ml-ancho) + .8rem); color: #fff; background: var(--ml-azul); }
-
-  /* Hueco para el botón junto al título de la barra superior */
-  .navbar .navbar-container { padding-left: 3.4rem !important; }
-
-  /* Panel */
-  .ml-panel {
-    position: fixed; top: 0; bottom: 0; left: 0; z-index: 1090 !important;
-    width: var(--ml-ancho); overflow-y: auto;
-    background: var(--ml-fondo); color: var(--ml-texto);
-    border-right: 1px solid var(--ml-linea);
-    font-size: .95rem;
-    transform: translateX(-100%); transition: transform .3s ease;
-  }
-  #ml-toggle:checked ~ .ml-panel { transform: translateX(0); box-shadow: 2px 0 16px rgba(0,0,0,.18); }
-
-  /* Velo detrás del panel */
-  .ml-velo {
-    position: fixed; inset: 0; z-index: 1080; background: rgba(0,0,0,.3);
-    opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s;
-  }
-  #ml-toggle:checked ~ .ml-velo { opacity: 1; visibility: visible; }
-
-  .ml-item { padding: 1rem 1.25rem; }
-  .ml-logo { text-align: center; padding-top: 1.5rem; }
-  .ml-logo img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--ml-aro); }
-  .ml-cita { font-style: italic; font-size: .85rem; line-height: 1.45; margin: 0; color: var(--ml-texto-suave); }
-
-  .ml-nav { border-top: 1px solid var(--ml-linea); }
-  .ml-nav a {
-    display: block; padding: .6rem 1.25rem; text-decoration: none;
-    color: var(--ml-texto); border-bottom: 1px solid var(--ml-linea);
-    transition: background .15s, color .15s;
-  }
-  .ml-nav a:hover { background: var(--ml-hover); color: var(--ml-activo-texto); }
-  .ml-nav a.activo { background: var(--ml-activo); color: var(--ml-activo-texto); font-weight: 600; border-left: 3px solid var(--ml-azul); padding-left: calc(1.25rem - 3px); }
-
-
-
-  .ml-social { display: flex; gap: 1rem; font-size: 1.35rem; padding-bottom: .4rem; }
-  .ml-social a { color: var(--ml-texto); }
-  .ml-social a:hover { color: var(--ml-azul); }
-  .ml-pie { font-size: .8rem; margin: 0; color: var(--ml-texto-suave); }
-  /* ===== Modo fijo (prueba): en pantallas anchas el panel queda siempre visible =====
-     Se activa con MODO_FIJO = true en el script de abajo (añade la clase ml-fija a <html>).
-     En móvil y tablet (< 992 px) sigue siendo desplegable con el botón ☰. */
-  @media (min-width: 992px) {
-    html.ml-fija .ml-panel { transform: none !important; box-shadow: none !important; }
-    html.ml-fija .ml-boton,
-    html.ml-fija .ml-velo { display: none !important; }
-    html.ml-fija body { padding-left: var(--ml-ancho); }
-    html.ml-fija #quarto-header { left: var(--ml-ancho); }
-    html.ml-fija .navbar .navbar-container { padding-left: 1rem !important; }
-  }
-</style>
-
-
-<label for="ml-toggle" class="ml-boton" title="Menú" aria-label="Abrir o cerrar el menú">☰</label>
-
-
-<div class="ml-panel" aria-label="Menú principal">
-  <div class="ml-item ml-logo">
-    <a class="no-external" href="index.html" data-ruta="index.html"><img src="https://jrgarcia.es/articulos/spice-fuentes-b/img/logo.png" data-src-ruta="img/logo.png" alt="José Ramón García"></a>
-  </div>
-  <div class="ml-item">
-    <p class="ml-cita">Intermediación laboral, consultoría empresarial y ciencia de datos. Aprendo cada día y lo comparto aquí en píldoras: R, SQL, electrónica y algo de Forth.</p>
-  </div>
-  
-  <div class="ml-item">
-    <div class="ml-social">
-      <a href="mailto:jose@jrgarcia.es" aria-label="Correo"><i class="bi bi-envelope"></i></a>
-      <a href="https://www.linkedin.com/in/joseramongg" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://github.com/joseramongg" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://gitlab.com/jrgarciaes" aria-label="GitLab"><i class="bi bi-gitlab"></i></a>
-    </div>
-    <p class="ml-pie">© 2026 · www.jrgarcia.es</p>
-  </div>
-</div><!-- /ml-panel -->
-
-<script>
-  // Interruptor de la prueba: true = columna fija en ordenador; false = panel desplegable con ☰
-  var MODO_FIJO = true;
-  if (MODO_FIJO) document.documentElement.classList.add('ml-fija');
-
-  (function () {
-    var toggle = document.getElementById('ml-toggle');
-    // Lleva el botón, el velo y el panel al principio de <body>, fuera de cualquier capa de la plantilla
-    // (en páginas de listado como Artículos, Quarto los mete en una capa que queda bajo la barra superior)
-    var piezas = [toggle, document.querySelector('.ml-boton'), document.querySelector('.ml-velo'), document.querySelector('.ml-panel')];
-    for (var i = piezas.length - 1; i >= 0; i--) document.body.insertBefore(piezas[i], document.body.firstChild);
-    // Ruta relativa hasta la raíz de la web (la pone Quarto en cada página: "./", "../../"...)
-    var meta = document.querySelector('meta[name="quarto:offset"]');
-    var base = meta ? meta.getAttribute('content') : './';
-    document.querySelectorAll('.ml-panel [data-ruta]').forEach(function (a) {
-      a.setAttribute('href', base + a.getAttribute('data-ruta'));
-    });
-    document.querySelectorAll('.ml-panel [data-src-ruta]').forEach(function (img) {
-      img.setAttribute('src', base + img.getAttribute('data-src-ruta'));
-    });
-    // Marca la página actual en el menú
-    var actual = location.href.split('#')[0].split('?')[0].replace(/index\.html$/, '');
-    document.querySelectorAll('.ml-nav > a').forEach(function (a) {
-      var dentroArticulos = /\/articulos\//.test(actual) && a.getAttribute('data-ruta') === 'articulos.html';
-      // Experiencia, Formación y Docencia cuelgan de Trayectoria
-      var dentroTrayectoria = /\/(experiencia|formacion|docencia)\.html$/.test(actual) && a.getAttribute('data-ruta') === 'trayectoria.html';
-      if (a.href.replace(/index\.html$/, '') === actual || dentroArticulos || dentroTrayectoria) a.classList.add('activo');
-    });
-    // Cierra con Escape
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggle.checked = false; });
-  })();
-</script>
-
-
-
-
-<p>A veces no tienes el modelo de un componente, o no te interesa su electrónica por dentro: solo quieres «algo que haga esto». Un sensor cuya tensión sigue una fórmula, un limitador perfecto, un medidor que multiplique dos señales. Para eso, ngspice tiene la <strong>fuente de comportamiento</strong>, la fuente <strong>B</strong>: su tensión o su corriente es <strong>la fórmula que escribas</strong>, y puede depender de cualquier tensión, corriente, del tiempo o de la temperatura.</p>
-<section id="lo-que-vamos-a-usar" class="level2">
-<h2 class="anchored" data-anchor-id="lo-que-vamos-a-usar">Lo que vamos a usar</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Elemento</th>
-<th>Para qué sirve</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>b1 2 0 v = 3 * v(1)</code></td>
-<td>Una fuente de tensión que vale lo que diga la fórmula</td>
-</tr>
-<tr class="even">
-<td><code>b1 2 0 i = …</code></td>
-<td>Lo mismo, pero de corriente</td>
-</tr>
-<tr class="odd">
-<td><code>a ? b : c</code></td>
-<td>«Si a, entonces b; si no, c»</td>
-</tr>
-<tr class="even">
-<td><code>i(v1)</code></td>
-<td>La corriente de una fuente, dentro de la fórmula</td>
-</tr>
-<tr class="odd">
-<td><code>time</code>, <code>temper</code></td>
-<td>El tiempo de la simulación y la temperatura del circuito</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Ejecutar estos circuitos en RStudio o en Quarto
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Cada circuito va dentro de <code>spice("…")</code>, una pequeña función de R que se lo pasa a <strong>ngspice</strong> y muestra el resultado. Carga la función una vez por sesión (o en el primer bloque de tu documento Quarto) y después copia y pega cualquier bloque de esta página. Los circuitos con un análisis en el tiempo (<code>tran</code>), en frecuencia (<code>ac</code>) o un barrido (<code>dc</code>) llevan <code>plot = …</code>: <strong>el gráfico de las ondas sale en el panel <em>Plots</em> de RStudio</strong>. Para experimentar, cambia los valores del circuito o las señales que se dibujan.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">source</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"https://jrgarcia.es/spice.R"</span>)</span></code></pre></div></div>
-<p>Necesitas ngspice instalado; cómo hacerlo y cómo funciona la función, en <a href="../spice-primeros-pasos/">Primeros pasos con ngspice</a>.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="la-fórmula-más-sencilla" class="level2">
-<h2 class="anchored" data-anchor-id="la-fórmula-más-sencilla">1. La fórmula más sencilla</h2>
-<p>Un amplificador ideal de ganancia 3, sin transistores ni operacionales: la salida es tres veces la entrada, y punto.</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb2-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">amplificador ideal con formula</span></span>
-<span id="cb2-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 sin(0 0.5 1k)</span></span>
-<span id="cb2-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">b1 2 0 v = 3 * v(1)</span></span>
-<span id="cb2-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb2-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">tran 10u 2m</span></span>
-<span id="cb2-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas tran vmax max v(2)</span></span>
-<span id="cb2-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb2-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb2-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb2-11"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; vmax                =  1.499768e+00 at=  2.528000e-04</span></span></code></pre></div></div>
-</div>
-<p>Una entrada de 0,5 V de pico da 1,5 V a la salida. La fuente B se escribe como cualquier fuente (nombre que empieza por <code>b</code>, dos nudos) y después <code>v =</code> o <code>i =</code> con la fórmula. Puede usar sumas, productos, potencias (<code>^</code>) y funciones:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Tipo</th>
-<th>Funciones</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Trigonométricas</td>
-<td><code>sin</code>, <code>cos</code>, <code>tan</code>, <code>atan</code>…</td>
-</tr>
-<tr class="even">
-<td>Exponenciales</td>
-<td><code>exp</code>, <code>ln</code>, <code>log10</code>, <code>sqrt</code></td>
-</tr>
-<tr class="odd">
-<td>Otras</td>
-<td><code>abs</code>, <code>min</code>, <code>max</code>, <code>floor</code>, <code>ceil</code></td>
-</tr>
-<tr class="even">
-<td>Escalón y rampa</td>
-<td><code>u(x)</code> (0 o 1), <code>uramp(x)</code> (0 o x)</td>
-</tr>
-<tr class="odd">
-<td>Comparaciones</td>
-<td><code>&lt;</code>, <code>&gt;</code>, <code>==</code>, <code>&amp;&amp;</code>, <code>||</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="decidir-con" class="level2">
-<h2 class="anchored" data-anchor-id="decidir-con">2. Decidir con <code>? :</code></h2>
-<p>El operador <code>a ? b : c</code> significa «si se cumple a, vale b; si no, c». Con dos seguidos se construye un <strong>limitador</strong>: la salida sigue a la entrada, pero nunca baja de 0,4 V ni sube de 4,6 V (como la salida de un operacional alimentado a 5 V):</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb3-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">limitador</span></span>
-<span id="cb3-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.param vbaja=0.4 valta=4.6</span></span>
-<span id="cb3-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 sin(2.5 4 1k)</span></span>
-<span id="cb3-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">b1 2 0 v = v(1) &lt; vbaja ? vbaja : v(1) &gt; valta ? valta : v(1)</span></span>
-<span id="cb3-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb3-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">tran 10u 2m</span></span>
-<span id="cb3-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas tran vmax max v(2)</span></span>
-<span id="cb3-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas tran vmin min v(2)</span></span>
-<span id="cb3-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb3-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb3-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(1)"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(2)"</span>))</span>
-<span id="cb3-13"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; vmax                =  4.600000e+00 at=  1.402800e-03</span></span>
-<span id="cb3-14"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; vmin                =  4.000000e-01 at=  1.902800e-03</span></span></code></pre></div></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>La entrada va de −1,5 a 6,5 V; la salida se queda entre 0,4 y 4,6 V, recortada arriba y abajo. Los límites son <strong>parámetros</strong> (<code>.param</code>), así que se cambian en una sola línea.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Advertencia</span>Error frecuente
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Escribir <code>v(1)&lt;vbaja?vbaja:v(1)</code> todo junto. Hay que dejar <strong>un espacio antes de <code>?</code></strong>: si no, ngspice puede confundirlo con otra cosa y dar un error de sintaxis poco claro.</p>
-</div>
-</div>
-</section>
-<section id="un-vatímetro" class="level2">
-<h2 class="anchored" data-anchor-id="un-vatímetro">3. Un vatímetro</h2>
-<p>La fórmula puede usar <strong>corrientes</strong>: <code>i(v1)</code> es la de la fuente <code>v1</code>. Multiplicando tensión por corriente se obtiene la <strong>potencia instantánea</strong>. Un diodo rectificando alterna con una resistencia de 100 Ω:</p>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb4-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">vatimetro</span></span>
-<span id="cb4-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 sin(0 10 50)</span></span>
-<span id="cb4-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 100</span></span>
-<span id="cb4-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">d1 2 0 dmod</span></span>
-<span id="cb4-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.model dmod d(is=1e-14)</span></span>
-<span id="cb4-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">bp p 0 v = v(1) * (-i(v1))</span></span>
-<span id="cb4-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb4-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">tran 0.1m 40m</span></span>
-<span id="cb4-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas tran pmedia avg v(p) from=0 to=40m</span></span>
-<span id="cb4-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas tran pmax max v(p)</span></span>
-<span id="cb4-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb4-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb4-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(p)"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">ylab =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Potencia (W)"</span>)</span>
-<span id="cb4-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; pmedia              =  2.256875e-01 from=  0.000000e+00 to=  4.000000e-02</span></span>
-<span id="cb4-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; pmax                =  9.227105e-01 at=  2.502800e-02</span></span></code></pre></div></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>La fuente <code>bp</code> no está conectada a nada útil: su tensión <strong>es</strong> un número (los vatios) que podemos dibujar y medir. Picos de 0,92 W y una media de 0,23 W. El signo menos de <code>-i(v1)</code> es porque ngspice mide la corriente que entra en la fuente por su terminal positivo.</p>
-</section>
-<section id="un-sensor-que-depende-de-la-temperatura" class="level2">
-<h2 class="anchored" data-anchor-id="un-sensor-que-depende-de-la-temperatura">4. Un sensor que depende de la temperatura</h2>
-<p>La variable <code>temper</code> vale la temperatura del circuito, en grados. Un <strong>termistor NTC</strong> de 10 kΩ a 25 °C baja su resistencia al calentarse según la fórmula R = 10 kΩ · e^(B·(1/T − 1/298,15)), con B = 3950 y T en kelvin. No hay un componente «NTC» en ngspice, pero con una fuente B de corriente se construye uno: corriente = tensión / resistencia. En un divisor con 10 kΩ:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/esquema.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Esquema: pila V1 de 5 voltios, resistencia R1 de 10 kiloohmios entre los nudos 1 y 2, y termistor NTC de 10 kiloohmios a 25 grados entre el nudo 2 y masa." width="302"></p>
-</figure>
-</div>
-<p>Así se monta en una protoboard (cada columna resaltada es un nudo del circuito):</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/protoboard.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Montaje en protoboard de «Fuentes de comportamiento: circuitos con fórmulas»: la fuente a la izquierda, los componentes en las columnas de la placa y cada nudo del circuito resaltado con un color." width="524"></p>
-</figure>
-</div>
-<div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb5-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">termistor ntc</span></span>
-<span id="cb5-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 dc 5</span></span>
-<span id="cb5-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 2 10k</span></span>
-<span id="cb5-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">bntc 2 0 i = v(2) / (10k * exp(3950 * (1/(temper+273.15) - 1/298.15)))</span></span>
-<span id="cb5-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb5-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">dc temp 0 100 5</span></span>
-<span id="cb5-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas dc v0 find v(2) at=0</span></span>
-<span id="cb5-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas dc v25 find v(2) at=25</span></span>
-<span id="cb5-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas dc v50 find v(2) at=50</span></span>
-<span id="cb5-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">meas dc v100 find v(2) at=100</span></span>
-<span id="cb5-12"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb5-13"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb5-14"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(2)"</span>)</span>
-<span id="cb5-15"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v0                  =  3.853753e+00</span></span>
-<span id="cb5-16"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v25                 =  2.500000e+00</span></span>
-<span id="cb5-17"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v50                 =  1.320332e+00</span></span>
-<span id="cb5-18"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#&gt; v100                =  3.260194e-01</span></span></code></pre></div></div>
-<div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://jrgarcia.es/articulos/spice-fuentes-b/index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="1050"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>A 25 °C, el termistor vale lo mismo que la resistencia fija y la salida es justo la mitad: 2,5 V. A 0 °C sube a 3,85 V; a 100 °C baja a 0,33 V. Es el circuito de un termómetro con un Arduino: el microcontrolador lee esta tensión y la convierte en grados. (El barrido de temperatura es el de <a href="../spice-temperatura/">La temperatura en ngspice</a>.)</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>La idea clave
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Una fuente B es un componente <strong>hecho a medida</strong>: si sabes la ecuación, ya tienes el modelo. Para un sensor, un comportamiento ideal o un «medidor», suele ser mucho más rápido que buscar un modelo completo.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Nota</span>Novedad de ngspice 46
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Para comportamientos que no son una fórmula, sino una <strong>tabla</strong> de puntos (por ejemplo, la curva de un sensor sacada de su hoja de datos), las fuentes E y G aceptan <code>TABLE</code>. Desde ngspice 46 hay una forma más compacta, con todos los valores separados por comas:</p>
-<pre class="spice"><code>egain 2 0 1 0 TABLE = (0, 0, 1, 1, 2, 4)</code></pre>
-<p>Es una ganancia no lineal: 0 V a la entrada dan 0 V, 1 V da 1 V y 2 V dan 4 V, interpolando en medio. <strong>No funciona en ngspice 45 y anteriores</strong> (da un error de sintaxis); allí se escribe con la forma clásica, <code>egain 2 0 TABLE {v(1)} = (0, 0) (1, 1) (2, 4)</code>, que en ngspice 45.2 suaviza un poco los vértices de la tabla (en 2 V da 3,93 V en lugar de 4).</p>
-</div>
-</div>
-</section>
-<section id="practica" class="level2">
-<h2 class="anchored" data-anchor-id="practica">Practica</h2>
-<p>Un condensador también puede seguir una fórmula: <code>c1 cc 0 c = '…'</code>. Este vale 5 nF mientras su tensión no llega a 1 V y 1 nF a partir de ahí. Cárgalo con una rampa a través de 1 kΩ y compara la curva con la de un condensador normal. ¿Dónde cambia la pendiente?</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">spice</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span></span>
-<span id="cb7-2"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">condensador que cambia</span></span>
-<span id="cb7-3"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.param cl=5n ch=1n vt=1</span></span>
-<span id="cb7-4"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">v1 1 0 pwl(0 0 20u 2)</span></span>
-<span id="cb7-5"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">r1 1 cc 1k</span></span>
-<span id="cb7-6"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">c1 cc 0 c = 'v(cc) &lt; {vt} ? {cl} : {ch}'</span></span>
-<span id="cb7-7"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.control</span></span>
-<span id="cb7-8"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">tran 0.1u 20u</span></span>
-<span id="cb7-9"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.endc</span></span>
-<span id="cb7-10"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.end</span></span>
-<span id="cb7-11"><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">plot =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(1)"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"v(cc)"</span>))</span></code></pre></div></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Pista
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Mientras vale 5 nF (constante de tiempo de 5 µs), la tensión del condensador va <strong>por detrás</strong> de la rampa. Al pasar de 1 V, la capacidad cae a 1 nF (1 µs) y la tensión alcanza la rampa enseguida: la curva da un «salto» de pendiente justo en 1 V.</p>
-</div>
-</div>
-</div>
-<p>Deja tus resultados en las respuestas. ¿Se te ocurre algún componente real que se comporte así? 🙂</p>
-<p>¿Lo has resuelto? Compara tu solución o pregunta tus dudas en el <a href="../../foro/spice.html">foro</a>.</p>
-</section>
-<section id="chuleta" class="level2">
-<h2 class="anchored" data-anchor-id="chuleta">Chuleta</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Quiero…</th>
-<th>Escribo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Tensión con una fórmula</td>
-<td><code>b1 2 0 v = 3 * v(1)</code></td>
-</tr>
-<tr class="even">
-<td>Corriente con una fórmula</td>
-<td><code>b1 2 0 i = v(2) / 1k</code></td>
-</tr>
-<tr class="odd">
-<td>Si… entonces… si no</td>
-<td><code>v(1) &gt; 2 ? 5 : 0</code></td>
-</tr>
-<tr class="even">
-<td>Usar la corriente de una fuente</td>
-<td><code>i(v1)</code></td>
-</tr>
-<tr class="odd">
-<td>Depender del tiempo o de la temperatura</td>
-<td><code>time</code>, <code>temper</code></td>
-</tr>
-<tr class="even">
-<td>Usar un parámetro</td>
-<td><code>.param valta=4.6</code> y <code>valta</code> en la fórmula</td>
-</tr>
-<tr class="odd">
-<td>Condensador con fórmula</td>
-<td><code>c1 a 0 c = 'expresión'</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="fuentes" class="level2">
-<h2 class="anchored" data-anchor-id="fuentes">Fuentes</h2>
-<ul>
-<li>Vogt H, Atkinson G, Warning D, Nenzi P. <em>Ngspice User’s Manual</em>, versión 47+ (15 de noviembre de 2026), apartados 5.1 («Bxxxx: Nonlinear dependent source (ASRC)»), 5.1.2 (variables <code>time</code>, <code>temper</code> y <code>hertz</code>), 5.2 (<code>TABLE</code> en las fuentes E) y 3.3.9 (condensador de comportamiento). Licencia CC BY-SA 4.0: <a href="https://ngspice.sourceforge.io/docs.html">ngspice.sourceforge.io/docs.html</a>.</li>
-<li>Fichero de novedades de ngspice (NEWS), versión 46 (29 de marzo de 2026): «Support Exxx n1 n2 nc1 nc2 TABLE = (x0, y0, x1, y1, x2, y2)»: <a href="https://sourceforge.net/p/ngspice/ngspice/ci/master/tree/NEWS">sourceforge.net/p/ngspice/ngspice/ci/master/tree/NEWS</a>.</li>
-<li>La ecuación del termistor es el modelo «B» habitual de las hojas de datos de los NTC, con valores típicos (10 kΩ a 25 °C, B = 3950).</li>
-</ul>
-<p><em>Texto y ejemplos propios, comprobados con ngspice 45.2; la sintaxis y los conceptos siguen el manual citado.</em></p>
-</section>
-<section id="para-seguir-aprendiendo" class="level2">
-<h2 class="anchored" data-anchor-id="para-seguir-aprendiendo">Para seguir aprendiendo</h2>
-<ul>
-<li><strong>Siguiente píldora:</strong> qué componente influye más en el resultado, en <a href="../spice-sensibilidad/">Sensibilidad: qué componente importa</a>.</li>
-<li>¿Dudas con este artículo? Déjalas en los comentarios de abajo o en el <a href="../../foro/spice.html">foro de Electrónica con SPICE</a>.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>SPICE</category>
-  <category>ngspice</category>
-  <category>electrónica</category>
-  <category>píldoras formativas</category>
-  <guid>https://jrgarcia.es/articulos/spice-fuentes-b/</guid>
-  <pubDate>Tue, 01 Dec 2026 19:03:00 GMT</pubDate>
-  <media:content url="https://jrgarcia.es/articulos/spice-fuentes-b/grafico.png" medium="image" type="image/png" height="87" width="144"/>
 </item>
 </channel>
 </rss>

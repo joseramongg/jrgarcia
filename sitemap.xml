@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-por-dentro/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.732Z</lastmod>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-multitarea/index.html</loc>
@@ -278,142 +278,14 @@
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-immediate/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.730Z</lastmod>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-ficheros/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.730Z</lastmod>
+    <loc>https://jrgarcia.es/articulos/forth-harris-leer/index.html</loc>
+    <lastmod>2026-12-13T11:54:49.000Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-estilo/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.730Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-errores/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.730Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-doer-make/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-diccionario/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-decisiones/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-consumo-bateria/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-collapseos/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-collapseos-autoalojamiento/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-bucles/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-analizar/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-regresion-simple/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-probabilidad/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-intervalos-confianza/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-distribuciones/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-contraste-hipotesis/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-anova/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos.html</loc>
-    <lastmod>2026-12-02T19:01:35.867Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/duckdb-primeros-pasos/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.725Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-bootstrap/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-descriptiva/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-frecuencias-graficos/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-poblacion-muestra/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-regresion-multiple/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/est-teorema-central/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-bits/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-catch-throw/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-collapseos-bloques/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-coma-fija/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-create-does/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-definir-palabras/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-dobles-formato/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-ensamblador/index.html</loc>
-    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
-  </url>
-  <url>
-    <loc>https://jrgarcia.es/articulos/forth-estandar/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-formulas/index.html</loc>
     <lastmod>2026-12-02T18:45:18.730Z</lastmod>
   </url>
   <url>
@@ -421,8 +293,148 @@
     <lastmod>2026-12-02T18:45:18.730Z</lastmod>
   </url>
   <url>
-    <loc>https://jrgarcia.es/articulos/forth-formulas/index.html</loc>
+    <loc>https://jrgarcia.es/articulos/forth-estandar/index.html</loc>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-ensamblador/index.html</loc>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-dobles-formato/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-definir-palabras/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-create-does/index.html</loc>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-coma-fija/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-collapseos-bloques/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-catch-throw/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-bits/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-teorema-central/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-regresion-multiple/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-poblacion-muestra/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-frecuencias-graficos/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-descriptiva/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-bootstrap/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/duckdb-primeros-pasos/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos.html</loc>
+    <lastmod>2026-12-02T19:01:35.867Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-anova/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-contraste-hipotesis/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-distribuciones/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-intervalos-confianza/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-probabilidad/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.726Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/est-regresion-simple/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-analizar/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-bucles/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.727Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-collapseos-autoalojamiento/index.html</loc>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-collapseos/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-consumo-bateria/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.728Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-decisiones/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-diccionario/index.html</loc>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-doer-make/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.729Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-errores/index.html</loc>
     <lastmod>2026-12-02T18:45:18.730Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-estilo/index.html</loc>
+    <lastmod>2026-12-02T18:45:18.730Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-ficheros/index.html</loc>
+    <lastmod>2026-12-13T11:56:53.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-harris-definidoras/index.html</loc>
+    <lastmod>2026-12-13T11:55:04.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://jrgarcia.es/articulos/forth-harris-maquina/index.html</loc>
+    <lastmod>2026-12-13T11:55:43.000Z</lastmod>
   </url>
   <url>
     <loc>https://jrgarcia.es/articulos/forth-instalar-gforth/index.html</loc>
@@ -698,6 +710,6 @@
   </url>
   <url>
     <loc>https://jrgarcia.es/itinerarios.html</loc>
-    <lastmod>2026-12-02T19:01:35.912Z</lastmod>
+    <lastmod>2026-12-13T11:57:01.000Z</lastmod>
   </url>
 </urlset>

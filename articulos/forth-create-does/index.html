@@ -564,6 +564,19 @@ visitas . visitas . visitas . 1 2 3  ok</code></pre>
 <p>Cuando veas varias palabras que hacen lo mismo con datos distintos (varios LEDs, varios sensores, varias tablas), crea la palabra que las fabrica. Escribes el comportamiento <strong>una vez</strong> y cada palabra nueva cuesta una línea.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Así lo explicaba Kim Harris
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>En fig-FORTH, la parte de compilación empezaba con <code>&lt;BUILDS</code>, no con <code>create</code>, y Harris explicaba cómo funciona <code>does&gt;</code> con una «flecha verde» que va del miembro al código. Sus ejemplos, en <a href="../forth-harris-definidoras/">palabras definidoras a la manera de Harris</a>, y la flecha por dentro, en <a href="../forth-harris-maquina/">tu propio Forth</a>.</p>
+</div>
+</div>
 </section>
 <section id="practica" class="level2">
 <h2 class="anchored" data-anchor-id="practica">Practica</h2>
@@ -572,7 +585,7 @@ visitas . visitas . visitas . 1 2 3  ok</code></pre>
 1210 precio cafe
 cafe      \ 12,10 €</code></pre>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -581,7 +594,7 @@ cafe      \ 12,10 €</code></pre>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Después de <code>does&gt;</code>: <code>@</code> para leer los céntimos y la misma salida con imagen de <code>.euros</code> (de la píldora de formato): <code>s&gt;d &lt;# # # [char] , hold #s #&gt; type ."  €"</code>.</p>
 </div>

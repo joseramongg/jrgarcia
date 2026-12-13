@@ -710,6 +710,19 @@ $FF .
 <p>Cuando dudes entre dos palabras, mira si está en <a href="https://forth-standard.org/">forth-standard.org</a>. Si lo está, úsala; si no, escóndela detrás de una palabra tuya. Así, cambiar de sistema es cambiar un fichero pequeño, no buscar por todo el programa.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Así lo explicaba Kim Harris
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de las normas estaba <strong>fig-FORTH</strong>, el Forth libre de 1980 que enseñaba Kim Harris. Verdadero valía 1, la celda era de 2 bytes y muchas palabras tenían otro nombre (<code>MINUS</code>, <code>-DUP</code>, <code>&lt;BUILDS</code>). La tabla completa, en <a href="../forth-harris-leer/">leer a Kim Harris</a>.</p>
+</div>
+</div>
 </section>
 <section id="practica" class="level2">
 <h2 class="anchored" data-anchor-id="practica">Practica</h2>
@@ -722,7 +735,7 @@ $FF .
 <pre><code>5000 50 MW2 .
 250 ok</code></pre>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -731,7 +744,7 @@ $FF .
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>5000 · 50 son 250 000, que no cabe en 16 bits (el máximo es 65 535): se queda en 250 000 − 3 · 65 536 = 53 392, y entre 1000 da 53. Reparte la división de 1000 en dos partes, una antes de multiplicar (entre 10) y otra después (entre 100), para que el producto nunca se pase. Comprueba también 3300 mV y 20 mA (son 66 mW).</p>
 </div>

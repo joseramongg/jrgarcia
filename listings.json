@@ -10,6 +10,9 @@
   {
     "listing": "/articulos.html",
     "items": [
+      "/articulos/forth-harris-maquina/index.html",
+      "/articulos/forth-harris-definidoras/index.html",
+      "/articulos/forth-harris-leer/index.html",
       "/articulos/forth-collapseos-autoalojamiento/index.html",
       "/articulos/forth-collapseos-bloques/index.html",
       "/articulos/forth-collapseos/index.html",
