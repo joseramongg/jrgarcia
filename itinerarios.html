@@ -455,14 +455,16 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Elige tu nivel. En cada pestaña están solo los artículos de ese nivel, tema a tema y en el orden en que conviene leerlos. Cuando termines un itinerario, pasa al siguiente. Todos los artículos de cada tema están también en <a href="./articulos.html">Artículos</a>.</p>
 <div class="pst-tabs pil-tabs" role="tablist" aria-label="Pestañas">
-  <button type="button" role="tab" class="pst-tab niv-basico" data-id="basico" aria-selected="true"><span><b>Básico</b><small>41 artículos</small></span></button>
-  <button type="button" role="tab" class="pst-tab niv-intermedio" data-id="intermedio" aria-selected="false"><span><b>Medio</b><small>47 artículos</small></span></button>
+  <button type="button" role="tab" class="pst-tab niv-basico" data-id="basico" aria-selected="true"><span><b>Básico</b><small>43 artículos</small></span></button>
+  <button type="button" role="tab" class="pst-tab niv-intermedio" data-id="intermedio" aria-selected="false"><span><b>Medio</b><small>48 artículos</small></span></button>
   <button type="button" role="tab" class="pst-tab niv-avanzado" data-id="avanzado" aria-selected="false"><span><b>Avanzado</b><small>74 artículos</small></span></button>
 </div>
 <div id="basico" class="pil-panel niv-basico activo" role="tabpanel">
 <p><strong>Empiezas de cero.</strong> No hace falta saber programar ni estadística: instalar las herramientas, los primeros programas y los conceptos de base. Lee cada tema en este orden.</p>
 <section id="r-11-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="r-11-artículos">R · 11 artículos</h4>
+<section id="primeros-pasos" class="level5">
+<h5 class="anchored" data-anchor-id="primeros-pasos">Primeros pasos</h5>
 <ol type="1">
 <li><a href="articulos/r-instalar-rstudio/">Instalar R y RStudio: tu primer script</a></li>
 <li><a href="articulos/r-vectores/">Vectores y tipos de datos</a></li>
@@ -471,14 +473,22 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/r-listas-matrices/">Listas y matrices</a></li>
 <li><a href="articulos/r-condiciones-bucles/">Condiciones y bucles</a></li>
 <li><a href="articulos/r-funciones/">Funciones propias</a></li>
+</ol>
+</section>
+<section id="datos-y-gráficos" class="level5">
+<h5 class="anchored" data-anchor-id="datos-y-gráficos">Datos y gráficos</h5>
+<ol type="1">
 <li><a href="articulos/tidyverse-primeros-pasos/">Primeros pasos con tidyverse</a></li>
 <li><a href="articulos/readxl-primeros-pasos/">Leer ficheros Excel con readxl</a></li>
 <li><a href="articulos/r-importar-exportar/">Importar y exportar datos: CSV, RDS y Excel</a></li>
 <li><a href="articulos/r-graficos-base/">Gráficos con R base</a></li>
 </ol>
 </section>
+</section>
 <section id="estadística-y-bioestadística-4-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="estadística-y-bioestadística-4-artículos">Estadística y bioestadística · 4 artículos</h4>
+<section id="fundamentos" class="level5">
+<h5 class="anchored" data-anchor-id="fundamentos">Fundamentos</h5>
 <ol type="1">
 <li><a href="articulos/est-poblacion-muestra/">Población, muestra y tipos de variables</a></li>
 <li><a href="articulos/est-descriptiva/">Media, mediana, desviación típica y cuartiles</a></li>
@@ -486,8 +496,11 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/est-probabilidad/">Probabilidad con R: simular, ley de los grandes números y Bayes</a></li>
 </ol>
 </section>
+</section>
 <section id="sql-5-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="sql-5-artículos">SQL · 5 artículos</h4>
+<section id="consultar-y-resumir" class="level5">
+<h5 class="anchored" data-anchor-id="consultar-y-resumir">Consultar y resumir</h5>
 <ol type="1">
 <li><a href="articulos/sql-primeros-pasos/">Primeros pasos con SQL y DuckDB</a></li>
 <li><a href="articulos/sql-filtrar-ordenar/">Filtrar y ordenar con WHERE y ORDER BY</a></li>
@@ -496,8 +509,11 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/sql-join/">Unir tablas con JOIN</a></li>
 </ol>
 </section>
+</section>
 <section id="forth-10-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="forth-10-artículos">Forth · 10 artículos</h4>
+<section id="primeros-pasos-1" class="level5">
+<h5 class="anchored" data-anchor-id="primeros-pasos-1">Primeros pasos</h5>
 <ol type="1">
 <li><a href="articulos/forth-primeros-pasos/">Forth: un lenguaje pequeño con mucha potencia</a></li>
 <li><a href="articulos/forth-instalar-gforth/">Instalar gforth y primera sesión</a></li>
@@ -505,50 +521,94 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/forth-traza/">La pila paso a paso</a></li>
 <li><a href="articulos/forth-definir-palabras/">Definir palabras en Forth</a></li>
 <li><a href="articulos/forth-errores/">Los errores de gforth y cómo leerlos</a></li>
+</ol>
+</section>
+<section id="programar-con-la-pila" class="level5">
+<h5 class="anchored" data-anchor-id="programar-con-la-pila">Programar con la pila</h5>
+<ol type="1">
 <li><a href="articulos/forth-decisiones/">Decisiones con if en Forth</a></li>
 <li><a href="articulos/forth-bucles/">Bucles en Forth</a></li>
 <li><a href="articulos/forth-memoria/">Variables, constantes y memoria en Forth</a></li>
 <li><a href="articulos/forth-formulas/">Taller: fórmulas de electrónica en Forth</a></li>
 </ol>
 </section>
+</section>
 <section id="electrónica-con-spice-11-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="electrónica-con-spice-11-artículos">Electrónica con SPICE · 11 artículos</h4>
+<section id="primeros-circuitos" class="level5">
+<h5 class="anchored" data-anchor-id="primeros-circuitos">Primeros circuitos</h5>
 <ol type="1">
 <li><a href="articulos/spice-primeros-pasos/">Primeros pasos con ngspice</a></li>
 <li><a href="articulos/spice-serie-paralelo/">Resistencias en serie y en paralelo</a></li>
 <li><a href="articulos/spice-divisor/">El divisor de tensión</a></li>
 <li><a href="articulos/spice-led/">El LED y su resistencia</a></li>
+</ol>
+</section>
+<section id="componentes-y-energía" class="level5">
+<h5 class="anchored" data-anchor-id="componentes-y-energía">Componentes y energía</h5>
+<ol type="1">
 <li><a href="articulos/spice-condensador/">El condensador: carga y tiempo</a></li>
 <li><a href="articulos/spice-rectificador/">El diodo y el rectificador</a></li>
 <li><a href="articulos/spice-potencia/">Potencia y energía</a></li>
 <li><a href="articulos/spice-interruptores/">Interruptores y lógica</a></li>
+</ol>
+</section>
+<section id="simular-con-cuidado" class="level5">
+<h5 class="anchored" data-anchor-id="simular-con-cuidado">Simular con cuidado</h5>
+<ol type="1">
 <li><a href="articulos/spice-temperatura/">La temperatura en ngspice</a></li>
 <li><a href="articulos/spice-corrientes/">La corriente de cada componente</a></li>
 <li><a href="articulos/spice-zona-segura/">La zona segura: avisos SOA</a></li>
 </ol>
+</section>
+</section>
+<section id="general-2-artículos" class="level4">
+<h4 class="anchored" data-anchor-id="general-2-artículos">General · 2 artículos</h4>
+<section id="empresa-y-normativa" class="level5">
+<h5 class="anchored" data-anchor-id="empresa-y-normativa">Empresa y normativa</h5>
+<ol type="1">
+<li><a href="articulos/neoerp/">neoERP</a></li>
+<li><a href="articulos/ley-antifraude/">Ley Antifraude</a></li>
+</ol>
+</section>
 </section>
 </div>
 <div id="intermedio" class="pil-panel niv-intermedio" role="tabpanel">
 <p><strong>Ya manejas lo básico.</strong> Escribes tus propios scripts y quieres trabajar con datos reales, ampliar el lenguaje y diseñar mejor. Si algún artículo se te queda grande, repasa el itinerario <a href="#basico">básico</a>.</p>
 <section id="r-12-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="r-12-artículos">R · 12 artículos</h4>
+<section id="manejo-de-datos" class="level5">
+<h5 class="anchored" data-anchor-id="manejo-de-datos">Manejo de datos</h5>
 <ol type="1">
 <li><a href="articulos/r-dplyr-a-fondo/">dplyr a fondo: contar, resumir y unir tablas</a></li>
 <li><a href="articulos/r-tidyr/">tidyr: cambiar la forma de una tabla</a></li>
 <li><a href="articulos/lubridate-primeros-pasos/">Trabajar con fechas con lubridate</a></li>
 <li><a href="articulos/r-texto-factores/">Texto y factores: stringr y forcats</a></li>
 <li><a href="articulos/r-expresiones-regulares/">Expresiones regulares</a></li>
+</ol>
+</section>
+<section id="visualización-y-programación-funcional" class="level5">
+<h5 class="anchored" data-anchor-id="visualización-y-programación-funcional">Visualización y programación funcional</h5>
+<ol type="1">
 <li><a href="articulos/ggplot2-un-paso-mas/">Gráficos con ggplot2: un paso más</a></li>
 <li><a href="articulos/r-plotly/">Gráficos interactivos con plotly</a></li>
 <li><a href="articulos/r-familia-apply/">La familia apply: apply, lapply, sapply y tapply</a></li>
 <li><a href="articulos/r-purrr/">purrr: repetir sin bucles</a></li>
 <li><a href="articulos/r-errores-condiciones/">Errores y condiciones: stop, warning y tryCatch</a></li>
+</ol>
+</section>
+<section id="comunicar-resultados" class="level5">
+<h5 class="anchored" data-anchor-id="comunicar-resultados">Comunicar resultados</h5>
+<ol type="1">
 <li><a href="articulos/gt-primeros-pasos/">Tablas para informes con gt</a></li>
 <li><a href="articulos/r-quarto/">Informes con Quarto</a></li>
 </ol>
 </section>
+</section>
 <section id="estadística-y-bioestadística-4-artículos-1" class="level4">
 <h4 class="anchored" data-anchor-id="estadística-y-bioestadística-4-artículos-1">Estadística y bioestadística · 4 artículos</h4>
+<section id="inferencia" class="level5">
+<h5 class="anchored" data-anchor-id="inferencia">Inferencia</h5>
 <ol type="1">
 <li><a href="articulos/est-distribuciones/">Distribuciones: binomial, Poisson y normal</a></li>
 <li><a href="articulos/est-teorema-central/">Muestreo y teorema central del límite</a></li>
@@ -556,25 +616,41 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/est-contraste-hipotesis/">Contraste de hipótesis paso a paso</a></li>
 </ol>
 </section>
+</section>
 <section id="sql-7-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="sql-7-artículos">SQL · 7 artículos</h4>
+<section id="consultas-compuestas-y-ventanas" class="level5">
+<h5 class="anchored" data-anchor-id="consultas-compuestas-y-ventanas">Consultas compuestas y ventanas</h5>
 <ol type="1">
 <li><a href="articulos/sql-subconsultas-cte/">Subconsultas, CTE y CASE</a></li>
 <li><a href="articulos/sql-fechas-texto/">Fechas y texto en SQL</a></li>
 <li><a href="articulos/sql-ventanas-rankings/">Funciones ventana: rankings y porcentajes</a></li>
 <li><a href="articulos/sql-ventanas-lag-acumulados/">Ventanas: LAG, acumulados y medias móviles</a></li>
+</ol>
+</section>
+<section id="crear-modificar-y-diseñar" class="level5">
+<h5 class="anchored" data-anchor-id="crear-modificar-y-diseñar">Crear, modificar y diseñar</h5>
+<ol type="1">
 <li><a href="articulos/sql-crear-tablas/">Crear tablas y restricciones</a></li>
 <li><a href="articulos/sql-modificar-datos/">INSERT, UPDATE, DELETE y transacciones</a></li>
 <li><a href="articulos/sql-normalizacion/">Diseñar una base de datos: normalización</a></li>
 </ol>
 </section>
+</section>
 <section id="forth-15-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="forth-15-artículos">Forth · 15 artículos</h4>
+<section id="números-y-textos" class="level5">
+<h5 class="anchored" data-anchor-id="números-y-textos">Números y textos</h5>
 <ol type="1">
 <li><a href="articulos/forth-bits/">Bits y registros en Forth</a></li>
 <li><a href="articulos/forth-coma-fija/">Coma fija y la pila de retorno</a></li>
 <li><a href="articulos/forth-dobles-formato/">Números dobles y salida con formato</a></li>
 <li><a href="articulos/forth-textos/">Textos y cadenas en Forth</a></li>
+</ol>
+</section>
+<section id="ampliar-el-lenguaje" class="level5">
+<h5 class="anchored" data-anchor-id="ampliar-el-lenguaje">Ampliar el lenguaje</h5>
+<ol type="1">
 <li><a href="articulos/forth-diccionario/">El diccionario, ’ y execute</a></li>
 <li><a href="articulos/forth-ficheros/">Ficheros y bloques</a></li>
 <li><a href="articulos/forth-create-does/">create … does&gt;: palabras que crean palabras</a></li>
@@ -582,14 +658,22 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/forth-pilas-tareas/">Proyecto: pilas de tareas en consola</a></li>
 <li><a href="articulos/forth-catch-throw/">catch y throw: errores bajo control</a></li>
 <li><a href="articulos/forth-estandar/">Forth estándar y dialectos</a></li>
+</ol>
+</section>
+<section id="diseñar-programas" class="level5">
+<h5 class="anchored" data-anchor-id="diseñar-programas">Diseñar programas</h5>
+<ol type="1">
 <li><a href="articulos/forth-analizar/">Analizar antes de programar</a></li>
 <li><a href="articulos/forth-romanos/">Un ejemplo completo: números romanos</a></li>
 <li><a href="articulos/forth-doer-make/">Estado y la técnica DOER/MAKE</a></li>
 <li><a href="articulos/forth-maquinas-estados/">Máquinas de estados: un pulsador sin rebotes</a></li>
 </ol>
 </section>
+</section>
 <section id="electrónica-con-spice-9-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="electrónica-con-spice-9-artículos">Electrónica con SPICE · 9 artículos</h4>
+<section id="redes-y-corriente-alterna" class="level5">
+<h5 class="anchored" data-anchor-id="redes-y-corriente-alterna">Redes y corriente alterna</h5>
 <ol type="1">
 <li><a href="articulos/spice-thevenin/">Redes y el teorema de Thévenin</a></li>
 <li><a href="articulos/spice-bobinas/">Bobinas y transitorios RL</a></li>
@@ -597,16 +681,33 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/spice-filtros/">Filtros RC y diagrama de Bode</a></li>
 <li><a href="articulos/spice-resonancia/">Resonancia RLC</a></li>
 <li><a href="articulos/spice-fourier/">Fourier: señales y armónicos</a></li>
+</ol>
+</section>
+<section id="análisis-especiales" class="level5">
+<h5 class="anchored" data-anchor-id="análisis-especiales">Análisis especiales</h5>
+<ol type="1">
 <li><a href="articulos/spice-fuentes-b/">Fuentes de comportamiento: circuitos con fórmulas</a></li>
 <li><a href="articulos/spice-sensibilidad/">Sensibilidad: qué componente importa</a></li>
 <li><a href="articulos/spice-ruido/">Ruido: el soplido de las resistencias</a></li>
 </ol>
 </section>
+</section>
+<section id="general-1-artículo" class="level4">
+<h4 class="anchored" data-anchor-id="general-1-artículo">General · 1 artículo</h4>
+<section id="libros-de-referencia" class="level5">
+<h5 class="anchored" data-anchor-id="libros-de-referencia">Libros de referencia</h5>
+<ol type="1">
+<li><a href="articulos/libros-spice-intusoft/">Simulating with SPICE y A SPICE Cookbook</a></li>
+</ol>
+</section>
+</section>
 </div>
 <div id="avanzado" class="pil-panel niv-avanzado" role="tabpanel">
-<p><strong>Quieres trabajar como un profesional.</strong> Código mantenible y rápido, modelos, investigación clínica, microcontroladores y circuitos de potencia. Da por sabidos los itinerarios <a href="#basico">básico</a> y <a href="#intermedio">medio</a>.</p>
+<p><strong>Quieres trabajar como un profesional.</strong> Código mantenible y rápido, modelos, investigación clínica, microcontroladores, Forth por dentro con Kim Harris y circuitos de potencia. Da por sabidos los itinerarios <a href="#basico">básico</a> y <a href="#intermedio">medio</a>.</p>
 <section id="r-14-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="r-14-artículos">R · 14 artículos</h4>
+<section id="programar-como-un-profesional" class="level5">
+<h5 class="anchored" data-anchor-id="programar-como-un-profesional">Programar como un profesional</h5>
 <ol type="1">
 <li><a href="articulos/r-tidy-eval/">Funciones con tidyverse: las llaves dobles</a></li>
 <li><a href="articulos/r-objetos-por-dentro/">Objetos por dentro: atributos, coma flotante y copia al modificar</a></li>
@@ -617,6 +718,11 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/r-testthat-paquete/">Pruebas con testthat y tu primer paquete</a></li>
 <li><a href="articulos/r-rendimiento/">Rendimiento: medir, vectorizar y data.table</a></li>
 <li><a href="articulos/r-paralelo/">Cálculo en paralelo</a></li>
+</ol>
+</section>
+<section id="grandes-datos-y-modelos" class="level5">
+<h5 class="anchored" data-anchor-id="grandes-datos-y-modelos">Grandes datos y modelos</h5>
+<ol type="1">
 <li><a href="articulos/duckdb-primeros-pasos/">SQL dentro de R con duckdb</a></li>
 <li><a href="articulos/r-modelos/">Modelos con lm, glm y broom</a></li>
 <li><a href="articulos/r-no-supervisado/">Aprendizaje no supervisado: k-medias y PCA</a></li>
@@ -624,56 +730,105 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/r-proyecto-final/">Proyecto final: un análisis de principio a fin</a></li>
 </ol>
 </section>
+</section>
 <section id="estadística-y-bioestadística-19-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="estadística-y-bioestadística-19-artículos">Estadística y bioestadística · 19 artículos</h4>
+<section id="modelos" class="level5">
+<h5 class="anchored" data-anchor-id="modelos">Modelos</h5>
 <ol type="1">
 <li><a href="articulos/est-anova/">ANOVA de una vía y comparaciones múltiples</a></li>
 <li><a href="articulos/est-regresion-simple/">Correlación y regresión lineal simple</a></li>
 <li><a href="articulos/est-regresion-multiple/">Regresión lineal múltiple y diagnóstico del modelo</a></li>
 <li><a href="articulos/est-bootstrap/">Bootstrap y pruebas de permutación: inferencia sin fórmulas</a></li>
+</ol>
+</section>
+<section id="medicina-del-protocolo-a-los-datos" class="level5">
+<h5 class="anchored" data-anchor-id="medicina-del-protocolo-a-los-datos">Medicina: del protocolo a los datos</h5>
+<ol type="1">
 <li><a href="articulos/med-ensayo-clinico/">Del ensayo clínico al resultado en 30 líneas de R</a></li>
 <li><a href="articulos/med-protocolo/">De la pregunta clínica al proyecto de investigación</a></li>
 <li><a href="articulos/med-datos-clinicos/">De la hoja de Excel del hospital a datos limpios y seudonimizados</a></li>
+</ol>
+</section>
+<section id="medicina-describir-y-comparar" class="level5">
+<h5 class="anchored" data-anchor-id="medicina-describir-y-comparar">Medicina: describir y comparar</h5>
+<ol type="1">
 <li><a href="articulos/med-tabla-1/">La Tabla 1 en diez minutos con gtsummary</a></li>
 <li><a href="articulos/med-intervalo-confianza/">Intervalo de confianza y p-valor: significación frente a relevancia clínica</a></li>
 <li><a href="articulos/med-potencia-tamano/">Errores tipo I y II, potencia y tamaño muestral</a></li>
 <li><a href="articulos/med-elegir-test/">Elegir el test: t de Student, Wilcoxon, chi² y Fisher</a></li>
 <li><a href="articulos/med-medidas-efecto/">Tipos de estudio y medidas de efecto: RR, OR, RAR y NNT</a></li>
 <li><a href="articulos/med-pruebas-diagnosticas/">Pruebas diagnósticas: sensibilidad, valores predictivos y curva ROC</a></li>
+</ol>
+</section>
+<section id="medicina-modelos-y-síntesis" class="level5">
+<h5 class="anchored" data-anchor-id="medicina-modelos-y-síntesis">Medicina: modelos y síntesis</h5>
+<ol type="1">
 <li><a href="articulos/med-regresion-logistica/">Regresión logística: OR ajustadas y confusión</a></li>
 <li><a href="articulos/med-kaplan-meier/">Supervivencia: Kaplan-Meier y log-rank</a></li>
 <li><a href="articulos/med-cox/">Regresión de Cox y hazard ratio</a></li>
 <li><a href="articulos/med-metaanalisis/">Metaanálisis y forest plot</a></li>
+</ol>
+</section>
+<section id="medicina-comunicar-y-consultar" class="level5">
+<h5 class="anchored" data-anchor-id="medicina-comunicar-y-consultar">Medicina: comunicar y consultar</h5>
+<ol type="1">
 <li><a href="articulos/med-poster/">El póster médico con Quarto</a></li>
 <li><a href="articulos/med-guia-consulta/">Guía de consulta: qué análisis hacer según la pregunta clínica</a></li>
 </ol>
 </section>
+</section>
 <section id="sql-14-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="sql-14-artículos">SQL · 14 artículos</h4>
+<section id="crear-modificar-y-diseñar-1" class="level5">
+<h5 class="anchored" data-anchor-id="crear-modificar-y-diseñar-1">Crear, modificar y diseñar</h5>
 <ol type="1">
 <li><a href="articulos/sql-vistas-indices/">Vistas, índices y EXPLAIN</a></li>
 <li><a href="articulos/sql-desde-r/">SQL desde R: DBI y dbplyr</a></li>
+</ol>
+</section>
+<section id="sql-analítico-avanzado" class="level5">
+<h5 class="anchored" data-anchor-id="sql-analítico-avanzado">SQL analítico avanzado</h5>
+<ol type="1">
 <li><a href="articulos/sql-cte-recursivas/">CTE recursivas: jerarquías y calendarios</a></li>
 <li><a href="articulos/sql-rollup-pivot/">Subtotales y tablas cruzadas: ROLLUP, CUBE y PIVOT</a></li>
 <li><a href="articulos/sql-patrones/">Patrones: top-N, duplicados, huecos e islas</a></li>
 <li><a href="articulos/sql-cohortes/">Cohortes y retención</a></li>
 <li><a href="articulos/sql-embudos/">Embudos de conversión</a></li>
 <li><a href="articulos/sql-lateral-json/">LATERAL, listas y JSON</a></li>
+</ol>
+</section>
+<section id="postgresql-y-rendimiento" class="level5">
+<h5 class="anchored" data-anchor-id="postgresql-y-rendimiento">PostgreSQL y rendimiento</h5>
+<ol type="1">
 <li><a href="articulos/sql-postgresql/">Del DuckDB de la serie a PostgreSQL</a></li>
 <li><a href="articulos/sql-rendimiento/">Rendimiento: por qué una consulta es lenta</a></li>
 <li><a href="articulos/sql-concurrencia/">Concurrencia: niveles de aislamiento y bloqueos</a></li>
 <li><a href="articulos/sql-plpgsql/">Funciones y triggers en PL/pgSQL</a></li>
 <li><a href="articulos/sql-roles-copias/">Roles, permisos y copias de seguridad</a></li>
+</ol>
+</section>
+<section id="proyecto-final" class="level5">
+<h5 class="anchored" data-anchor-id="proyecto-final">Proyecto final</h5>
+<ol type="1">
 <li><a href="articulos/sql-proyecto-final/">Proyecto final: de un caso real al informe con R</a></li>
 </ol>
 </section>
+</section>
 <section id="forth-17-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="forth-17-artículos">Forth · 17 artículos</h4>
+<section id="pensar-en-forth" class="level5">
+<h5 class="anchored" data-anchor-id="pensar-en-forth">Pensar en Forth</h5>
 <ol type="1">
 <li><a href="articulos/forth-factorizar/">Pensar en Forth: descomponer y factorizar</a></li>
 <li><a href="articulos/forth-estilo/">Estilo y nombres en Forth</a></li>
 <li><a href="articulos/forth-tablas-decision/">Menos if: tablas de decisión</a></li>
 <li><a href="articulos/forth-por-dentro/">Cómo se construye un Forth</a></li>
+</ol>
+</section>
+<section id="microcontroladores" class="level5">
+<h5 class="anchored" data-anchor-id="microcontroladores">Microcontroladores</h5>
+<ol type="1">
 <li><a href="articulos/forth-mecrisp/">Mecrisp en la Blue Pill: el primer LED</a></li>
 <li><a href="articulos/forth-termometro/">Proyecto: un termómetro registrador</a></li>
 <li><a href="articulos/forth-pwm-adc/">PWM y ADC con Mecrisp</a></li>
@@ -681,28 +836,52 @@ ul.task-list li input[type="checkbox"] {
 <li><a href="articulos/forth-consumo-bateria/">Medidor de consumo USB y monitor de batería</a></li>
 <li><a href="articulos/forth-ensamblador/">Ensamblador dentro de Forth</a></li>
 <li><a href="articulos/forth-multitarea/">Multitarea e interrupciones</a></li>
+</ol>
+</section>
+<section id="collapse-os" class="level5">
+<h5 class="anchored" data-anchor-id="collapse-os">Collapse OS</h5>
+<ol type="1">
 <li><a href="articulos/forth-collapseos/">Collapse OS (1): qué es y su máquina virtual</a></li>
 <li><a href="articulos/forth-collapseos-bloques/">Collapse OS (2): bloques y editor</a></li>
 <li><a href="articulos/forth-collapseos-autoalojamiento/">Collapse OS (3): autoalojamiento</a></li>
+</ol>
+</section>
+<section id="forth-por-dentro-con-kim-harris" class="level5">
+<h5 class="anchored" data-anchor-id="forth-por-dentro-con-kim-harris">Forth por dentro con Kim Harris</h5>
+<ol type="1">
 <li><a href="articulos/forth-harris-leer/">Leer a Kim Harris: del fig-FORTH de 1980 al gforth de hoy</a></li>
 <li><a href="articulos/forth-harris-definidoras/">Palabras definidoras a la manera de Harris</a></li>
 <li><a href="articulos/forth-harris-maquina/">Tu propio Forth: la máquina de Kim Harris</a></li>
 </ol>
 </section>
+</section>
 <section id="electrónica-con-spice-10-artículos" class="level4">
 <h4 class="anchored" data-anchor-id="electrónica-con-spice-10-artículos">Electrónica con SPICE · 10 artículos</h4>
+<section id="semiconductores" class="level5">
+<h5 class="anchored" data-anchor-id="semiconductores">Semiconductores</h5>
 <ol type="1">
 <li><a href="articulos/spice-transistor/">El transistor como interruptor</a></li>
 <li><a href="articulos/spice-amplificador/">Amplificador con transistor</a></li>
 <li><a href="articulos/spice-mosfet/">MOSFET: el interruptor de potencia</a></li>
 <li><a href="articulos/spice-operacional/">El amplificador operacional</a></li>
+</ol>
+</section>
+<section id="diseño-y-fiabilidad" class="level5">
+<h5 class="anchored" data-anchor-id="diseño-y-fiabilidad">Diseño y fiabilidad</h5>
+<ol type="1">
 <li><a href="articulos/spice-subcircuitos/">Subcircuitos y parámetros</a></li>
 <li><a href="articulos/spice-montecarlo/">Tolerancias y Monte Carlo</a></li>
 <li><a href="articulos/spice-polos-ceros/">Polos y ceros: ¿oscilará mi circuito?</a></li>
+</ol>
+</section>
+<section id="potencia-digital-y-proyecto" class="level5">
+<h5 class="anchored" data-anchor-id="potencia-digital-y-proyecto">Potencia, digital y proyecto</h5>
+<ol type="1">
 <li><a href="articulos/spice-vdmos/">MOSFET de potencia y calor: el modelo VDMOS</a></li>
 <li><a href="articulos/spice-xspice-digital/">Simulación mixta: lo digital con XSPICE</a></li>
 <li><a href="articulos/spice-buck/">Proyecto: una fuente conmutada buck</a></li>
 </ol>
+</section>
 </section>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">

@@ -15,3 +15,4 @@ body.quarto-dark .niv-avanzado   { --c: #ec6060; --tinta: #f8b0b0; --suave: #463
 .pil-panel h4 { color: var(--tinta); margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
 .pil-panel ol { margin-bottom: .4rem; }
 .pil-panel li { margin: .15rem 0; }
+.pil-panel h5 { color: var(--tinta); opacity: .85; margin: .8rem 0 .25rem; font-size: .9rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
